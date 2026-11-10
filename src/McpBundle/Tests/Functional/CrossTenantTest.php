@@ -161,7 +161,7 @@ final class CrossTenantTest extends KernelTestCase
 
         $foreignCompany = $this->foreign['company'];
         $product = $this->inCompany($foreignCompany, static fn () => ProductFactory::createOne(['company' => $foreignCompany]));
-        $foreignId = $product->getId()?->toRfc4122();
+        $foreignId = $product->getId()?->toBase58();
         self::getContainer()->get(EntityManagerInterface::class)->clear();
         self::assertNotNull($foreignId);
 
