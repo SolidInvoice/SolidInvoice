@@ -13,7 +13,6 @@ declare(strict_types=1);
 
 namespace DoctrineMigrations;
 
-use Doctrine\DBAL\ArrayParameterType;
 use Doctrine\DBAL\Exception;
 use Doctrine\DBAL\Platforms\AbstractMySQLPlatform;
 use Doctrine\DBAL\Platforms\OraclePlatform;
@@ -87,7 +86,6 @@ final class Version30200_9 extends AbstractMigration
 
             $this->addSql($insert->getSQL(), $insert->getParameters(), $insert->getParameterTypes());
         }
-    }
     }
 
     /**
