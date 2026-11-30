@@ -30,6 +30,7 @@ Changelog
 * Notification emails now show which company they were sent for and link to your notification preferences
 * Notifications are never sent to disabled users, to users who have not verified their email address, or to anyone in a disabled company
 * API: upgraded to API Platform 5. A request that breaks a database uniqueness rule now gets a `422` response instead of a `500`. JSON:API responses keep using IRIs as `id`
+* Mail can be sent through Mailkube: choose Mailkube as the Mail Provider under Settings > Email and enter an API key. The From address must be on a domain verified in Mailkube, and Mailkube refuses a message whose body links to more than 20 different domains or to a blocklisted one. `SOLIDINVOICE_MAILER_DSN` also accepts `mailkube+api://API_KEY@default`. Requests to Mailkube name SolidInvoice and its version in their User-Agent; `SOLIDINVOICE_MAILKUBE_USER_AGENT` changes that, and an empty value leaves it out
 
 ### Fixes
 
