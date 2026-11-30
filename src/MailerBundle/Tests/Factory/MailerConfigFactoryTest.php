@@ -18,15 +18,21 @@ use Mockery as M;
 use PHPUnit\Framework\TestCase;
 use RuntimeException;
 use SolidInvoice\CoreBundle\Company\CompanySelectorInterface;
+use SolidInvoice\MailerBundle\Configurator\MailkubeConfigurator;
 use SolidInvoice\MailerBundle\Configurator\SesConfigurator;
 use SolidInvoice\MailerBundle\Factory\MailerConfigFactory;
 use SolidInvoice\MailerBundle\Transport\CompanyTransport;
+use SolidInvoice\MailerBundle\Transport\MailkubeTransportFactory;
 use SolidInvoice\SettingsBundle\SystemConfig;
+use Symfony\Component\HttpClient\MockHttpClient;
+use Symfony\Component\HttpClient\Response\MockResponse;
 use Symfony\Component\Mailer\Bridge\Amazon\Transport\SesApiAsyncAwsTransport;
 use Symfony\Component\Mailer\Transport;
 use Symfony\Component\Mailer\Transport\Transports;
+use Symfony\Component\Mime\Email;
 use Symfony\Component\Uid\Ulid;
 use function iterator_to_array;
+use function json_encode;
 
 final class MailerConfigFactoryTest extends TestCase
 {
@@ -111,6 +117,28 @@ final class MailerConfigFactoryTest extends TestCase
         $factory = new MailerConfigFactory(new Transport(iterator_to_array(Transport::getDefaultFactories())), $systemConfig, [], $this->companySelector(new Ulid()));
 
         $factory->resolve();
+    }
+
+    public function testACompanyThatChoseMailkubeSendsThroughIt(): void
+    {
+        $response = new MockResponse((string) json_encode([
+            'id' => '8f1d2c3b-4a5e-6f70-8910-a1b2c3d4e5f6',
+            'message_id' => '<8f1d2c3b@msg.mailkube.com>',
+        ]));
+
+        $systemConfig = $this->createStub(SystemConfig::class);
+        $systemConfig->method('get')->willReturn('{"provider": "Mailkube", "config": {"key": "mk_test"}}');
+
+        $companySelector = $this->createStub(CompanySelectorInterface::class);
+        $companySelector->method('getCompany')->willReturn(new Ulid());
+
+        $transport = new Transport([new MailkubeTransportFactory(null, new MockHttpClient($response)), ...Transport::getDefaultFactories()]);
+        $factory = new MailerConfigFactory($transport, $systemConfig, [new MailkubeConfigurator()], $companySelector);
+
+        $factory->fromStrings(['null://null'])->send(new Email()->from('billing@example.com')->to('bob@example.org')->subject('Invoice INV-1')->text('Your invoice'));
+
+        self::assertSame('https://api.mailkube.com/mta/v1/emails', $response->getRequestUrl());
+        self::assertSame(['Authorization: Bearer mk_test'], $response->getRequestOptions()['normalized_headers']['authorization']);
     }
 
     private function companySelector(?Ulid $company): CompanySelectorInterface

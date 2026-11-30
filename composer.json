@@ -51,6 +51,7 @@
         "league/oauth2-server": "^9.4",
         "league/uri": "^7.8",
         "lorisleiva/cron-translator": "^0.5",
+        "mailkube/mailkube-php": "^1.3",
         "meilisearch/search-bundle": "^0.16",
         "moneyphp/money": "^4.9",
         "mpdf/mpdf": "^8.3",
