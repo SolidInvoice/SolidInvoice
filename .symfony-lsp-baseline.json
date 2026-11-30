@@ -1,0 +1,485 @@
+{
+    "version": 1,
+    "diagnostics": [
+        {
+            "project": ".",
+            "path": "config/packages/http_discovery.php",
+            "code": "config.unknown_key",
+            "severity": "warning",
+            "source": "symfony",
+            "message": "Unknown configuration key \"services.defaults\".",
+            "fingerprint": "e1a35f03f1655d19cfde4ed4cf7edc7668d14722d71cef3746df2128b847f584",
+            "occurrence": 1
+        },
+        {
+            "project": ".",
+            "path": "config/packages/http_discovery.php",
+            "code": "config.unknown_key",
+            "severity": "warning",
+            "source": "symfony",
+            "message": "Unknown configuration key \"services.set\".",
+            "fingerprint": "f503667e42d27779870e826ba3bf9e9f277b801f944bc71f59e9a2b353ecd89b",
+            "occurrence": 1
+        },
+        {
+            "project": ".",
+            "path": "config/packages/http_discovery.php",
+            "code": "config.unknown_key",
+            "severity": "warning",
+            "source": "symfony",
+            "message": "Unknown configuration key \"services.alias\".",
+            "fingerprint": "33b07d4ce184432e3a9752662eb4e89cf9e7551071a99a1440ed068e896b94b6",
+            "occurrence": 1
+        },
+        {
+            "project": ".",
+            "path": "config/packages/http_discovery.php",
+            "code": "config.unknown_key",
+            "severity": "warning",
+            "source": "symfony",
+            "message": "Unknown configuration key \"services.alias\".",
+            "fingerprint": "33b07d4ce184432e3a9752662eb4e89cf9e7551071a99a1440ed068e896b94b6",
+            "occurrence": 2
+        },
+        {
+            "project": ".",
+            "path": "config/packages/http_discovery.php",
+            "code": "config.unknown_key",
+            "severity": "warning",
+            "source": "symfony",
+            "message": "Unknown configuration key \"services.alias\".",
+            "fingerprint": "33b07d4ce184432e3a9752662eb4e89cf9e7551071a99a1440ed068e896b94b6",
+            "occurrence": 3
+        },
+        {
+            "project": ".",
+            "path": "config/packages/http_discovery.php",
+            "code": "config.unknown_key",
+            "severity": "warning",
+            "source": "symfony",
+            "message": "Unknown configuration key \"services.alias\".",
+            "fingerprint": "33b07d4ce184432e3a9752662eb4e89cf9e7551071a99a1440ed068e896b94b6",
+            "occurrence": 4
+        },
+        {
+            "project": ".",
+            "path": "config/packages/http_discovery.php",
+            "code": "config.unknown_key",
+            "severity": "warning",
+            "source": "symfony",
+            "message": "Unknown configuration key \"services.alias\".",
+            "fingerprint": "33b07d4ce184432e3a9752662eb4e89cf9e7551071a99a1440ed068e896b94b6",
+            "occurrence": 5
+        },
+        {
+            "project": ".",
+            "path": "config/packages/http_discovery.php",
+            "code": "config.unknown_key",
+            "severity": "warning",
+            "source": "symfony",
+            "message": "Unknown configuration key \"services.alias\".",
+            "fingerprint": "33b07d4ce184432e3a9752662eb4e89cf9e7551071a99a1440ed068e896b94b6",
+            "occurrence": 6
+        },
+        {
+            "project": ".",
+            "path": "config/services.php",
+            "code": "config.unknown_key",
+            "severity": "warning",
+            "source": "symfony",
+            "message": "Unknown configuration key \"services.set\".",
+            "fingerprint": "dc1774851a33130db91c96989f30fee12f11e7138aadeebadb7567301b83eea6",
+            "occurrence": 1
+        },
+        {
+            "project": ".",
+            "path": "config/services.php",
+            "code": "config.unknown_key",
+            "severity": "warning",
+            "source": "symfony",
+            "message": "Unknown configuration key \"services.alias\".",
+            "fingerprint": "699264d70a0cb5697378ab8e9d7d84c1f90755c365c818a54541f3942c495f5d",
+            "occurrence": 1
+        },
+        {
+            "project": ".",
+            "path": "config/services.php",
+            "code": "config.unknown_key",
+            "severity": "warning",
+            "source": "symfony",
+            "message": "Unknown configuration key \"services.set\".",
+            "fingerprint": "dc1774851a33130db91c96989f30fee12f11e7138aadeebadb7567301b83eea6",
+            "occurrence": 2
+        },
+        {
+            "project": ".",
+            "path": "config/services.php",
+            "code": "config.unknown_key",
+            "severity": "warning",
+            "source": "symfony",
+            "message": "Unknown configuration key \"services.set\".",
+            "fingerprint": "dc1774851a33130db91c96989f30fee12f11e7138aadeebadb7567301b83eea6",
+            "occurrence": 3
+        },
+        {
+            "project": ".",
+            "path": "config/services.php",
+            "code": "config.unknown_key",
+            "severity": "warning",
+            "source": "symfony",
+            "message": "Unknown configuration key \"services.set\".",
+            "fingerprint": "dc1774851a33130db91c96989f30fee12f11e7138aadeebadb7567301b83eea6",
+            "occurrence": 4
+        },
+        {
+            "project": ".",
+            "path": "config/services.php",
+            "code": "config.unknown_key",
+            "severity": "warning",
+            "source": "symfony",
+            "message": "Unknown configuration key \"services.set\".",
+            "fingerprint": "dc1774851a33130db91c96989f30fee12f11e7138aadeebadb7567301b83eea6",
+            "occurrence": 5
+        },
+        {
+            "project": ".",
+            "path": "config/services.php",
+            "code": "config.unknown_key",
+            "severity": "warning",
+            "source": "symfony",
+            "message": "Unknown configuration key \"services.set\".",
+            "fingerprint": "dc1774851a33130db91c96989f30fee12f11e7138aadeebadb7567301b83eea6",
+            "occurrence": 6
+        },
+        {
+            "project": ".",
+            "path": "config/services.php",
+            "code": "config.unknown_key",
+            "severity": "warning",
+            "source": "symfony",
+            "message": "Unknown configuration key \"services.set\".",
+            "fingerprint": "dc1774851a33130db91c96989f30fee12f11e7138aadeebadb7567301b83eea6",
+            "occurrence": 7
+        },
+        {
+            "project": ".",
+            "path": "config/services_test.php",
+            "code": "config.unknown_key",
+            "severity": "warning",
+            "source": "symfony",
+            "message": "Unknown configuration key \"services.defaults\".",
+            "fingerprint": "b24704b074ca859eb736e25f28a44efdb56ca44123d189569a8f409db57ac596",
+            "occurrence": 1
+        },
+        {
+            "project": ".",
+            "path": "config/services_test.php",
+            "code": "config.unknown_key",
+            "severity": "warning",
+            "source": "symfony",
+            "message": "Unknown configuration key \"services.alias\".",
+            "fingerprint": "5478d13be28bc70ce360fb36c322928762d5ec7dfc245f728caa18b6711cbbf4",
+            "occurrence": 1
+        },
+        {
+            "project": ".",
+            "path": "config/services_test.php",
+            "code": "config.unknown_key",
+            "severity": "warning",
+            "source": "symfony",
+            "message": "Unknown configuration key \"services.alias\".",
+            "fingerprint": "5478d13be28bc70ce360fb36c322928762d5ec7dfc245f728caa18b6711cbbf4",
+            "occurrence": 2
+        },
+        {
+            "project": ".",
+            "path": "config/services_test.php",
+            "code": "config.unknown_key",
+            "severity": "warning",
+            "source": "symfony",
+            "message": "Unknown configuration key \"services.alias\".",
+            "fingerprint": "5478d13be28bc70ce360fb36c322928762d5ec7dfc245f728caa18b6711cbbf4",
+            "occurrence": 3
+        },
+        {
+            "project": ".",
+            "path": "config/services_test.php",
+            "code": "config.unknown_key",
+            "severity": "warning",
+            "source": "symfony",
+            "message": "Unknown configuration key \"services.alias\".",
+            "fingerprint": "5478d13be28bc70ce360fb36c322928762d5ec7dfc245f728caa18b6711cbbf4",
+            "occurrence": 4
+        },
+        {
+            "project": ".",
+            "path": "config/services_test.php",
+            "code": "config.unknown_key",
+            "severity": "warning",
+            "source": "symfony",
+            "message": "Unknown configuration key \"services.alias\".",
+            "fingerprint": "5478d13be28bc70ce360fb36c322928762d5ec7dfc245f728caa18b6711cbbf4",
+            "occurrence": 5
+        },
+        {
+            "project": ".",
+            "path": "config/services_test.php",
+            "code": "config.unknown_key",
+            "severity": "warning",
+            "source": "symfony",
+            "message": "Unknown configuration key \"services.alias\".",
+            "fingerprint": "5478d13be28bc70ce360fb36c322928762d5ec7dfc245f728caa18b6711cbbf4",
+            "occurrence": 6
+        },
+        {
+            "project": ".",
+            "path": "config/services_test.php",
+            "code": "config.unknown_key",
+            "severity": "warning",
+            "source": "symfony",
+            "message": "Unknown configuration key \"services.alias\".",
+            "fingerprint": "5478d13be28bc70ce360fb36c322928762d5ec7dfc245f728caa18b6711cbbf4",
+            "occurrence": 7
+        },
+        {
+            "project": ".",
+            "path": "src/CoreBundle/Resources/views/Form/fields.html.twig",
+            "code": "template.not_found",
+            "severity": "error",
+            "source": "symfony",
+            "message": "Template \"@SolidInvoiceClient/Form/contact_details.html.twig\" does not exist in the selected environment.",
+            "fingerprint": "6bc593f07254194d09e37ff86b0527d8c3a2d1986f303a935b56a61d2491144d",
+            "occurrence": 1
+        },
+        {
+            "project": ".",
+            "path": "src/CoreBundle/Resources/views/Form/fields.html.twig",
+            "code": "stimulus.unknown_controller",
+            "severity": "error",
+            "source": "symfony",
+            "message": "Unknown Stimulus controller \"logo-upload\".",
+            "fingerprint": "266f83aac54eb061880a331df9d827cff957e991cfcbb5f66d4e675b1980ef0b",
+            "occurrence": 1
+        },
+        {
+            "project": ".",
+            "path": "src/DataGridBundle/Resources/views/Components/DataGrid.html.twig",
+            "code": "stimulus.unknown_controller",
+            "severity": "error",
+            "source": "symfony",
+            "message": "Unknown Stimulus controller \"checkbox-select-all\".",
+            "fingerprint": "833bf6f461a97e843fed363c4038e8666fcb8b338d9e02c1ac2eca5f9542fa91",
+            "occurrence": 1
+        },
+        {
+            "project": ".",
+            "path": "src/DataGridBundle/Resources/views/Components/DataGrid.html.twig",
+            "code": "stimulus.unknown_controller",
+            "severity": "error",
+            "source": "symfony",
+            "message": "Unknown Stimulus controller \"checkbox-select-all\".",
+            "fingerprint": "833bf6f461a97e843fed363c4038e8666fcb8b338d9e02c1ac2eca5f9542fa91",
+            "occurrence": 2
+        },
+        {
+            "project": ".",
+            "path": "src/DataGridBundle/Resources/views/Components/DataGrid.html.twig",
+            "code": "stimulus.unknown_controller",
+            "severity": "error",
+            "source": "symfony",
+            "message": "Unknown Stimulus controller \"datagrid-row-expand\".",
+            "fingerprint": "9ca3893df60ba8362110bf70171792330c6fa99361a96719d9c53702c789d657",
+            "occurrence": 1
+        },
+        {
+            "project": ".",
+            "path": "src/DataGridBundle/Resources/views/Components/DataGrid.html.twig",
+            "code": "stimulus.unknown_controller",
+            "severity": "error",
+            "source": "symfony",
+            "message": "Unknown Stimulus controller \"checkbox-select-all\".",
+            "fingerprint": "833bf6f461a97e843fed363c4038e8666fcb8b338d9e02c1ac2eca5f9542fa91",
+            "occurrence": 3
+        },
+        {
+            "project": ".",
+            "path": "src/DataGridBundle/Resources/views/Components/DataGrid.html.twig",
+            "code": "stimulus.unknown_controller",
+            "severity": "error",
+            "source": "symfony",
+            "message": "Unknown Stimulus controller \"datagrid-row-expand\".",
+            "fingerprint": "9ca3893df60ba8362110bf70171792330c6fa99361a96719d9c53702c789d657",
+            "occurrence": 2
+        },
+        {
+            "project": ".",
+            "path": "src/DataGridBundle/Resources/views/Components/DataGrid.html.twig",
+            "code": "stimulus.unknown_controller",
+            "severity": "error",
+            "source": "symfony",
+            "message": "Unknown Stimulus controller \"datagrid-row-expand\".",
+            "fingerprint": "9ca3893df60ba8362110bf70171792330c6fa99361a96719d9c53702c789d657",
+            "occurrence": 3
+        },
+        {
+            "project": ".",
+            "path": "src/DataGridBundle/Resources/views/Components/DataGrid.html.twig",
+            "code": "twig_component.not_found",
+            "severity": "error",
+            "source": "symfony",
+            "message": "Twig component \"ApiTokenHistory\" does not exist.",
+            "fingerprint": "eb21257c9e0b82aa2798f9d3d41030c1a1f3a33d060a574cc67e2daab401a942",
+            "occurrence": 1
+        },
+        {
+            "project": ".",
+            "path": "src/InvoiceBundle/Message/Handler/CreateInvoiceFromRecurringHandler.php",
+            "code": "messenger.unknown_transport",
+            "severity": "error",
+            "source": "symfony",
+            "message": "Unknown Messenger transport \"sync\".",
+            "fingerprint": "4d5ce88f93f5d97776e8aac1e15ab721cf24d9c3092c7f4c4ec09915480cb0bf",
+            "occurrence": 1
+        },
+        {
+            "project": ".",
+            "path": "src/InvoiceBundle/Resources/views/Default/_send_gate.html.twig",
+            "code": "route.not_found",
+            "severity": "error",
+            "source": "symfony",
+            "message": "Route \"_solidworx_platform_verify_email_resend\" does not exist in the selected environment.",
+            "fingerprint": "b4c40dbea32f67ed4768809fb83f2b59b609ba429ffb283cfec14048b1484570",
+            "occurrence": 1
+        },
+        {
+            "project": ".",
+            "path": "src/InvoiceBundle/Resources/views/Default/view.html.twig",
+            "code": "stimulus.unknown_controller",
+            "severity": "error",
+            "source": "symfony",
+            "message": "Unknown Stimulus controller \"clipboard\".",
+            "fingerprint": "81b3bd4240e1895e0b4413a2cc4fd6767fd29ebf610f13067b7d4b0e142b9a5e",
+            "occurrence": 1
+        },
+        {
+            "project": ".",
+            "path": "src/InvoiceBundle/Resources/views/Default/view.html.twig",
+            "code": "stimulus.unknown_controller",
+            "severity": "error",
+            "source": "symfony",
+            "message": "Unknown Stimulus controller \"clipboard\".",
+            "fingerprint": "81b3bd4240e1895e0b4413a2cc4fd6767fd29ebf610f13067b7d4b0e142b9a5e",
+            "occurrence": 2
+        },
+        {
+            "project": ".",
+            "path": "src/InvoiceBundle/Resources/views/Default/view.html.twig",
+            "code": "stimulus.unknown_controller",
+            "severity": "error",
+            "source": "symfony",
+            "message": "Unknown Stimulus controller \"clipboard\".",
+            "fingerprint": "81b3bd4240e1895e0b4413a2cc4fd6767fd29ebf610f13067b7d4b0e142b9a5e",
+            "occurrence": 3
+        },
+        {
+            "project": ".",
+            "path": "src/InvoiceBundle/Resources/views/Default/view.html.twig",
+            "code": "stimulus.unknown_controller",
+            "severity": "error",
+            "source": "symfony",
+            "message": "Unknown Stimulus controller \"clipboard\".",
+            "fingerprint": "81b3bd4240e1895e0b4413a2cc4fd6767fd29ebf610f13067b7d4b0e142b9a5e",
+            "occurrence": 4
+        },
+        {
+            "project": ".",
+            "path": "src/UserBundle/Resources/views/Components/CreateApiToken.html.twig",
+            "code": "stimulus.unknown_controller",
+            "severity": "error",
+            "source": "symfony",
+            "message": "Unknown Stimulus controller \"clipboard\".",
+            "fingerprint": "7e91b152a34e57956d32b3a559b2284a5d60d41fdd18fa5c806eb86480efe7d3",
+            "occurrence": 1
+        },
+        {
+            "project": ".",
+            "path": "src/UserBundle/Resources/views/Components/CreateApiToken.html.twig",
+            "code": "stimulus.unknown_controller",
+            "severity": "error",
+            "source": "symfony",
+            "message": "Unknown Stimulus controller \"clipboard\".",
+            "fingerprint": "7e91b152a34e57956d32b3a559b2284a5d60d41fdd18fa5c806eb86480efe7d3",
+            "occurrence": 2
+        },
+        {
+            "project": ".",
+            "path": "src/UserBundle/Resources/views/Components/CreateApiToken.html.twig",
+            "code": "stimulus.unknown_controller",
+            "severity": "error",
+            "source": "symfony",
+            "message": "Unknown Stimulus controller \"clipboard\".",
+            "fingerprint": "7e91b152a34e57956d32b3a559b2284a5d60d41fdd18fa5c806eb86480efe7d3",
+            "occurrence": 3
+        },
+        {
+            "project": ".",
+            "path": "src/UserBundle/Resources/views/Components/CreateApiToken.html.twig",
+            "code": "stimulus.unknown_controller",
+            "severity": "error",
+            "source": "symfony",
+            "message": "Unknown Stimulus controller \"clipboard\".",
+            "fingerprint": "7e91b152a34e57956d32b3a559b2284a5d60d41fdd18fa5c806eb86480efe7d3",
+            "occurrence": 4
+        },
+        {
+            "project": ".",
+            "path": "src/UserBundle/Resources/views/Security/register.html.twig",
+            "code": "stimulus.unknown_controller",
+            "severity": "error",
+            "source": "symfony",
+            "message": "Unknown Stimulus controller \"password-visibility\".",
+            "fingerprint": "9e3d10894dd8cefb8317f4b9e89e173656f3986d9b34d28403deb81122a08fcc",
+            "occurrence": 1
+        },
+        {
+            "project": ".",
+            "path": "src/UserBundle/Resources/views/Security/register.html.twig",
+            "code": "stimulus.unknown_controller",
+            "severity": "error",
+            "source": "symfony",
+            "message": "Unknown Stimulus controller \"password-visibility\".",
+            "fingerprint": "9e3d10894dd8cefb8317f4b9e89e173656f3986d9b34d28403deb81122a08fcc",
+            "occurrence": 2
+        },
+        {
+            "project": ".",
+            "path": "src/UserBundle/Resources/views/Security/register.html.twig",
+            "code": "stimulus.unknown_controller",
+            "severity": "error",
+            "source": "symfony",
+            "message": "Unknown Stimulus controller \"password-visibility\".",
+            "fingerprint": "9e3d10894dd8cefb8317f4b9e89e173656f3986d9b34d28403deb81122a08fcc",
+            "occurrence": 3
+        },
+        {
+            "project": ".",
+            "path": "src/UserBundle/Resources/views/Security/register.html.twig",
+            "code": "stimulus.unknown_controller",
+            "severity": "error",
+            "source": "symfony",
+            "message": "Unknown Stimulus controller \"password-visibility\".",
+            "fingerprint": "9e3d10894dd8cefb8317f4b9e89e173656f3986d9b34d28403deb81122a08fcc",
+            "occurrence": 4
+        },
+        {
+            "project": ".",
+            "path": "src/UserBundle/Resources/views/Security/register.html.twig",
+            "code": "stimulus.unknown_controller",
+            "severity": "error",
+            "source": "symfony",
+            "message": "Unknown Stimulus controller \"password-visibility\".",
+            "fingerprint": "9e3d10894dd8cefb8317f4b9e89e173656f3986d9b34d28403deb81122a08fcc",
+            "occurrence": 5
+        }
+    ]
+}
