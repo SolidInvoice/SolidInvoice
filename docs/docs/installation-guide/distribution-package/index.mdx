@@ -126,6 +126,7 @@ The first-run wizard configures everything you need to get started. The variable
 | `SOLIDINVOICE_DATABASE_URL` | Database DSN. The first-run wizard can also write this for you. |
 | `SOLIDINVOICE_MAILER_DSN` | Outbound mail transport (SMTP, Mailgun, SendGrid, etc.). Overrides the transport configured in the UI. |
 | `SOLIDINVOICE_MAILER_SENDER` | The `From:` address SolidInvoice sends mail from. Overrides the address configured in the UI. |
+| `SOLIDINVOICE_MAILKUBE_USER_AGENT` | What SolidInvoice adds to the User-Agent of its requests to Mailkube. Defaults to `solidinvoice/<version>`; set it empty to send the Mailkube SDK's own token only. |
 | `SOLIDINVOICE_LOCALE` | Default locale (e.g. `en`). |
 | `SOLIDINVOICE_LOCK_DSN` | Where locks are stored (used to stop a retried API request being applied twice). Defaults to `flock`, which only works on one server. When several servers share the installation, point it at a shared store, e.g. `redis://redis:6379`. The stored responses and the API rate limits are kept in the application cache, which is per server, so a retry that reaches a different server is not recognised. |
 | `SOLIDINVOICE_AFFILIATE_PROGRAM_ENABLED` | Show the SolidInvoice Cloud affiliate program: a one-off prompt on the dashboard, a **Refer & earn** page in your profile and a link in the footer. Defaults to `1`; set to `0` to hide all of it. |
