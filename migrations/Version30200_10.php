@@ -45,6 +45,9 @@ final class Version30200_10 extends AbstractMigration
         }
     }
 
+    /**
+     * The numbers go with the columns; the custom fields are not recreated.
+     */
     public function down(Schema $schema): void
     {
         $table = $schema->getTable('quotes');
