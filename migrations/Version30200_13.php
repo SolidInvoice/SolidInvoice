@@ -43,15 +43,7 @@ final class Version30200_13 extends AbstractMigration
 
     public function up(Schema $schema): void
     {
-        // Data-only migration: see postUp().
-    }
-
-    /**
-     * @throws Exception
-     */
-    public function postUp(Schema $schema): void
-    {
-        $this->connection->delete('app_config', ['setting_key' => self::SETTING_KEY]);
+        $this->addSql('DELETE FROM app_config WHERE setting_key = ?', [self::SETTING_KEY]);
     }
 
     public function down(Schema $schema): void
