@@ -57,9 +57,9 @@ final class ConfigTest extends TestCase
     public function testConfigWithTrialRestrictedOption(): void
     {
         $config = new Config(
-            'system/general/hide_powered_by',
+            'system/general/example',
             '0',
-            'Hide powered by text',
+            'Example setting',
             TextType::class,
             ['trial_restricted' => true]
         );
@@ -71,9 +71,9 @@ final class ConfigTest extends TestCase
     public function testConfigWithFeatureGatedOption(): void
     {
         $config = new Config(
-            'system/general/hide_powered_by',
+            'system/general/example',
             '0',
-            'Hide powered by text',
+            'Example setting',
             TextType::class,
             ['feature_gated' => 'custom_branding']
         );

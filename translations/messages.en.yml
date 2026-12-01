@@ -2408,8 +2408,6 @@ settings:
         system:
             domain:
                 custom_domain: 'Custom domain for this company (leave empty to use the default URL).'
-            general:
-                hide_powered_by: 'Hide "Powered by SolidInvoice" text in invoices and quotes.'
     email_subject:
         help: 'Use {id} to include the %type% number. Example: "New %type% - #{id}"'
         placeholder: 'New %type% - #{id}'

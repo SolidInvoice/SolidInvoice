@@ -52,11 +52,11 @@ final class SettingsTypeFeatureGateIntegrationTest extends TestCase
         $setting = $this->buildSetting(['feature_gated' => Feature::CustomBranding->value]);
 
         $form = $factory->create(SettingsType::class, null, [
-            'settings' => ['hide_powered_by' => $setting],
+            'settings' => ['branding_toggle' => $setting],
         ]);
 
         $view = $form->createView();
-        $field = $view->children['hide_powered_by'];
+        $field = $view->children['branding_toggle'];
 
         self::assertTrue($field->vars['feature_gated_active']);
         self::assertSame('Solo', $field->vars['feature_gated_plan']);
@@ -75,11 +75,11 @@ final class SettingsTypeFeatureGateIntegrationTest extends TestCase
         $setting = $this->buildSetting(['feature_gated' => Feature::CustomBranding->value]);
 
         $form = $factory->create(SettingsType::class, null, [
-            'settings' => ['hide_powered_by' => $setting],
+            'settings' => ['branding_toggle' => $setting],
         ]);
 
         $view = $form->createView();
-        $field = $view->children['hide_powered_by'];
+        $field = $view->children['branding_toggle'];
 
         self::assertFalse($field->vars['feature_gated_active']);
         self::assertNull($field->vars['feature_gated_plan']);
@@ -102,12 +102,12 @@ final class SettingsTypeFeatureGateIntegrationTest extends TestCase
         ]);
 
         $form = $factory->create(SettingsType::class, null, [
-            'settings' => ['hide_powered_by' => $setting],
+            'settings' => ['branding_toggle' => $setting],
             'subscription_in_trial' => true,
         ]);
 
         $view = $form->createView();
-        $field = $view->children['hide_powered_by'];
+        $field = $view->children['branding_toggle'];
 
         self::assertTrue($field->vars['feature_gated_active']);
         self::assertSame('Business', $field->vars['feature_gated_plan']);
@@ -126,11 +126,11 @@ final class SettingsTypeFeatureGateIntegrationTest extends TestCase
         $setting = $this->buildSetting([]);
 
         $form = $factory->create(SettingsType::class, null, [
-            'settings' => ['hide_powered_by' => $setting],
+            'settings' => ['branding_toggle' => $setting],
         ]);
 
         $view = $form->createView();
-        $field = $view->children['hide_powered_by'];
+        $field = $view->children['branding_toggle'];
 
         self::assertFalse($field->vars['feature_gated_active']);
         self::assertNull($field->vars['feature_gated_plan']);
@@ -144,7 +144,7 @@ final class SettingsTypeFeatureGateIntegrationTest extends TestCase
     private function buildSetting(array $formOptions): Setting
     {
         $setting = new Setting();
-        $setting->setKey('hide_powered_by');
+        $setting->setKey('branding_toggle');
         $setting->setType(CheckboxType::class);
         $setting->setValue('0');
         $setting->setDefaultValue('0');
