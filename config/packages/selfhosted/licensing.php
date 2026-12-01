@@ -11,11 +11,24 @@ declare(strict_types=1);
  * with this source code in the file LICENSE.
  */
 
+use SolidInvoice\CoreBundle\Feature\UnlicensedBrandingFeatureGate;
 use SolidInvoice\CoreBundle\Menu\AddonsMenu;
+use SolidWorx\Platform\PlatformBundle\Feature\FeatureGate;
 use Symfony\Component\DependencyInjection\Loader\Configurator\ContainerConfigurator;
+use function Symfony\Component\DependencyInjection\Loader\Configurator\service;
 
 return static function (ContainerConfigurator $containerConfigurator): void {
-    $containerConfigurator->services()
+    $services = $containerConfigurator->services();
+
+    $services
         ->set(AddonsMenu::class)
         ->autoconfigure();
+
+    // Branding is removable only with a license: sits inside LicensedFeatureGate (decoration priority 0;
+    // a higher priority is applied first, i.e. closer to the original) so it answers only what that gate
+    // does not map.
+    $services
+        ->set(UnlicensedBrandingFeatureGate::class)
+        ->decorate(FeatureGate::class, priority: 10)
+        ->arg('$inner', service('.inner'));
 };
