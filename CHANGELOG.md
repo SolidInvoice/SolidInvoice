@@ -4,6 +4,10 @@ Changelog
 Unreleased
 ----------
 
+### Changes
+
+* The quick-install script and the Arch Linux (AUR) package download SolidInvoice from download.solidworx.co, which counts downloads. The script falls back to GitHub if that server is unreachable
+
 ### Fixes
 
 * Paying an invoice through a payment gateway works again. Since 3.1.0, every gateway payment failed with a "No php-http message factories found" error, because a package the payment library needs was no longer installed

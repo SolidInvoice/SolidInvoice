@@ -2,7 +2,7 @@
 # SolidInvoice Universal Installer
 #
 # Usage:
-#   curl -fsSL https://raw.githubusercontent.com/SolidInvoice/SolidInvoice/3.0.x/packaging/install.sh | sh
+#   curl -fsSL https://raw.githubusercontent.com/SolidInvoice/SolidInvoice/3.1.x/packaging/install.sh | sh
 #
 # Options (via environment variables):
 #   VERSION          - Specific version to install (default: latest)
@@ -137,14 +137,16 @@ needs_sudo() {
 }
 
 install_binary() {
-    BINARY_URL="https://github.com/${GITHUB_REPO}/releases/download/${VERSION}/${BINARY_NAME}-${OS}-${ARCH}"
+    # The SolidWorx download server counts installs; GitHub is the fallback if it is unreachable.
+    BINARY_URL="https://download.solidworx.co/${BINARY_NAME}/${VERSION}/${OS}/${ARCH}"
+    FALLBACK_URL="https://github.com/${GITHUB_REPO}/releases/download/${VERSION}/${BINARY_NAME}-${OS}-${ARCH}"
 
     info "Downloading SolidInvoice ${VERSION} for ${OS}/${ARCH}..."
 
     tmpdir=$(mktemp -d)
     trap 'rm -rf "$tmpdir"' EXIT
 
-    download "$BINARY_URL" "${tmpdir}/${BINARY_NAME}"
+    download "$BINARY_URL" "${tmpdir}/${BINARY_NAME}" || download "$FALLBACK_URL" "${tmpdir}/${BINARY_NAME}"
 
     if [ ! -f "${tmpdir}/${BINARY_NAME}" ] || [ ! -s "${tmpdir}/${BINARY_NAME}" ]; then
         error "Download failed. Binary not found for ${OS}/${ARCH}."
