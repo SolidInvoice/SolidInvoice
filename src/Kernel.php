@@ -18,6 +18,7 @@ use Doctrine\DBAL\Types\Type;
 use Override;
 use SolidInvoice\CoreBundle\Doctrine\Type\ObjectType;
 use SolidInvoice\SaasBundle\SolidInvoiceSaasBundle;
+use SolidWorx\Platform\LicensingBundle\SolidWorxPlatformLicensingBundle;
 use SolidWorx\Platform\PlatformBundle\Kernel as BaseKernel;
 use SolidWorx\Platform\SaasBundle\SolidWorxPlatformSaasBundle;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
@@ -75,6 +76,8 @@ class Kernel extends BaseKernel
         if ($this->mode === AppMode::SAAS) {
             yield new SolidWorxPlatformSaasBundle();
             yield new SolidInvoiceSaasBundle();
+        } else {
+            yield new SolidWorxPlatformLicensingBundle();
         }
 
         if (null !== ($_SERVER['SOLIDINVOICE_MESSENGER_MONITOR_HOST'] ?? $_ENV['SOLIDINVOICE_MESSENGER_MONITOR_HOST'] ?? null)) {
@@ -113,6 +116,8 @@ class Kernel extends BaseKernel
 
         if ($this->mode === AppMode::SAAS) {
             $container->import($configDir . '/{packages}/saas/*.{php,yaml}');
+        } else {
+            $container->import($configDir . '/{packages}/selfhosted/*.{php,yaml}');
         }
     }
 
@@ -121,10 +126,12 @@ class Kernel extends BaseKernel
     {
         parent::configureRoutes($routes);
 
-        if ($this->mode === AppMode::SAAS) {
-            $configDir = preg_replace('{/config$}', '/{config}', $this->getConfigDir());
-            $routes->import($configDir . '/{routes}/saas/*.{php,yaml}');
+        $configDir = preg_replace('{/config$}', '/{config}', $this->getConfigDir());
 
+        if ($this->mode === AppMode::SAAS) {
+            $routes->import($configDir . '/{routes}/saas/*.{php,yaml}');
+        } else {
+            $routes->import($configDir . '/{routes}/selfhosted/*.{php,yaml}');
         }
     }
 

@@ -174,10 +174,10 @@ final class PdfBaseCustomBrandingGateTest extends KernelTestCase
         self::assertStringContainsString('Powered by', $output);
     }
 
-    public function testSelfHostedNoopFeatureGateRespectsHidePoweredBySetting(): void
+    public function testSelfHostedUnlicensedShowsPoweredByEvenWhenSettingHides(): void
     {
-        // Self-hosted FeatureGate (NoopFeatureGate) reports every feature as
-        // enabled, so a stored hide_powered_by=1 takes effect.
+        // Self-hosted FeatureGate (LicensedFeatureGate) gates custom_branding on the
+        // Remove-branding add-on; with no license, a stored hide_powered_by=1 is ignored.
         $this->seedHidePoweredBy('1');
 
         // Do NOT replace the gate — exercise the wired implementation.
@@ -187,7 +187,7 @@ final class PdfBaseCustomBrandingGateTest extends KernelTestCase
 
         $output = $this->renderPdfTemplate();
 
-        self::assertStringNotContainsString('Powered by', $output);
+        self::assertStringContainsString('Powered by', $output);
     }
 
     public function testPoweredByFooterLinksMatchPlatform(): void

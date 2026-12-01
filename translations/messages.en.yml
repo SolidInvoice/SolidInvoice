@@ -1229,6 +1229,12 @@ layout:
     profile: Profile
     sponsor: 'Sponsor'
     unsplash_credit: 'Download free do whatever you want high-resolution photos from Julian Zett'
+licensing:
+    product:
+        remove_branding:
+            description: 'Remove the SolidInvoice branding from your invoices, quotes, emails and client portal.'
+            label: 'Remove Branding'
+            price: '$X / year'
 mcp:
     connected_apps:
         empty: "You haven't connected any AI agents yet."
@@ -1257,6 +1263,7 @@ mcp:
         description: 'Your current plan does not include MCP access. Upgrade your subscription to authorize AI agents and tools.'
         title: 'MCP access not available'
 menu:
+    addons: Add-ons
     products: Products
     top:
         api: 'API Tokens'
