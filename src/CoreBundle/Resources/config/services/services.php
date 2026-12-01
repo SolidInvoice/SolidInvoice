@@ -74,6 +74,7 @@ return static function (ContainerConfigurator $containerConfigurator, ContainerB
             dirname(__DIR__, 3) . '/Form/Extension/FeatureRestrictedExtension.php',
             // Self-hosted only: registered from config/packages/selfhosted/licensing.php.
             dirname(__DIR__, 3) . '/Menu/AddonsMenu.php',
+            dirname(__DIR__, 3) . '/Feature/UnlicensedBrandingFeatureGate.php',
         ]);
 
     // The no-op FeatureExtension shadows the SaaS-only Twig function names so
