@@ -3,9 +3,9 @@ Unreleased
 
 * **"Powered by SolidInvoice" now follows the Remove-branding feature only.** The
   per-company "Hide Powered by" setting was removed. Self-hosted: the branding
-  returns on invoices, quotes, PDFs and emails unless the Remove-branding add-on
-  is bought. SaaS: plans that include custom branding now always hide it, and
-  plans without it always show it. A migration deletes the old setting.
+  returns on invoices, quotes, PDFs and emails where the old setting had hidden it,
+  unless the Remove-branding add-on is bought. SaaS: plans that include custom branding now always hide it, and
+  plans without it always show it. A migration deletes the old setting; a downgrade re-creates it with value 0.
 
 3.1.2 / 2026-10-21
 ==================
