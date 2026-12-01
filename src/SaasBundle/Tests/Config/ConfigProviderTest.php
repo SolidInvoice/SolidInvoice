@@ -25,19 +25,9 @@ use SolidInvoice\SettingsBundle\DTO\Config;
 #[CoversClass(ConfigProvider::class)]
 final class ConfigProviderTest extends TestCase
 {
-    public function testHidePoweredByIsGatedByCustomBrandingFeature(): void
+    public function testHidePoweredBySettingIsGone(): void
     {
-        $configs = new ConfigProvider()->provide([]);
-
-        $hidePoweredBy = $this->findConfigByKey($configs, 'system/general/hide_powered_by');
-
-        self::assertNotNull($hidePoweredBy, 'hide_powered_by config not registered');
-        self::assertSame(Feature::CustomBranding->value, $hidePoweredBy->formOptions['feature_gated'] ?? null);
-        self::assertArrayNotHasKey(
-            'trial_restricted',
-            $hidePoweredBy->formOptions,
-            'hide_powered_by should be feature-gated, not trial-restricted',
-        );
+        self::assertNull($this->findConfigByKey(new ConfigProvider()->provide([]), 'system/general/hide_powered_by'));
     }
 
     public function testCustomDomainLivesUnderDomainSection(): void

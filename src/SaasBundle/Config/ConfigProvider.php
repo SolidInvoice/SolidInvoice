@@ -20,7 +20,6 @@ use SolidInvoice\SaasBundle\Form\Type\CustomDomainType;
 use SolidInvoice\SaasBundle\Form\Type\InvoiceTemplateType;
 use SolidInvoice\SettingsBundle\Config\ProviderInterface;
 use SolidInvoice\SettingsBundle\DTO\Config;
-use Symfony\Component\Form\Extension\Core\Type\CheckboxType;
 
 /**
  * @see \SolidInvoice\SaasBundle\Tests\Config\ConfigProviderTest
@@ -33,13 +32,6 @@ final class ConfigProvider implements ProviderInterface
     public function provide(array $data): array
     {
         return [
-            new Config(
-                'system/general/hide_powered_by',
-                '0',
-                'settings.description.system.general.hide_powered_by',
-                CheckboxType::class,
-                ['feature_gated' => Feature::CustomBranding->value]
-            ),
             new Config(
                 'system/domain/custom_domain',
                 null,

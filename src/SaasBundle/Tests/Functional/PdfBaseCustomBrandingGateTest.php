@@ -28,172 +28,59 @@ use SolidInvoice\InvoiceBundle\Entity\Invoice;
 use SolidInvoice\InvoiceBundle\Entity\Line;
 use SolidInvoice\InvoiceBundle\Enum\InvoiceStatus;
 use SolidInvoice\InvoiceBundle\Test\Factory\InvoiceFactory;
+use SolidInvoice\QuoteBundle\Entity\Quote;
 use SolidInvoice\QuoteBundle\Test\Factory\QuoteFactory;
-use SolidInvoice\SettingsBundle\Entity\Setting;
 use SolidWorx\Platform\PlatformBundle\Feature\FeatureGate;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
-use Symfony\Component\Form\Extension\Core\Type\CheckboxType;
 use Twig\Environment;
 
 /**
- * Verifies that the PDF base template (`_pdf_base.html.twig`) and the client
- * portal gate the `system/general/hide_powered_by` setting on the
- * `custom_branding` feature:
- *
- * - When the feature is disabled (Free/Solo plans), the "Powered by" line is
- *   always rendered regardless of the stored DB value.
- * - When the feature is enabled, the setting controls visibility as before.
- * - On self-hosted (NoopFeatureGate), `hide_powered_by=1` suppresses the line.
+ * Verifies that the PDF base template, the legacy PDF templates, the client
+ * portal and the emails hide "Powered by" iff the plan includes the
+ * `custom_branding` feature. No stored setting is involved.
  *
  * The "Powered by" link lives in the `<htmlpagefooter>` block of the rendered
- * template (see `classic/pdf.html.twig` which
- * extends `_pdf_base.html.twig`).
+ * template (see `classic/pdf.html.twig` which extends `_pdf_base.html.twig`).
  */
 #[Group('functional')]
 final class PdfBaseCustomBrandingGateTest extends KernelTestCase
 {
     use EnsureApplicationInstalled;
 
-    private const string SETTING_KEY = 'system/general/hide_powered_by';
-
-    public function testGatedPlanAlwaysShowsPoweredByEvenWhenSettingHides(): void
+    public function testPlanWithoutCustomBrandingShowsPoweredBy(): void
     {
-        self::ensureKernelShutdown();
-        self::bootKernel();
+        $this->stubCustomBranding(false);
 
-        // SaaS plan that does NOT include custom_branding: the gate is OFF.
-        $featureGate = $this->createStub(FeatureGate::class);
-        $featureGate->method('isEnabled')
-            ->willReturnCallback(static fn (string $key): bool => $key !== 'custom_branding');
-        self::getContainer()->set(FeatureGate::class, $featureGate);
-
-        $this->reloadCompany();
-        // Persist hide_powered_by=1 in the database (the "I'm hiding it" intent
-        // baked in from a prior plan that had custom_branding).
-        $this->seedHidePoweredBy('1');
-
-        $output = $this->renderPdfTemplate();
-
-        // The "Powered by" attribute is populated despite the setting being '1'.
-        self::assertStringContainsString('Powered by', $output);
-
-        // Invoice emails use the same gate.
-        $twig = self::getContainer()->get('twig');
-        self::assertInstanceOf(Environment::class, $twig);
-        $email = $twig->render('@SolidInvoiceInvoice/Email/invoice.html.twig', ['invoice' => InvoiceFactory::first()]);
-        self::assertStringContainsString('utm_source=email', $email);
-    }
-
-    public function testGatedPlanAlwaysShowsPoweredByInTheLegacyPdfTemplates(): void
-    {
-        self::ensureKernelShutdown();
-        self::bootKernel();
-
-        $featureGate = $this->createStub(FeatureGate::class);
-        $featureGate->method('isEnabled')
-            ->willReturnCallback(static fn (string $key): bool => $key !== 'custom_branding');
-        self::getContainer()->set(FeatureGate::class, $featureGate);
-
-        $this->reloadCompany();
-        $this->seedHidePoweredBy('1');
-
-        $twig = self::getContainer()->get('twig');
-        self::assertInstanceOf(Environment::class, $twig);
-
+        $twig = $this->twig();
         $invoice = $this->createFixtureInvoice();
-        $quote = QuoteFactory::createOne([
-            'company' => $this->company,
-            'client' => $invoice->getClient(),
-            'users' => $invoice->getUsers()->toArray(),
-        ]);
 
+        self::assertStringContainsString('Powered by', $twig->render('@SolidInvoiceInvoice/Templates/classic/pdf.html.twig', ['invoice' => $invoice]));
+        $quote = $this->createQuote($invoice);
+
+        self::assertStringContainsString('utm_source=email', $twig->render('@SolidInvoiceInvoice/Email/invoice.html.twig', ['invoice' => $invoice]));
         self::assertStringContainsString('Powered by', $twig->render('@SolidInvoiceInvoice/Pdf/invoice.html.twig', ['invoice' => $invoice]));
         self::assertStringContainsString('Powered by', $twig->render('@SolidInvoiceQuote/Pdf/quote.html.twig', ['quote' => $quote]));
+        self::assertStringContainsString('ext-doc-footer', $twig->render('@SolidInvoiceInvoice/external_invoice_view.html.twig', ['invoice' => $invoice]));
     }
 
-    public function testGatedPlanAlwaysShowsPoweredByOnTheClientPortal(): void
+    public function testPlanWithCustomBrandingHidesPoweredBy(): void
     {
-        self::ensureKernelShutdown();
-        self::bootKernel();
+        $this->stubCustomBranding(true);
 
-        $featureGate = $this->createStub(FeatureGate::class);
-        $featureGate->method('isEnabled')
-            ->willReturnCallback(static fn (string $key): bool => $key !== 'custom_branding');
-        self::getContainer()->set(FeatureGate::class, $featureGate);
+        $twig = $this->twig();
+        $invoice = $this->createFixtureInvoice();
 
-        $this->reloadCompany();
-        $this->seedHidePoweredBy('1');
+        self::assertStringNotContainsString('Powered by', $twig->render('@SolidInvoiceInvoice/Templates/classic/pdf.html.twig', ['invoice' => $invoice]));
+        $quote = $this->createQuote($invoice);
 
-        $twig = self::getContainer()->get('twig');
-        self::assertInstanceOf(Environment::class, $twig);
-
-        $output = $twig->render('@SolidInvoiceInvoice/external_invoice_view.html.twig', ['invoice' => $this->createFixtureInvoice()]);
-
-        self::assertStringContainsString('ext-doc-footer', $output);
-    }
-
-    public function testUngatedPlanRespectsHidePoweredBySetting(): void
-    {
-        self::ensureKernelShutdown();
-        self::bootKernel();
-
-        $featureGate = $this->createStub(FeatureGate::class);
-        $featureGate->method('isEnabled')
-            ->willReturn(true);
-        self::getContainer()->set(FeatureGate::class, $featureGate);
-
-        $this->reloadCompany();
-        $this->seedHidePoweredBy('1');
-
-        $output = $this->renderPdfTemplate();
-
-        // With custom_branding ON and hide_powered_by=1, the attribute is empty.
-        self::assertStringNotContainsString('Powered by', $output);
-
-        $twig = self::getContainer()->get('twig');
-        self::assertInstanceOf(Environment::class, $twig);
-        $email = $twig->render('@SolidInvoiceInvoice/Email/invoice.html.twig', ['invoice' => InvoiceFactory::first()]);
-        self::assertStringNotContainsString('g02-powered-by', $email);
-    }
-
-    public function testUngatedPlanShowsPoweredByWhenSettingNotHidden(): void
-    {
-        self::ensureKernelShutdown();
-        self::bootKernel();
-
-        $featureGate = $this->createStub(FeatureGate::class);
-        $featureGate->method('isEnabled')
-            ->willReturn(true);
-        self::getContainer()->set(FeatureGate::class, $featureGate);
-
-        $this->reloadCompany();
-        $this->seedHidePoweredBy('0');
-
-        $output = $this->renderPdfTemplate();
-
-        self::assertStringContainsString('Powered by', $output);
-    }
-
-    public function testSelfHostedUnlicensedShowsPoweredByEvenWhenSettingHides(): void
-    {
-        // Self-hosted FeatureGate (LicensedFeatureGate) gates custom_branding on the
-        // Remove-branding add-on; with no license, a stored hide_powered_by=1 is ignored.
-        $this->seedHidePoweredBy('1');
-
-        // Do NOT replace the gate — exercise the wired implementation.
-        if (($_ENV['SOLIDINVOICE_PLATFORM'] ?? $_SERVER['SOLIDINVOICE_PLATFORM'] ?? null) === 'saas') {
-            self::markTestSkipped('Self-hosted scenario is exercised in non-SaaS test runs only.');
-        }
-
-        $output = $this->renderPdfTemplate();
-
-        self::assertStringContainsString('Powered by', $output);
+        self::assertStringNotContainsString('g02-powered-by', $twig->render('@SolidInvoiceInvoice/Email/invoice.html.twig', ['invoice' => $invoice]));
+        self::assertStringNotContainsString('Powered by', $twig->render('@SolidInvoiceInvoice/Pdf/invoice.html.twig', ['invoice' => $invoice]));
+        self::assertStringNotContainsString('Powered by', $twig->render('@SolidInvoiceQuote/Pdf/quote.html.twig', ['quote' => $quote]));
+        self::assertStringNotContainsString('ext-doc-footer', $twig->render('@SolidInvoiceInvoice/external_invoice_view.html.twig', ['invoice' => $invoice]));
     }
 
     public function testPoweredByFooterLinksMatchPlatform(): void
     {
-        $this->seedHidePoweredBy('0');
-
         $twig = self::getContainer()->get('twig');
         self::assertInstanceOf(Environment::class, $twig);
 
@@ -239,33 +126,34 @@ final class PdfBaseCustomBrandingGateTest extends KernelTestCase
         self::getContainer()->get(CompanySelector::class)->switchCompany($this->company->getId());
     }
 
-    private function seedHidePoweredBy(string $value): void
+    private function stubCustomBranding(bool $enabled): void
     {
-        $em = self::getContainer()->get(EntityManagerInterface::class);
-        self::assertInstanceOf(EntityManagerInterface::class, $em);
+        self::ensureKernelShutdown();
+        self::bootKernel();
 
-        // Try to update via the repository first; if the row doesn't exist yet
-        // (self-hosted has no SaasBundle ConfigProvider seeding it), persist a
-        // new row directly so the template can read a deterministic value.
-        $repo = $em->getRepository(Setting::class);
-        $existing = $repo->findOneBy(['key' => self::SETTING_KEY]);
+        $featureGate = $this->createStub(FeatureGate::class);
+        $featureGate->method('isEnabled')
+            ->willReturnCallback(static fn (string $key): bool => $key === 'custom_branding' ? $enabled : true);
+        self::getContainer()->set(FeatureGate::class, $featureGate);
 
-        if ($existing instanceof Setting) {
-            $existing->setValue($value);
-            $em->flush();
+        $this->reloadCompany();
+    }
 
-            return;
-        }
+    private function twig(): Environment
+    {
+        $twig = self::getContainer()->get('twig');
+        self::assertInstanceOf(Environment::class, $twig);
 
-        $setting = new Setting();
-        $setting->setKey(self::SETTING_KEY);
-        $setting->setValue($value);
-        $setting->setType(CheckboxType::class);
-        $setting->setDefaultValue('0');
-        $setting->setCompany($this->company);
+        return $twig;
+    }
 
-        $em->persist($setting);
-        $em->flush();
+    private function createQuote(Invoice $invoice): Quote
+    {
+        return QuoteFactory::createOne([
+            'company' => $this->company,
+            'client' => $invoice->getClient(),
+            'users' => $invoice->getUsers()->toArray(),
+        ]);
     }
 
     private function renderPdfTemplate(): string

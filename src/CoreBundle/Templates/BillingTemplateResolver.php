@@ -28,7 +28,7 @@ use SolidWorx\Toggler\ToggleInterface;
  * The company-selected design template (the `design/template` setting, seeded
  * by the SaaS bundle) only takes effect when every gate passes at render
  * time; otherwise the built-in default template is used. Gating at render
- * time — the same pattern as `hide_powered_by` + `feature_enabled()` — means
+ * time — the same pattern as the `custom_branding` check in the "Powered by" footers — means
  * a plan downgrade, an ended trial or a paused subscription automatically
  * falls back to the default without any state to clean up.
  *
