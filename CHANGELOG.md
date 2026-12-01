@@ -6,6 +6,7 @@ Unreleased
 
 ### Fixes
 
+* Paying an invoice through a payment gateway works again. Since 3.1.0, every gateway payment failed with a "No php-http message factories found" error, because a package the payment library needs was no longer installed
 * PostgreSQL installs upgraded from 3.0.x can load invoices, clients and users again. Since 3.1, every read failed with a "Could not convert database value" error, because 3.0.x had created the date columns without a time zone. A migration converts them and keeps every stored time
 * The MCP server no longer fails with a server error on every request when SolidInvoice runs on its built-in FrankenPHP server. Some log entries could not be written to the server log, which failed the request
 * Trimmed internal payment method fields from API payment responses
