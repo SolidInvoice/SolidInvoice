@@ -12,11 +12,15 @@ declare(strict_types=1);
  */
 
 use SolidInvoice\CoreBundle\Feature\UpgradePromptProvider;
+use SolidInvoice\CoreBundle\Tests\Licensing\TestLicenseKeys;
 use SolidInvoice\SaasBundle\Feature\RequiredPlanLabelProvider;
 use SolidInvoice\SaasBundle\Form\Extension\FeatureRestrictedExtension as SaasFeatureRestrictedExtension;
+use SolidWorx\Platform\LicensingBundle\Client\LicensingClient;
+use SolidWorx\Platform\LicensingBundle\Token\TokenVerifier;
 use SolidWorx\Platform\PlatformBundle\Feature\FeatureGate;
 use SolidWorx\Platform\PlatformBundle\Feature\SubscriberResolver;
 use SolidWorx\Platform\SaasBundle\Feature\FeatureConfigRegistry;
+use Symfony\Component\DependencyInjection\Compiler\CompilerPassInterface;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
 use Symfony\Component\DependencyInjection\Loader\Configurator\ContainerConfigurator;
 
@@ -47,5 +51,19 @@ return static function (ContainerConfigurator $containerConfigurator, ContainerB
         $services->alias('test.' . FeatureConfigRegistry::class, FeatureConfigRegistry::class);
         $services->alias('test.' . RequiredPlanLabelProvider::class, RequiredPlanLabelProvider::class);
         $services->alias('test.' . SaasFeatureRestrictedExtension::class, SaasFeatureRestrictedExtension::class);
+    }
+
+    if ($container->getParameter('app_mode') !== 'saas') {
+        // The licensing bundle's extension defines these services; a pass changes only the
+        // arguments under test, so the rest of the bundle's wiring stays authoritative.
+        $container->addCompilerPass(new class() implements CompilerPassInterface {
+            public function process(ContainerBuilder $container): void
+            {
+                $container->getDefinition(TokenVerifier::class)->setArgument('$publicKeys', [
+                    TestLicenseKeys::KID => TestLicenseKeys::PUBLIC_KEY,
+                ]);
+                $container->getDefinition(LicensingClient::class)->setArgument('$serviceUrl', 'http://licensing.test');
+            }
+        });
     }
 };

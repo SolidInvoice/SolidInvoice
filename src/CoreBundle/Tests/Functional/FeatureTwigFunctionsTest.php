@@ -13,8 +13,8 @@ declare(strict_types=1);
 
 namespace SolidInvoice\CoreBundle\Tests\Functional;
 
+use SolidWorx\Platform\LicensingBundle\Feature\LicensedFeatureGate;
 use SolidWorx\Platform\PlatformBundle\Feature\FeatureGate;
-use SolidWorx\Platform\PlatformBundle\Feature\NoopFeatureGate;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 use Twig\Environment;
 
@@ -27,7 +27,7 @@ use Twig\Environment;
  */
 final class FeatureTwigFunctionsTest extends KernelTestCase
 {
-    public function testFeatureGateResolvesToNoopGateInSelfHostedMode(): void
+    public function testFeatureGateResolvesToLicensedGateInSelfHostedMode(): void
     {
         self::bootKernel();
 
@@ -35,7 +35,7 @@ final class FeatureTwigFunctionsTest extends KernelTestCase
 
         $gateId = 'test.' . FeatureGate::class;
         self::assertTrue($container->has($gateId));
-        self::assertInstanceOf(NoopFeatureGate::class, $container->get($gateId));
+        self::assertInstanceOf(LicensedFeatureGate::class, $container->get($gateId));
     }
 
     public function testReadOnlyFeatureFunctionsReturnUnlimitedDefaults(): void

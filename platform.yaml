@@ -18,6 +18,21 @@ platform:
     models:
         user: SolidInvoice\UserBundle\Entity\User
 
+licensing:
+    app_id: solidinvoice
+    # Resolved at runtime; BuildIdLoader generates and persists it when missing.
+    install_id: '%env(SOLIDINVOICE_BUILD_ID)%'
+    vault_directory: '%env(SOLIDINVOICE_CONFIG_DIR)%'
+    products:
+        remove_branding:
+            feature: custom_branding
+            scope: install
+            billing: subscription
+            product: ~            # live Dodo product id when known
+            label: licensing.product.remove_branding.label
+            description: licensing.product.remove_branding.description
+            price: licensing.product.remove_branding.price
+
 saas:
     doctrine:
         subscriptions:

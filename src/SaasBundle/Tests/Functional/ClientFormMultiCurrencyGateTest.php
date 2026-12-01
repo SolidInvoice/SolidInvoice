@@ -18,8 +18,8 @@ use SolidInvoice\ClientBundle\Entity\Client;
 use SolidInvoice\ClientBundle\Form\Type\ClientType;
 use SolidInvoice\InstallBundle\Test\EnsureApplicationInstalled;
 use SolidInvoice\SaasBundle\Feature\Feature;
+use SolidWorx\Platform\LicensingBundle\Feature\LicensedFeatureGate;
 use SolidWorx\Platform\PlatformBundle\Feature\FeatureGate;
-use SolidWorx\Platform\PlatformBundle\Feature\NoopFeatureGate;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 use Symfony\Component\Form\FormFactoryInterface;
 
@@ -101,14 +101,14 @@ final class ClientFormMultiCurrencyGateTest extends KernelTestCase
 
     public function testSelfHostedKeepsCurrencyCodeEditable(): void
     {
-        // The container's wired FeatureGate alias resolves to NoopFeatureGate
+        // The container's wired FeatureGate alias resolves to LicensedFeatureGate (over NoopFeatureGate)
         // in non-SaaS deployments. Verify that path leaves the field editable.
         $container = self::getContainer();
 
         if (($_ENV['SOLIDINVOICE_PLATFORM'] ?? $_SERVER['SOLIDINVOICE_PLATFORM'] ?? null) !== 'saas') {
             $gateId = 'test.' . FeatureGate::class;
             self::assertTrue($container->has($gateId));
-            self::assertInstanceOf(NoopFeatureGate::class, $container->get($gateId));
+            self::assertInstanceOf(LicensedFeatureGate::class, $container->get($gateId));
         }
 
         $client = new Client();

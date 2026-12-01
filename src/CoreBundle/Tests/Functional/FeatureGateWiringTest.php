@@ -13,7 +13,9 @@ declare(strict_types=1);
 
 namespace SolidInvoice\CoreBundle\Tests\Functional;
 
+use ReflectionProperty;
 use SolidInvoice\CoreBundle\Company\CompanySubscriberResolver;
+use SolidWorx\Platform\LicensingBundle\Feature\LicensedFeatureGate;
 use SolidWorx\Platform\PlatformBundle\Feature\FeatureGate;
 use SolidWorx\Platform\PlatformBundle\Feature\NoopFeatureGate;
 use SolidWorx\Platform\PlatformBundle\Feature\SubscriberResolver;
@@ -23,7 +25,7 @@ use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
  * Smoke test: verifies that the FeatureGate and SubscriberResolver aliases
  * resolve to the correct concrete implementations for the current environment.
  *
- * In non-SaaS (self-hosted) mode, FeatureGate → NoopFeatureGate.
+ * In non-SaaS (self-hosted) mode, FeatureGate → LicensedFeatureGate decorating NoopFeatureGate.
  * In all modes, SubscriberResolver → CompanySubscriberResolver (CoreBundle compiler pass).
  *
  * The test container only exposes private services reachable from public ones.
@@ -39,7 +41,10 @@ final class FeatureGateWiringTest extends KernelTestCase
         $container = self::getContainer();
 
         self::assertTrue($container->has('test.' . FeatureGate::class));
-        self::assertInstanceOf(NoopFeatureGate::class, $container->get('test.' . FeatureGate::class));
+
+        $gate = $container->get('test.' . FeatureGate::class);
+        self::assertInstanceOf(LicensedFeatureGate::class, $gate);
+        self::assertInstanceOf(NoopFeatureGate::class, new ReflectionProperty(LicensedFeatureGate::class, 'inner')->getValue($gate));
     }
 
     public function testSubscriberResolverAliasResolvesToCompanyResolver(): void
