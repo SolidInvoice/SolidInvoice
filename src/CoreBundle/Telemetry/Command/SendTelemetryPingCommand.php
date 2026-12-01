@@ -20,9 +20,9 @@ use Symfony\Component\Scheduler\Attribute\AsCronTask;
 
 #[AsCommand(
     name: 'solidinvoice:telemetry:ping',
-    description: 'Send the daily telemetry heartbeat to SolidWorx Insights',
+    description: 'Send the telemetry heartbeat to SolidWorx Insights',
 )]
-#[AsCronTask('#daily', schedule: 'telemetry_ping')]
+#[AsCronTask('#hourly', schedule: 'telemetry_ping')]
 final class SendTelemetryPingCommand extends Command
 {
     public function __construct(

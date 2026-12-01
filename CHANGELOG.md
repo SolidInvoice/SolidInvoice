@@ -6,6 +6,7 @@ Unreleased
 
 ### Fixes
 
+* When anonymous usage statistics are enabled, the heartbeat is sent every hour instead of once a day at a fixed minute, so an installation that is not running at that minute is still counted. Invoices created in the web interface are now counted too
 * PostgreSQL installs upgraded from 3.0.x can load invoices, clients and users again. Since 3.1, every read failed with a "Could not convert database value" error, because 3.0.x had created the date columns without a time zone. A migration converts them and keeps every stored time
 * The MCP server no longer fails with a server error on every request when SolidInvoice runs on its built-in FrankenPHP server. Some log entries could not be written to the server log, which failed the request
 * Trimmed internal payment method fields from API payment responses
