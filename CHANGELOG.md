@@ -4,6 +4,10 @@ Changelog
 Unreleased
 ----------
 
+### Changes
+
+* The quick-install script and the Arch Linux (AUR) package download SolidInvoice from download.solidworx.co, which counts downloads. The script falls back to GitHub if that server is unreachable
+
 ### Fixes
 
 * PostgreSQL installs upgraded from 3.0.x can load invoices, clients and users again. Since 3.1, every read failed with a "Could not convert database value" error, because 3.0.x had created the date columns without a time zone. A migration converts them and keeps every stored time
