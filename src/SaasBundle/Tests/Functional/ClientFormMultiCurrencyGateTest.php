@@ -27,8 +27,9 @@ use Symfony\Component\Form\FormFactoryInterface;
  * Verifies the SaaS feature gate at the ClientType form level: when
  * `multi_currency` is disabled the currencyCode field is rendered disabled
  * with the company default currency, and submission overwrites any submitted
- * value with the company default. When the feature is enabled (or in the
- * self-hosted NoopFeatureGate scenario), the field stays editable.
+ * value with the company default. When the feature is enabled (or self-hosted,
+ * where LicensedFeatureGate passes multi_currency through to NoopFeatureGate),
+ * the field stays editable.
  */
 #[Group('functional')]
 final class ClientFormMultiCurrencyGateTest extends KernelTestCase

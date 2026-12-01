@@ -19,7 +19,7 @@ use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 use Twig\Environment;
 
 /**
- * Self-hosted (NoopFeatureGate) wiring contract for the six feature Twig
+ * Self-hosted (LicensedFeatureGate over NoopFeatureGate) wiring contract for the six feature Twig
  * helpers. The three "read" functions come from vendor PlatformBundle's
  * FeatureExtension; the three "upgrade UI" functions come from CoreBundle's
  * no-op FeatureExtension (which is conditionally registered when
@@ -45,8 +45,8 @@ final class FeatureTwigFunctionsTest extends KernelTestCase
         $twig = self::getContainer()->get('twig');
         self::assertInstanceOf(Environment::class, $twig);
 
-        // Vendor PlatformBundle wiring: every feature is treated as enabled
-        // and unlimited because NoopFeatureGate has no opinion on keys.
+        // Vendor PlatformBundle wiring: a key no licensed product backs falls through
+        // LicensedFeatureGate to NoopFeatureGate, which treats it as enabled and unlimited.
         self::assertSame('yes', $twig->createTemplate("{{ feature_enabled('any_key') ? 'yes' : 'no' }}")->render());
         self::assertSame('yes', $twig->createTemplate("{{ feature_can_use('any_key', 9999) ? 'yes' : 'no' }}")->render());
         self::assertSame('', $twig->createTemplate("{{ feature_remaining('any_key') }}")->render());
