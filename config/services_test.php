@@ -11,6 +11,7 @@ declare(strict_types=1);
  * with this source code in the file LICENSE.
  */
 
+use PHPUnit\Framework\TestCase;
 use SolidInvoice\CoreBundle\Feature\UpgradePromptProvider;
 use SolidInvoice\CoreBundle\Tests\Licensing\TestLicenseKeys;
 use SolidInvoice\SaasBundle\Feature\RequiredPlanLabelProvider;
@@ -53,7 +54,9 @@ return static function (ContainerConfigurator $containerConfigurator, ContainerB
         $services->alias('test.' . SaasFeatureRestrictedExtension::class, SaasFeatureRestrictedExtension::class);
     }
 
-    if ($container->getParameter('app_mode') !== 'saas') {
+    // TestLicenseKeys' secret key is public, so trusting it must never be one APP_ENV=test away on a real
+    // install: release builds are installed with --no-dev and have no PHPUnit.
+    if ($container->getParameter('app_mode') !== 'saas' && class_exists(TestCase::class)) {
         // The licensing bundle's extension defines these services; a pass changes only the
         // arguments under test, so the rest of the bundle's wiring stays authoritative.
         $container->addCompilerPass(new class() implements CompilerPassInterface {
