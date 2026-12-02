@@ -9865,18 +9865,19 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/SolidWorx/platform.git",
-                "reference": "4ad536ad5d5b210f49f6beb935a82927c0efff56"
+                "reference": "547bb10606a7e651c71f92ff94ba0b060e2e1c34"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/SolidWorx/platform/zipball/4ad536ad5d5b210f49f6beb935a82927c0efff56",
-                "reference": "4ad536ad5d5b210f49f6beb935a82927c0efff56",
+                "url": "https://api.github.com/repos/SolidWorx/platform/zipball/547bb10606a7e651c71f92ff94ba0b060e2e1c34",
+                "reference": "547bb10606a7e651c71f92ff94ba0b060e2e1c34",
                 "shasum": ""
             },
             "require": {
                 "doctrine/doctrine-bundle": "^2.13 || ^3.0",
                 "doctrine/orm": "^2.15 || ^3.6",
                 "endroid/qr-code": "^6.0",
+                "ext-sodium": "*",
                 "knplabs/knp-menu-bundle": "^3.6",
                 "league/uri": "^7.8",
                 "mattketmo/email-checker": "^3.0",
@@ -9895,10 +9896,12 @@
                 "symfony/html-sanitizer": "^8.1",
                 "symfony/http-client": "^8.1",
                 "symfony/http-kernel": "^8.1",
+                "symfony/lock": "^8.1",
                 "symfony/mailer": "^8.1",
                 "symfony/property-access": "^8.1",
                 "symfony/rate-limiter": "^8.1",
                 "symfony/routing": "^8.1",
+                "symfony/scheduler": "^8.1",
                 "symfony/security-bundle": "^8.1",
                 "symfony/security-core": "^8.1",
                 "symfony/security-csrf": "^8.1",
@@ -9949,7 +9952,8 @@
                     "SolidWorx\\Platform\\UiBundle\\": "src/Bundle/Ui",
                     "SolidWorx\\Platform\\Component\\": "src/Component",
                     "SolidWorx\\Platform\\SaasBundle\\": "src/Bundle/Saas",
-                    "SolidWorx\\Platform\\PlatformBundle\\": "src/Bundle/Platform"
+                    "SolidWorx\\Platform\\PlatformBundle\\": "src/Bundle/Platform",
+                    "SolidWorx\\Platform\\LicensingBundle\\": "src/Bundle/Licensing"
                 }
             },
             "notification-url": "https://packagist.org/downloads/",
@@ -9963,8 +9967,8 @@
                 "issues": "https://github.com/SolidWorx/platform/issues",
                 "source": "https://github.com/SolidWorx/platform/tree/main"
             },
-            "time": "2026-11-22T17:40:31+00:00",
-            "published-time": "2026-11-22T17:40:35+00:00"
+            "time": "2026-12-02T10:34:33+00:00",
+            "published-time": "2026-12-02T10:34:41+00:00"
         },
         {
             "name": "solidworx/toggler",
