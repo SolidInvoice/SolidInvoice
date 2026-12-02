@@ -98,12 +98,28 @@ final class AddonsFlowTest extends WebTestCase
 
         $http = new MockHttpClient(function (string $method, string $url, array $options): JsonMockResponse {
             $path = (string) parse_url($url, PHP_URL_PATH);
+            self::assertStringStartsWith('http://licensing.test/', $url);
+
+            // The add-ons page reads the price list on every view; keep it out of the request log.
+            if ($path === '/v1/apps/solidinvoice/products') {
+                return new JsonMockResponse([
+                    'products' => [[
+                        'product' => 'pdt_remove_branding',
+                        'entitlement' => 'remove_branding',
+                        'name' => 'Remove Branding',
+                        'price' => 4000,
+                        'currency' => 'USD',
+                        'interval' => 'year',
+                        'interval_count' => 1,
+                    ]],
+                ]);
+            }
+
             $body = json_decode($options['body'] ?? '{}', true, 512, JSON_THROW_ON_ERROR);
             $this->requests[] = [
                 'path' => $path,
                 'body' => $body,
             ];
-            self::assertStringStartsWith('http://licensing.test/', $url);
 
             $handler = $this->routes[$path] ?? self::fail('Unexpected licensing request: ' . $path);
 
@@ -138,11 +154,13 @@ final class AddonsFlowTest extends WebTestCase
 
         $crawler = $this->client->request(Request::METHOD_GET, '/add-ons');
         self::assertResponseIsSuccessful();
+        self::assertSelectorTextContains('.card', '$40.00 / year');
         $this->client->submit($crawler->filter('form[action="/add-ons/remove_branding/buy"]')->form());
 
         self::assertResponseRedirects(self::CHECKOUT_URL);
         self::assertSame('/v1/checkouts', $this->requests[0]['path']);
         self::assertSame('remove_branding', $this->requests[0]['body']['entitlement']);
+        self::assertSame('pdt_remove_branding', $this->requests[0]['body']['product']);
         self::assertSame('http://localhost/add-ons/return', $this->requests[0]['body']['return_url']);
         self::assertSame($this->installId(), $this->requests[0]['body']['install_id']);
         self::assertCount(1, $this->state()->pending);

@@ -27,11 +27,8 @@ licensing:
         remove_branding:
             feature: custom_branding
             scope: install
-            billing: subscription
-            product: ~            # live Dodo product id when known
             label: licensing.product.remove_branding.label
             description: licensing.product.remove_branding.description
-            price: licensing.product.remove_branding.price
 
 saas:
     doctrine:
