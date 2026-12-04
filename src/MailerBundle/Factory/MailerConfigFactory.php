@@ -21,6 +21,7 @@ use SolidInvoice\MailerBundle\Transport\CompanyTransport;
 use SolidInvoice\SettingsBundle\SystemConfig;
 use Symfony\Component\Mailer\Transport;
 use Symfony\Component\Mailer\Transport\TransportInterface;
+use Symfony\Component\Mailer\Transport\Transports;
 use Symfony\Component\Uid\Ulid;
 use function implode;
 use function json_decode;
@@ -51,9 +52,9 @@ final class MailerConfigFactory
     /**
      * @param list<string> $dsns
      */
-    public function fromStrings(array $dsns = []): TransportInterface
+    public function fromStrings(array $dsns = []): CompanyTransport
     {
-        return new CompanyTransport(fn (): TransportInterface => $this->resolve($dsns));
+        return new CompanyTransport(fn (): TransportInterface => $this->resolve($dsns), $this->close(...));
     }
 
     /**
@@ -66,6 +67,16 @@ final class MailerConfigFactory
         $mailerConfig = $this->companySelector->getCompany() instanceof Ulid ? $this->config->get(self::CONFIG_KEY) : null;
 
         return $this->resolved[$mailerConfig . "\0" . implode(',', $dsns)] ??= $this->create($mailerConfig, $dsns);
+    }
+
+    /**
+     * Stops the transports resolved so far; they reconnect on the next message.
+     */
+    public function close(): void
+    {
+        foreach ($this->resolved as $key => $transport) {
+            ($transport instanceof Transports ? $transport : new Transports([$key => $transport]))->close();
+        }
     }
 
     /**

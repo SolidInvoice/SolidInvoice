@@ -156,19 +156,6 @@ final class PdfBaseCustomBrandingGateTest extends KernelTestCase
         ]);
     }
 
-    private function renderPdfTemplate(): string
-    {
-        $invoice = $this->createFixtureInvoice();
-
-        $twig = self::getContainer()->get('twig');
-        self::assertInstanceOf(Environment::class, $twig);
-
-        return $twig->render(
-            '@SolidInvoiceInvoice/Templates/classic/pdf.html.twig',
-            ['invoice' => $invoice]
-        );
-    }
-
     private function createFixtureInvoice(): Invoice
     {
         $client = ClientFactory::createOne([

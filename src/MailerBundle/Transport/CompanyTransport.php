@@ -27,15 +27,25 @@ final readonly class CompanyTransport implements TransportInterface
 {
     /**
      * @param Closure(): TransportInterface $resolve
+     * @param Closure(): void               $close
      */
     public function __construct(
-        private Closure $resolve
+        private Closure $resolve,
+        private Closure $close,
     ) {
     }
 
     public function send(RawMessage $message, ?Envelope $envelope = null): ?SentMessage
     {
         return ($this->resolve)()->send($message, $envelope);
+    }
+
+    /**
+     * Called through the kernel.reset tag Symfony puts on mailer.transports.
+     */
+    public function close(): void
+    {
+        ($this->close)();
     }
 
     public function __toString(): string

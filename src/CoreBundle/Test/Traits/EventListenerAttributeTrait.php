@@ -32,7 +32,7 @@ trait EventListenerAttributeTrait
         foreach (new ReflectionClass($class)->getMethods() as $method) {
             foreach ($method->getAttributes(AsEventListener::class) as $attribute) {
                 $listener = $attribute->newInstance();
-                $events[(string) $listener->event] = [$method->getName(), $listener->priority];
+                $events[(string) $listener->event] = [$method->getName(), $listener->priority ?? 0];
             }
         }
 

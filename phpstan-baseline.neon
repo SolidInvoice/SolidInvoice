@@ -1123,12 +1123,6 @@ parameters:
 			path: src/TaxBundle/Entity/TaxIdentifier.php
 
 		-
-			message: '#^Method SolidInvoice\\TaxBundle\\Tests\\Listener\\SnapshotTaxesOnIssueListenerTest\:\:makeEvent\(\) return type with generic class Symfony\\Component\\Workflow\\Event\\Event does not specify its types\: T$#'
-			identifier: missingType.generics
-			count: 1
-			path: src/TaxBundle/Tests/Listener/SnapshotTaxesOnIssueListenerTest.php
-
-		-
 			message: '#^Call to static method PHPUnit\\Framework\\Assert\:\:assertInstanceOf\(\) with ''SolidInvoice\\\\TaxBundle\\\\Entity\\\\InvoiceTax'' and SolidInvoice\\TaxBundle\\Entity\\InvoiceTax will always evaluate to true\.$#'
 			identifier: staticMethod.alreadyNarrowedType
 			count: 1

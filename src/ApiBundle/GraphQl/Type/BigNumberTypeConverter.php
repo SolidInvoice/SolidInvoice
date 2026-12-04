@@ -41,6 +41,9 @@ final readonly class BigNumberTypeConverter implements TypeConverterInterface
     ) {
     }
 
+    /**
+     * @param Type<mixed> $type
+     */
     #[Override]
     public function convertPhpType(Type $type, bool $input, Operation $rootOperation, string $resourceClass, string $rootResource, ?string $property, int $depth): GraphQLType | string | null
     {

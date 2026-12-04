@@ -262,7 +262,8 @@ final class InvoiceSendTest extends ApiTestCase
 
         self::assertResponseStatusCodeSame(429);
         self::assertGreaterThan(0, (int) ($response->getHeaders(false)['retry-after'][0] ?? 0));
-        self::assertEmailCount(0);
+        // The count spans the whole test, so this is still only the first reminder.
+        self::assertEmailCount(1);
     }
 
     public function testReminderOnDraftIsAConflict(): void

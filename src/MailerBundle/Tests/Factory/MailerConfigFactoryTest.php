@@ -20,7 +20,6 @@ use RuntimeException;
 use SolidInvoice\CoreBundle\Company\CompanySelectorInterface;
 use SolidInvoice\MailerBundle\Configurator\SesConfigurator;
 use SolidInvoice\MailerBundle\Factory\MailerConfigFactory;
-use SolidInvoice\MailerBundle\Transport\CompanyTransport;
 use SolidInvoice\SettingsBundle\SystemConfig;
 use Symfony\Component\Mailer\Bridge\Amazon\Transport\SesApiAsyncAwsTransport;
 use Symfony\Component\Mailer\Transport;
@@ -33,13 +32,6 @@ final class MailerConfigFactoryTest extends TestCase
     use MockeryPHPUnitIntegration;
 
     private const string SES_CONFIG = '{"provider": "Amazon SES", "config": {"accessKey": "foobar", "accessSecret": "baz"}}';
-
-    public function testFromStringsReturnsACompanyTransport(): void
-    {
-        $factory = new MailerConfigFactory(new Transport(iterator_to_array(Transport::getDefaultFactories())), M::mock(SystemConfig::class), [], $this->companySelector(new Ulid()));
-
-        self::assertInstanceOf(CompanyTransport::class, $factory->fromStrings(['null://null']));
-    }
 
     public function testResolveUsesTheCompanyProvider(): void
     {
@@ -96,6 +88,23 @@ final class MailerConfigFactoryTest extends TestCase
         self::assertInstanceOf(SesApiAsyncAwsTransport::class, $first);
         self::assertInstanceOf(Transports::class, $second);
         self::assertSame($first, $third);
+    }
+
+    public function testCloseOnlyTouchesTransportsAlreadyResolved(): void
+    {
+        $systemConfig = M::mock(SystemConfig::class);
+        $systemConfig->shouldReceive('get')->once()->andReturn(self::SES_CONFIG);
+
+        $factory = new MailerConfigFactory(new Transport(iterator_to_array(Transport::getDefaultFactories())), $systemConfig, [new SesConfigurator()], $this->companySelector(new Ulid()));
+        $transport = $factory->fromStrings(['null://null']);
+
+        // kernel.reset closes the transport on shutdown: that must not query company settings.
+        $transport->close();
+
+        $factory->resolve(['null://null']);
+        $transport->close();
+
+        $this->addToAssertionCount(1);
     }
 
     public function testResolveWithNoConfigurators(): void
