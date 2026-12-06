@@ -20,7 +20,7 @@ If you run several companies and want the same template in each, buy it once per
 
 ## Preview a template
 
-Open `Settings` > `Design` (`/settings?section=design`). Every template is listed with a live preview at full quality, so you can see your own data in it before you buy.
+Open `Settings` > `Design` (`/settings?section=design`). Every template is listed with a live, full-quality preview that shows how an invoice looks in that design, using sample data rather than your own.
 
 Templates your current company has not bought show a lock badge and a disabled radio button, with an `Unlock · <price>` link. If the price list cannot be reached, the link is shown without a price.
 
