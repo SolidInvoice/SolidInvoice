@@ -96,6 +96,8 @@ final class UnlockTemplateTest extends WebTestCase
 
     protected function tearDown(): void
     {
+        // Leave no price list behind for the tests that read the real one (AddonsFlowTest).
+        self::getContainer()->get('cache.app')->delete('solidworx_licensing_products');
         new Filesystem()->remove($this->vaultDir);
         parent::tearDown();
     }
