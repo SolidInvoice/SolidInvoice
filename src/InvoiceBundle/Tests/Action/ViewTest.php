@@ -102,6 +102,7 @@ final class ViewTest extends KernelTestCase
         $invoice = InvoiceFactory::new()
             ->withoutPersisting()
             ->create([
+                'company' => $this->company,
                 'client' => $client,
                 'status' => $status,
                 'total' => 100,
@@ -167,6 +168,7 @@ final class ViewTest extends KernelTestCase
         $invoice = InvoiceFactory::new()
             ->withoutPersisting()
             ->create([
+                'company' => $this->company,
                 'client' => $client,
                 'status' => InvoiceStatus::Paid,
                 'total' => 100,
@@ -259,6 +261,7 @@ final class ViewTest extends KernelTestCase
         $invoice = InvoiceFactory::new()
             ->withoutPersisting()
             ->create([
+                'company' => $this->company,
                 'client' => $client,
                 'status' => InvoiceStatus::Pending,
                 'total' => 90,
@@ -326,6 +329,7 @@ final class ViewTest extends KernelTestCase
         $invoice = InvoiceFactory::new()
             ->withoutPersisting()
             ->create([
+                'company' => $this->company,
                 'client' => $client,
                 'status' => InvoiceStatus::Pending,
                 'total' => 115,
@@ -401,6 +405,7 @@ final class ViewTest extends KernelTestCase
         $invoice = InvoiceFactory::new()
             ->withoutPersisting()
             ->create([
+                'company' => $this->company,
                 'client' => $client,
                 'status' => InvoiceStatus::Pending,
                 'total' => 100,
@@ -474,6 +479,7 @@ final class ViewTest extends KernelTestCase
         $invoice = InvoiceFactory::new()
             ->withoutPersisting()
             ->create([
+                'company' => $this->company,
                 'client' => $client,
                 'status' => InvoiceStatus::Pending,
                 'total' => 100,
@@ -542,6 +548,7 @@ final class ViewTest extends KernelTestCase
         $invoice = InvoiceFactory::new()
             ->withoutPersisting()
             ->create([
+                'company' => $this->company,
                 'client' => $client,
                 'status' => InvoiceStatus::Pending,
                 'total' => 100,

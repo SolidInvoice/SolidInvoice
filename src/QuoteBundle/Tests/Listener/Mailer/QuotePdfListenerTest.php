@@ -18,6 +18,7 @@ use Mockery as M;
 use PHPUnit\Framework\TestCase;
 use SolidInvoice\ClientBundle\Repository\ClientRepository;
 use SolidInvoice\CoreBundle\Contracts\PaidSubscriptionGateInterface;
+use SolidInvoice\CoreBundle\Entity\Company;
 use SolidInvoice\CoreBundle\Pdf\Generator;
 use SolidInvoice\CoreBundle\Templates\BillingTemplateRegistry;
 use SolidInvoice\CoreBundle\Templates\BillingTemplateResolver;
@@ -43,6 +44,7 @@ final class QuotePdfListenerTest extends TestCase
     public function testListener(): void
     {
         $quote = new Quote();
+        $quote->setCompany(new Company());
 
         $mailer = M::mock(MailerInterface::class);
         $mailer->shouldReceive('send');
@@ -88,12 +90,15 @@ final class QuotePdfListenerTest extends TestCase
      */
     private function createTemplateResolver(): BillingTemplateResolver
     {
+        $systemConfig = M::mock(SystemConfig::class);
+        $systemConfig->allows('get')->andReturnNull();
+
         $toggle = M::mock(ToggleInterface::class);
         $toggle->allows('isActive')->with('saas_enabled')->andReturnFalse();
 
         return new BillingTemplateResolver(
             new BillingTemplateRegistry([]),
-            M::mock(SystemConfig::class),
+            $systemConfig,
             M::mock(FeatureGate::class),
             M::mock(PaidSubscriptionGateInterface::class),
             $toggle,
