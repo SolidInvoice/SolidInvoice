@@ -28,6 +28,8 @@
             <form method="post" action="{{ path('solidworx_licensing_buy', {entitlement: entitlement}) }}" class="d-flex align-items-center gap-3">
                 <input type="hidden" name="_token" value="{{ csrf_token('solidworx_licensing') }}">
                 <input type="hidden" name="return_to" value="{{ return_to }}">
+                {# The company this page names: the buy is refused if another tab switched company since. #}
+                <input type="hidden" name="subject" value="{{ company.id }}">
                 <button type="submit" class="btn btn-primary">{{ 'settings.page.design.template.unlock_continue'|trans }}</button>
                 <a href="{{ return_to }}" class="btn btn-link">{{ 'action.cancel'|trans }}</a>
             </form>
