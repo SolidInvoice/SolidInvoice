@@ -11,7 +11,7 @@ declare(strict_types=1);
  * with this source code in the file LICENSE.
  */
 
-namespace SolidInvoice\SaasBundle\Form\Type;
+namespace SolidInvoice\CoreBundle\Form\Type;
 
 use Override;
 use SolidInvoice\CoreBundle\Templates\BillingTemplateRegistry;
@@ -29,7 +29,7 @@ use function array_merge;
  * previews by the `invoice_template_widget` block in the settings form theme.
  *
  * @extends AbstractType<mixed>
- * @see \SolidInvoice\SaasBundle\Tests\Form\Type\InvoiceTemplateTypeTest
+ * @see \SolidInvoice\CoreBundle\Tests\Form\Type\InvoiceTemplateTypeTest
  */
 final class InvoiceTemplateType extends AbstractType
 {

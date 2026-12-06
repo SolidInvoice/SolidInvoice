@@ -11,13 +11,13 @@ declare(strict_types=1);
  * with this source code in the file LICENSE.
  */
 
-namespace SolidInvoice\SaasBundle\Action;
+namespace SolidInvoice\CoreBundle\Action;
 
 use SolidInvoice\CoreBundle\Templates\BillingDocumentType;
 use SolidInvoice\CoreBundle\Templates\BillingTemplateChannel;
 use SolidInvoice\CoreBundle\Templates\BillingTemplateRegistry;
 use SolidInvoice\CoreBundle\Templates\BillingTemplateResolver;
-use SolidInvoice\SaasBundle\Templates\PreviewInvoiceFactory;
+use SolidInvoice\CoreBundle\Templates\PreviewInvoiceFactory;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 use Twig\Environment;
@@ -29,7 +29,7 @@ use function str_replace;
  * can show live previews. Intentionally not feature-gated: users on lower
  * plans can browse the gallery before upgrading.
  *
- * @see \SolidInvoice\SaasBundle\Tests\Action\TemplatePreviewActionTest
+ * @see \SolidInvoice\CoreBundle\Tests\Action\TemplatePreviewActionTest
  */
 final readonly class TemplatePreviewAction
 {
@@ -73,7 +73,7 @@ final readonly class TemplatePreviewAction
             throw new NotFoundHttpException(sprintf('Unknown template "%s"', $slug));
         }
 
-        return new Response($this->twig->render('@SolidInvoiceSaas/Settings/template_preview.html.twig', [
+        return new Response($this->twig->render('@SolidInvoiceCore/Templates/preview.html.twig', [
             'invoice' => $invoice,
             'documentTemplate' => $template,
         ]));

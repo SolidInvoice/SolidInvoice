@@ -19,7 +19,6 @@ use SolidInvoice\SaasBundle\Action\CustomerPortalAction;
 use SolidInvoice\SaasBundle\Action\SelectPlanAction;
 use SolidInvoice\SaasBundle\Action\StartTrialAction;
 use SolidInvoice\SaasBundle\Action\SubscriptionOverviewAction;
-use SolidInvoice\SaasBundle\Action\TemplatePreviewAction;
 use SolidInvoice\SaasBundle\Action\WelcomeAction;
 use SolidInvoice\SaasBundle\Controller\PaymentSuccess;
 use SolidInvoice\SaasBundle\Controller\SubscribeController;
@@ -67,9 +66,4 @@ return static function (RoutingConfigurator $routingConfigurator): void {
     $routingConfigurator->add('saas_subscription_cancel_downgrade', '/subscription/cancel-downgrade')
         ->controller(CancelDowngradeAction::class)
         ->methods(['POST']);
-
-    $routingConfigurator->add('saas_template_preview', '/templates/preview/{slug}')
-        ->controller(TemplatePreviewAction::class)
-        ->requirements(['slug' => '[a-z0-9-_]+'])
-        ->methods(['GET']);
 };

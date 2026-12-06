@@ -47,6 +47,7 @@ final class SystemConfigTest extends KernelTestCase
         $config = new SystemConfig(date(DATE_ATOM), $this->em->getRepository(Setting::class));
 
         self::assertSame([
+            'design/template' => 'default',
             'email/from_address' => 'no-reply@solidinvoice.co',
             'email/from_name' => 'SolidInvoice',
             'email/sending_options/provider' => null,
