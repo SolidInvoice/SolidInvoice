@@ -32,6 +32,7 @@ use Symfony\Component\HttpClient\Response\JsonMockResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\Lock\LockFactory;
 use Symfony\Component\Lock\Store\InMemoryStore;
+use Symfony\Component\Uid\Ulid;
 use function sys_get_temp_dir;
 use function uniqid;
 
@@ -113,8 +114,24 @@ final class UnlockTemplateTest extends WebTestCase
         $form = $crawler->filter('form[action="/add-ons/template_modern/buy"]');
         self::assertCount(1, $form);
         self::assertSame('/settings?section=design', $form->filter('input[name="return_to"]')->attr('value'));
+        self::assertSame($this->company->getId()->toString(), $form->filter('input[name="subject"]')->attr('value'));
         self::assertNotSame('', $form->filter('input[name="_token"]')->attr('value'));
         self::assertSelectorExists('iframe[src="/templates/preview/modern"]');
+    }
+
+    public function testBuyRefusedWhenTheCompanyChangedSinceThePageOpened(): void
+    {
+        $crawler = $this->client->request(Request::METHOD_GET, '/settings/templates/modern/unlock');
+        $form = $crawler->filter('form[action="/add-ons/template_modern/buy"]')->form();
+        // Another tab switched company: the page's company is no longer the selected one.
+        $form['subject']->setValue(new Ulid()->toString());
+
+        $this->client->submit($form);
+
+        self::assertResponseRedirects('/settings?section=design');
+        $this->client->followRedirect();
+        self::assertSelectorTextContains('body', 'You switched company since opening this page.');
+        self::assertSame([], $this->store->load()->pending);
     }
 
     public function testUnlockPageWithoutCatalogHidesPrice(): void
@@ -168,6 +185,8 @@ final class UnlockTemplateTest extends WebTestCase
         self::assertSelectorNotExists('.template-picker input[value="default"][disabled]');
         self::assertSelectorExists('.template-picker input[value="classic"][disabled]');
         self::assertSelectorExists('.template-picker a[href="/settings/templates/classic/unlock"]');
+        // Every Unlock link reads the same; screen readers also hear which template it unlocks.
+        self::assertSelectorTextContains('.template-picker a[href="/settings/templates/classic/unlock"] .visually-hidden', 'Classic');
         self::assertSelectorNotExists('.template-picker a[href="/settings/templates/modern/unlock"]');
     }
 

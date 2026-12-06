@@ -186,6 +186,7 @@
                             <a href="{{ lock.unlock_url }}" class="btn btn-sm btn-primary">
                                 {{ ux_icon('tabler:lock-open', {width: 16, height: 16}) }}
                                 {{ 'settings.page.design.template.unlock'|trans }}
+                                <span class="visually-hidden">{{ child.vars.label }}</span>
                                 {% if lock.offer %}&middot; {{ lock.offer.price|formatCurrency(lock.offer.currency) }}{% endif %}
                             </a>
                         {% endif %}
