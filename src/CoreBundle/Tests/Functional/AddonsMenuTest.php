@@ -44,6 +44,8 @@ final class AddonsMenuTest extends WebTestCase
 
         self::assertResponseIsSuccessful();
         self::assertSelectorExists('a[href="/add-ons"]');
+        // Subject-scoped template products are bought from the template picker, not listed here.
+        self::assertStringNotContainsString('Invoice template', (string) $client->getResponse()->getContent());
     }
 
     public function testTestKeysAndServiceUrlAreWired(): void

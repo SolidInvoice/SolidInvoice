@@ -29,6 +29,38 @@ licensing:
             scope: install
             label: licensing.product.remove_branding.label
             description: licensing.product.remove_branding.description
+        template_classic:
+            scope: subject
+            label: licensing.product.template.label
+            description: licensing.product.template.description
+        template_compact:
+            scope: subject
+            label: licensing.product.template.label
+            description: licensing.product.template.description
+        template_editorial:
+            scope: subject
+            label: licensing.product.template.label
+            description: licensing.product.template.description
+        template_friendly:
+            scope: subject
+            label: licensing.product.template.label
+            description: licensing.product.template.description
+        template_modern:
+            scope: subject
+            label: licensing.product.template.label
+            description: licensing.product.template.description
+        template_monochrome:
+            scope: subject
+            label: licensing.product.template.label
+            description: licensing.product.template.description
+        template_photographer:
+            scope: subject
+            label: licensing.product.template.label
+            description: licensing.product.template.description
+        template_studio:
+            scope: subject
+            label: licensing.product.template.label
+            description: licensing.product.template.description
 
 saas:
     doctrine:

@@ -12,7 +12,9 @@ declare(strict_types=1);
  */
 
 use SolidInvoice\CoreBundle\Feature\UnlicensedBrandingFeatureGate;
+use SolidInvoice\CoreBundle\Licensing\CompanySubjectResolver;
 use SolidInvoice\CoreBundle\Menu\AddonsMenu;
+use SolidWorx\Platform\LicensingBundle\SubjectResolver;
 use SolidWorx\Platform\PlatformBundle\Feature\FeatureGate;
 use Symfony\Component\DependencyInjection\Loader\Configurator\ContainerConfigurator;
 use function Symfony\Component\DependencyInjection\Loader\Configurator\service;
@@ -23,6 +25,10 @@ return static function (ContainerConfigurator $containerConfigurator): void {
     $services
         ->set(AddonsMenu::class)
         ->autoconfigure();
+
+    // Design templates are licensed per company; the platform reads this alias to bind subject-scoped products.
+    $services->set(CompanySubjectResolver::class)->autowire();
+    $services->alias(SubjectResolver::class, CompanySubjectResolver::class);
 
     // Branding is removable only with a license: sits inside LicensedFeatureGate (decoration priority 0;
     // a higher priority is applied first, i.e. closer to the original) so it answers only what that gate
