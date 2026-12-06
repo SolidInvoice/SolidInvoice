@@ -27,7 +27,8 @@ use SolidWorx\Toggler\ToggleInterface;
  * channel (PDF, email body, browser view).
  *
  * The company-selected design template (the `design/template` setting, seeded
- * by the SaaS bundle) only takes effect when every gate passes at render
+ * for new companies by CoreBundle's SystemConfigProvider and for existing ones by
+ * migration Version30200_14) only takes effect when every gate passes at render
  * time (hosted: plan and subscription; self-hosted: a per-company licence);
  * otherwise the built-in default template is used. Gating at render
  * time — the same pattern as the `custom_branding` check in the "Powered by" footers — means
