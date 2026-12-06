@@ -77,6 +77,25 @@ final class Version30200_14Test extends KernelTestCase
         );
     }
 
+    public function testDryRunWritesNothing(): void
+    {
+        $connection = self::getContainer()->get(Connection::class);
+        self::assertInstanceOf(Connection::class, $connection);
+        $this->deleteRow($connection, $this->company->getId());
+
+        // What --dry-run does: run up() and postUp() but not the collected SQL.
+        $migration = new Version30200_14($connection, new NullLogger());
+        $migration->up(new Schema());
+        $migration->postUp(new Schema());
+
+        self::assertNotSame([], $migration->getSql());
+        self::assertFalse($connection->fetchOne(
+            'SELECT 1 FROM app_config WHERE company_id = ? AND setting_key = ?',
+            [$this->company->getId(), BillingTemplateResolver::TEMPLATE_SETTING_KEY],
+            [UlidType::NAME],
+        ));
+    }
+
     private function deleteRow(Connection $connection, mixed $companyId): void
     {
         $connection->executeStatement(
@@ -105,7 +124,6 @@ final class Version30200_14Test extends KernelTestCase
     {
         $migration = new Version30200_14($connection, new NullLogger());
         $migration->up(new Schema());
-        $migration->postUp(new Schema());
 
         foreach ($migration->getSql() as $query) {
             $connection->executeStatement($query->getStatement(), $query->getParameters(), $query->getTypes());
