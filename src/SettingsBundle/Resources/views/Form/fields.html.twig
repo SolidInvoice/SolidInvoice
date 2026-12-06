@@ -161,19 +161,33 @@
     <div id="{{ id }}" class="row g-3 template-picker{% if disabled %} template-picker-disabled{% endif %}">
         {% for child in form %}
             {% set previewUrl = path('_template_preview', {slug: child.vars.value}) %}
+            {% set lock = locked[child.vars.value]|default(null) %}
             <div class="col-sm-6 col-xl-4">
                 <div class="template-picker-card card h-100">
                     <label class="template-picker-option" for="{{ child.vars.id }}">
                         {{ form_widget(child, {attr: {class: 'template-picker-input'}}) }}
-                        <span class="template-picker-thumb">
+                        <span class="template-picker-thumb{{ lock ? ' opacity-75' : '' }}">
                             <iframe src="{{ previewUrl }}" loading="lazy" tabindex="-1" scrolling="no" title="{{ child.vars.label }}" aria-hidden="true"></iframe>
                         </span>
                         <span class="template-picker-check" aria-hidden="true">
                             {{ ux_icon('tabler:check', {width: 16, height: 16}) }}
                         </span>
+                        {% if lock %}
+                            <span class="badge bg-secondary-lt position-absolute top-0 end-0 m-2">
+                                {{ ux_icon('tabler:lock', {width: 14, height: 14}) }}
+                                {{ 'settings.page.design.template.locked'|trans }}
+                            </span>
+                        {% endif %}
                     </label>
                     <div class="card-footer d-flex align-items-center justify-content-between py-2 px-3">
                         <span class="fw-medium">{{ child.vars.label }}</span>
+                        {% if lock %}
+                            <a href="{{ lock.unlock_url }}" class="btn btn-sm btn-primary">
+                                {{ ux_icon('tabler:lock-open', {width: 16, height: 16}) }}
+                                {{ 'settings.page.design.template.unlock'|trans }}
+                                {% if lock.offer %}&middot; {{ lock.offer.price|formatCurrency(lock.offer.currency) }}{% endif %}
+                            </a>
+                        {% endif %}
                         <a href="{{ previewUrl }}" target="_blank" rel="noopener" class="btn btn-sm btn-ghost" title="{{ 'settings.page.design.template.preview_full'|trans }}">
                             {{ ux_icon('tabler:eye', {width: 16, height: 16}) }}
                             {{ 'settings.page.design.template.preview'|trans }}

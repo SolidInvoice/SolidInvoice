@@ -14,10 +14,17 @@ declare(strict_types=1);
 namespace SolidInvoice\CoreBundle\Form\Type;
 
 use Override;
+use SolidInvoice\CoreBundle\Company\CompanySelectorInterface;
 use SolidInvoice\CoreBundle\Templates\BillingTemplateRegistry;
+use SolidInvoice\CoreBundle\Templates\BillingTemplateResolver;
+use SolidWorx\Platform\LicensingBundle\Entitlements;
+use SolidWorx\Platform\LicensingBundle\ProductCatalog;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
+use Symfony\Component\Form\FormInterface;
+use Symfony\Component\Form\FormView;
 use Symfony\Component\OptionsResolver\OptionsResolver;
+use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 use Symfony\Contracts\Translation\TranslatorInterface;
 use function array_flip;
 use function array_merge;
@@ -36,7 +43,43 @@ final class InvoiceTemplateType extends AbstractType
     public function __construct(
         private readonly BillingTemplateRegistry $registry,
         private readonly TranslatorInterface $translator,
+        private readonly UrlGeneratorInterface $urlGenerator,
+        private readonly CompanySelectorInterface $companySelector,
+        // Self-hosted only: the licensing bundle (and so these two) is absent in SaaS mode, which has no locks.
+        private readonly ?Entitlements $entitlements = null,
+        private readonly ?ProductCatalog $catalog = null,
     ) {
+    }
+
+    /**
+     * Templates the current company has not unlocked are shown but cannot be picked: the radio is disabled.
+     *
+     * @param array<string, mixed> $options
+     */
+    #[Override]
+    public function finishView(FormView $view, FormInterface $form, array $options): void
+    {
+        $view->vars['locked'] = [];
+
+        $company = $this->companySelector->getCompany()?->toString();
+
+        if (! $this->entitlements instanceof Entitlements || null === $company) {
+            return;
+        }
+
+        foreach ($view->children as $child) {
+            $slug = (string) $child->vars['value'];
+
+            if (BillingTemplateRegistry::DEFAULT_SLUG === $slug || $this->entitlements->hasFor(BillingTemplateResolver::entitlement($slug), $company)) {
+                continue;
+            }
+
+            $child->vars['disabled'] = true;
+            $view->vars['locked'][$slug] = [
+                'unlock_url' => $this->urlGenerator->generate('_template_unlock', ['slug' => $slug]),
+                'offer' => $this->catalog?->offerFor(BillingTemplateResolver::entitlement($slug)),
+            ];
+        }
     }
 
     public function configureOptions(OptionsResolver $resolver): void

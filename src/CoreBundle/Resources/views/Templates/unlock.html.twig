@@ -1,0 +1,36 @@
+{#
+ # This file is part of SolidInvoice package.
+ #
+ # (c) Pierre du Plessis <open-source@solidworx.co>
+ #
+ # This source file is subject to the MIT license that is bundled
+ # with this source code in the file LICENSE.
+ #}
+
+{% extends "@SolidInvoiceCore/Layout/default.html.twig" %}
+
+{% block title %}{{ 'settings.page.design.template.unlock_title'|trans({'%template%': name, '%company%': company.name}) }}{% endblock %}
+
+{% block content %}
+    <div class="card">
+        <div class="card-body">
+            <h2 class="card-title">{{ 'settings.page.design.template.unlock_title'|trans({'%template%': name, '%company%': company.name}) }}</h2>
+
+            <div class="ratio ratio-4x3 border rounded mb-3">
+                <iframe src="{{ path('_template_preview', {slug: slug}) }}" title="{{ name }}" loading="lazy"></iframe>
+            </div>
+
+            {% if offer %}
+                <p class="fw-medium mb-1">{{ 'settings.page.design.template.unlock_price'|trans({'%price%': offer.price|formatCurrency(offer.currency)}) }}</p>
+            {% endif %}
+            <p class="text-secondary">{{ 'settings.page.design.template.unlock_scope'|trans({'%company%': company.name}) }}</p>
+
+            <form method="post" action="{{ path('solidworx_licensing_buy', {entitlement: entitlement}) }}" class="d-flex align-items-center gap-3">
+                <input type="hidden" name="_token" value="{{ csrf_token('solidworx_licensing') }}">
+                <input type="hidden" name="return_to" value="{{ return_to }}">
+                <button type="submit" class="btn btn-primary">{{ 'settings.page.design.template.unlock_continue'|trans }}</button>
+                <a href="{{ return_to }}" class="btn btn-link">{{ 'action.cancel'|trans }}</a>
+            </form>
+        </div>
+    </div>
+{% endblock %}
