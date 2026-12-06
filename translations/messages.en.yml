@@ -1234,6 +1234,9 @@ licensing:
         remove_branding:
             description: 'Remove the SolidInvoice branding from your invoices, quotes, emails and client portal.'
             label: 'Remove Branding'
+        template:
+            description: 'Unlocks one design template for one company, forever.'
+            label: 'Invoice template'
 mcp:
     connected_apps:
         empty: "You haven't connected any AI agents yet."

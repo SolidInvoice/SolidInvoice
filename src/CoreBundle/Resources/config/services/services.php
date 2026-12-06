@@ -27,8 +27,10 @@ use SolidInvoice\CoreBundle\SolidInvoiceCoreBundle;
 use SolidInvoice\CoreBundle\Subscription\NullPaidSubscriptionGate;
 use SolidInvoice\CoreBundle\Templates\BillingDocumentType;
 use SolidInvoice\CoreBundle\Templates\BillingTemplateRegistry;
+use SolidInvoice\CoreBundle\Templates\BillingTemplateResolver;
 use SolidInvoice\CoreBundle\Translation\Extractor\MenuLabelExtractor;
 use SolidInvoice\CoreBundle\Twig\Extension\FeatureExtension;
+use SolidWorx\Platform\LicensingBundle\Entitlements;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
 use Symfony\Component\DependencyInjection\Loader\Configurator\ContainerConfigurator;
 use Symfony\Component\Serializer\Encoder\CsvEncoder;
@@ -75,6 +77,7 @@ return static function (ContainerConfigurator $containerConfigurator, ContainerB
             // Self-hosted only: registered from config/packages/selfhosted/licensing.php.
             dirname(__DIR__, 3) . '/Menu/AddonsMenu.php',
             dirname(__DIR__, 3) . '/Feature/UnlicensedBrandingFeatureGate.php',
+            dirname(__DIR__, 3) . '/Licensing/CompanySubjectResolver.php',
         ]);
 
     // The no-op FeatureExtension shadows the SaaS-only Twig function names so
@@ -123,6 +126,10 @@ return static function (ContainerConfigurator $containerConfigurator, ContainerB
             BillingDocumentType::Invoice->value => '%kernel.project_dir%/src/InvoiceBundle/Resources/views/Templates',
             BillingDocumentType::Quote->value => '%kernel.project_dir%/src/QuoteBundle/Resources/views/Templates',
         ]);
+
+    // Entitlements only exists when the licensing bundle is loaded (self-hosted).
+    $services->set(BillingTemplateResolver::class)
+        ->arg('$entitlements', service(Entitlements::class)->nullOnInvalid());
 
     $services
         ->set(TimestampableListener::class)

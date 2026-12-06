@@ -18,6 +18,7 @@ use SolidInvoice\InvoiceBundle\Entity\Invoice;
 use SolidInvoice\QuoteBundle\Entity\Quote;
 use SolidInvoice\SaasBundle\Feature\Feature;
 use SolidInvoice\SettingsBundle\SystemConfig;
+use SolidWorx\Platform\LicensingBundle\Entitlements;
 use SolidWorx\Platform\PlatformBundle\Feature\FeatureGate;
 use SolidWorx\Toggler\ToggleInterface;
 
@@ -27,7 +28,8 @@ use SolidWorx\Toggler\ToggleInterface;
  *
  * The company-selected design template (the `design/template` setting, seeded
  * by the SaaS bundle) only takes effect when every gate passes at render
- * time; otherwise the built-in default template is used. Gating at render
+ * time (hosted: plan and subscription; self-hosted: a per-company licence);
+ * otherwise the built-in default template is used. Gating at render
  * time — the same pattern as the `custom_branding` check in the "Powered by" footers — means
  * a plan downgrade, an ended trial or a paused subscription automatically
  * falls back to the default without any state to clean up.
@@ -44,6 +46,7 @@ final readonly class BillingTemplateResolver
         private FeatureGate $featureGate,
         private PaidSubscriptionGateInterface $subscriptionGate,
         private ToggleInterface $toggle,
+        private ?Entitlements $entitlements = null,
     ) {
     }
 
@@ -58,17 +61,11 @@ final readonly class BillingTemplateResolver
 
     /**
      * The company's custom template for this document/channel, or null when
-     * the default should be used (self-hosted, no selection, feature not on
-     * the plan, subscription not active, or the variant does not exist).
+     * the default should be used (no selection, not licensed for this company,
+     * feature not on the plan, subscription not active, or the variant does not exist).
      */
     public function customTemplate(Invoice | Quote $document, BillingTemplateChannel $channel): ?string
     {
-        // Custom design templates are a hosted-only capability: self-hosted
-        // installs always render the built-in default.
-        if (! $this->toggle->isActive('saas_enabled')) {
-            return null;
-        }
-
         $company = $document->getCompany();
         $slug = $this->systemConfig->get(self::TEMPLATE_SETTING_KEY, $company);
 
@@ -76,15 +73,28 @@ final readonly class BillingTemplateResolver
             return null;
         }
 
-        if (! $this->subscriptionGate->isActive($company)) {
-            return null;
-        }
+        if ($this->toggle->isActive('saas_enabled')) {
+            if (! $this->subscriptionGate->isActive($company)) {
+                return null;
+            }
 
-        if (! $this->featureGate->isEnabled(Feature::CustomTemplates->value, $company)) {
+            if (! $this->featureGate->isEnabled(Feature::CustomTemplates->value, $company)) {
+                return null;
+            }
+        } elseif (! $this->entitlements?->hasFor(self::entitlement($slug), (string) $company->getId())) {
+            // Self-hosted: only a per-company grant unlocks a template. A plain `template_<slug>` is never honoured.
             return null;
         }
 
         return $this->registry->templatePath($slug, $this->documentType($document), $channel);
+    }
+
+    /**
+     * The entitlement a self-hosted company needs for the given template slug.
+     */
+    public static function entitlement(string $slug): string
+    {
+        return 'template_' . $slug;
     }
 
     public static function defaultTemplate(BillingDocumentType $documentType, BillingTemplateChannel $channel): string

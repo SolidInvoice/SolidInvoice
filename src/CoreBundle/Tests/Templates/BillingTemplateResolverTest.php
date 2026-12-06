@@ -17,19 +17,34 @@ use Mockery\Adapter\Phpunit\MockeryPHPUnitIntegration;
 use Mockery as M;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
+use Psr\Log\NullLogger;
 use SolidInvoice\CoreBundle\Contracts\PaidSubscriptionGateInterface;
 use SolidInvoice\CoreBundle\Entity\Company;
 use SolidInvoice\CoreBundle\Templates\BillingDocumentType;
 use SolidInvoice\CoreBundle\Templates\BillingTemplateChannel;
 use SolidInvoice\CoreBundle\Templates\BillingTemplateRegistry;
 use SolidInvoice\CoreBundle\Templates\BillingTemplateResolver;
+use SolidInvoice\CoreBundle\Tests\Licensing\TestLicenseKeys;
 use SolidInvoice\InvoiceBundle\Entity\Invoice;
 use SolidInvoice\QuoteBundle\Entity\Quote;
 use SolidInvoice\SaasBundle\Feature\Feature;
 use SolidInvoice\SettingsBundle\SystemConfig;
+use SolidWorx\Platform\LicensingBundle\Client\LicensingClient;
+use SolidWorx\Platform\LicensingBundle\Entitlements;
+use SolidWorx\Platform\LicensingBundle\LicenseRefresher;
+use SolidWorx\Platform\LicensingBundle\Store\LicenseState;
+use SolidWorx\Platform\LicensingBundle\Store\LicenseStore;
+use SolidWorx\Platform\LicensingBundle\Token\TokenVerifier;
 use SolidWorx\Platform\PlatformBundle\Feature\FeatureGate;
 use SolidWorx\Toggler\ToggleInterface;
+use Symfony\Bundle\FrameworkBundle\Secrets\SodiumVault;
+use Symfony\Component\Cache\Adapter\ArrayAdapter;
+use Symfony\Component\Clock\MockClock;
 use Symfony\Component\Filesystem\Filesystem;
+use Symfony\Component\HttpClient\MockHttpClient;
+use Symfony\Component\Lock\LockFactory;
+use Symfony\Component\Lock\Store\InMemoryStore;
+use Symfony\Component\Routing\RequestContext;
 use function dirname;
 use function sprintf;
 use function sys_get_temp_dir;
@@ -47,6 +62,8 @@ final class BillingTemplateResolverTest extends TestCase
     private Filesystem $filesystem;
 
     private Company $company;
+
+    private const int NOW = 1_800_000_000;
 
     protected function setUp(): void
     {
@@ -71,7 +88,7 @@ final class BillingTemplateResolverTest extends TestCase
     }
 
     /**
-     * @param array{saasEnabled?: bool, slug?: string|null, subscriptionActive?: bool, featureEnabled?: bool} $config
+     * @param array{saasEnabled?: bool, slug?: string|null, subscriptionActive?: bool, featureEnabled?: bool, entitlements?: Entitlements|null} $config
      */
     private function createResolver(array $config = []): BillingTemplateResolver
     {
@@ -96,7 +113,48 @@ final class BillingTemplateResolverTest extends TestCase
             ->with(Feature::CustomTemplates->value, $this->company)
             ->andReturn($config['featureEnabled'] ?? true);
 
-        return new BillingTemplateResolver($registry, $systemConfig, $featureGate, $subscriptionGate, $toggle);
+        return new BillingTemplateResolver($registry, $systemConfig, $featureGate, $subscriptionGate, $toggle, $config['entitlements'] ?? null);
+    }
+
+    /**
+     * Entitlements is final, so build a real one over a signed token (no keys: it never calls out).
+     *
+     * @param list<string> $granted entitlement names exactly as they appear in the token
+     */
+    private function entitlements(array $granted): Entitlements
+    {
+        $dir = dirname($this->invoiceDir) . '/vault';
+        $clock = new MockClock('@' . self::NOW);
+        $store = new LicenseStore(new SodiumVault($dir), new LockFactory(new InMemoryStore()), $dir);
+        $ent = [];
+
+        foreach ($granted as $name) {
+            $ent[$name] = [
+                'until' => null,
+            ];
+        }
+
+        $store->update(static fn (): LicenseState => new LicenseState([], TestLicenseKeys::sign([
+            'app' => 'solidinvoice',
+            'ins' => 'install-1',
+            'ent' => $ent,
+            'iat' => self::NOW,
+            'rfa' => self::NOW + 86400,
+            'exp' => self::NOW + 604800,
+        ])));
+
+        $verifier = new TokenVerifier([TestLicenseKeys::KID => TestLicenseKeys::PUBLIC_KEY], 'solidinvoice', 'install-1', $clock);
+        $refresher = new LicenseRefresher(
+            $store,
+            new LicensingClient(new MockHttpClient(), 'https://licensing.test', 'solidinvoice', 'install-1'),
+            $verifier,
+            $clock,
+            new RequestContext(),
+            'App',
+            new NullLogger(),
+        );
+
+        return new Entitlements($store, $refresher, $verifier, $clock, new ArrayAdapter(clock: $clock), new NullLogger());
     }
 
     private function createInvoice(): Invoice
@@ -213,6 +271,66 @@ final class BillingTemplateResolverTest extends TestCase
             '@SolidInvoiceQuote/Templates/sleek/pdf.html.twig',
             $this->createResolver()->resolve($this->createQuote(), BillingTemplateChannel::Pdf),
         );
+    }
+
+    public function testSelfHostedLicensedTemplateRenders(): void
+    {
+        $resolver = $this->createResolver([
+            'saasEnabled' => false,
+            'entitlements' => $this->entitlements(['template_sleek@' . $this->company->getId()]),
+        ]);
+
+        self::assertSame(
+            '@SolidInvoiceInvoice/Templates/sleek/pdf.html.twig',
+            $resolver->resolve($this->createInvoice(), BillingTemplateChannel::Pdf),
+        );
+    }
+
+    public function testUnlicensedSelectionFallsBackToDefault(): void
+    {
+        $resolver = $this->createResolver([
+            'saasEnabled' => false,
+            'entitlements' => $this->entitlements(['remove_branding']),
+        ]);
+
+        self::assertSame(
+            '@SolidInvoiceInvoice/Pdf/invoice.html.twig',
+            $resolver->resolve($this->createInvoice(), BillingTemplateChannel::Pdf),
+        );
+    }
+
+    public function testOtherCompanysLicenceDoesNotUnlock(): void
+    {
+        $resolver = $this->createResolver([
+            'saasEnabled' => false,
+            'entitlements' => $this->entitlements(['template_sleek@' . new Company()->getId()]),
+        ]);
+
+        self::assertNull($resolver->customTemplate($this->createInvoice(), BillingTemplateChannel::Pdf));
+    }
+
+    public function testPlainGrantWithoutCompanySubjectDoesNotUnlock(): void
+    {
+        $resolver = $this->createResolver([
+            'saasEnabled' => false,
+            'entitlements' => $this->entitlements(['template_sleek']),
+        ]);
+
+        self::assertNull($resolver->customTemplate($this->createInvoice(), BillingTemplateChannel::Pdf));
+    }
+
+    public function testSelfHostedWithoutEntitlementsService(): void
+    {
+        $resolver = $this->createResolver([
+            'saasEnabled' => false,
+        ]);
+
+        self::assertNull($resolver->customTemplate($this->createInvoice(), BillingTemplateChannel::Pdf));
+    }
+
+    public function testEntitlementName(): void
+    {
+        self::assertSame('template_modern', BillingTemplateResolver::entitlement('modern'));
     }
 
     public function testDefaultTemplates(): void
