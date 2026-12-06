@@ -43,50 +43,31 @@ final class Version30200_14 extends AbstractMigration
         return ! $this->platform instanceof AbstractMySQLPlatform && ! $this->platform instanceof OraclePlatform;
     }
 
+    /**
+     * @throws Exception
+     * @throws JsonException
+     */
     public function up(Schema $schema): void
     {
         $this->addSql(
             'UPDATE app_config SET field_type = ? WHERE setting_key = ? AND field_type = ?',
             [InvoiceTemplateType::class, self::SETTING_KEY, self::SAAS_FIELD_TYPE],
         );
-    }
 
-    /**
-     * @throws Exception
-     * @throws JsonException
-     */
-    public function postUp(Schema $schema): void
-    {
         $formOptions = json_encode(['feature_gated' => 'custom_templates'], JSON_THROW_ON_ERROR);
 
-        foreach ($this->connection->fetchFirstColumn('SELECT id FROM companies') as $companyId) {
-            $exists = $this->connection->fetchOne(
-                'SELECT 1 FROM app_config WHERE company_id = ? AND setting_key = ?',
-                [$companyId, self::SETTING_KEY]
-            );
+        // Reading here is dry-run safe; the inserts go through addSql() so --dry-run only prints them.
+        $companyIds = $this->connection->fetchFirstColumn(
+            'SELECT c.id FROM companies c WHERE NOT EXISTS (SELECT 1 FROM app_config a WHERE a.company_id = c.id AND a.setting_key = ?)',
+            [self::SETTING_KEY],
+        );
 
-            if ($exists !== false) {
-                continue;
-            }
-
-            $this->connection->insert(
-                'app_config',
-                [
-                    'id' => new Ulid(),
-                    'company_id' => $companyId,
-                    'setting_key' => self::SETTING_KEY,
-                    'setting_value' => 'default',
-                    'description' => 'settings.description.design.template',
-                    'field_type' => InvoiceTemplateType::class,
-                    'form_options' => $formOptions,
-                    'default_value' => 'default',
-                ],
-                [
-                    // Unqualified, both columns bind as text and PostgreSQL rejects the raw
-                    // ULID bytes as invalid UTF-8.
-                    'id' => UlidType::NAME,
-                    'company_id' => UlidType::NAME,
-                ]
+        foreach ($companyIds as $companyId) {
+            $this->addSql(
+                'INSERT INTO app_config (id, company_id, setting_key, setting_value, description, field_type, form_options, default_value) VALUES (?, ?, ?, ?, ?, ?, ?, ?)',
+                [new Ulid(), $companyId, self::SETTING_KEY, 'default', 'settings.description.design.template', InvoiceTemplateType::class, $formOptions, 'default'],
+                // Unqualified, both ids bind as text and PostgreSQL rejects the raw ULID bytes as invalid UTF-8.
+                [UlidType::NAME, UlidType::NAME],
             );
         }
     }
