@@ -17,6 +17,7 @@ use SolidInvoice\CoreBundle\Action\MessengerMonitorController;
 use SolidInvoice\CoreBundle\Action\Search;
 use SolidInvoice\CoreBundle\Action\SearchSuggestions;
 use SolidInvoice\CoreBundle\Action\SelectCompany;
+use SolidInvoice\CoreBundle\Action\TemplatePreviewAction;
 use SolidInvoice\CoreBundle\Action\ViewBilling;
 use SolidInvoice\CoreBundle\Export\Action\DownloadExport;
 use SolidInvoice\CoreBundle\Export\Action\ListExports;
@@ -66,6 +67,12 @@ return static function (RoutingConfigurator $routingConfigurator) use ($env): vo
         ->controller(DeleteCompany::class)
         ->methods(['POST'])
     ;
+
+    $routingConfigurator
+        ->add('_template_preview', '/templates/preview/{slug}')
+        ->controller(TemplatePreviewAction::class)
+        ->requirements(['slug' => '[a-z0-9-_]+'])
+        ->methods(['GET']);
 
     $routingConfigurator
         ->add('_search', '/search')

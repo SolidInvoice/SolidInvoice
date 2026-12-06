@@ -2151,9 +2151,6 @@ saas:
     recurring:
         feature_blocked: 'Recurring invoices are not available on your current plan.'
         feature_blocked_upgrade: 'Recurring invoices are not available on your current plan. Upgrade to %plan% to activate this recurring invoice.'
-    settings:
-        template_preview:
-            title: 'Template preview'
     trial_banner:
         cancelled:
             cta: 'Renew Subscription'
@@ -2452,6 +2449,7 @@ settings:
                 default: Default
                 preview: Preview
                 preview_full: 'Open full preview'
+                preview_title: 'Template preview'
                 subtitle: 'Choose the design used for your invoices and quotes everywhere clients see them — PDF downloads, emails and the client portal.'
                 title: 'Invoice & Quote Template'
         display:

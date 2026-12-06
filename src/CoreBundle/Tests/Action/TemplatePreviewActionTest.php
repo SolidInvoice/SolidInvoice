@@ -11,16 +11,14 @@ declare(strict_types=1);
  * with this source code in the file LICENSE.
  */
 
-namespace SolidInvoice\SaasBundle\Tests\Functional;
+namespace SolidInvoice\CoreBundle\Tests\Action;
 
-use Override;
 use PHPUnit\Framework\Attributes\Group;
+use SolidInvoice\CoreBundle\Action\TemplatePreviewAction;
 use SolidInvoice\CoreBundle\Templates\BillingTemplateRegistry;
+use SolidInvoice\CoreBundle\Templates\PreviewInvoiceFactory;
 use SolidInvoice\InstallBundle\Test\EnsureApplicationInstalled;
-use SolidInvoice\SaasBundle\Action\TemplatePreviewAction;
-use SolidInvoice\SaasBundle\Templates\PreviewInvoiceFactory;
 use SolidInvoice\SettingsBundle\SystemConfig;
-use SolidInvoice\Test\SaasKernel;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 use Twig\Environment;
@@ -29,12 +27,6 @@ use Twig\Environment;
 final class TemplatePreviewActionTest extends KernelTestCase
 {
     use EnsureApplicationInstalled;
-
-    #[Override]
-    protected static function getKernelClass(): string
-    {
-        return SaasKernel::class;
-    }
 
     public function testRendersEveryDiscoveredTemplateWithSampleData(): void
     {

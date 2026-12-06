@@ -11,7 +11,7 @@ declare(strict_types=1);
  * with this source code in the file LICENSE.
  */
 
-namespace SolidInvoice\SaasBundle\Templates;
+namespace SolidInvoice\CoreBundle\Templates;
 
 use Carbon\CarbonImmutable;
 use ReflectionProperty;
@@ -31,8 +31,6 @@ use Symfony\Component\Uid\Uuid;
  * previews can render every design without touching the database. The company
  * details (name, logo, address) still come from the active company via the
  * usual Twig helpers, so the preview looks like the user's own invoice.
- *
- * @see \SolidInvoice\SaasBundle\Tests\Templates\PreviewInvoiceFactoryTest
  */
 final readonly class PreviewInvoiceFactory
 {

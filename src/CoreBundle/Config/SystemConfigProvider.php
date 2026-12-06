@@ -15,6 +15,9 @@ namespace SolidInvoice\CoreBundle\Config;
 
 use SolidInvoice\CoreBundle\Form\Type\CompanyNameSettingType;
 use SolidInvoice\CoreBundle\Form\Type\ImageUploadType;
+use SolidInvoice\CoreBundle\Form\Type\InvoiceTemplateType;
+use SolidInvoice\CoreBundle\Templates\BillingTemplateRegistry;
+use SolidInvoice\CoreBundle\Templates\BillingTemplateResolver;
 use SolidInvoice\MoneyBundle\Form\Type\CurrencyType;
 use SolidInvoice\SettingsBundle\Config\ProviderInterface;
 use SolidInvoice\SettingsBundle\DTO\Config;
@@ -22,6 +25,9 @@ use SolidInvoice\SettingsBundle\Form\Type\AddressType;
 use Symfony\Component\Form\Extension\Core\Type\EmailType;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
 
+/**
+ * @see \SolidInvoice\CoreBundle\Tests\Config\SystemConfigProviderTest
+ */
 final class SystemConfigProvider implements ProviderInterface
 {
     /**
@@ -36,6 +42,13 @@ final class SystemConfigProvider implements ProviderInterface
             new Config('system/company/contact_details/email', null, null, EmailType::class),
             new Config('system/company/contact_details/phone_number', null, null, TextType::class),
             new Config('system/company/currency', $data['currency'] ?? null, null, CurrencyType::class),
+            new Config(
+                BillingTemplateResolver::TEMPLATE_SETTING_KEY,
+                BillingTemplateRegistry::DEFAULT_SLUG,
+                'settings.description.design.template',
+                InvoiceTemplateType::class,
+                ['feature_gated' => 'custom_templates'],
+            ),
         ];
     }
 }
