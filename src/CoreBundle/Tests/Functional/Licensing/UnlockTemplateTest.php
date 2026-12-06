@@ -161,6 +161,9 @@ final class UnlockTemplateTest extends WebTestCase
 
         self::assertResponseIsSuccessful();
         self::assertSelectorCount(9, '.template-picker input[type="radio"]');
+        // Every radio is named by its label, locked or not.
+        self::assertSelectorTextContains('.template-picker label[for$="_1"]', 'Classic');
+        self::assertSelectorTextContains('.template-picker label[for$="_0"]', 'Default');
         self::assertSelectorNotExists('.template-picker input[value="modern"][disabled]');
         self::assertSelectorNotExists('.template-picker input[value="default"][disabled]');
         self::assertSelectorExists('.template-picker input[value="classic"][disabled]');

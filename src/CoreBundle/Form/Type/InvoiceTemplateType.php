@@ -17,6 +17,7 @@ use Override;
 use SolidInvoice\CoreBundle\Company\CompanySelectorInterface;
 use SolidInvoice\CoreBundle\Templates\BillingTemplateRegistry;
 use SolidInvoice\CoreBundle\Templates\BillingTemplateResolver;
+use SolidWorx\Platform\LicensingBundle\Client\ProductOffer;
 use SolidWorx\Platform\LicensingBundle\Entitlements;
 use SolidWorx\Platform\LicensingBundle\ProductCatalog;
 use Symfony\Component\Form\AbstractType;
@@ -26,6 +27,7 @@ use Symfony\Component\Form\FormView;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 use Symfony\Contracts\Translation\TranslatorInterface;
+use function array_find;
 use function array_flip;
 use function array_merge;
 
@@ -67,6 +69,10 @@ final class InvoiceTemplateType extends AbstractType
             return;
         }
 
+        // One price-list lookup per view: a failure is not cached, and each attempt can take the full timeout.
+        $offers = null;
+        $offersFetched = false;
+
         foreach ($view->children as $child) {
             $slug = (string) $child->vars['value'];
 
@@ -74,10 +80,16 @@ final class InvoiceTemplateType extends AbstractType
                 continue;
             }
 
+            if (! $offersFetched) {
+                $offers = $this->catalog?->offers();
+                $offersFetched = true;
+            }
+
+            $entitlement = BillingTemplateResolver::entitlement($slug);
             $child->vars['disabled'] = true;
             $view->vars['locked'][$slug] = [
                 'unlock_url' => $this->urlGenerator->generate('_template_unlock', ['slug' => $slug]),
-                'offer' => $this->catalog?->offerFor(BillingTemplateResolver::entitlement($slug)),
+                'offer' => array_find($offers ?? [], static fn (ProductOffer $offer): bool => $offer->entitlement === $entitlement),
             ];
         }
     }

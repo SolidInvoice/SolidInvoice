@@ -26,6 +26,7 @@ use SolidInvoice\CoreBundle\Tests\Licensing\TestLicenseKeys;
 use SolidWorx\Platform\LicensingBundle\Client\LicensingClient;
 use SolidWorx\Platform\LicensingBundle\Entitlements;
 use SolidWorx\Platform\LicensingBundle\LicenseRefresher;
+use SolidWorx\Platform\LicensingBundle\ProductCatalog;
 use SolidWorx\Platform\LicensingBundle\Store\LicenseState;
 use SolidWorx\Platform\LicensingBundle\Store\LicenseStore;
 use SolidWorx\Platform\LicensingBundle\Token\TokenVerifier;
@@ -39,6 +40,7 @@ use Symfony\Component\Form\Forms;
 use Symfony\Component\Form\PreloadedExtension;
 use Symfony\Component\Form\Test\TypeTestCase;
 use Symfony\Component\HttpClient\MockHttpClient;
+use Symfony\Component\HttpClient\Response\JsonMockResponse;
 use Symfony\Component\Lock\LockFactory;
 use Symfony\Component\Lock\Store\InMemoryStore;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
@@ -69,6 +71,8 @@ final class InvoiceTemplateTypeTest extends TypeTestCase
      * @var list<string>|null
      */
     private ?array $owned = null;
+
+    private ?ProductCatalog $catalog = null;
 
     protected function setUp(): void
     {
@@ -116,6 +120,7 @@ final class InvoiceTemplateTypeTest extends TypeTestCase
                 $urlGenerator,
                 $companySelector,
                 null === $this->owned ? null : $this->entitlements($this->owned, $company->toString()),
+                $this->catalog,
             )], []),
         ];
     }
@@ -131,6 +136,24 @@ final class InvoiceTemplateTypeTest extends TypeTestCase
             [BillingTemplateRegistry::DEFAULT_SLUG => false, 'bold' => true, 'sleek' => false],
             array_column(array_map(static fn ($child): array => [$child->vars['value'], $child->vars['disabled']], $view->children), 1, 0),
         );
+    }
+
+    public function testThePriceListIsFetchedOnceNoMatterHowManyTemplatesAreLocked(): void
+    {
+        $requests = 0;
+        $this->catalog = new ProductCatalog(
+            new LicensingClient(new MockHttpClient(static function () use (&$requests): JsonMockResponse {
+                ++$requests;
+
+                return new JsonMockResponse([], ['http_code' => 500]);
+            }), 'https://licensing.test', 'solidinvoice', 'install-1'),
+            new ArrayAdapter(),
+        );
+
+        $view = $this->licensed([])->create(InvoiceTemplateType::class, BillingTemplateRegistry::DEFAULT_SLUG)->createView();
+
+        self::assertSame(['bold', 'sleek'], array_keys($view->vars['locked']));
+        self::assertSame(1, $requests);
     }
 
     public function testNothingIsLockedWithoutTheLicensingBundle(): void
