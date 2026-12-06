@@ -371,7 +371,7 @@ Rules that hold throughout the codebase:
   {{ encore_entry_link_tags('app') }}
   ```
 
-  `src/SaasBundle/Resources/views/Settings/template_preview.html.twig` is the one page in
+  `src/CoreBundle/Resources/views/Templates/preview.html.twig` is the one page in
   the repo that does this. Without it the page renders unstyled and it looks like a build
   problem.
 - Icons via `ux_icon('tabler:…')`; local icon set in `assets/icons/tabler`.
