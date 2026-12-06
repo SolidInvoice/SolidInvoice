@@ -166,6 +166,7 @@
                 <div class="template-picker-card card h-100">
                     <label class="template-picker-option" for="{{ child.vars.id }}">
                         {{ form_widget(child, {attr: {class: 'template-picker-input'}}) }}
+                        <span class="visually-hidden">{{ child.vars.label }}</span>
                         <span class="template-picker-thumb{{ lock ? ' opacity-75' : '' }}">
                             <iframe src="{{ previewUrl }}" loading="lazy" tabindex="-1" scrolling="no" title="{{ child.vars.label }}" aria-hidden="true"></iframe>
                         </span>
