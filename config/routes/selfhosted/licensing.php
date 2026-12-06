@@ -11,8 +11,15 @@ declare(strict_types=1);
  * with this source code in the file LICENSE.
  */
 
+use SolidInvoice\CoreBundle\Action\UnlockTemplateAction;
 use Symfony\Component\Routing\Loader\Configurator\RoutingConfigurator;
 
 return static function (RoutingConfigurator $routingConfigurator): void {
     $routingConfigurator->import('@SolidWorxPlatformLicensingBundle/Resources/config/routing.php');
+
+    $routingConfigurator
+        ->add('_template_unlock', '/settings/templates/{slug}/unlock')
+        ->controller(UnlockTemplateAction::class)
+        ->requirements(['slug' => '[a-z0-9-_]+'])
+        ->methods(['GET']);
 };

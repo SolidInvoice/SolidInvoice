@@ -669,6 +669,7 @@ feature:
     view_all_plans: 'View all plans'
 flash:
     company_deleted: 'Company deleted successfully.'
+    template_already_unlocked: 'This template is already unlocked.'
 forgot_password:
     check_email:
         content: "An email has been sent. It contains a link you must click to reset your password.\n\nIf you don't get an email check your spam folder or try again.\n"
@@ -2450,11 +2451,17 @@ settings:
         design:
             template:
                 default: Default
+                locked: Locked
                 preview: Preview
                 preview_full: 'Open full preview'
                 preview_title: 'Template preview'
                 subtitle: 'Choose the design used for your invoices and quotes everywhere clients see them — PDF downloads, emails and the client portal.'
                 title: 'Invoice & Quote Template'
+                unlock: Unlock
+                unlock_continue: 'Continue to checkout'
+                unlock_price: '%price%, one-time.'
+                unlock_scope: 'Unlocks this template for %company% only, including future updates. Other companies need their own licence.'
+                unlock_title: 'Unlock "%template%" for %company%'
         display:
             title: 'Display Settings'
             watermark: 'Show Status Watermark'
