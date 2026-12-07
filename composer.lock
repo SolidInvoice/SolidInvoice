@@ -9865,12 +9865,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/SolidWorx/platform.git",
-                "reference": "0465dcb474acb1d18ea30c2439bf74e8744f5778"
+                "reference": "6993584ef3c1bf4de2d4b48dabca1c3de3e4f7cd"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/SolidWorx/platform/zipball/0465dcb474acb1d18ea30c2439bf74e8744f5778",
-                "reference": "0465dcb474acb1d18ea30c2439bf74e8744f5778",
+                "url": "https://api.github.com/repos/SolidWorx/platform/zipball/6993584ef3c1bf4de2d4b48dabca1c3de3e4f7cd",
+                "reference": "6993584ef3c1bf4de2d4b48dabca1c3de3e4f7cd",
                 "shasum": ""
             },
             "require": {
@@ -9967,8 +9967,8 @@
                 "issues": "https://github.com/SolidWorx/platform/issues",
                 "source": "https://github.com/SolidWorx/platform/tree/main"
             },
-            "time": "2026-12-02T12:49:12+00:00",
-            "published-time": "2026-12-02T12:49:19+00:00"
+            "time": "2026-12-07T16:33:43+00:00",
+            "published-time": "2026-12-07T16:33:49+00:00"
         },
         {
             "name": "solidworx/toggler",
