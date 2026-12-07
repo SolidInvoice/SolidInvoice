@@ -19,6 +19,7 @@ use Doctrine\DBAL\Platforms\AbstractMySQLPlatform;
 use Doctrine\DBAL\Platforms\OraclePlatform;
 use Doctrine\DBAL\Schema\Schema;
 use Doctrine\Migrations\AbstractMigration;
+use Doctrine\Migrations\Exception\IrreversibleMigration;
 use JsonException;
 use SolidInvoice\CoreBundle\Form\Type\InvoiceTemplateType;
 use Symfony\Bridge\Doctrine\Types\UlidType;
@@ -74,6 +75,11 @@ final class Version30200_14 extends AbstractMigration
 
     public function down(Schema $schema): void
     {
-        // Intentionally empty: SaaS companies already had these rows.
+        // up() gives the rows it inserts the same field_type it moves the SaaS rows to, so they
+        // can't be told apart: a DELETE would drop SaaS companies' chosen template, and leaving the
+        // rows would point the older code at a form type it doesn't have.
+        throw new IrreversibleMigration(
+            'The design/template rows this migration adds cannot be told apart from the ones SaaS companies already had. Restore from backup.'
+        );
     }
 }
