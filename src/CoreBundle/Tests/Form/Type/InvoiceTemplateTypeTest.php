@@ -13,9 +13,8 @@ declare(strict_types=1);
 
 namespace SolidInvoice\CoreBundle\Tests\Form\Type;
 
-use Override;
-use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\TestCase;
 use Psr\Log\NullLogger;
 use SolidInvoice\CoreBundle\Company\CompanySelectorInterface;
 use SolidInvoice\CoreBundle\Form\Type\InvoiceTemplateType;
@@ -33,12 +32,10 @@ use SolidWorx\Platform\LicensingBundle\Token\TokenVerifier;
 use Symfony\Bundle\FrameworkBundle\Secrets\SodiumVault;
 use Symfony\Component\Cache\Adapter\ArrayAdapter;
 use Symfony\Component\Clock\MockClock;
-use Symfony\Component\EventDispatcher\EventDispatcherInterface;
 use Symfony\Component\Filesystem\Filesystem;
 use Symfony\Component\Form\FormFactoryInterface;
 use Symfony\Component\Form\Forms;
 use Symfony\Component\Form\PreloadedExtension;
-use Symfony\Component\Form\Test\TypeTestCase;
 use Symfony\Component\HttpClient\MockHttpClient;
 use Symfony\Component\HttpClient\Response\JsonMockResponse;
 use Symfony\Component\Lock\LockFactory;
@@ -56,8 +53,7 @@ use function sys_get_temp_dir;
 use function uniqid;
 
 #[CoversClass(InvoiceTemplateType::class)]
-#[AllowMockObjectsWithoutExpectations]
-final class InvoiceTemplateTypeTest extends TypeTestCase
+final class InvoiceTemplateTypeTest extends TestCase
 {
     private string $invoiceDir;
 
@@ -78,29 +74,23 @@ final class InvoiceTemplateTypeTest extends TypeTestCase
     {
         $this->filesystem = new Filesystem();
         $this->invoiceDir = sys_get_temp_dir() . '/' . uniqid('invoice_template_type_', true) . '/invoice';
-        $this->dispatcher = $this->createStub(EventDispatcherInterface::class);
 
         foreach (['sleek', 'bold'] as $slug) {
             foreach (['pdf', 'email', 'preview'] as $channel) {
                 $this->filesystem->dumpFile(sprintf('%s/%s/%s.html.twig', $this->invoiceDir, $slug, $channel), $slug);
             }
         }
-
-        parent::setUp();
     }
 
     protected function tearDown(): void
     {
         $this->filesystem->remove(dirname($this->invoiceDir));
-
-        parent::tearDown();
     }
 
     /**
      * @return list<PreloadedExtension>
      */
-    #[Override]
-    protected function getExtensions(): array
+    private function extensions(): array
     {
         $registry = new BillingTemplateRegistry([
             BillingDocumentType::Invoice->value => $this->invoiceDir,
@@ -158,7 +148,7 @@ final class InvoiceTemplateTypeTest extends TypeTestCase
 
     public function testNothingIsLockedWithoutTheLicensingBundle(): void
     {
-        $view = $this->factory->create(InvoiceTemplateType::class, BillingTemplateRegistry::DEFAULT_SLUG)->createView();
+        $view = $this->factory()->create(InvoiceTemplateType::class, BillingTemplateRegistry::DEFAULT_SLUG)->createView();
 
         self::assertSame([], $view->vars['locked']);
 
@@ -183,6 +173,11 @@ final class InvoiceTemplateTypeTest extends TypeTestCase
         self::assertTrue($form->isValid());
     }
 
+    private function factory(): FormFactoryInterface
+    {
+        return Forms::createFormFactoryBuilder()->addExtensions($this->extensions())->getFormFactory();
+    }
+
     /**
      * A form factory whose type sees the licensing bundle, with the company owning the given slugs.
      *
@@ -192,7 +187,7 @@ final class InvoiceTemplateTypeTest extends TypeTestCase
     {
         $this->owned = $owned;
 
-        return Forms::createFormFactoryBuilder()->addExtensions($this->getExtensions())->getFormFactory();
+        return $this->factory();
     }
 
     /**
@@ -238,7 +233,7 @@ final class InvoiceTemplateTypeTest extends TypeTestCase
 
     public function testChoicesAreTheDefaultPlusEveryDiscoveredTemplate(): void
     {
-        $view = $this->factory->create(InvoiceTemplateType::class, BillingTemplateRegistry::DEFAULT_SLUG)->createView();
+        $view = $this->factory()->create(InvoiceTemplateType::class, BillingTemplateRegistry::DEFAULT_SLUG)->createView();
 
         self::assertSame(
             [BillingTemplateRegistry::DEFAULT_SLUG, 'bold', 'sleek'],
@@ -252,7 +247,7 @@ final class InvoiceTemplateTypeTest extends TypeTestCase
         // (SettingsType); without an explicit placeholder=false that adds an
         // empty placeholder radio, whose empty slug the picker widget cannot
         // build a preview URL for.
-        $view = $this->factory->create(InvoiceTemplateType::class, BillingTemplateRegistry::DEFAULT_SLUG, [
+        $view = $this->factory()->create(InvoiceTemplateType::class, BillingTemplateRegistry::DEFAULT_SLUG, [
             'required' => false,
         ])->createView();
 
@@ -265,7 +260,7 @@ final class InvoiceTemplateTypeTest extends TypeTestCase
 
     public function testSubmittingNothingFallsBackToTheDefaultTemplate(): void
     {
-        $form = $this->factory->create(InvoiceTemplateType::class, null, ['required' => false]);
+        $form = $this->factory()->create(InvoiceTemplateType::class, null, ['required' => false]);
 
         $form->submit(null);
 

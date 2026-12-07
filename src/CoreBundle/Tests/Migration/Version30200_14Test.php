@@ -15,6 +15,7 @@ namespace SolidInvoice\CoreBundle\Tests\Migration;
 
 use Doctrine\DBAL\Connection;
 use Doctrine\DBAL\Schema\Schema;
+use Doctrine\Migrations\Exception\IrreversibleMigration;
 use DoctrineMigrations\Version30200_14;
 use Psr\Log\NullLogger;
 use SolidInvoice\CoreBundle\Form\Type\InvoiceTemplateType;
@@ -94,6 +95,16 @@ final class Version30200_14Test extends KernelTestCase
             [$this->company->getId(), BillingTemplateResolver::TEMPLATE_SETTING_KEY],
             [UlidType::NAME],
         ));
+    }
+
+    public function testCannotBeReverted(): void
+    {
+        $connection = self::getContainer()->get(Connection::class);
+        self::assertInstanceOf(Connection::class, $connection);
+
+        $this->expectException(IrreversibleMigration::class);
+
+        new Version30200_14($connection, new NullLogger())->down(new Schema());
     }
 
     private function deleteRow(Connection $connection, mixed $companyId): void
