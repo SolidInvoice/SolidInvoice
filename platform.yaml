@@ -26,11 +26,13 @@ platform:
         tenant_column:
             name: company_id
             nullable: false
-        # CompanySelector and CompanyEventSubscriber still pick the company for each request.
-        require_tenant: false
+        # SolidInvoice resolves custom domains itself (CustomDomainTenantResolver), so a company
+        # whose plan lost the custom_domain feature is not pinned to its domain.
         resolvers:
             domain: false
-            session: false
+        default_route: _dashboard
+        onboarding:
+            form_type: SolidInvoice\CoreBundle\Form\Type\CompanyType
 
 licensing:
     app_id: solidinvoice
@@ -162,3 +164,6 @@ ui:
         login: '@SolidInvoiceUser/Security/login.html.twig'
         layouts:
             app: '@SolidInvoiceCore/Layout/default.html.twig'
+        tenant:
+            select: '@SolidInvoiceCore/Company/select.html.twig'
+            onboarding: '@SolidInvoiceCore/Company/onboarding.html.twig'

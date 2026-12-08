@@ -497,7 +497,7 @@ final class RequestListenerTest extends KernelTestCase
         yield ['billing_index'];
         yield ['saas_subscription_checkout'];
         yield ['saas_payment_success'];
-        yield ['_switch_company'];
+        yield ['solidworx_platform_tenant_select'];
         yield ['_view_quote_external'];
         yield ['_view_invoice_external'];
 

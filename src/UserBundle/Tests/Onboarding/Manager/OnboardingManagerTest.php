@@ -14,12 +14,10 @@ declare(strict_types=1);
 namespace SolidInvoice\UserBundle\Tests\Onboarding\Manager;
 
 use PHPUnit\Framework\Attributes\CoversClass;
-use SolidInvoice\CoreBundle\Repository\CompanyRepository;
 use SolidInvoice\CoreBundle\Test\Traits\DoctrineTestTrait;
 use SolidInvoice\InstallBundle\Test\EnsureApplicationInstalled;
 use SolidInvoice\UserBundle\Entity\User;
 use SolidInvoice\UserBundle\Enum\UserSettingType;
-use SolidInvoice\UserBundle\Onboarding\DTO\OnboardingData;
 use SolidInvoice\UserBundle\Onboarding\Manager\OnboardingManager;
 use SolidInvoice\UserBundle\Repository\UserSettingRepository;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
@@ -42,7 +40,6 @@ final class OnboardingManagerTest extends KernelTestCase
 
         $this->manager = new OnboardingManager(
             $this->em,
-            self::getContainer()->get(CompanyRepository::class),
             $this->userSettingRepository,
         );
     }
@@ -67,24 +64,14 @@ final class OnboardingManagerTest extends KernelTestCase
         self::assertTrue($this->manager->isOnboardingComplete($user));
     }
 
-    public function testCompleteOnboardingCreatesTheCompanyAndMarksOnboardingComplete(): void
+    public function testCompleteOnboardingMarksOnboardingComplete(): void
     {
         $user = $this->createUser('test8@example.com');
         $this->em->persist($user);
         $this->em->flush();
 
-        $data = new OnboardingData();
-        $data->companyName = 'Test Company';
-        $data->companyCurrency = 'EUR';
-        $data->companyCountry = 'NL';
+        $this->manager->completeOnboarding($user);
 
-        $company = $this->manager->completeOnboarding($user, $data);
-
-        self::assertSame('Test Company', $company->getName());
-        self::assertSame('EUR', $company->currency);
-        self::assertSame('NL', $company->getCountry());
-        self::assertSame($user, $company->getOwner());
-        self::assertSame([$company], $user->getCompanies()->toArray());
         self::assertTrue($this->manager->isOnboardingComplete($user));
         // AffiliateProgram times its prompt from this setting.
         self::assertNotNull($this->userSettingRepository->findOneBy([

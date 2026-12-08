@@ -80,9 +80,7 @@
                         {{ ux_icon('tabler:building', {width: 20, height: 20}) }}
                         <div>
                             {{ 'saas.company.access_other'|trans }}
-                            <a href="{{ path('_switch_company', {'id': availableCompanies|first.id}) }}" class="alert-link">
-                                {{ 'saas.company.switch_to'|trans({'%company%': availableCompanies|first}) }}
-                            </a>
+                            {{ include('@SolidInvoiceCore/Company/_switch_form.html.twig', {company: availableCompanies|first, label: 'saas.company.switch_to'|trans({'%company%': availableCompanies|first}), class: 'btn btn-link p-0 align-baseline alert-link'}) }}
                         </div>
                     </div>
                 </twig:Ui:Alert>

@@ -1,0 +1,18 @@
+{##
+ # This file is part of SolidInvoice package.
+ #
+ # (c) Pierre du Plessis <open-source@solidworx.co>
+ #
+ # This source file is subject to the MIT license that is bundled
+ # with this source code in the file LICENSE.
+ #}
+
+{#
+ # Switches to `company` through the platform's selection page, which takes a POST with a CSRF
+ # token. Parameters: company, label, class (of the button).
+ #}
+<form method="post" action="{{ path('solidworx_platform_tenant_select') }}" class="{{ form_class|default('d-inline') }}">
+    <input type="hidden" name="_token" value="{{ csrf_token('tenant_select') }}">
+    <input type="hidden" name="tenant" value="{{ company.id }}">
+    <button type="submit" class="{{ class }}">{{ label }}</button>
+</form>

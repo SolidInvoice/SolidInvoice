@@ -15,6 +15,7 @@ namespace SolidInvoice\CoreBundle\Action;
 
 use SolidInvoice\CoreBundle\Company\CompanySelector;
 use SolidInvoice\CoreBundle\Repository\CompanyRepository;
+use SolidWorx\Platform\PlatformBundle\Tenant\TenantSessionStorage;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -25,6 +26,7 @@ final class DeleteCompany extends AbstractController
     public function __construct(
         private readonly CompanyRepository $companyRepository,
         private readonly CompanySelector $companySelector,
+        private readonly TenantSessionStorage $tenantSessionStorage,
     ) {
     }
 
@@ -39,13 +41,11 @@ final class DeleteCompany extends AbstractController
 
         $this->companyRepository->deleteCompany($this->companySelector->getCompany());
 
-        if ($request->hasSession()) {
-            $session = $request->getSession();
-            $session->remove('company');
-        }
+        $this->tenantSessionStorage->clearTenantId();
 
         $this->addFlash('success', 'flash.company_deleted');
 
-        return $this->redirectToRoute('_select_company');
+        // The platform's scope guard picks the user's next company, or sends them to create one.
+        return $this->redirectToRoute('_dashboard');
     }
 }

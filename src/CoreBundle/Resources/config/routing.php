@@ -11,12 +11,10 @@ declare(strict_types=1);
  * with this source code in the file LICENSE.
  */
 
-use SolidInvoice\CoreBundle\Action\CreateCompany;
 use SolidInvoice\CoreBundle\Action\DeleteCompany;
 use SolidInvoice\CoreBundle\Action\MessengerMonitorController;
 use SolidInvoice\CoreBundle\Action\Search;
 use SolidInvoice\CoreBundle\Action\SearchSuggestions;
-use SolidInvoice\CoreBundle\Action\SelectCompany;
 use SolidInvoice\CoreBundle\Action\TemplatePreviewAction;
 use SolidInvoice\CoreBundle\Action\ViewBilling;
 use SolidInvoice\CoreBundle\Export\Action\DownloadExport;
@@ -49,18 +47,6 @@ return static function (RoutingConfigurator $routingConfigurator) use ($env): vo
         ->controller([ViewBilling::class, 'invoiceAction'])
         ->defaults(['_format' => 'html'])
         ->requirements(['uuid' => '[a-zA-Z0-9-]{36}', '_format' => 'html|pdf']);
-
-    $routingConfigurator
-        ->add('_select_company', '/select-company')
-        ->controller(SelectCompany::class);
-
-    $routingConfigurator
-        ->add('_switch_company', '/select-company/{id}')
-        ->controller([SelectCompany::class, 'switchCompany']);
-
-    $routingConfigurator
-        ->add('_create_company', '/create-company')
-        ->controller(CreateCompany::class);
 
     $routingConfigurator
         ->add('_delete_company', '/delete-company')

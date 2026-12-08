@@ -62,20 +62,20 @@ final class DataLayerEventsTest extends WebTestCase
 
         self::assertSame(SignupMethod::Registration, $this->user()->getSignupMethod());
 
-        $crawler = $client->request(Request::METHOD_GET, '/onboarding');
+        $crawler = $client->request(Request::METHOD_GET, '/tenant/onboarding');
         self::assertResponseIsSuccessful();
         self::assertStringContainsString('window.dataLayer.push({"event":"sign_up","method":"registration"})', (string) $client->getResponse()->getContent());
 
         // A reload in the same session does not count the signup twice.
-        $crawler = $client->request(Request::METHOD_GET, '/onboarding');
+        $crawler = $client->request(Request::METHOD_GET, '/tenant/onboarding');
         self::assertStringNotContainsString('"sign_up"', (string) $client->getResponse()->getContent());
 
-        $client->submit($crawler->filter('form')->form([
-            'company_setup_step[companyName]' => 'Acme',
-            'company_setup_step[companyCountry]' => 'US',
-            'company_setup_step[companyCurrency]' => 'USD',
-            'company_setup_step[heardAbout]' => 'other',
-            'company_setup_step[heardAboutOther]' => '<b>A podcast</b>',
+        $client->submit($crawler->filter('form[name="company"]')->form([
+            'company[name]' => 'Acme',
+            'company[country]' => 'US',
+            'company[currency]' => 'USD',
+            'company[heardAbout]' => 'other',
+            'company[heardAboutOther]' => '<b>A podcast</b>',
         ]));
         self::assertResponseRedirects();
 
@@ -112,11 +112,11 @@ final class DataLayerEventsTest extends WebTestCase
             'register[acceptTerms]' => '1',
         ]));
 
-        $crawler = $client->request(Request::METHOD_GET, '/onboarding');
-        $client->submit($crawler->filter('form')->form([
-            'company_setup_step[companyName]' => 'Acme',
-            'company_setup_step[companyCountry]' => 'US',
-            'company_setup_step[companyCurrency]' => 'USD',
+        $crawler = $client->request(Request::METHOD_GET, '/tenant/onboarding');
+        $client->submit($crawler->filter('form[name="company"]')->form([
+            'company[name]' => 'Acme',
+            'company[country]' => 'US',
+            'company[currency]' => 'USD',
         ]));
         self::assertResponseRedirects();
     }
