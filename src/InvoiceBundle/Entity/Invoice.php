@@ -67,6 +67,8 @@ use SolidInvoice\InvoiceBundle\Validator\Constraints\WithinPlanInvoiceLimit;
 use SolidInvoice\PaymentBundle\Entity\Payment;
 use SolidInvoice\QuoteBundle\Entity\Quote;
 use SolidInvoice\TaxBundle\Entity\InvoiceTax;
+use SolidWorx\Platform\PlatformBundle\Model\TenantInterface;
+use SortDirection;
 use Stringable;
 use Symfony\Bridge\Doctrine\IdGenerator\UlidGenerator;
 use Symfony\Bridge\Doctrine\Types\UlidType;
@@ -302,7 +304,7 @@ class Invoice extends BaseInvoice implements Stringable
      * @var Collection<int, Line>
      */
     #[ORM\OneToMany(targetEntity: Line::class, mappedBy: 'invoice', cascade: ['persist', 'remove'], orphanRemoval: true)]
-    #[ORM\OrderBy(['position' => 'ASC'])]
+    #[ORM\OrderBy(['position' => SortDirection::Ascending])]
     #[Assert\Valid]
     #[Assert\Count(min: 1, minMessage: 'invoice.lines.min')]
     #[Groups(['invoice_api:read', 'invoice_api:write'])]
@@ -467,7 +469,7 @@ class Invoice extends BaseInvoice implements Stringable
         assert($line instanceof Line);
         $this->lines->add($line);
         $line->setInvoice($this);
-        if ($this->getTenant() !== null) {
+        if ($this->getTenant() instanceof TenantInterface) {
             $line->setCompany($this->getCompany());
         }
 

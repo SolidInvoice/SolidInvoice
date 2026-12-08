@@ -18,6 +18,7 @@ use SolidInvoice\CoreBundle\Entity\Company;
 use SolidInvoice\McpBundle\Entity\OAuthClient;
 use SolidInvoice\McpBundle\Repository\McpAccessTokenRepository;
 use SolidInvoice\UserBundle\Entity\User;
+use SortDirection;
 use Symfony\Bridge\Doctrine\Types\UlidType;
 use Symfony\Bundle\SecurityBundle\Security;
 use Symfony\Component\HttpFoundation\RedirectResponse;
@@ -53,7 +54,7 @@ final readonly class ConnectedAppsList
             ->andWhere('t.revoked = :revoked')
             ->setParameter('user', $user->getId(), UlidType::NAME)
             ->setParameter('revoked', false)
-            ->orderBy('t.created', 'DESC')
+            ->orderBy('t.created', SortDirection::Descending)
             ->getQuery()
             ->getResult();
 

@@ -13,13 +13,13 @@ declare(strict_types=1);
 
 namespace SolidInvoice\UserBundle\Repository;
 
-use Doctrine\Common\Collections\Order;
 use Doctrine\Persistence\ManagerRegistry;
 use SensitiveParameter;
 use SolidInvoice\ApiBundle\Security\ApiTokenHasher;
 use SolidInvoice\UserBundle\Entity\ApiToken;
 use SolidInvoice\UserBundle\Entity\ApiTokenHistory;
 use SolidWorx\Platform\PlatformBundle\Repository\EntityRepository;
+use SortDirection;
 use Symfony\Bridge\Doctrine\Types\UlidType;
 
 /**
@@ -81,7 +81,7 @@ class ApiTokenHistoryRepository extends EntityRepository
         return $this->createQueryBuilder('h')
             ->where('h.token = :token')
             ->setMaxResults(100)
-            ->orderBy('h.created', Order::Descending->value)
+            ->orderBy('h.created', SortDirection::Descending)
             ->setParameter('token', $apiToken->getId(), UlidType::NAME)
             ->getQuery()
             ->toIterable();

@@ -34,6 +34,7 @@ use SolidInvoice\DataGridBundle\GridBuilder\Filter\DateRangeFilter;
 use SolidInvoice\DataGridBundle\GridBuilder\Query;
 use SolidInvoice\DataGridBundle\Source\ORMSource;
 use SolidInvoice\InvoiceBundle\Enum\InvoiceStatus;
+use SortDirection;
 use Symfony\Component\Intl\Currencies;
 use Symfony\Component\Translation\TranslatableMessage;
 
@@ -127,7 +128,7 @@ abstract class BaseClientGrid extends Grid
     public function query(EntityManagerInterface $entityManager, Query $query): Query
     {
         $query->getQueryBuilder()
-            ->orderBy(ORMSource::ALIAS . '.created', 'ASC');
+            ->orderBy(ORMSource::ALIAS . '.created', SortDirection::Ascending);
 
         return $query;
     }

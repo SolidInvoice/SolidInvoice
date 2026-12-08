@@ -24,6 +24,7 @@ use SolidInvoice\McpBundle\Mcp\Tool\UlidParser;
 use SolidInvoice\McpBundle\Security\McpScope;
 use SolidInvoice\QuoteBundle\Enum\QuoteStatus;
 use SolidInvoice\QuoteBundle\Repository\QuoteRepository;
+use SortDirection;
 use Symfony\Bridge\Doctrine\Types\UlidType;
 
 final readonly class QuoteReadTools
@@ -65,7 +66,7 @@ final readonly class QuoteReadTools
         $qb = $this->quoteRepository->createQueryBuilder('q')
             ->andWhere('q.status = :status')
             ->setParameter('status', $statusEnum)
-            ->orderBy('q.created', 'DESC')
+            ->orderBy('q.created', SortDirection::Descending)
             ->setMaxResults($limit);
 
         if ($client_id !== null) {

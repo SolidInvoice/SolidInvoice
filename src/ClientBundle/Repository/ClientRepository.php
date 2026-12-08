@@ -22,6 +22,7 @@ use SolidInvoice\ClientBundle\Entity\Client;
 use SolidInvoice\ClientBundle\Enum\ClientStatus;
 use SolidInvoice\CoreBundle\Util\ArrayUtil;
 use SolidWorx\Platform\PlatformBundle\Repository\EntityRepository;
+use SortDirection;
 
 /**
  * @extends EntityRepository<Client>
@@ -68,7 +69,7 @@ class ClientRepository extends EntityRepository
                 'c.status',
             ]
         )
-            ->orderBy('c.created', 'DESC')
+            ->orderBy('c.created', SortDirection::Descending)
             ->setMaxResults($limit);
 
         return $qb->getQuery()->getArrayResult();

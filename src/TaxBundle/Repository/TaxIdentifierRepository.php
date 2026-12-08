@@ -16,6 +16,7 @@ namespace SolidInvoice\TaxBundle\Repository;
 use Doctrine\Persistence\ManagerRegistry;
 use SolidInvoice\TaxBundle\Entity\TaxIdentifier;
 use SolidWorx\Platform\PlatformBundle\Repository\EntityRepository;
+use SortDirection;
 use Symfony\Bridge\Doctrine\Types\UlidType;
 use Symfony\Component\Uid\Ulid;
 
@@ -40,8 +41,8 @@ final class TaxIdentifierRepository extends EntityRepository
             ->andWhere('ti.client IS NULL')
             ->andWhere('ti.tenant = :company')
             ->setParameter('company', $companyId, UlidType::NAME)
-            ->orderBy('ti.primary', 'DESC')
-            ->addOrderBy('ti.label', 'ASC')
+            ->orderBy('ti.primary', SortDirection::Descending)
+            ->addOrderBy('ti.label', SortDirection::Ascending)
             ->getQuery()
             ->getResult();
     }

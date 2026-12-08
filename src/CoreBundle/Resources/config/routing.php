@@ -22,7 +22,7 @@ use SolidInvoice\CoreBundle\Action\ViewBilling;
 use SolidInvoice\CoreBundle\Export\Action\DownloadExport;
 use SolidInvoice\CoreBundle\Export\Action\ListExports;
 use SolidInvoice\CoreBundle\Export\Action\RequestExport;
-use Symfony\Bundle\FrameworkBundle\Controller\RedirectController;
+use Symfony\Component\Routing\Controller\RedirectController;
 use Symfony\Component\Routing\Loader\Configurator\RoutingConfigurator;
 
 $env = static fn (string $name, string | int $default): string | int => $_ENV[$name] ?? $_SERVER[$name] ?? $default;

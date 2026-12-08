@@ -24,6 +24,7 @@ use SolidInvoice\McpBundle\Mcp\McpScopeGuard;
 use SolidInvoice\McpBundle\Mcp\Tool\EntityNormalizer;
 use SolidInvoice\McpBundle\Mcp\Tool\UlidParser;
 use SolidInvoice\McpBundle\Security\McpScope;
+use SortDirection;
 use Symfony\Bridge\Doctrine\Types\UlidType;
 
 final readonly class InvoiceReadTools
@@ -54,7 +55,7 @@ final readonly class InvoiceReadTools
         $qb = $this->invoiceRepository->createQueryBuilder('i')
             ->andWhere('i.status = :status')
             ->setParameter('status', InvoiceStatus::Overdue)
-            ->orderBy('i.due', 'ASC')
+            ->orderBy('i.due', SortDirection::Ascending)
             ->setMaxResults($limit);
 
         if ($client_id !== null) {
@@ -101,7 +102,7 @@ final readonly class InvoiceReadTools
         $qb = $this->invoiceRepository->createQueryBuilder('i')
             ->andWhere('i.status = :status')
             ->setParameter('status', $statusEnum)
-            ->orderBy('i.created', 'DESC')
+            ->orderBy('i.created', SortDirection::Descending)
             ->setMaxResults($limit);
 
         if ($client_id !== null) {

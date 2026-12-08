@@ -16,6 +16,7 @@ namespace SolidInvoice\CoreBundle\Test\Factory;
 use SolidInvoice\CoreBundle\Entity\Company;
 use SolidInvoice\CoreBundle\Repository\CompanyRepository;
 use SolidWorx\Platform\PlatformBundle\Tenant\TenantContext;
+use Symfony\Component\Uid\Ulid;
 use Zenstruck\Foundry\FactoryCollection;
 use Zenstruck\Foundry\LazyValue;
 use Zenstruck\Foundry\Persistence\PersistentObjectFactory;
@@ -74,7 +75,7 @@ final class CompanyFactory extends PersistentObjectFactory
     {
         return LazyValue::new(static function (): Company {
             $id = self::new()->tenantContext?->getTenantId();
-            $company = $id !== null ? self::repository()->find($id) : null;
+            $company = $id instanceof Ulid ? self::repository()->find($id) : null;
 
             return $company instanceof Company ? $company : self::random();
         });

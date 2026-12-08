@@ -61,7 +61,7 @@ final class InvoiceTaxTest extends KernelTestCase
         $violations = $this->validator->validate($invoiceTax);
 
         self::assertGreaterThan(0, $violations->count());
-        self::assertSame((new ExactlyOneDocument())->message, $violations->get(0)->getMessageTemplate());
+        self::assertSame(new ExactlyOneDocument()->message, $violations->get(0)->getMessageTemplate());
     }
 
     public function testValidatorSkipsUnpersistedRowsWithNoDocument(): void
@@ -71,7 +71,7 @@ final class InvoiceTaxTest extends KernelTestCase
         $violations = $this->validator->validate($invoiceTax);
 
         $messages = array_map(static fn ($v) => $v->getMessageTemplate(), iterator_to_array($violations));
-        self::assertNotContains((new ExactlyOneDocument())->message, $messages);
+        self::assertNotContains(new ExactlyOneDocument()->message, $messages);
     }
 
     private function assignId(InvoiceTax $invoiceTax): void
@@ -89,7 +89,7 @@ final class InvoiceTaxTest extends KernelTestCase
         $violations = $this->validator->validate($invoiceTax);
 
         self::assertGreaterThan(0, $violations->count());
-        self::assertSame((new ExactlyOneDocument())->message, $violations->get(0)->getMessageTemplate());
+        self::assertSame(new ExactlyOneDocument()->message, $violations->get(0)->getMessageTemplate());
     }
 
     public function testValidatorAcceptsWithOnlyInvoiceSet(): void

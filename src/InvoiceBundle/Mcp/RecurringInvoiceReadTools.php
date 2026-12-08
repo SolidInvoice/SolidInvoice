@@ -24,6 +24,7 @@ use SolidInvoice\McpBundle\Mcp\McpScopeGuard;
 use SolidInvoice\McpBundle\Mcp\Tool\EntityNormalizer;
 use SolidInvoice\McpBundle\Mcp\Tool\UlidParser;
 use SolidInvoice\McpBundle\Security\McpScope;
+use SortDirection;
 use Symfony\Bridge\Doctrine\Types\UlidType;
 
 final readonly class RecurringInvoiceReadTools
@@ -53,7 +54,7 @@ final readonly class RecurringInvoiceReadTools
         $limit = max(1, min($limit, 100));
 
         $qb = $this->recurringInvoiceRepository->createQueryBuilder('r')
-            ->orderBy('r.created', 'DESC')
+            ->orderBy('r.created', SortDirection::Descending)
             ->setMaxResults($limit);
 
         if ($status !== null) {

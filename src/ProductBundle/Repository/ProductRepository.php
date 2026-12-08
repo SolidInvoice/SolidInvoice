@@ -17,6 +17,7 @@ use Doctrine\Persistence\ManagerRegistry;
 use SolidInvoice\CoreBundle\Company\CompanySelector;
 use SolidInvoice\ProductBundle\Entity\Product;
 use SolidWorx\Platform\PlatformBundle\Repository\EntityRepository;
+use SortDirection;
 use Symfony\Bridge\Doctrine\Types\UlidType;
 use Symfony\Component\Uid\Ulid;
 use function mb_strtolower;
@@ -63,7 +64,7 @@ final class ProductRepository extends EntityRepository
             // LOWER on both sides: LIKE is case-sensitive on PostgreSQL.
             ->where('LOWER(p.name) LIKE :term OR LOWER(p.description) LIKE :term')
             ->setParameter('term', '%' . mb_strtolower($term) . '%')
-            ->orderBy('p.name', 'ASC')
+            ->orderBy('p.name', SortDirection::Ascending)
             ->setMaxResults($limit)
             ->getQuery()
             ->getResult();

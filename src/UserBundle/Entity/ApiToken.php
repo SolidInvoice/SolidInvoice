@@ -30,6 +30,7 @@ use SolidInvoice\CoreBundle\Traits\Entity\CompanyAware;
 use SolidInvoice\CoreBundle\Traits\Entity\TimeStampable;
 use SolidInvoice\UserBundle\Repository\ApiTokenRepository;
 use SolidWorx\Platform\PlatformBundle\Tenant\TenantAwareInterface;
+use SortDirection;
 use Symfony\Bridge\Doctrine\IdGenerator\UlidGenerator;
 use Symfony\Bridge\Doctrine\Types\UlidType;
 use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;
@@ -94,7 +95,7 @@ class ApiToken implements TenantAwareInterface
      * @var Collection<int, ApiTokenHistory>
      */
     #[ORM\OneToMany(targetEntity: ApiTokenHistory::class, mappedBy: 'token', cascade: ['persist', 'remove'], fetch: 'EXTRA_LAZY', orphanRemoval: true)]
-    #[ORM\OrderBy(['created' => 'DESC'])]
+    #[ORM\OrderBy(['created' => SortDirection::Descending])]
     private Collection $history;
 
     #[ORM\ManyToOne(targetEntity: User::class, inversedBy: 'apiTokens')]

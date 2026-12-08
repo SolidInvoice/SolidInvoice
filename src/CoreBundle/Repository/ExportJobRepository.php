@@ -16,6 +16,7 @@ namespace SolidInvoice\CoreBundle\Repository;
 use Doctrine\Persistence\ManagerRegistry;
 use SolidInvoice\CoreBundle\Entity\ExportJob;
 use SolidWorx\Platform\PlatformBundle\Repository\EntityRepository;
+use SortDirection;
 use Symfony\Bridge\Doctrine\Types\UlidType;
 use Symfony\Component\Uid\Ulid;
 
@@ -41,7 +42,7 @@ final class ExportJobRepository extends EntityRepository
         $result = $this->createQueryBuilder('j')
             ->andWhere('j.requestedBy = :userId')
             ->setParameter('userId', $userId, UlidType::NAME)
-            ->orderBy('j.createdAt', 'DESC')
+            ->orderBy('j.createdAt', SortDirection::Descending)
             ->getQuery()
             ->getResult();
 

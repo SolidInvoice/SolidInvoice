@@ -26,6 +26,7 @@ use SolidInvoice\DataGridBundle\GridBuilder\Query;
 use SolidInvoice\DataGridBundle\Source\ORMSource;
 use SolidInvoice\UserBundle\Entity\ApiTokenHistory;
 use SolidInvoice\UserBundle\Entity\User;
+use SortDirection;
 use Symfony\Bridge\Doctrine\Types\UlidType;
 use Symfony\Bundle\SecurityBundle\Security;
 use Symfony\Component\Translation\TranslatableMessage;
@@ -121,7 +122,7 @@ final class ApiTokenHistoryGrid extends Grid
         }
 
         $queryBuilder
-            ->orderBy(ORMSource::ALIAS . '.created', 'DESC')
+            ->orderBy(ORMSource::ALIAS . '.created', SortDirection::Descending)
             ->setMaxResults(100);
 
         return $query;

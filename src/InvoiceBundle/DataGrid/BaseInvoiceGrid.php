@@ -36,6 +36,7 @@ use SolidInvoice\InvoiceBundle\Entity\Invoice;
 use SolidInvoice\InvoiceBundle\Enum\InvoiceStatus;
 use SolidInvoice\InvoiceBundle\Repository\InvoiceRepository;
 use SolidInvoice\MoneyBundle\Calculator;
+use SortDirection;
 
 abstract class BaseInvoiceGrid extends Grid
 {
@@ -147,7 +148,7 @@ abstract class BaseInvoiceGrid extends Grid
         $query->getQueryBuilder()
             ->select(ORMSource::ALIAS, 'client')
             ->leftJoin(ORMSource::ALIAS . '.client', 'client')
-            ->orderBy(ORMSource::ALIAS . '.invoiceDate', 'DESC');
+            ->orderBy(ORMSource::ALIAS . '.invoiceDate', SortDirection::Descending);
 
         return ArchivableFilter::suspendForJoinedAssociations($entityManager, $query);
     }

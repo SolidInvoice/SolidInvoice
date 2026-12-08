@@ -28,6 +28,7 @@ use SolidInvoice\DataGridBundle\Source\ORMSource;
 use SolidInvoice\UserBundle\Entity\ApiToken;
 use SolidInvoice\UserBundle\Entity\User;
 use SolidInvoice\UserBundle\Repository\ApiTokenRepository;
+use SortDirection;
 use Symfony\Bridge\Doctrine\Types\UlidType;
 use Symfony\Bundle\SecurityBundle\Security;
 use Symfony\Component\Translation\TranslatableMessage;
@@ -135,7 +136,7 @@ final class ApiTokenGrid extends Grid
             ->addSelect('h')
             ->where(ORMSource::ALIAS . '.user = :user')
             ->setParameter('user', $user->getId(), UlidType::NAME)
-            ->orderBy(ORMSource::ALIAS . '.created', 'DESC');
+            ->orderBy(ORMSource::ALIAS . '.created', SortDirection::Descending);
 
         return $query;
     }

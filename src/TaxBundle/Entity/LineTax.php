@@ -33,6 +33,7 @@ use SolidInvoice\TaxBundle\Enum\TaxType;
 use SolidInvoice\TaxBundle\Repository\LineTaxRepository;
 use SolidInvoice\TaxBundle\Validator\Constraints\ExactlyOneLine;
 use SolidInvoice\TaxBundle\Validator\Constraints\IncompatibleTaxConfiguration;
+use SolidWorx\Platform\PlatformBundle\Model\TenantInterface;
 use SolidWorx\Platform\PlatformBundle\Tenant\TenantAwareInterface;
 use Symfony\Bridge\Doctrine\IdGenerator\UlidGenerator;
 use Symfony\Bridge\Doctrine\Types\UlidType;
@@ -306,7 +307,7 @@ class LineTax implements TenantAwareInterface
     #[ORM\PrePersist]
     public function inheritCompanyFromParentLine(PrePersistEventArgs $args): void
     {
-        if ($this->tenant !== null) {
+        if ($this->tenant instanceof TenantInterface) {
             return;
         }
 

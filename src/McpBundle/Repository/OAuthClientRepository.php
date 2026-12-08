@@ -21,6 +21,7 @@ use SensitiveParameter;
 use SolidInvoice\McpBundle\Entity\OAuthClient;
 use SolidInvoice\UserBundle\Entity\User;
 use SolidWorx\Platform\PlatformBundle\Repository\EntityRepository;
+use SortDirection;
 use Symfony\Component\Uid\Ulid;
 
 /**
@@ -78,7 +79,7 @@ final class OAuthClientRepository extends EntityRepository implements ClientRepo
         return $this->createQueryBuilder('c')
             ->andWhere('c.createdBy = :user')
             ->setParameter('user', $user)
-            ->orderBy('c.created', 'DESC')
+            ->orderBy('c.created', SortDirection::Descending)
             ->getQuery()
             ->getResult();
     }

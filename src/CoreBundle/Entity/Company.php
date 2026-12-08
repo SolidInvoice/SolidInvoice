@@ -75,7 +75,7 @@ use function trim;
     // The platform's creator id reads the owner relation's column; $owner is what writes it.
     new ORM\AttributeOverride(name: 'createdById', column: new ORM\Column(name: 'owner_id', type: UlidType::NAME, nullable: true, insertable: false, updatable: false)),
 ])]
-#[UniqueEntity(fields: ['domain'], ignoreNull: true, errorPath: 'customDomain')]
+#[UniqueEntity(fields: ['domain'], errorPath: 'customDomain', ignoreNull: true)]
 class Company extends Tenant implements SubscribableInterface
 {
     final public const string TABLE_NAME = 'companies';

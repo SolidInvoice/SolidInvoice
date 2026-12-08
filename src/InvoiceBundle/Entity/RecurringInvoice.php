@@ -42,6 +42,7 @@ use SolidInvoice\CoreBundle\Traits\Entity\TimeStampable;
 use SolidInvoice\InvoiceBundle\Enum\RecurringInvoiceStatus;
 use SolidInvoice\InvoiceBundle\Repository\RecurringInvoiceRepository;
 use SolidInvoice\TaxBundle\Entity\InvoiceTax;
+use SortDirection;
 use Symfony\Bridge\Doctrine\IdGenerator\UlidGenerator;
 use Symfony\Bridge\Doctrine\Types\UlidType;
 use Symfony\Component\Serializer\Attribute as Serialize;
@@ -153,7 +154,7 @@ class RecurringInvoice extends BaseInvoice
      * @var Collection<int, RecurringInvoiceLine>
      */
     #[ORM\OneToMany(targetEntity: RecurringInvoiceLine::class, mappedBy: 'recurringInvoice', cascade: ['persist', 'remove'], orphanRemoval: true)]
-    #[ORM\OrderBy(['position' => 'ASC'])]
+    #[ORM\OrderBy(['position' => SortDirection::Ascending])]
     #[Assert\Valid]
     #[Assert\Count(min: 1, minMessage: 'recurring_invoice.lines.min')]
     #[Serialize\Groups(['recurring_invoice_api:read', 'recurring_invoice_api:write'])]
@@ -176,7 +177,7 @@ class RecurringInvoice extends BaseInvoice
      * @var Collection<int, Invoice>
      */
     #[ORM\OneToMany(targetEntity: Invoice::class, mappedBy: 'recurringInvoice')]
-    #[ORM\OrderBy(['created' => 'DESC'])]
+    #[ORM\OrderBy(['created' => SortDirection::Descending])]
     private Collection $invoices;
 
     #[ORM\OneToOne(mappedBy: 'recurringInvoice', cascade: ['persist', 'remove'])]

@@ -30,6 +30,7 @@ use SolidInvoice\InvoiceBundle\Entity\RecurringInvoice;
 use SolidInvoice\InvoiceBundle\Enum\RecurringInvoiceStatus;
 use SolidInvoice\InvoiceBundle\Recurring\RecurringSchedule;
 use SolidWorx\Platform\PlatformBundle\Repository\EntityRepository;
+use SortDirection;
 
 /**
  * @extends EntityRepository<RecurringInvoice>
@@ -187,7 +188,7 @@ class RecurringInvoiceRepository extends EntityRepository
             ->setParameter('status', RecurringInvoiceStatus::Active->value)
             ->setParameter('now', $now)
             ->setParameter('futureDate', $futureDate)
-            ->orderBy('ri.dateStart', 'ASC')
+            ->orderBy('ri.dateStart', SortDirection::Ascending)
             ->setMaxResults($limit);
 
         return $qb->getQuery()->getResult();

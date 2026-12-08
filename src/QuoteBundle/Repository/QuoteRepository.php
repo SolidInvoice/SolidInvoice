@@ -23,6 +23,7 @@ use Doctrine\Persistence\ManagerRegistry;
 use SolidInvoice\QuoteBundle\Entity\Quote;
 use SolidInvoice\QuoteBundle\Enum\QuoteStatus;
 use SolidWorx\Platform\PlatformBundle\Repository\EntityRepository;
+use SortDirection;
 use Symfony\Component\Uid\Ulid;
 use function array_column;
 use function sprintf;
@@ -91,7 +92,7 @@ class QuoteRepository extends EntityRepository
 
         $qb
             ->innerJoin('q.client', 'c')
-            ->orderBy('q.created', 'DESC')
+            ->orderBy('q.created', SortDirection::Descending)
             ->setMaxResults($limit);
 
         return $qb->getQuery()->getResult();
@@ -214,7 +215,7 @@ class QuoteRepository extends EntityRepository
             ->addSelect('c')
             ->where('q.status = :status')
             ->setParameter('status', QuoteStatus::Pending)
-            ->orderBy('q.created', 'DESC')
+            ->orderBy('q.created', SortDirection::Descending)
             ->setMaxResults($limit);
 
         return $qb->getQuery()->getResult();
@@ -235,7 +236,7 @@ class QuoteRepository extends EntityRepository
             ->where('q.status = :acceptedStatus OR q.status = :declinedStatus')
             ->setParameter('acceptedStatus', QuoteStatus::Accepted)
             ->setParameter('declinedStatus', QuoteStatus::Declined)
-            ->orderBy('q.updated', 'DESC')
+            ->orderBy('q.updated', SortDirection::Descending)
             ->setMaxResults($limit);
 
         return $qb->getQuery()->getResult();
@@ -282,7 +283,7 @@ class QuoteRepository extends EntityRepository
         return $this->createExpiringSoonQueryBuilder($today, $days)
             ->innerJoin('q.client', 'c')
             ->addSelect('c')
-            ->orderBy('q.due', 'ASC')
+            ->orderBy('q.due', SortDirection::Ascending)
             ->setMaxResults($limit)
             ->getQuery()
             ->getResult();
