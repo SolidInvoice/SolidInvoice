@@ -158,48 +158,77 @@
 {# Invoice/Quote design template picker - card gallery with live previews.
    Self-contained styling (see settings.scss) — no Tabler form-imagecheck dependency. #}
 {% block invoice_template_widget %}
-    <div id="{{ id }}" class="row g-3 template-picker{% if disabled %} template-picker-disabled{% endif %}">
-        {% for child in form %}
-            {% set previewUrl = path('_template_preview', {slug: child.vars.value}) %}
-            {% set lock = locked[child.vars.value]|default(null) %}
-            <div class="col-sm-6 col-xl-4">
-                <div class="template-picker-card card h-100">
-                    <label class="template-picker-option" for="{{ child.vars.id }}">
-                        {{ form_widget(child, {attr: {class: 'template-picker-input'}}) }}
-                        <span class="visually-hidden">{{ child.vars.label }}</span>
-                        <span class="template-picker-thumb{{ lock ? ' opacity-75' : '' }}">
-                            <iframe src="{{ previewUrl }}" loading="lazy" tabindex="-1" scrolling="no" title="{{ child.vars.label }}" aria-hidden="true"></iframe>
-                        </span>
-                        <span class="template-picker-check" aria-hidden="true">
-                            {{ ux_icon('tabler:check', {width: 16, height: 16}) }}
-                        </span>
-                        {% if lock %}
-                            <span class="badge bg-secondary-lt position-absolute top-0 end-0 m-2">
-                                {{ ux_icon('tabler:lock', {width: 14, height: 14}) }}
-                                {{ 'settings.page.design.template.locked'|trans }}
-                            </span>
-                        {% endif %}
-                    </label>
-                    <div class="card-footer d-flex align-items-center justify-content-between py-2 px-3">
-                        <span class="fw-medium">{{ child.vars.label }}</span>
-                        {% if lock %}
-                            <a href="{{ lock.unlock_url }}" class="btn btn-sm btn-primary">
-                                {{ ux_icon('tabler:lock-open', {width: 16, height: 16}) }}
-                                {{ 'settings.page.design.template.unlock'|trans }}
-                                <span class="visually-hidden">{{ child.vars.label }}</span>
-                                {% if lock.offer %}&middot; {{ lock.offer.price|formatCurrency(lock.offer.currency) }}{% endif %}
-                            </a>
-                        {% endif %}
-                        <a href="{{ previewUrl }}" target="_blank" rel="noopener" class="btn btn-sm btn-ghost" title="{{ 'settings.page.design.template.preview_full'|trans }}">
-                            {{ ux_icon('tabler:eye', {width: 16, height: 16}) }}
-                            {{ 'settings.page.design.template.preview'|trans }}
-                        </a>
-                    </div>
+    {# Unlocked templates first, then the ones still for sale, so the two are told apart at a glance. #}
+    <div id="{{ id }}" class="template-picker{% if disabled %} template-picker-disabled{% endif %}">
+        {% if locked is not empty %}
+            <div class="subheader mb-3">{{ 'settings.page.design.template.available'|trans }}</div>
+        {% endif %}
+        <div class="row g-4">
+            {% for child in form|filter(child => locked[child.vars.value] is not defined) %}
+                {{ block('invoice_template_card') }}
+            {% endfor %}
+        </div>
+
+        {% if locked is not empty %}
+            <div class="template-picker-group mt-5 pt-4 border-top">
+                <div class="mb-3">
+                    <div class="subheader">{{ 'settings.page.design.template.more'|trans }}</div>
+                    <p class="text-secondary small mt-1 mb-0">{{ 'settings.page.design.template.more_help'|trans }}</p>
+                </div>
+                <div class="row g-4">
+                    {% for child in form|filter(child => locked[child.vars.value] is defined) %}
+                        {{ block('invoice_template_card') }}
+                    {% endfor %}
                 </div>
             </div>
-        {% endfor %}
+        {% endif %}
     </div>
 {% endblock invoice_template_widget %}
+
+{% block invoice_template_card %}
+    {% set previewUrl = path('_template_preview', {slug: child.vars.value}) %}
+    {% set lock = locked[child.vars.value]|default(null) %}
+    <div class="col-sm-6 col-xl-4">
+        <div class="template-picker-card card h-100{{ lock ? ' template-picker-card-locked' : '' }}">
+            <label class="template-picker-option" for="{{ child.vars.id }}">
+                {# A bare radio: the Bootstrap theme would wrap it in a .form-check with a second, visible label. #}
+                <input type="radio" id="{{ child.vars.id }}" name="{{ child.vars.full_name }}" value="{{ child.vars.value }}" class="template-picker-input"{% if child.vars.checked %} checked{% endif %}{% if child.vars.disabled %} disabled{% endif %}>
+                {% do child.setRendered %}
+                <span class="visually-hidden">{{ child.vars.label }}</span>
+                <span class="template-picker-thumb">
+                    <iframe src="{{ previewUrl }}" loading="lazy" tabindex="-1" scrolling="no" title="{{ child.vars.label }}" aria-hidden="true"></iframe>
+                </span>
+                <span class="template-picker-check" aria-hidden="true">
+                    {{ ux_icon('tabler:check', {width: 16, height: 16}) }}
+                </span>
+            </label>
+            <div class="card-body d-flex align-items-center justify-content-between gap-3 py-3">
+                <div class="text-truncate">
+                    <div class="fw-semibold text-truncate">
+                        {% if lock %}{{ ux_icon('tabler:lock', {width: 14, height: 14, class: 'text-secondary me-1', 'aria-hidden': 'true'}) }}{% endif %}
+                        {{- child.vars.label -}}
+                    </div>
+                    {% if lock and lock.offer %}
+                        <div class="text-secondary small">{{ 'settings.page.design.template.unlock_price'|trans({'%price%': lock.offer.price|formatCurrency(lock.offer.currency)}) }}</div>
+                    {% endif %}
+                </div>
+                <a href="{{ previewUrl }}" target="_blank" rel="noopener" class="btn btn-sm btn-ghost-secondary btn-icon flex-shrink-0" title="{{ 'settings.page.design.template.preview_full'|trans }}">
+                    {{ ux_icon('tabler:eye', {width: 18, height: 18, 'aria-hidden': 'true'}) }}
+                    <span class="visually-hidden">{{ 'settings.page.design.template.preview_full'|trans }}: {{ child.vars.label }}</span>
+                </a>
+            </div>
+            {% if lock %}
+                <div class="card-footer bg-transparent pt-0 pb-3 px-3 border-0">
+                    <a href="{{ lock.unlock_url }}" class="btn btn-primary w-100">
+                        {{ ux_icon('tabler:lock-open', {width: 16, height: 16, 'aria-hidden': 'true'}) }}
+                        {{ 'settings.page.design.template.unlock'|trans }}
+                        <span class="visually-hidden">{{ child.vars.label }}</span>
+                    </a>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+{% endblock invoice_template_card %}
 
 {# Mail Transport Type - provider selector with config panels #}
 {% block mail_transport_widget %}

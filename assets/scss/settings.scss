@@ -327,6 +327,19 @@
         display: flex;
     }
 
+    // Not yet bought: still previewable, but the radio is disabled.
+
+    .template-picker-card-locked {
+
+        .template-picker-option {
+            cursor: default;
+        }
+
+        .template-picker-thumb {
+            opacity: 0.7;
+        }
+    }
+
     &.template-picker-disabled {
 
         .template-picker-option {

@@ -470,13 +470,15 @@
             {% elseif section == 'design' and form.template is defined %}
                 {# Design Settings - Invoice/Quote template picker #}
                 <div>
-                    <h3 class="d-flex align-items-center gap-2 mb-3">
-                        {{ ux_icon('tabler:palette', {width: 22, height: 22, class: 'text-primary', 'aria-hidden': 'true'}) }}
-                        {{ 'settings.page.design.template.title'|trans }}
-                    </h3>
-                    <p class="text-muted small mb-3">
-                        {{ 'settings.page.design.template.subtitle'|trans }}
-                    </p>
+                    <div class="mb-4 pb-4 border-bottom">
+                        <h3 class="d-flex align-items-center gap-2 mb-2">
+                            {{ ux_icon('tabler:palette', {width: 22, height: 22, class: 'text-primary', 'aria-hidden': 'true'}) }}
+                            {{ 'settings.page.design.template.title'|trans }}
+                        </h3>
+                        <p class="text-secondary mb-0">
+                            {{ 'settings.page.design.template.subtitle'|trans }}
+                        </p>
+                    </div>
 
                     {% if form.template.vars.feature_gated_active|default(false) %}
                         {{ upgrade_prompt(constant('SolidInvoice\\SaasBundle\\Feature\\Feature::CustomTemplates').value) }}

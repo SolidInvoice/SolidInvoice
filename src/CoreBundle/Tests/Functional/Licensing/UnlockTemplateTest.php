@@ -174,7 +174,7 @@ final class UnlockTemplateTest extends WebTestCase
     {
         $this->own('modern');
 
-        $this->client->request(Request::METHOD_GET, '/settings?section=design');
+        $crawler = $this->client->request(Request::METHOD_GET, '/settings?section=design');
 
         self::assertResponseIsSuccessful();
         self::assertSelectorCount(9, '.template-picker input[type="radio"]');
@@ -188,6 +188,10 @@ final class UnlockTemplateTest extends WebTestCase
         // Every Unlock link reads the same; screen readers also hear which template it unlocks.
         self::assertSelectorTextContains('.template-picker a[href="/settings/templates/classic/unlock"] .visually-hidden', 'Classic');
         self::assertSelectorNotExists('.template-picker a[href="/settings/templates/modern/unlock"]');
+        // Bought templates sit with the default, ahead of the ones still for sale.
+        self::assertSame(['default', 'modern'], $crawler->filter('.template-picker > .row input[type="radio"]')->extract(['value']));
+        self::assertNotContains('modern', $crawler->filter('.template-picker-group input[type="radio"]')->extract(['value']));
+        self::assertSelectorCount(7, '.template-picker-group input[type="radio"]');
     }
 
     private function own(string $slug): void

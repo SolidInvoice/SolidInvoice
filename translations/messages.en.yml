@@ -2450,9 +2450,10 @@ settings:
             title: 'Danger Zone'
         design:
             template:
+                available: 'Your templates'
                 default: Default
-                locked: Locked
-                preview: Preview
+                more: 'More templates'
+                more_help: 'Each template is a one-time purchase for this company. Unlock one to use it.'
                 preview_full: 'Open full preview'
                 preview_title: 'Template preview'
                 subtitle: 'Choose the design used for your invoices and quotes everywhere clients see them — PDF downloads, emails and the client portal.'
