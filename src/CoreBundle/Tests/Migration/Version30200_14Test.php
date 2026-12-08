@@ -62,7 +62,8 @@ final class Version30200_14Test extends KernelTestCase
         self::assertSame('default', $created['setting_value']);
         self::assertSame('settings.description.design.template', $created['description']);
         self::assertSame(InvoiceTemplateType::class, $created['field_type']);
-        self::assertSame('{"feature_gated":"custom_templates"}', $created['form_options']);
+        // MySQL and PostgreSQL store JSON normalised (spacing, key order), so compare the decoded value.
+        self::assertSame(['feature_gated' => 'custom_templates'], json_decode((string) $created['form_options'], true, 512, JSON_THROW_ON_ERROR));
 
         $kept = $this->row($connection, $other->getId());
         self::assertSame('modern', $kept['setting_value']);
