@@ -65,9 +65,7 @@
                         {{ ux_icon('tabler:building', {width: 20, height: 20}) }}
                         <div>
                             {{ 'saas.pending.already_activated'|trans }}
-                            <a href="{{ path('_switch_company', {'id': availableCompanies|first.id}) }}" class="alert-link">
-                                {{ 'saas.pending.switch_company'|trans }}
-                            </a>
+                            {{ include('@SolidInvoiceCore/Company/_switch_form.html.twig', {company: availableCompanies|first, label: 'saas.pending.switch_company'|trans, class: 'btn btn-link p-0 align-baseline alert-link'}) }}
                         </div>
                     </div>
                 </twig:Ui:Alert>

@@ -35,8 +35,7 @@ use Zenstruck\Browser\Test\HasBrowser;
  *
  * Each "account" is an independent tenant — its own {@see Company}, its own {@see User}
  * (member of that company only), and its own {@see Client}/{@see Invoice}. The isolation
- * is enforced by the Doctrine {@see \SolidInvoice\CoreBundle\Doctrine\Filter\CompanyFilter},
- * scoped per request by {@see \SolidInvoice\CoreBundle\Listener\CompanyEventSubscriber}.
+ * is enforced by the platform's tenant filter, scoped per request by its tenant resolvers.
  *
  * This covers the two ways one tenant could reach another's data:
  *  - reading records (repository queries and direct object URLs), and
@@ -154,14 +153,29 @@ final class AccountIsolationTest extends WebTestCase
         $beta = $this->seedAccount('beta');
 
         $userA = $alpha['user'];
-        $foreignCompanyId = $beta['company']->getId()->toString();
+        $foreignCompanyId = $beta['company']->getId()->toBase58();
 
         $this->em->clear();
 
-        $this->browser()
+        $browser = $this->browser()
             ->actingAs($userA)
-            ->visit('/select-company/' . $foreignCompanyId)
-            ->assertStatus(400);
+            ->visit('/tenant/select')
+            ->assertSuccessful();
+
+        // A genuine token from user A's own selection form, so only the tenant id is forged.
+        $token = $browser->crawler()->filter('input[name="_token"]')->attr('value');
+
+        $browser
+            ->post('/tenant/select', ['body' => ['_token' => $token, 'tenant' => $foreignCompanyId]])
+            ->assertStatus(403);
+
+        // The same request for A's own company goes through, so the 403 above was the membership check.
+        $token = $browser->visit('/tenant/select')->crawler()->filter('input[name="_token"]')->attr('value');
+
+        $browser
+            ->interceptRedirects()
+            ->post('/tenant/select', ['body' => ['_token' => $token, 'tenant' => $alpha['company']->getId()->toBase58()]])
+            ->assertRedirected();
     }
 
     /**

@@ -236,13 +236,13 @@ final class OAuthAuthenticatorTest extends TestCase
         $router
             ->expects($this->once())
             ->method('generate')
-            ->with('_select_company')
-            ->willReturn('/select-company');
+            ->with('_dashboard')
+            ->willReturn('/dashboard');
 
         $response = $this->authenticator()->onAuthenticationSuccess($request, $token, 'main');
 
         self::assertInstanceOf(RedirectResponse::class, $response);
-        self::assertSame('/select-company', $response->getTargetUrl());
+        self::assertSame('/dashboard', $response->getTargetUrl());
     }
 
     public function testOnAuthenticationFailure(): void

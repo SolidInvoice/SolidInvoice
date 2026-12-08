@@ -143,6 +143,11 @@
     // Company Cards
 
     .card-company {
+        // A button, so the company is chosen with a POST: drop the browser's button look.
+        padding: 0;
+        font: inherit;
+        color: inherit;
+        cursor: pointer;
         transition: var(--tblr-transition-all);
         border: 2px solid var(--tblr-border);
         background: var(--tblr-surface);

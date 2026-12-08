@@ -48,11 +48,11 @@ final class OnboardingFlowTest extends WebTestCase
 
         $this->browser()
             ->actingAs($user)
-            ->visit('/onboarding')
+            ->visit('/tenant/onboarding')
             ->assertSuccessful()
-            ->fillField('company_setup_step[companyName]', 'Acme Corporation')
-            ->selectFieldOption('company_setup_step[companyCountry]', 'DE')
-            ->selectFieldOption('company_setup_step[companyCurrency]', 'EUR')
+            ->fillField('company[name]', 'Acme Corporation')
+            ->selectFieldOption('company[country]', 'DE')
+            ->selectFieldOption('company[currency]', 'EUR')
             ->interceptRedirects()
             ->click('Continue to your first invoice')
             ->assertRedirectedTo('/invoices/create')
@@ -81,10 +81,10 @@ final class OnboardingFlowTest extends WebTestCase
 
         $this->browser()
             ->actingAs($user)
-            ->visit('/onboarding')
-            ->fillField('company_setup_step[companyName]', '')
+            ->visit('/tenant/onboarding')
+            ->fillField('company[name]', '')
             ->click('Continue to your first invoice')
-            ->assertOn('/onboarding')
+            ->assertOn('/tenant/onboarding')
             ->assertStatus(422)
         ;
 
@@ -97,11 +97,13 @@ final class OnboardingFlowTest extends WebTestCase
 
         $this->browser()
             ->actingAs($user)
-            ->visit('/onboarding')
-            ->fillField('company_setup_step[companyName]', 'Acme Corporation')
+            ->visit('/tenant/onboarding')
+            ->fillField('company[name]', 'Acme Corporation')
+            ->selectFieldOption('company[currency]', 'EUR')
             ->click('Continue to your first invoice')
             ->assertStatus(422)
             ->assertElementCount('.invalid-feedback', 1)
+            ->assertElementCount('#company_country_error1', 1)
         ;
     }
 
@@ -145,24 +147,8 @@ final class OnboardingFlowTest extends WebTestCase
             ->click('Sign in')
             ->followRedirect()
             // Should be redirected to onboarding
-            ->assertOn('/onboarding')
+            ->assertOn('/tenant/onboarding')
             ->assertSee('Company Name')
-        ;
-    }
-
-    public function testOnboardingRedirectsToDashboardIfAlreadyComplete(): void
-    {
-        $user = $this->createUser('complete@example.com', 'password');
-
-        // Mark onboarding as complete
-        $manager = self::getContainer()->get(OnboardingManager::class);
-        $manager->dismissOnboarding($user);
-
-        $this->browser()
-            ->actingAs($user)
-            ->interceptRedirects()
-            ->visit('/onboarding')
-            ->assertRedirectedTo('/create-company')
         ;
     }
 

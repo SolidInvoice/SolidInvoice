@@ -197,13 +197,13 @@ final class OneTapEndpointTest extends WebTestCase
         $client->request(Request::METHOD_GET, $target);
 
         // A successful login-link authentication redirects the now-authenticated
-        // user into the app (the company selector, or onboarding for a brand-new
-        // SaaS account). An invalid link would instead bounce back to the login
+        // user into the app (the dashboard, from where the tenant scope guard sends a
+        // brand-new SaaS account to onboarding). An invalid link would instead bounce back to the login
         // page, so landing on an authenticated destination proves the link
         // established a session.
         self::assertResponseRedirects();
         $location = (string) $client->getResponse()->headers->get('Location');
-        self::assertMatchesRegularExpression('#/(select-company|onboarding)#', $location, $location);
+        self::assertMatchesRegularExpression('#/dashboard$#', $location, $location);
         self::assertStringNotContainsString('/login', $location);
     }
 

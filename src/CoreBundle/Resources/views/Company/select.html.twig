@@ -7,6 +7,7 @@
  # with this source code in the file LICENSE.
  #}
 
+{# The platform's company selection page (route solidworx_platform_tenant_select). #}
 {% extends "@SolidInvoiceCore/Layout/default_no_nav.html.twig" %}
 
 {% block content %}
@@ -31,9 +32,13 @@
                         <div class="card-body p-4 p-md-5">
                             {# Company Grid #}
                             <div class="row row-cols-1 row-cols-md-2 g-4">
-                                {% for company in companies %}
+                                {# The platform passes `tenants` (id and name); the companies themselves carry the logo. #}
+                                {% for company in app.user.companies %}
                                     <div class="col">
-                                        <a href="{{ path('_switch_company', {'id': company.id}) }}" class="card card-company h-100 text-decoration-none">
+                                        <form method="post" action="{{ path('solidworx_platform_tenant_select') }}" class="h-100">
+                                            <input type="hidden" name="_token" value="{{ csrf_token('tenant_select') }}">
+                                            <input type="hidden" name="tenant" value="{{ company.id }}">
+                                            <button type="submit" class="card card-company h-100 w-100 text-start text-decoration-none">
                                             <div class="card-body p-4">
                                                 <div class="d-flex align-items-center gap-3">
                                                     <div class="company-avatar">
@@ -61,7 +66,8 @@
                                                     </div>
                                                 </div>
                                             </div>
-                                        </a>
+                                            </button>
+                                        </form>
                                     </div>
                                 {% endfor %}
                             </div>
@@ -85,7 +91,7 @@
                                             </p>
                                         </div>
                                         <div class="col-12 col-md-auto">
-                                            <a href="{{ path('_create_company') }}" class="btn btn-primary w-100">
+                                            <a href="{{ path('solidworx_platform_tenant_onboarding') }}" class="btn btn-primary w-100">
                                                 {{ ux_icon('tabler:building-plus') }} {{ 'company.select.create_button'|trans }}
                                             </a>
                                         </div>

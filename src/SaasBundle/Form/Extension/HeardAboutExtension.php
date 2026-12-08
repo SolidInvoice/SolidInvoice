@@ -13,10 +13,10 @@ declare(strict_types=1);
 
 namespace SolidInvoice\SaasBundle\Form\Extension;
 
+use SolidInvoice\CoreBundle\Form\Type\CompanyType;
 use SolidInvoice\SaasBundle\Analytics\DataLayerQueue;
 use SolidInvoice\UserBundle\Entity\User;
 use SolidInvoice\UserBundle\Enum\UserSettingType;
-use SolidInvoice\UserBundle\Onboarding\Form\Step\CompanySetupStep;
 use SolidInvoice\UserBundle\Repository\UserSettingRepository;
 use Symfony\Bundle\SecurityBundle\Security;
 use Symfony\Component\Form\AbstractTypeExtension;
@@ -49,6 +49,13 @@ final class HeardAboutExtension extends AbstractTypeExtension
 
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
+        // Asked once, when a new user creates their first company.
+        $user = $this->security->getUser();
+
+        if (! $user instanceof User || ! $user->getCompanies()->isEmpty()) {
+            return;
+        }
+
         $builder->add('heardAbout', ChoiceType::class, [
             'mapped' => false,
             'required' => false,
@@ -76,7 +83,7 @@ final class HeardAboutExtension extends AbstractTypeExtension
 
     public static function getExtendedTypes(): iterable
     {
-        yield CompanySetupStep::class;
+        yield CompanyType::class;
     }
 
     private function onPostSubmit(FormEvent $event): void

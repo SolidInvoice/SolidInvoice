@@ -24,6 +24,7 @@ use SolidInvoice\SaasBundle\Service\TrialBanner;
 use SolidInvoice\SaasBundle\Service\TrialBannerResolver;
 use SolidWorx\Platform\PlatformBundle\Controller\Security\ResendVerificationEmail;
 use SolidWorx\Platform\PlatformBundle\Controller\Security\VerifyEmail;
+use SolidWorx\Platform\PlatformBundle\Tenant\Scope\TenantScopeGuardListener;
 use SolidWorx\Platform\SaasBundle\Entity\Subscription;
 use SolidWorx\Platform\SaasBundle\Enum\SubscriptionStatus;
 use SolidWorx\Platform\SaasBundle\Exception\NoFreePlanConfiguredException;
@@ -62,7 +63,8 @@ final readonly class RequestListener
         VerifyEmail::ROUTE_NAME,
         ResendVerificationEmail::ROUTE_NAME,
 
-        '_switch_company',
+        // Switching to another company is the way out of this one's blocking page.
+        TenantScopeGuardListener::SELECT_ROUTE,
         '_view_quote_external',
         '_view_invoice_external',
         'billing_index',
