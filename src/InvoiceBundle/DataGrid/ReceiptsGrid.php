@@ -35,6 +35,7 @@ use SolidInvoice\PaymentBundle\Entity\Payment;
 use SolidInvoice\PaymentBundle\Entity\PaymentMethod;
 use SolidInvoice\PaymentBundle\Enum\PaymentStatus;
 use SolidWorx\Platform\PlatformBundle\Security\EmailVerification\EmailVerificationGateInterface;
+use SortDirection;
 use Symfony\Bridge\Doctrine\Types\UlidType;
 use Symfony\Component\Translation\TranslatableMessage;
 use function array_key_exists;
@@ -138,7 +139,7 @@ final class ReceiptsGrid extends Grid
             ->andWhere(ORMSource::ALIAS . '.status = :status')
             ->andWhere(ORMSource::ALIAS . '.invoice IS NOT NULL')
             ->setParameter('status', PaymentStatus::Captured->value)
-            ->orderBy(ORMSource::ALIAS . '.completed', 'DESC');
+            ->orderBy(ORMSource::ALIAS . '.completed', SortDirection::Descending);
 
         if (array_key_exists('client_id', $this->context) && null !== $this->context['client_id']) {
             $queryBuilder

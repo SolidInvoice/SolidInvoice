@@ -32,6 +32,7 @@ use SolidInvoice\InvoiceBundle\Entity\Invoice;
 use SolidInvoice\PaymentBundle\Entity\Payment;
 use SolidInvoice\PaymentBundle\Enum\PaymentStatus;
 use SolidWorx\Platform\PlatformBundle\Repository\EntityRepository;
+use SortDirection;
 use Symfony\Bridge\Doctrine\Types\UlidType;
 use Symfony\Component\Uid\Ulid;
 use function array_map;
@@ -204,7 +205,7 @@ class PaymentRepository extends EntityRepository
 
         $queryBuilder
             ->groupBy('p.created, p.totalAmount')
-            ->orderBy('p.created', 'ASC');
+            ->orderBy('p.created', SortDirection::Ascending);
 
         $query = $queryBuilder->getQuery();
 
@@ -256,7 +257,7 @@ class PaymentRepository extends EntityRepository
             ->where('p.created >= :date')
             ->setParameter('date', Carbon::parse('-1 Year'))
             ->groupBy('p.created, p.totalAmount')
-            ->orderBy('p.created', 'ASC');
+            ->orderBy('p.created', SortDirection::Ascending);
 
         $query = $queryBuilder->getQuery();
 
@@ -342,7 +343,7 @@ class PaymentRepository extends EntityRepository
             ->andWhere('p.status = :status')
             ->setParameter('date', new DateTime(sprintf('-%d months', $months)))
             ->setParameter('status', PaymentStatus::Captured->value)
-            ->orderBy('p.created', 'ASC');
+            ->orderBy('p.created', SortDirection::Ascending);
 
         /** @var array<string, array<non-empty-string, BigInteger>> $results */
         $results = [];

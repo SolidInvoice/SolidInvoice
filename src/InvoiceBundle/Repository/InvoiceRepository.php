@@ -38,6 +38,7 @@ use SolidInvoice\InvoiceBundle\Enum\InvoiceStatus;
 use SolidInvoice\PaymentBundle\Entity\Payment;
 use SolidInvoice\SettingsBundle\Entity\Setting;
 use SolidWorx\Platform\PlatformBundle\Repository\EntityRepository;
+use SortDirection;
 use Symfony\Bridge\Doctrine\Types\UlidType;
 use Symfony\Component\Uid\Ulid;
 use function array_map;
@@ -242,7 +243,7 @@ class InvoiceRepository extends EntityRepository
 
         $qb
             ->innerJoin('i.client', 'c')
-            ->orderBy('i.created', 'DESC')
+            ->orderBy('i.created', SortDirection::Descending)
             ->setMaxResults($limit);
 
         return $qb->getQuery()->getResult();
@@ -396,7 +397,7 @@ class InvoiceRepository extends EntityRepository
             ->addSelect('c')
             ->where('i.status = :status')
             ->setParameter('status', InvoiceStatus::Overdue)
-            ->orderBy('i.due', 'ASC')
+            ->orderBy('i.due', SortDirection::Ascending)
             ->setMaxResults($limit);
 
         return $qb->getQuery()->getResult();
@@ -416,7 +417,7 @@ class InvoiceRepository extends EntityRepository
             ->addSelect('c')
             ->where('i.status = :status')
             ->setParameter('status', InvoiceStatus::Draft)
-            ->orderBy('i.created', 'DESC')
+            ->orderBy('i.created', SortDirection::Descending)
             ->setMaxResults($limit);
 
         return $qb->getQuery()->getResult();
@@ -510,7 +511,7 @@ class InvoiceRepository extends EntityRepository
             ->addSelect('c')
             ->where('i.status = :status')
             ->setParameter('status', InvoiceStatus::Pending)
-            ->orderBy('i.updated', 'DESC')
+            ->orderBy('i.updated', SortDirection::Descending)
             ->setMaxResults($limit);
 
         return $qb->getQuery()->getResult();
@@ -530,7 +531,7 @@ class InvoiceRepository extends EntityRepository
             ->addSelect('c')
             ->innerJoin('i.recurringInvoice', 'ri')
             ->addSelect('ri')
-            ->orderBy('i.created', 'DESC')
+            ->orderBy('i.created', SortDirection::Descending)
             ->setMaxResults($limit);
 
         return $qb->getQuery()->getResult();
@@ -575,8 +576,8 @@ class InvoiceRepository extends EntityRepository
         $qb = $this->createReminderCandidateQueryBuilder(ReminderType::PreDue, $targetDate);
 
         $qb
-            ->innerJoin(Setting::class, 's_pre_due', 'WITH', 's_pre_due.tenant = c AND s_pre_due.key = :preDueKey AND s_pre_due.value = :enabled')
-            ->innerJoin(Setting::class, 's_days', 'WITH', 's_days.tenant = c AND s_days.key = :daysKey AND s_days.value = :days')
+            ->innerJoin(Setting::class, 's_pre_due', 'ON', 's_pre_due.tenant = c AND s_pre_due.key = :preDueKey AND s_pre_due.value = :enabled')
+            ->innerJoin(Setting::class, 's_days', 'ON', 's_days.tenant = c AND s_days.key = :daysKey AND s_days.value = :days')
             ->andWhere('i.status = :status')
             ->setParameter('status', InvoiceStatus::Pending)
             ->setParameter('preDueKey', 'invoice/reminder/pre_due_enabled')
@@ -642,8 +643,8 @@ class InvoiceRepository extends EntityRepository
         return $this->createQueryBuilder('i')
             ->select('i.id AS invoiceId', 'c.id AS companyId', 'i.due AS due')
             ->innerJoin('i.tenant', 'c')
-            ->innerJoin(Setting::class, 's_enabled', 'WITH', 's_enabled.tenant = c AND s_enabled.key = :enabledKey AND s_enabled.value = :enabled')
-            ->leftJoin(InvoiceReminder::class, 'r', 'WITH', 'r.invoice = i.id AND r.reminderType = :reminderType')
+            ->innerJoin(Setting::class, 's_enabled', 'ON', 's_enabled.tenant = c AND s_enabled.key = :enabledKey AND s_enabled.value = :enabled')
+            ->leftJoin(InvoiceReminder::class, 'r', 'ON', 'r.invoice = i.id AND r.reminderType = :reminderType')
             ->where('i.due = :targetDate')
             ->andWhere('r.id IS NULL')
             ->setParameter('targetDate', $targetDate, Types::DATE_IMMUTABLE)

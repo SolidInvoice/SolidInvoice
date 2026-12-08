@@ -19,6 +19,7 @@ use SolidInvoice\McpBundle\Mcp\McpScopeGuard;
 use SolidInvoice\McpBundle\Mcp\Tool\EntityNormalizer;
 use SolidInvoice\McpBundle\Security\McpScope;
 use SolidInvoice\TaxBundle\Repository\TaxRepository;
+use SortDirection;
 
 final readonly class TaxReadTools
 {
@@ -41,7 +42,7 @@ final readonly class TaxReadTools
         $this->scopeGuard->require(McpScope::Read);
 
         $taxes = $this->repository->createQueryBuilder('t')
-            ->orderBy('t.name', 'ASC')
+            ->orderBy('t.name', SortDirection::Ascending)
             ->getQuery()
             ->getResult();
 

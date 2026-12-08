@@ -17,6 +17,7 @@ use Doctrine\Persistence\ManagerRegistry;
 use SolidInvoice\CoreBundle\Entity\CustomField\CustomField;
 use SolidInvoice\CoreBundle\Enum\CustomFieldTarget;
 use SolidWorx\Platform\PlatformBundle\Repository\EntityRepository;
+use SortDirection;
 use Symfony\Bridge\Doctrine\Types\UlidType;
 use Symfony\Component\Uid\Ulid;
 
@@ -38,8 +39,8 @@ class CustomFieldRepository extends EntityRepository
         return $this->createQueryBuilder('f')
             ->andWhere('f.target = :target')
             ->setParameter('target', $target->value)
-            ->orderBy('f.position', 'ASC')
-            ->addOrderBy('f.label', 'ASC')
+            ->orderBy('f.position', SortDirection::Ascending)
+            ->addOrderBy('f.label', SortDirection::Ascending)
             ->getQuery()
             ->getResult();
     }
@@ -55,8 +56,8 @@ class CustomFieldRepository extends EntityRepository
             ->andWhere('c.id = :company')
             ->setParameter('target', $target->value)
             ->setParameter('company', $companyId, UlidType::NAME)
-            ->orderBy('f.position', 'ASC')
-            ->addOrderBy('f.label', 'ASC')
+            ->orderBy('f.position', SortDirection::Ascending)
+            ->addOrderBy('f.label', SortDirection::Ascending)
             ->getQuery()
             ->getResult();
     }

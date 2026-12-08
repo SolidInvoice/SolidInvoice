@@ -28,6 +28,7 @@ use SolidInvoice\CoreBundle\Traits\Entity\TimeStampable;
 use SolidInvoice\McpBundle\OAuth\ScopeEntity;
 use SolidInvoice\McpBundle\Repository\McpAccessTokenRepository;
 use SolidInvoice\UserBundle\Entity\User;
+use SolidWorx\Platform\PlatformBundle\Model\TenantInterface;
 use SolidWorx\Platform\PlatformBundle\Tenant\TenantAwareInterface;
 use Symfony\Bridge\Doctrine\IdGenerator\UlidGenerator;
 use Symfony\Bridge\Doctrine\Types\UlidType;
@@ -158,7 +159,7 @@ class McpAccessToken implements AccessTokenEntityInterface, TenantAwareInterface
 
     public function hasCompany(): bool
     {
-        return $this->tenant !== null;
+        return $this->tenant instanceof TenantInterface;
     }
 
     /**

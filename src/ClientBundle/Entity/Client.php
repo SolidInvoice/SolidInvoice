@@ -46,6 +46,7 @@ use SolidInvoice\PaymentBundle\Entity\Payment;
 use SolidInvoice\QuoteBundle\Entity\Quote;
 use SolidInvoice\TaxBundle\Entity\TaxIdentifier;
 use SolidWorx\Platform\PlatformBundle\Tenant\TenantAwareInterface;
+use SortDirection;
 use Stringable;
 use Symfony\Bridge\Doctrine\IdGenerator\UlidGenerator;
 use Symfony\Bridge\Doctrine\Types\UlidType;
@@ -190,7 +191,7 @@ class Client implements Stringable, TenantAwareInterface
     // Without an explicit order the database is free to return contacts in any order, and
     // PostgreSQL does. Ids are ULIDs, so ordering by id is insertion order — what MySQL and
     // SQLite happened to give already, which is why this only ever surfaced on PostgreSQL.
-    #[ORM\OrderBy(['id' => 'ASC'])]
+    #[ORM\OrderBy(['id' => SortDirection::Ascending])]
     #[Assert\Count(
         min: 1,
         minMessage: 'client.constraint.contacts.min',
@@ -208,7 +209,7 @@ class Client implements Stringable, TenantAwareInterface
      * @var Collection<int, Quote>
      */
     #[ORM\OneToMany(targetEntity: Quote::class, mappedBy: 'client', cascade: ['remove'], fetch: 'EXTRA_LAZY', orphanRemoval: true)]
-    #[ORM\OrderBy(['created' => 'DESC'])]
+    #[ORM\OrderBy(['created' => SortDirection::Descending])]
     #[Serialize\Groups(['client_api:read'])]
     #[ApiProperty(example: ['/api/quotes/3fa85f64-5717-4562-b3fc-2c963f66afa6'])]
     private Collection $quotes;
@@ -217,7 +218,7 @@ class Client implements Stringable, TenantAwareInterface
      * @var Collection<int, Invoice>
      */
     #[ORM\OneToMany(targetEntity: Invoice::class, mappedBy: 'client', cascade: ['remove'], fetch: 'EXTRA_LAZY', orphanRemoval: true)]
-    #[ORM\OrderBy(['created' => 'DESC'])]
+    #[ORM\OrderBy(['created' => SortDirection::Descending])]
     #[Serialize\Groups(['client_api:read'])]
     #[ApiProperty(example: ['/api/invoices/3fa85f64-5717-4562-b3fc-2c963f66afa6'])]
     private Collection $invoices;
@@ -226,7 +227,7 @@ class Client implements Stringable, TenantAwareInterface
      * @var Collection<int, RecurringInvoice>
      */
     #[ORM\OneToMany(targetEntity: RecurringInvoice::class, mappedBy: 'client', cascade: ['remove'], fetch: 'EXTRA_LAZY', orphanRemoval: true)]
-    #[ORM\OrderBy(['created' => 'DESC'])]
+    #[ORM\OrderBy(['created' => SortDirection::Descending])]
     #[Serialize\Groups(['client_api:read'])]
     #[ApiProperty(example: ['/api/recurring-invoices/3fa85f64-5717-4562-b3fc-2c963f66afa6'])]
     private Collection $recurringInvoices;

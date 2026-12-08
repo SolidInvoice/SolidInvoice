@@ -24,6 +24,7 @@ use SolidInvoice\UserBundle\Entity\ApiToken;
 use SolidInvoice\UserBundle\Entity\ApiTokenHistory;
 use SolidInvoice\UserBundle\Entity\User;
 use SolidWorx\Platform\PlatformBundle\Repository\EntityRepository;
+use SortDirection;
 use Symfony\Bridge\Doctrine\Types\UlidType;
 use Symfony\Component\Security\Core\User\UserInterface;
 use Symfony\Component\Uid\Ulid;
@@ -85,7 +86,7 @@ class ApiTokenRepository extends EntityRepository
         $tokens = $this->createQueryBuilder('t')
             ->select('t.id', 't.name')
             ->where('t.user = :user')
-            ->orderBy('t.created', 'DESC')
+            ->orderBy('t.created', SortDirection::Descending)
             ->setParameter('user', $user->getId(), UlidType::NAME)
             ->getQuery()
             ->getArrayResult();
@@ -164,7 +165,7 @@ class ApiTokenRepository extends EntityRepository
                 ->innerJoin('t.history', 'h')
                 ->where('t.user = :user')
                 ->setParameter('user', $user->getId(), UlidType::NAME)
-                ->orderBy('h.created', 'DESC')
+                ->orderBy('h.created', SortDirection::Descending)
                 ->setMaxResults(1)
                 ->getQuery()
                 ->getSingleScalarResult();
@@ -189,7 +190,7 @@ class ApiTokenRepository extends EntityRepository
                 ->innerJoin('t.history', 'h')
                 ->where('t.user = :user')
                 ->groupBy('t.id')
-                ->orderBy('COUNT(h.id)', 'DESC')
+                ->orderBy('COUNT(h.id)', SortDirection::Descending)
                 ->setMaxResults(1)
                 ->setParameter('user', $user->getId(), UlidType::NAME)
                 ->getQuery()

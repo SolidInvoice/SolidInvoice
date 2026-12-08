@@ -53,7 +53,6 @@ return RectorConfig::configure()
         SetList::RECTOR_PRESET,
         // SetList::TYPE_DECLARATION,
         SetList::TYPE_DECLARATION_DOCBLOCKS,
-        SetList::INSTANCEOF,
         SetList::CARBON,
         SetList::PRIVATIZATION,
         // SetList::ASSERT,

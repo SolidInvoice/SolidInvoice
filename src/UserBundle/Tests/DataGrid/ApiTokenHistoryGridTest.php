@@ -23,6 +23,7 @@ use SolidInvoice\DataGridBundle\Source\ORMSource;
 use SolidInvoice\UserBundle\DataGrid\ApiTokenHistoryGrid;
 use SolidInvoice\UserBundle\Entity\ApiTokenHistory;
 use SolidInvoice\UserBundle\Entity\User;
+use SortDirection;
 use Symfony\Bridge\Doctrine\Types\UlidType;
 use Symfony\Bundle\SecurityBundle\Security;
 use Symfony\Component\Uid\Ulid;
@@ -65,7 +66,7 @@ final class ApiTokenHistoryGridTest extends TestCase
         $queryBuilder
             ->expects(self::once())
             ->method('orderBy')
-            ->with(ORMSource::ALIAS . '.created', 'DESC')
+            ->with(ORMSource::ALIAS . '.created', SortDirection::Descending)
             ->willReturnSelf();
 
         $queryBuilder
@@ -130,7 +131,7 @@ final class ApiTokenHistoryGridTest extends TestCase
         $queryBuilder
             ->expects(self::once())
             ->method('orderBy')
-            ->with(ORMSource::ALIAS . '.created', 'DESC')
+            ->with(ORMSource::ALIAS . '.created', SortDirection::Descending)
             ->willReturnSelf();
 
         $queryBuilder

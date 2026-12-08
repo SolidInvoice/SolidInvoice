@@ -19,6 +19,7 @@ use SolidInvoice\McpBundle\Mcp\McpScopeGuard;
 use SolidInvoice\McpBundle\Mcp\Tool\EntityNormalizer;
 use SolidInvoice\McpBundle\Security\McpScope;
 use SolidInvoice\PaymentBundle\Repository\PaymentMethodRepository;
+use SortDirection;
 
 final readonly class PaymentMethodReadTools
 {
@@ -41,7 +42,7 @@ final readonly class PaymentMethodReadTools
         $this->scopeGuard->require(McpScope::Read);
 
         $methods = $this->repository->createQueryBuilder('m')
-            ->orderBy('m.name', 'ASC')
+            ->orderBy('m.name', SortDirection::Ascending)
             ->getQuery()
             ->getResult();
 

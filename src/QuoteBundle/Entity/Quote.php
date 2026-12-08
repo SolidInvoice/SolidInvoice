@@ -67,6 +67,7 @@ use SolidInvoice\QuoteBundle\Repository\QuoteRepository;
 use SolidInvoice\QuoteBundle\Traits\QuoteStatusTrait;
 use SolidInvoice\TaxBundle\Entity\InvoiceTax;
 use SolidWorx\Platform\PlatformBundle\Tenant\TenantAwareInterface;
+use SortDirection;
 use Symfony\Bridge\Doctrine\IdGenerator\UlidGenerator;
 use Symfony\Bridge\Doctrine\Types\UlidType;
 use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;
@@ -355,7 +356,7 @@ class Quote implements HasFrozenCurrencyInterface, TenantAwareInterface
      * @var Collection<int, Line>
      */
     #[ORM\OneToMany(targetEntity: Line::class, mappedBy: 'quote', cascade: ['persist', 'remove'], orphanRemoval: true)]
-    #[ORM\OrderBy(['position' => 'ASC'])]
+    #[ORM\OrderBy(['position' => SortDirection::Ascending])]
     #[Assert\Valid]
     #[Assert\Count(min: 1, minMessage: 'quote.lines.min')]
     #[Groups(['quote_api:read', 'quote_api:write'])]
