@@ -16,62 +16,33 @@ namespace SolidInvoice\UserBundle\Onboarding\EventSubscriber;
 use SolidInvoice\UserBundle\Entity\User;
 use SolidInvoice\UserBundle\Onboarding\Manager\OnboardingManager;
 use Symfony\Component\EventDispatcher\Attribute\AsEventListener;
-use Symfony\Component\HttpFoundation\RedirectResponse;
-use Symfony\Component\Routing\RouterInterface;
 use Symfony\Component\Security\Http\Event\LoginSuccessEvent;
-use function count;
 
 /**
- * Redirect users to onboarding after login if not completed
+ * Marks onboarding as done for a user who joined a company without creating one (an invited
+ * user), so they are never counted as a signup that did not finish.
  *
- * IMPORTANT: Users invited to join an existing company should NOT go through onboarding.
- * Those users already have a company assigned during registration.
- *
- * This listener runs only once per login, avoiding the performance overhead of checking
- * onboarding status on every request.
+ * A user with no company is sent to the platform's onboarding page by its scope guard, which is
+ * where onboarding completes ({@see \SolidInvoice\CoreBundle\Company\CompanyOnboarder}).
  */
 final readonly class OnboardingLoginListener
 {
     public function __construct(
         private OnboardingManager $onboardingManager,
-        private RouterInterface $router,
     ) {
     }
 
     #[AsEventListener(event: LoginSuccessEvent::class, priority: -10)]
     public function onLoginSuccess(LoginSuccessEvent $event): void
     {
-        // Onboarding is a web page. A token login on a stateless firewall (API, MCP) must get its API
-        // response, not a redirect.
-        if ($event->getFirewallName() !== 'main') {
-            return;
-        }
-
         $user = $event->getUser();
 
-        // Only handle User entities
-        if (! $user instanceof User) {
+        if (! $user instanceof User || $user->getCompanies()->isEmpty()) {
             return;
         }
 
-        // Check if user was invited (has a company already)
-        // Invited users skip onboarding entirely
-        if (count($user->getCompanies()) > 0) {
-            // User has a company - they were either invited or completed onboarding
-            // Make sure onboarding is marked complete if not already
-            if (! $this->onboardingManager->isOnboardingComplete($user)) {
-                $this->onboardingManager->dismissOnboarding($user);
-            }
-
-            return;
-        }
-
-        // Check if onboarding is complete
         if (! $this->onboardingManager->isOnboardingComplete($user)) {
-            // User needs to complete onboarding - redirect them
-            $url = $this->router->generate('_onboarding');
-            $response = new RedirectResponse($url);
-            $event->setResponse($response);
+            $this->onboardingManager->dismissOnboarding($user);
         }
     }
 }

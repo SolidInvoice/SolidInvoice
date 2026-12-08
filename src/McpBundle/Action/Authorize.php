@@ -78,9 +78,8 @@ final readonly class Authorize
         $user = $this->security->getUser();
 
         if (! $user instanceof User) {
-            // Save the current request URL so Symfony Security can redirect
-            // back here after login. SelectCompany then picks it up on the way
-            // to the dashboard.
+            // Save the current request URL so Symfony Security redirects back
+            // here after login.
             $request->getSession()->set('_security.main.target_path', $request->getUri());
 
             return new RedirectResponse($this->urlGenerator->generate('_login_main'));

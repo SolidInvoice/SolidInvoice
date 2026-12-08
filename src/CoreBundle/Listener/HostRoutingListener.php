@@ -18,6 +18,7 @@ use SolidInvoice\CoreBundle\Company\HostType;
 use SolidInvoice\CoreBundle\Company\ResolvedHost;
 use SolidInvoice\CoreBundle\Entity\Company;
 use SolidWorx\Platform\PlatformBundle\Feature\FeatureGate;
+use SolidWorx\Platform\PlatformBundle\Tenant\Scope\TenantScopeGuardListener;
 use Symfony\Component\EventDispatcher\Attribute\AsEventListener;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpKernel\Event\RequestEvent;
@@ -41,10 +42,8 @@ final readonly class HostRoutingListener
     public const int PRIORITY = 30;
 
     private const array SELECTOR_ROUTES = [
-        '_select_company',
-        '_switch_company',
-        '_create_company',
-        '_onboarding',
+        TenantScopeGuardListener::SELECT_ROUTE,
+        TenantScopeGuardListener::ONBOARDING_ROUTE,
     ];
 
     public function __construct(

@@ -34,12 +34,15 @@ use Symfony\Component\Security\Http\Authenticator\Passport\Badge\UserBadge;
 use Symfony\Component\Security\Http\Authenticator\Passport\Passport;
 use Symfony\Component\Security\Http\Authenticator\Passport\SelfValidatingPassport;
 use Symfony\Component\Security\Http\EntryPoint\AuthenticationEntryPointInterface;
+use Symfony\Component\Security\Http\Util\TargetPathTrait;
 
 /**
  * @see \SolidInvoice\UserBundle\Tests\Security\OAuth\OAuthAuthenticatorTest
  */
 final class OAuthAuthenticator extends OAuth2Authenticator implements AuthenticationEntryPointInterface
 {
+    use TargetPathTrait;
+
     public function __construct(
         private readonly ClientRegistry $clientRegistry,
         private readonly RouterInterface $router,
@@ -83,9 +86,10 @@ final class OAuthAuthenticator extends OAuth2Authenticator implements Authentica
 
     public function onAuthenticationSuccess(Request $request, #[SensitiveParameter] TokenInterface $token, string $firewallName): ?Response
     {
-        $targetUrl = $this->router->generate('_select_company');
+        // Where the user was headed, or the dashboard; the platform's scope guard then picks their company.
+        $target = $request->hasSession() ? $this->getTargetPath($request->getSession(), $firewallName) : null;
 
-        return new RedirectResponse($targetUrl);
+        return new RedirectResponse($target ?? $this->router->generate('_dashboard'));
     }
 
     public function onAuthenticationFailure(Request $request, AuthenticationException $exception): ?Response

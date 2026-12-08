@@ -15,6 +15,7 @@ namespace SolidInvoice\CoreBundle\Tests\Functional;
 
 use PHPUnit\Framework\Attributes\Group;
 use SolidInvoice\CoreBundle\Entity\Company;
+use SolidInvoice\CoreBundle\Test\Factory\CompanyFactory;
 use SolidInvoice\CoreBundle\Test\Traits\DoctrineTestTrait;
 use SolidInvoice\InstallBundle\Test\EnsureApplicationInstalled;
 use SolidInvoice\TaxBundle\Entity\Tax;
@@ -37,13 +38,15 @@ final class CreateCompanyTest extends WebTestCase
         $user->setEnabled(true);
         $user->setVerified(true);
         $user->setPassword('unused');
+        // A second company: the first goes through the signup's onboarding step instead.
+        $user->addCompany(CompanyFactory::createOne(['name' => 'Existing BV']));
 
         $this->em->persist($user);
         $this->em->flush();
 
         $this->browser()
             ->actingAs($user)
-            ->visit('/create-company')
+            ->visit('/tenant/onboarding')
             ->assertSuccessful()
             ->fillField('company[name]', 'Gezellig BV')
             ->selectFieldOption('company[country]', 'NL')

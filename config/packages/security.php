@@ -118,7 +118,10 @@ $config = LoginExtension::defaultFormLoginConfig([
             'user_checker' => UserChecker::class,
             'custom_authenticators' => [OAuthAuthenticator::class],
             'form_login' => [
-                'default_target_path' => '_select_company',
+                'default_target_path' => '_dashboard',
+                // Return to the page that sent the user to sign in (a verify link, /oauth/authorize).
+                // The platform's tenant scope guard then picks a company on the way.
+                'always_use_default_target_path' => false,
             ],
             // Consumes the single-use login links minted by the Google One Tap
             // verify endpoint. Short-lived and single-use so a leaked link cannot

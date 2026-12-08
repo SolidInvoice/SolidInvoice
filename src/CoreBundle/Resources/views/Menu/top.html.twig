@@ -15,9 +15,7 @@
         <div class="dropdown-menu dropdown-menu-end dropdown-menu-arrow">
             {% set availableCompanies = app.user.companies|filter(v => not v.id.equals(company_id())) %}
             {% for company in availableCompanies %}
-                <a href="{{ path('_switch_company', {'id': company.id}) }}" class="dropdown-item">
-                    {{ company }}
-                </a>
+                {{ include('@SolidInvoiceCore/Company/_switch_form.html.twig', {company: company, label: company.name, class: 'dropdown-item', form_class: 'm-0'}) }}
             {% endfor %}
 
             {% if availableCompanies|length > 0 %}
@@ -25,7 +23,7 @@
                 </div>
             {% endif %}
 
-            <a href="{{ path('_create_company') }}" class="dropdown-item">
+            <a href="{{ path('solidworx_platform_tenant_onboarding') }}" class="dropdown-item">
                 {{ ux_icon('tabler:plus', {width: 16, height: 16}) }}
                 {{ 'layout.add_company'|trans }}
             </a>

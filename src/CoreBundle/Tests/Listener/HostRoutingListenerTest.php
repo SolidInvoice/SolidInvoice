@@ -232,10 +232,8 @@ final class HostRoutingListenerTest extends TestCase
      */
     public static function provideSelectorRoutes(): iterable
     {
-        yield ['_select_company'];
-        yield ['_switch_company'];
-        yield ['_create_company'];
-        yield ['_onboarding'];
+        yield ['solidworx_platform_tenant_select'];
+        yield ['solidworx_platform_tenant_onboarding'];
     }
 
     private function event(Request $request): RequestEvent

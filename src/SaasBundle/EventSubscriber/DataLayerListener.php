@@ -21,6 +21,7 @@ use const JSON_THROW_ON_ERROR;
 use SolidInvoice\SaasBundle\Analytics\DataLayerQueue;
 use SolidInvoice\UserBundle\Entity\User;
 use SolidInvoice\UserBundle\Enum\SignupMethod;
+use SolidWorx\Platform\PlatformBundle\Tenant\Scope\TenantScopeGuardListener;
 use Symfony\Bundle\SecurityBundle\Security;
 use Symfony\Component\EventDispatcher\Attribute\AsEventListener;
 use Symfony\Component\HttpFoundation\Response;
@@ -68,8 +69,10 @@ final readonly class DataLayerListener
 
         // ponytail: once per session, so a user who abandons onboarding and returns
         // in a new session is counted twice. Move to a user setting if that skews GA.
-        if ($request->attributes->get('_route') === '_onboarding'
+        // The company creation page is the signup's onboarding step until the user has a company.
+        if ($request->attributes->get('_route') === TenantScopeGuardListener::ONBOARDING_ROUTE
             && $user instanceof User
+            && $user->getCompanies()->isEmpty()
             && $user->getSignupMethod() instanceof SignupMethod
             && ! $session->get(self::SIGN_UP_SENT, false)
         ) {

@@ -283,18 +283,6 @@ parameters:
 			path: src/CoreBundle/Generator/BillingIdGenerator/UuidGenerator.php
 
 		-
-			message: '#^Call to function assert\(\) with true will always evaluate to true\.$#'
-			identifier: function.alreadyNarrowedType
-			count: 1
-			path: src/CoreBundle/Listener/CompanyEventSubscriber.php
-
-		-
-			message: '#^Instanceof between Symfony\\Component\\HttpFoundation\\Session\\SessionInterface and Symfony\\Component\\HttpFoundation\\Session\\SessionInterface will always evaluate to true\.$#'
-			identifier: instanceof.alwaysTrue
-			count: 1
-			path: src/CoreBundle/Listener/CompanyEventSubscriber.php
-
-		-
 			message: '#^Call to method getFieldKey\(\) on an unknown class SolidInvoice\\CoreBundle\\Serializer\\Normalizer\\CustomField\.$#'
 			identifier: class.notFound
 			count: 1
