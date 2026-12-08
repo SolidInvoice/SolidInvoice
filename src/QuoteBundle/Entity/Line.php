@@ -41,6 +41,7 @@ use SolidInvoice\CoreBundle\Traits\Entity\TimeStampable;
 use SolidInvoice\ProductBundle\Entity\Product;
 use SolidInvoice\QuoteBundle\Repository\LineRepository;
 use SolidInvoice\TaxBundle\Entity\LineTax;
+use SolidWorx\Platform\PlatformBundle\Tenant\TenantAwareInterface;
 use Stringable;
 use Symfony\Bridge\Doctrine\IdGenerator\UlidGenerator;
 use Symfony\Bridge\Doctrine\Types\UlidType;
@@ -125,8 +126,8 @@ use Symfony\Component\Validator\Constraints as Assert;
         AbstractObjectNormalizer::SKIP_NULL_VALUES => false,
     ]
 )]
-#[ORM\AssociationOverrides([new ORM\AssociationOverride(name: 'company', inversedBy: 'quoteLines')])]
-class Line implements LineInterface, Stringable
+#[ORM\AssociationOverrides([new ORM\AssociationOverride(name: 'tenant', inversedBy: 'quoteLines')])]
+class Line implements LineInterface, Stringable, TenantAwareInterface
 {
     final public const string TABLE_NAME = 'quote_lines';
 

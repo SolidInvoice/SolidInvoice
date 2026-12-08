@@ -40,7 +40,7 @@ class QuoteRepository extends EntityRepository
     /**
      * Backs the UniqueEntity constraint on Quote::$quoteId. Archived documents keep their
      * number, so they count; a blank number is not a number, so it never collides. The
-     * CompanyFilter scopes the lookup to the current company.
+     * The tenant filter scopes the lookup to the current company.
      *
      * @param array<string, mixed> $criteria
      *
@@ -253,7 +253,7 @@ class QuoteRepository extends EntityRepository
         // Array, not single-column, hydration: only it converts the column to a Ulid.
         return array_column($this->createExpirableQueryBuilder($today)
             ->select('DISTINCT c.id AS id')
-            ->innerJoin('q.company', 'c')
+            ->innerJoin('q.tenant', 'c')
             ->getQuery()
             ->getArrayResult(), 'id');
     }

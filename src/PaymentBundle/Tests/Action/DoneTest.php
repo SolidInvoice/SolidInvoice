@@ -44,15 +44,15 @@ final class DoneTest extends KernelTestCase
     public function testPaymentCompleteListenersRunForTheInvoiceCompany(): void
     {
         $otherCompany = CompanyFactory::createOne();
-        $invoice = InvoiceFactory::createOne([
+        $invoice = $this->inCompany($otherCompany, static fn () => InvoiceFactory::createOne([
             'client' => ClientFactory::createOne(['company' => $otherCompany]),
             'company' => $otherCompany,
-        ]);
+        ]));
 
         $payment = new Payment();
         $payment->setInvoice($invoice);
 
-        // Creating a company selects it; the payer arrives with a different one (or none) selected.
+        // The payer arrives with a different company (or none) selected.
         self::getContainer()->get(CompanySelector::class)->switchCompany($this->company->getId());
 
         self::assertTrue($otherCompany->getId()->equals($this->companySelectedWhenPaymentCompletes($payment)));

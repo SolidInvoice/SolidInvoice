@@ -20,6 +20,7 @@ use SolidInvoice\CoreBundle\Company\CompanySelector;
 use SolidInvoice\CoreBundle\Entity\Company;
 use SolidInvoice\CoreBundle\SolidInvoiceCoreBundle;
 use SolidInvoice\CoreBundle\Test\Factory\CompanyFactory;
+use SolidWorx\Platform\PlatformBundle\Tenant\TenantManager;
 use function date;
 use function putenv;
 
@@ -37,6 +38,21 @@ trait EnsureApplicationInstalled
         $this->company = CompanyFactory::createOne(['name' => SolidInvoiceCoreBundle::APP_NAME]);
 
         static::getContainer()->get(CompanySelector::class)->switchCompany($this->company->getId());
+    }
+
+    /**
+     * Runs $callback with $company in scope. Fixtures for another company go through here: the
+     * platform refuses a write to any company but the one in scope.
+     *
+     * @template T
+     *
+     * @param callable(): T $callback
+     *
+     * @return T
+     */
+    protected function inCompany(Company $company, callable $callback): mixed
+    {
+        return static::getContainer()->get(TenantManager::class)->runAs($company, $callback);
     }
 
     #[After]

@@ -19,6 +19,7 @@ use Doctrine\ORM\Mapping as ORM;
 use SolidInvoice\CoreBundle\Traits\Entity\CompanyAware;
 use SolidInvoice\CoreBundle\Traits\Entity\TimeStampable;
 use SolidInvoice\InvoiceBundle\Repository\InvoiceReminderRepository;
+use SolidWorx\Platform\PlatformBundle\Tenant\TenantAwareInterface;
 use Symfony\Bridge\Doctrine\IdGenerator\UlidGenerator;
 use Symfony\Bridge\Doctrine\Types\UlidType;
 use Symfony\Component\Uid\Ulid;
@@ -26,8 +27,8 @@ use Symfony\Component\Uid\Ulid;
 #[ORM\Table(name: InvoiceReminder::TABLE_NAME)]
 #[ORM\UniqueConstraint(columns: ['company_id', 'invoice_id', 'reminder_type'])]
 #[ORM\Entity(repositoryClass: InvoiceReminderRepository::class)]
-#[ORM\AssociationOverrides([new ORM\AssociationOverride(name: 'company', inversedBy: 'invoiceReminders')])]
-class InvoiceReminder
+#[ORM\AssociationOverrides([new ORM\AssociationOverride(name: 'tenant', inversedBy: 'invoiceReminders')])]
+class InvoiceReminder implements TenantAwareInterface
 {
     final public const string TABLE_NAME = 'invoice_reminders';
 

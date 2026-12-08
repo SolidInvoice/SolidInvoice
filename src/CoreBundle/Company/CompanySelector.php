@@ -13,27 +13,28 @@ declare(strict_types=1);
 
 namespace SolidInvoice\CoreBundle\Company;
 
-use Doctrine\DBAL\Platforms\PostgreSQLPlatform;
-use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\Persistence\ManagerRegistry;
 use SolidInvoice\CoreBundle\Entity\Company;
+use SolidWorx\Platform\PlatformBundle\Tenant\TenantContext;
+use SolidWorx\Platform\PlatformBundle\Tenant\TenantManager;
 use Symfony\Component\Routing\RequestContext;
 use Symfony\Component\Uid\Ulid;
 use Symfony\Contracts\Service\ResetInterface;
-use function assert;
-use function strtoupper;
-use function substr;
 
+/**
+ * SolidInvoice's name for the platform's tenant scope. The company in scope is the platform's
+ * current tenant, so the platform's filter, persist listener and write guard all follow it.
+ */
 final class CompanySelector implements CompanySelectorInterface, ResetInterface
 {
-    private ?Ulid $companyId = null;
-
     /**
      * @var array{host: string, scheme: string, httpPort: int, httpsPort: int}|null
      */
     private ?array $originalRequestContext = null;
 
     public function __construct(
+        private readonly TenantContext $tenantContext,
+        private readonly TenantManager $tenantManager,
         private readonly ManagerRegistry $registry,
         private readonly ?RequestContext $requestContext = null,
     ) {
@@ -41,50 +42,19 @@ final class CompanySelector implements CompanySelectorInterface, ResetInterface
 
     public function getCompany(): ?Ulid
     {
-        return $this->companyId;
+        return $this->tenantContext->getTenantId();
     }
 
     public function switchCompany(Ulid $companyId): void
     {
-        $em = $this->registry->getManager();
-
-        assert($em instanceof EntityManagerInterface);
-
-        $isPostgres = $em->getConnection()->getDatabasePlatform() instanceof PostgreSQLPlatform;
-
-        $parameters = $isPostgres ?
-            [
-                $companyId->toRfc4122(),
-                'string',
-            ] :
-            [
-                strtoupper(substr($companyId->toHex(), 2)),
-                'string',
-            ];
-
-        $em
-            ->getFilters()
-            ->enable('company')
-            ->setParameter('companyId', ...$parameters);
-
-        $this->companyId = $companyId;
+        $this->tenantManager->switchTo($companyId);
 
         $this->applyCustomDomain($companyId);
     }
 
     public function reset(): void
     {
-        $em = $this->registry->getManager();
-
-        assert($em instanceof EntityManagerInterface);
-
-        $filters = $em->getFilters();
-
-        if ($filters->isEnabled('company')) {
-            $filters->disable('company');
-        }
-
-        $this->companyId = null;
+        $this->tenantContext->clear();
 
         $this->restoreRequestContext();
     }

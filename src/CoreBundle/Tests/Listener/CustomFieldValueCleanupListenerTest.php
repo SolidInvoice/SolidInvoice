@@ -20,7 +20,6 @@ use SolidInvoice\CoreBundle\Entity\CustomField\CustomFieldValue;
 use SolidInvoice\CoreBundle\Enum\CustomFieldTarget;
 use SolidInvoice\CoreBundle\Enum\CustomFieldType;
 use SolidInvoice\CoreBundle\Repository\CustomFieldValueRepository;
-use SolidInvoice\CoreBundle\Test\Factory\CompanyFactory;
 use SolidInvoice\InstallBundle\Test\EnsureApplicationInstalled;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 use Symfony\Component\Uid\Ulid;
@@ -32,7 +31,7 @@ final class CustomFieldValueCleanupListenerTest extends KernelTestCase
 
     public function testValuesDeletedWhenClientIsRemoved(): void
     {
-        $company = CompanyFactory::createOne();
+        $company = $this->company;
         $client = ClientFactory::createOne(['company' => $company]);
 
         $em = self::getContainer()->get('doctrine.orm.entity_manager');

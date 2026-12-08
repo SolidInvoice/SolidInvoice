@@ -56,7 +56,7 @@ final readonly class CustomFieldReorderAction
                 return new JsonResponse(['error' => 'Invalid custom field id.'], Response::HTTP_BAD_REQUEST);
             }
 
-            // CompanyFilter is global, so find() will return null for any ULID
+            // The tenant filter is global, so find() will return null for any ULID
             // outside the current company — we surface that as 404 instead of
             // silently skipping, to avoid leaking the existence of foreign IDs.
             $field = $repo->find($id);

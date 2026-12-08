@@ -22,6 +22,7 @@ use SolidInvoice\CoreBundle\Export\Enum\ExportFormat;
 use SolidInvoice\CoreBundle\Export\Enum\ExportStatus;
 use SolidInvoice\CoreBundle\Repository\ExportJobRepository;
 use SolidInvoice\CoreBundle\Traits\Entity\CompanyAware;
+use SolidWorx\Platform\PlatformBundle\Tenant\TenantAwareInterface;
 use Symfony\Bridge\Doctrine\IdGenerator\UlidGenerator;
 use Symfony\Bridge\Doctrine\Types\UlidType;
 use Symfony\Component\Uid\Ulid;
@@ -32,7 +33,7 @@ use Symfony\Component\Uid\Ulid;
 #[ORM\Index(columns: ['status'])]
 #[ORM\Entity(repositoryClass: ExportJobRepository::class)]
 #[ExportIgnore]
-class ExportJob
+class ExportJob implements TenantAwareInterface
 {
     use CompanyAware;
 
@@ -41,7 +42,7 @@ class ExportJob
     #[ORM\Id]
     #[ORM\GeneratedValue(strategy: 'CUSTOM')]
     #[ORM\CustomIdGenerator(class: UlidGenerator::class)]
-    #[ORM\Column(type: UlidType::NAME, unique: true)]
+    #[ORM\Column(type: UlidType::NAME, unique: true, options: ['forceUnique' => true])]
     private Ulid $id;
 
     #[ORM\Column(name: 'status', type: Types::STRING, length: 20, enumType: ExportStatus::class)]

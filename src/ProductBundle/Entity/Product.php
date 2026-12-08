@@ -36,6 +36,7 @@ use SolidInvoice\CoreBundle\Traits\Entity\TimeStampable;
 use SolidInvoice\ProductBundle\Repository\ProductRepository;
 use SolidInvoice\ProductBundle\Security\ProductsAccessVoter;
 use SolidInvoice\TaxBundle\Entity\Tax;
+use SolidWorx\Platform\PlatformBundle\Tenant\TenantAwareInterface;
 use Stringable;
 use Symfony\Bridge\Doctrine\IdGenerator\UlidGenerator;
 use Symfony\Bridge\Doctrine\Types\UlidType;
@@ -74,7 +75,7 @@ use Symfony\Component\Validator\Constraints as Assert;
 #[ORM\Table(name: Product::TABLE_NAME)]
 #[ORM\Entity(repositoryClass: ProductRepository::class)]
 #[ORM\HasLifecycleCallbacks]
-class Product implements Stringable
+class Product implements Stringable, TenantAwareInterface
 {
     final public const string TABLE_NAME = 'products';
 

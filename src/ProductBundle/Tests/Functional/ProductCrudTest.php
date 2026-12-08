@@ -90,11 +90,8 @@ final class ProductCrudTest extends WebTestCase
     {
         $user = UserFactory::createOne(['companies' => [$this->company]]);
 
-        $filters = $this->em->getFilters();
-        $filters->disable('company');
-
-        $foreign = ProductFactory::createOne(['company' => CompanyFactory::createOne(['name' => 'Other Inc'])]);
-        $filters->enable('company');
+        $other = CompanyFactory::createOne(['name' => 'Other Inc']);
+        $foreign = $this->inCompany($other, static fn () => ProductFactory::createOne(['company' => $other]));
         $id = $foreign->getId()->toString();
         $this->em->clear();
 

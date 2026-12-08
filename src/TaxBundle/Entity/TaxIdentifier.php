@@ -27,6 +27,7 @@ use SolidInvoice\CoreBundle\Traits\Entity\CompanyAware;
 use SolidInvoice\CoreBundle\Traits\Entity\TimeStampable;
 use SolidInvoice\TaxBundle\Repository\TaxIdentifierRepository;
 use SolidInvoice\TaxBundle\Validator\Constraints\SameCompanyAsClient;
+use SolidWorx\Platform\PlatformBundle\Tenant\TenantAwareInterface;
 use Stringable;
 use Symfony\Bridge\Doctrine\IdGenerator\UlidGenerator;
 use Symfony\Bridge\Doctrine\Types\UlidType;
@@ -56,7 +57,7 @@ use Symfony\Component\Validator\Constraints as Assert;
     ],
 )]
 #[SameCompanyAsClient]
-class TaxIdentifier implements Stringable
+class TaxIdentifier implements Stringable, TenantAwareInterface
 {
     final public const string TABLE_NAME = 'tax_identifier';
 

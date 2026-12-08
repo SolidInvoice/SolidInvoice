@@ -69,12 +69,15 @@ final class EmailVerificationKernel extends \SolidInvoice\Kernel
         }
     }
 
+    /**
+     * @param list<string> $path
+     */
     #[Override]
-    public static function resolveEnvValues(mixed $value, ContainerBuilder $container = new ContainerBuilder()): mixed
+    public static function resolveEnvValues(mixed $value, ContainerBuilder $container = new ContainerBuilder(), array $path = []): mixed
     {
         // Skips \SolidInvoice\Kernel, whose override pins the default to off.
         $container->setParameter('email_verification_enabled', true);
 
-        return PlatformKernel::resolveEnvValues($value, $container);
+        return PlatformKernel::resolveEnvValues($value, $container, $path);
     }
 }

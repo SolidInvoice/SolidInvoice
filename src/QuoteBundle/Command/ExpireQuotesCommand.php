@@ -18,6 +18,7 @@ use Psr\Clock\ClockInterface;
 use SolidInvoice\QuoteBundle\Message\ExpireQuotes;
 use SolidInvoice\QuoteBundle\Repository\QuoteRepository;
 use SolidWorx\Platform\PlatformBundle\Console\Command;
+use SolidWorx\Platform\PlatformBundle\Doctrine\Filter\TenantFilter;
 use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Messenger\MessageBusInterface;
 use Symfony\Component\Scheduler\Attribute\AsCronTask;
@@ -49,17 +50,19 @@ final class ExpireQuotesCommand extends Command
     protected function handle(): int
     {
         $filters = $this->entityManager->getFilters();
-        $companyFilterEnabled = $filters->isEnabled('company');
+        $companyFilterEnabled = $filters->isEnabled(TenantFilter::NAME);
 
         if ($companyFilterEnabled) {
-            $filters->disable('company');
+            $filters->suspend(TenantFilter::NAME);
         }
 
         try {
             $companyIds = $this->quoteRepository->getCompanyIdsWithQuotesToExpire($this->clock->now());
         } finally {
             if ($companyFilterEnabled) {
-                $filters->enable('company');
+                if ($filters->isSuspended(TenantFilter::NAME)) {
+                    $filters->restore(TenantFilter::NAME);
+                }
             }
         }
 

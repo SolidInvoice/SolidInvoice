@@ -16,9 +16,9 @@ namespace SolidInvoice\InvoiceBundle\Tests\Functional\Api;
 use PHPUnit\Framework\Attributes\Group;
 use SolidInvoice\ApiBundle\Test\ApiTestCase;
 use SolidInvoice\ClientBundle\Entity\Contact;
+use SolidInvoice\ClientBundle\Notification\ClientCreateNotification;
 use SolidInvoice\ClientBundle\Test\Factory\ClientFactory;
 use SolidInvoice\ClientBundle\Test\Factory\ContactFactory;
-use SolidInvoice\CoreBundle\Company\CompanySelector;
 use SolidInvoice\CoreBundle\Enum\SendChannel;
 use SolidInvoice\CoreBundle\Event\DocumentSentEvent;
 use SolidInvoice\CoreBundle\Test\Factory\CompanyFactory;
@@ -27,11 +27,14 @@ use SolidInvoice\InvoiceBundle\Email\ManualInvoiceReminderEmail;
 use SolidInvoice\InvoiceBundle\Entity\Invoice;
 use SolidInvoice\InvoiceBundle\Entity\Line;
 use SolidInvoice\InvoiceBundle\Enum\InvoiceStatus;
+use SolidInvoice\InvoiceBundle\Notification\InvoiceStatusNotification;
 use SolidInvoice\InvoiceBundle\Test\Factory\InvoiceFactory;
+use SolidInvoice\NotificationBundle\Test\Factory\UserNotificationFactory;
 use SolidWorx\Platform\PlatformBundle\Model\UserInterface;
 use SolidWorx\Platform\PlatformBundle\Security\EmailVerification\EmailVerificationGateInterface;
 use Symfony\Component\EventDispatcher\EventDispatcherInterface;
 use Symfony\Component\Mime\Address;
+use Symfony\Component\Uid\Ulid;
 use Symfony\Contracts\HttpClient\ResponseInterface;
 use function array_map;
 use function range;
@@ -48,6 +51,17 @@ final class InvoiceSendTest extends ApiTestCase
     protected function getResourceClass(): string
     {
         return Invoice::class;
+    }
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        // The user belongs to the company, so its own notifications (a new client, a status
+        // change) reach them by email too. These tests count only the document's emails.
+        foreach ([ClientCreateNotification::EVENT, InvoiceStatusNotification::EVENT] as $event) {
+            UserNotificationFactory::createOne(['event' => $event, 'email' => false, 'user' => $this->user, 'company' => $this->company]);
+        }
     }
 
     public function testSendFromDraftEmailsTheContactsAndMovesToPending(): void
@@ -231,10 +245,11 @@ final class InvoiceSendTest extends ApiTestCase
     public function testDocumentsOfAnotherCompanyAreNotFound(): void
     {
         $otherCompany = CompanyFactory::new()->create();
-        self::getContainer()->get(CompanySelector::class)->switchCompany($otherCompany->getId());
-        $client = ClientFactory::createOne(['company' => $otherCompany]);
-        $foreign = InvoiceFactory::createOne(['client' => $client, 'company' => $otherCompany, 'status' => InvoiceStatus::Pending, 'users' => ContactFactory::createMany(1, ['client' => $client])]);
-        self::getContainer()->get(CompanySelector::class)->switchCompany($this->company->getId());
+        $foreign = $this->inCompany($otherCompany, static function () use ($otherCompany) {
+            $client = ClientFactory::createOne(['company' => $otherCompany]);
+
+            return InvoiceFactory::createOne(['client' => $client, 'company' => $otherCompany, 'status' => InvoiceStatus::Pending, 'users' => ContactFactory::createMany(1, ['client' => $client, 'company' => $otherCompany])]);
+        });
 
         foreach (['send', 'reminder', 'mark-sent'] as $action) {
             self::$client->request('POST', $this->getIriFromResource($foreign) . '/' . $action, ['json' => []]);
@@ -323,7 +338,8 @@ final class InvoiceSendTest extends ApiTestCase
      */
     private function createInvoice(InvoiceStatus $status, array $attributes = []): Invoice
     {
-        $client = ClientFactory::createOne(['currencyCode' => 'USD']);
+        // A unique name: tests here create dozens of clients, and Faker's company names collide.
+        $client = ClientFactory::createOne(['currencyCode' => 'USD', 'name' => 'Client ' . new Ulid()]);
 
         return InvoiceFactory::createOne([
             'client' => $client,

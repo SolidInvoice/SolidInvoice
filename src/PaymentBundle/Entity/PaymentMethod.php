@@ -29,6 +29,7 @@ use SolidInvoice\CoreBundle\Export\Attribute\ExportIgnore;
 use SolidInvoice\CoreBundle\Traits\Entity\CompanyAware;
 use SolidInvoice\CoreBundle\Traits\Entity\TimeStampable;
 use SolidInvoice\PaymentBundle\Repository\PaymentMethodRepository;
+use SolidWorx\Platform\PlatformBundle\Tenant\TenantAwareInterface;
 use Stringable;
 use Symfony\Bridge\Doctrine\IdGenerator\UlidGenerator;
 use Symfony\Bridge\Doctrine\Types\UlidType;
@@ -56,8 +57,8 @@ use function json_encode;
     ],
     graphQlOperations: [],
 )]
-#[ORM\AssociationOverrides([new ORM\AssociationOverride(name: 'company', inversedBy: 'paymentMethods')])]
-class PaymentMethod implements GatewayConfigInterface, Stringable, CryptedInterface
+#[ORM\AssociationOverrides([new ORM\AssociationOverride(name: 'tenant', inversedBy: 'paymentMethods')])]
+class PaymentMethod implements GatewayConfigInterface, Stringable, CryptedInterface, TenantAwareInterface
 {
     final public const string TABLE_NAME = 'payment_methods';
 

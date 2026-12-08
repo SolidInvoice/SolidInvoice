@@ -15,11 +15,11 @@ namespace SolidInvoice\SettingsBundle\Repository;
 
 use Doctrine\Persistence\ManagerRegistry;
 use InvalidArgumentException;
-use SolidInvoice\CoreBundle\Company\CompanySelector;
 use SolidInvoice\CoreBundle\Entity\Company;
 use SolidInvoice\CoreBundle\Repository\CompanyRepository;
 use SolidInvoice\SettingsBundle\Entity\Setting;
 use SolidWorx\Platform\PlatformBundle\Repository\EntityRepository;
+use SolidWorx\Platform\PlatformBundle\Tenant\TenantManager;
 use Throwable;
 use function assert;
 use function is_array;
@@ -31,7 +31,7 @@ class SettingsRepository extends EntityRepository
 {
     public function __construct(
         ManagerRegistry $registry,
-        private readonly CompanySelector $companySelector,
+        private readonly TenantManager $tenantManager,
     ) {
         parent::__construct($registry, Setting::class);
     }
@@ -113,19 +113,11 @@ class SettingsRepository extends EntityRepository
 
     public function getSetting(string $key, ?Company $company): ?Setting
     {
-        $params = ['key' => $key];
-
-        if ($company instanceof Company) {
-            $this->companySelector->reset();
-            $params['company'] = $company;
+        if (! $company instanceof Company) {
+            return $this->findOneBy(['key' => $key]);
         }
 
-        try {
-            return $this->findOneBy($params);
-        } finally {
-            if ($company instanceof Company) {
-                $this->companySelector->switchCompany($company->getId());
-            }
-        }
+        // Any company's setting, not only the one in scope, so without the tenant filter.
+        return $this->tenantManager->runWithoutFilter(fn (): ?Setting => $this->findOneBy(['key' => $key, 'tenant' => $company]));
     }
 }

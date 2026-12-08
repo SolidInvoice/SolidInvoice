@@ -21,7 +21,6 @@ use Money\Currency;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Group;
 use SolidInvoice\ClientBundle\Test\Factory\ClientFactory;
-use SolidInvoice\CoreBundle\Company\CompanySelector;
 use SolidInvoice\CoreBundle\Test\Factory\CompanyFactory;
 use SolidInvoice\InstallBundle\Test\EnsureApplicationInstalled;
 use SolidInvoice\InvoiceBundle\Cloner\InvoiceCloner;
@@ -108,9 +107,8 @@ final class LineProductLinkTest extends KernelTestCase
     public function testHiddenProductFieldResolvesOwnProductAndDropsForeignOrMalformedIds(): void
     {
         $mine = ProductFactory::createOne(['company' => $this->company]);
-        $theirs = ProductFactory::createOne(['company' => CompanyFactory::createOne(['name' => 'Other Inc'])]);
-        // Creating a company can move the active one, so pin it back.
-        self::getContainer()->get(CompanySelector::class)->switchCompany($this->company->getId());
+        $other = CompanyFactory::createOne(['name' => 'Other Inc']);
+        $theirs = $this->inCompany($other, static fn () => ProductFactory::createOne(['company' => $other]));
 
         // A request starts with an empty identity map; find() only skips the company filter on a hit.
         $this->em->clear();

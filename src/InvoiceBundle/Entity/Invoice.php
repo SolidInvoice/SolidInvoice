@@ -206,7 +206,7 @@ use Symfony\Component\Validator\Constraints as Assert;
         AbstractObjectNormalizer::SKIP_NULL_VALUES => false,
     ],
 )]
-#[ORM\AssociationOverrides([new ORM\AssociationOverride(name: 'company', inversedBy: 'invoices')])]
+#[ORM\AssociationOverrides([new ORM\AssociationOverride(name: 'tenant', inversedBy: 'invoices')])]
 #[WithinPlanInvoiceLimit]
 #[UniqueEntity(fields: ['invoiceId'], message: 'invoice.invoice_id.unique', repositoryMethod: 'findByInvoiceIdIncludingArchived')]
 class Invoice extends BaseInvoice implements Stringable
@@ -467,7 +467,7 @@ class Invoice extends BaseInvoice implements Stringable
         assert($line instanceof Line);
         $this->lines->add($line);
         $line->setInvoice($this);
-        if (isset($this->company)) {
+        if ($this->getTenant() !== null) {
             $line->setCompany($this->getCompany());
         }
 

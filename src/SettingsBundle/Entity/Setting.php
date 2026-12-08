@@ -18,6 +18,7 @@ use Doctrine\ORM\Mapping as ORM;
 use Serializable;
 use SolidInvoice\CoreBundle\Traits\Entity\CompanyAware;
 use SolidInvoice\SettingsBundle\Repository\SettingsRepository;
+use SolidWorx\Platform\PlatformBundle\Tenant\TenantAwareInterface;
 use Stringable;
 use Symfony\Bridge\Doctrine\IdGenerator\UlidGenerator;
 use Symfony\Bridge\Doctrine\Types\UlidType;
@@ -27,9 +28,9 @@ use Symfony\Component\Uid\Ulid;
 #[ORM\Table(name: Setting::TABLE_NAME)]
 #[ORM\UniqueConstraint(columns: ['setting_key', 'company_id'])]
 #[ORM\Entity(repositoryClass: SettingsRepository::class)]
-#[ORM\AssociationOverrides([new ORM\AssociationOverride(name: 'company', inversedBy: 'settings')])]
+#[ORM\AssociationOverrides([new ORM\AssociationOverride(name: 'tenant', inversedBy: 'settings')])]
 #[UniqueEntity(fields: ['company_id', 'key'])]
-class Setting implements Stringable, Serializable
+class Setting implements Stringable, Serializable, TenantAwareInterface
 {
     final public const string TABLE_NAME = 'app_config';
 

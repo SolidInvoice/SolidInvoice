@@ -46,6 +46,6 @@ final class TurnInvoicesIntoPaymentsStep extends AbstractOnboardingEmailStep
     public function shouldSend(OnboardingContext $context): bool
     {
         return $this->invoiceRepository->countIssued($context->company) > 0
-            && $this->paymentRepository->count(['company' => $context->company]) === 0;
+            && $this->paymentRepository->count(['tenant' => $context->company]) === 0;
     }
 }

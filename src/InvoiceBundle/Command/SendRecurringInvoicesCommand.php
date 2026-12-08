@@ -23,6 +23,7 @@ use SolidInvoice\InvoiceBundle\Message\CreateInvoiceFromRecurring;
 use SolidInvoice\InvoiceBundle\Recurring\RecurringSchedule;
 use SolidInvoice\InvoiceBundle\Repository\RecurringInvoiceRepository;
 use SolidWorx\Platform\PlatformBundle\Console\Command;
+use SolidWorx\Platform\PlatformBundle\Doctrine\Filter\TenantFilter;
 use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Messenger\MessageBusInterface;
 use Symfony\Component\Scheduler\Attribute\AsCronTask;
@@ -58,10 +59,10 @@ final class SendRecurringInvoicesCommand extends Command
 
         // Disable company filter to query across all companies
         $filters = $entityManager->getFilters();
-        $companyFilterEnabled = $filters->isEnabled('company');
+        $companyFilterEnabled = $filters->isEnabled(TenantFilter::NAME);
 
         if ($companyFilterEnabled) {
-            $filters->disable('company');
+            $filters->suspend(TenantFilter::NAME);
         }
 
         try {
@@ -94,7 +95,9 @@ final class SendRecurringInvoicesCommand extends Command
             });
         } finally {
             if ($companyFilterEnabled) {
-                $filters->enable('company');
+                if ($filters->isSuspended(TenantFilter::NAME)) {
+                    $filters->restore(TenantFilter::NAME);
+                }
             }
         }
 

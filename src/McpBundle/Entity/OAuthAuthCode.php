@@ -26,13 +26,14 @@ use SolidInvoice\CoreBundle\Traits\Entity\TimeStampable;
 use SolidInvoice\McpBundle\OAuth\ScopeEntity;
 use SolidInvoice\McpBundle\Repository\OAuthAuthCodeRepository;
 use SolidInvoice\UserBundle\Entity\User;
+use SolidWorx\Platform\PlatformBundle\Tenant\TenantAwareInterface;
 use Symfony\Bridge\Doctrine\IdGenerator\UlidGenerator;
 use Symfony\Bridge\Doctrine\Types\UlidType;
 use Symfony\Component\Uid\Ulid;
 
 #[ORM\Entity(repositoryClass: OAuthAuthCodeRepository::class)]
 #[ORM\Table(name: OAuthAuthCode::TABLE_NAME)]
-class OAuthAuthCode implements AuthCodeEntityInterface
+class OAuthAuthCode implements AuthCodeEntityInterface, TenantAwareInterface
 {
     final public const string TABLE_NAME = 'mcp_oauth_auth_code';
 
@@ -45,7 +46,7 @@ class OAuthAuthCode implements AuthCodeEntityInterface
     #[ORM\CustomIdGenerator(class: UlidGenerator::class)]
     private ?Ulid $id = null;
 
-    #[ORM\Column(type: Types::STRING, length: 128, unique: true)]
+    #[ORM\Column(type: Types::STRING, length: 128, unique: true, options: ['forceUnique' => true])]
     private string $identifier;
 
     #[ORM\ManyToOne(targetEntity: OAuthClient::class)]

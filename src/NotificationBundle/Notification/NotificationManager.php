@@ -93,7 +93,7 @@ class NotificationManager
 
         $recipients = [];
 
-        foreach ($this->userNotificationRepository->findBy(['event' => $event, 'company' => $company]) as $userNotification) {
+        foreach ($this->userNotificationRepository->findBy(['event' => $event, 'tenant' => $company]) as $userNotification) {
             $user = $userNotification->getUser();
             $channels = [];
 

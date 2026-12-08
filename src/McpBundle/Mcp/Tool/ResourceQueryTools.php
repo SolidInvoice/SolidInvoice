@@ -26,7 +26,7 @@ use Symfony\Component\Uid\Ulid;
 
 /**
  * Generic query tools for reading SolidInvoice business resources. Company
- * isolation is enforced by the active CompanyFilter — every query runs under
+ * isolation is enforced by the tenant filter — every query runs under
  * the token's bound company, set by {@see \SolidInvoice\McpBundle\Security\McpOAuthAuthenticator}.
  */
 final readonly class ResourceQueryTools

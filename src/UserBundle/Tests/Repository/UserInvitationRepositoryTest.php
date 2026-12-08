@@ -197,7 +197,7 @@ final class UserInvitationRepositoryTest extends KernelTestCase
             ->setInvitedBy($inviter)
             ->setCompany($otherCompany)
             ->setStatus(InvitationStatus::Pending);
-        $this->repository->save($foreign);
+        $this->inCompany($otherCompany, fn () => $this->repository->save($foreign));
 
         $ownId = $own->getId();
         $foreignId = $foreign->getId();

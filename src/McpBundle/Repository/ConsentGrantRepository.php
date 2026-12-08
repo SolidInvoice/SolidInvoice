@@ -35,7 +35,7 @@ final class ConsentGrantRepository extends EntityRepository
         return $this->findOneBy([
             'client' => $client,
             'user' => $user,
-            'company' => $company,
+            'tenant' => $company,
         ]);
     }
 

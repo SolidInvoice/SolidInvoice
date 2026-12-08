@@ -17,6 +17,7 @@ use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\ORM\Event\PostFlushEventArgs;
 use Doctrine\ORM\Event\PostPersistEventArgs;
 use Error;
+use LogicException;
 use Override;
 use SolidInvoice\CoreBundle\Entity\CustomField\CustomFieldValue;
 use SolidInvoice\CoreBundle\Enum\CustomFieldTarget;
@@ -104,9 +105,9 @@ final class CustomFieldValueCollectionType extends AbstractType
             if (method_exists($parent, 'getCompany')) {
                 try {
                     $parentCompany = $parent->getCompany();
-                } catch (Error) {
-                    // Company not yet initialized on the parent (new record).
-                    // CompanyListener (prePersist) will assign one when CustomFieldValue is persisted.
+                } catch (Error | LogicException) {
+                    // Company not yet set on the parent (new record). The platform assigns the
+                    // company in scope when the CustomFieldValue is persisted.
                 }
             }
 

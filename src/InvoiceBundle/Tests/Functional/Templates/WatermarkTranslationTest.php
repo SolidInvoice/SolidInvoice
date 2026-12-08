@@ -15,7 +15,6 @@ namespace SolidInvoice\InvoiceBundle\Tests\Functional\Templates;
 
 use Brick\Math\BigInteger;
 use SolidInvoice\ClientBundle\Test\Factory\ClientFactory;
-use SolidInvoice\CoreBundle\Test\Factory\CompanyFactory;
 use SolidInvoice\InstallBundle\Test\EnsureApplicationInstalled;
 use SolidInvoice\InvoiceBundle\Entity\Invoice;
 use SolidInvoice\InvoiceBundle\Enum\InvoiceStatus;
@@ -103,7 +102,7 @@ final class WatermarkTranslationTest extends KernelTestCase
 
     private function createFixtureInvoice(InvoiceStatus $status): Invoice
     {
-        $company = CompanyFactory::createOne();
+        $company = $this->company;
         // Pinned: ClientFactory's default currencyCode is a random ISO code from Faker, which
         // can land on one money/money no longer recognises (e.g. the discontinued CUC). The
         // watermark label this test checks does not depend on currency at all.

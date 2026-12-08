@@ -18,6 +18,7 @@ use Doctrine\Common\Collections\Collection;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 use SolidInvoice\CoreBundle\Entity\Company;
+use SolidInvoice\CoreBundle\Entity\CompanyUser;
 use SolidInvoice\CoreBundle\Export\Attribute\ExportIgnore;
 use SolidInvoice\CoreBundle\Traits\Entity\TimeStampable;
 use SolidInvoice\UserBundle\Enum\SignupMethod;
@@ -40,10 +41,10 @@ class User extends \SolidWorx\Platform\PlatformBundle\Model\User implements Tria
     private Collection $apiTokens;
 
     /**
-     * @var Collection<int, Company>
+     * @var Collection<int, CompanyUser>
      */
-    #[ORM\ManyToMany(targetEntity: Company::class, inversedBy: 'users', cascade: ['persist'])]
-    private Collection $companies;
+    #[ORM\OneToMany(targetEntity: CompanyUser::class, mappedBy: 'user', cascade: ['persist'], orphanRemoval: true)]
+    private Collection $memberships;
 
     #[ORM\Column(name: 'signup_method', type: Types::STRING, length: 20, nullable: true, enumType: SignupMethod::class)]
     private ?SignupMethod $signupMethod = null;
@@ -57,7 +58,7 @@ class User extends \SolidWorx\Platform\PlatformBundle\Model\User implements Tria
     {
         parent::__construct();
         $this->apiTokens = new ArrayCollection();
-        $this->companies = new ArrayCollection();
+        $this->memberships = new ArrayCollection();
     }
 
     /**
@@ -96,25 +97,53 @@ class User extends \SolidWorx\Platform\PlatformBundle\Model\User implements Tria
      */
     public function getCompanies(): Collection
     {
-        return $this->companies;
+        $companies = [];
+
+        foreach ($this->memberships as $membership) {
+            $company = $membership->getTenant();
+
+            if ($company instanceof Company) {
+                $companies[] = $company;
+            }
+        }
+
+        return new ArrayCollection($companies);
     }
 
     public function addCompany(Company $company): static
     {
-        if (! $this->companies->contains($company)) {
-            $this->companies->add($company);
+        if ($this->membershipOf($company) instanceof CompanyUser) {
+            return $this;
         }
+
+        $membership = new CompanyUser($this, $company);
+        $this->memberships->add($membership);
+        $company->getMemberships()->add($membership);
 
         return $this;
     }
 
     public function removeCompany(Company $company): static
     {
-        if ($this->companies->contains($company)) {
-            $this->companies->removeElement($company);
+        $membership = $this->membershipOf($company);
+
+        if ($membership instanceof CompanyUser) {
+            $this->memberships->removeElement($membership);
+            $company->getMemberships()->removeElement($membership);
         }
 
         return $this;
+    }
+
+    private function membershipOf(Company $company): ?CompanyUser
+    {
+        foreach ($this->memberships as $membership) {
+            if ($membership->getTenant()->getId()->equals($company->getId())) {
+                return $membership;
+            }
+        }
+
+        return null;
     }
 
     public function getSignupMethod(): ?SignupMethod

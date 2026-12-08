@@ -492,29 +492,35 @@ Remember `db-tests.yml`: your migration runs on MySQL 5.7 through 9, MariaDB 10.
   timed out on long backfills, and added a status query to every page load. Do not bring it
   back, and do not make the installer run the migrator.
 
-### Doctrine filters — `src/CoreBundle/Doctrine/Filter/`
+### Multi-tenancy — the platform's, mapped onto SolidInvoice's schema
 
-Two global filters:
+The company is the SolidWorx Platform tenant (`platform.yaml` → `platform.multi_tenancy`).
+`Company` extends the platform's `Model\Tenant`, and `CompanyUser` (table `user_company`) is
+its membership. The platform's names are mapped onto the existing columns, so there are no
+`platform_*` tables: the relation is `company_id` (`tenant_column`), the tenant's domain is
+`custom_domain`, its creation time `created`.
 
-- `CompanyFilter` — multi-tenancy, filters by `company_id`.
-- `ArchivableFilter` — soft deletes.
+- Entities opt in with `implements TenantAwareInterface` + `use CompanyAware`. The trait is
+  the platform's `TenantAwareTrait` (a `tenant` relation) with `getCompany()`/`setCompany()`
+  on top. In DQL and repository criteria the field is **`tenant`**, not `company`.
+- The platform fills the company on persist, and its `TenantFilter` scopes every query to the
+  company in scope, `User` included (through `user_company`). It compares the column as is on
+  every database (native `uuid` on PostgreSQL, `UNHEX()` on MySQL), so `company_id` indexes
+  stay usable.
+- Its write guard throws `CrossTenantOperationException` when a flush writes to any company
+  but the one in scope. Work on another company goes through `TenantManager::runAs()`; tests
+  use `EnsureApplicationInstalled::inCompany()`.
+- `CompanySelector` is SolidInvoice's name for the platform's scope (`TenantContext`). It still
+  picks the company per request (`CompanyEventSubscriber`); the platform's resolvers and scope
+  guard are off.
+- To read across companies, suspend `TenantFilter::NAME` (or `TenantManager::runWithoutFilter()`);
+  never `disable()`/`enable()` it, which loses its parameter.
+- The platform makes `company_id` the first column of every index and unique constraint of a
+  company's tables, whatever the entity declares. A migration that adds an index must put
+  `company_id` first, or the schema will not match the mapping.
 
-`CompanyFilter` is the most performance-sensitive file in the repo and it is commented
-accordingly. Read it before touching anything tenant-scoped:
-
-- The company id is bound as an **uppercase hex string**, not raw binary, because quoting
-  binary into a filter parameter is not portable (see `CompanySelector::switchCompany()`).
-- It decodes the *literal* rather than encoding the *column* wherever the platform allows:
-  PostgreSQL compares a native `uuid`; MySQL wraps the literal in `UNHEX()`, which folds to
-  a constant. Only SQLite (< 3.41, no hex decoder) falls back to `HEX(column)`.
-- **Wrapping the column in `HEX()` makes the comparison non-sargable**, disqualifies every
-  index on `company_id`, and forces a full table scan on every multi-tenant query. This is
-  the trap the file exists to avoid.
-- `User` is a special case — it filters through the `user_company` join table, not a direct
-  `company` association.
-
-Entities opt in via the `CompanyAware` trait (`src/CoreBundle/Traits/Entity/CompanyAware.php`).
-Other cross-cutting traits: `Archivable`, `TimeStampable`.
+Other filters in `src/CoreBundle/Doctrine/Filter/`: `CompanyEnabledFilter` (hides disabled
+companies and everything they own) and `ArchivableFilter` (soft deletes).
 
 ### Line ordering — `LinePosition` / `LinePositions`
 

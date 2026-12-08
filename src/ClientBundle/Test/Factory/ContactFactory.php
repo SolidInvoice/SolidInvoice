@@ -68,7 +68,7 @@ final class ContactFactory extends PersistentObjectFactory
             'firstName' => self::faker()->firstName(),
             'lastName' => self::faker()->lastName(),
             'email' => self::faker()->email(),
-            'company' => CompanyFactory::random(),
+            'company' => CompanyFactory::inScope(),
         ];
     }
 

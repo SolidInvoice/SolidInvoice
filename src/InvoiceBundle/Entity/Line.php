@@ -41,6 +41,7 @@ use SolidInvoice\InvoiceBundle\Enum\InvoiceLineType;
 use SolidInvoice\InvoiceBundle\Repository\LineRepository;
 use SolidInvoice\ProductBundle\Entity\Product;
 use SolidInvoice\TaxBundle\Entity\LineTax;
+use SolidWorx\Platform\PlatformBundle\Tenant\TenantAwareInterface;
 use Stringable;
 use Symfony\Bridge\Doctrine\IdGenerator\UlidGenerator;
 use Symfony\Bridge\Doctrine\Types\UlidType;
@@ -128,8 +129,8 @@ use Symfony\Component\Validator\Constraints as Assert;
         AbstractObjectNormalizer::SKIP_NULL_VALUES => false,
     ]
 )]
-#[ORM\AssociationOverrides([new ORM\AssociationOverride(name: 'company', inversedBy: 'invoiceLines')])]
-class Line implements LineInterface, Stringable
+#[ORM\AssociationOverrides([new ORM\AssociationOverride(name: 'tenant', inversedBy: 'invoiceLines')])]
+class Line implements LineInterface, Stringable, TenantAwareInterface
 {
     final public const string TABLE_NAME = 'invoice_lines';
 

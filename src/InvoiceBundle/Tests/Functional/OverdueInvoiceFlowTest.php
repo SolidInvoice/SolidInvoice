@@ -29,6 +29,7 @@ use SolidInvoice\InvoiceBundle\Message\MarkInvoiceOverdue;
 use SolidInvoice\InvoiceBundle\Repository\InvoiceRepository;
 use SolidInvoice\InvoiceBundle\Service\InvoiceStatusTransitionService;
 use SolidInvoice\InvoiceBundle\Test\Factory\InvoiceFactory;
+use SolidWorx\Platform\PlatformBundle\Doctrine\Filter\TenantFilter;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 use Symfony\Component\Messenger\MessageBusInterface;
 use Zenstruck\Mailer\Test\InteractsWithMailer;
@@ -95,47 +96,53 @@ final class OverdueInvoiceFlowTest extends KernelTestCase
         $company1 = CompanyFactory::createOne();
         $company2 = CompanyFactory::createOne();
 
-        $contact1 = ContactFactory::createOne([
-            'email' => 'client1@example.com',
-            'firstName' => 'Client',
-            'lastName' => 'One',
-            'company' => $company1,
-        ]);
-
-        $contact2 = ContactFactory::createOne([
-            'email' => 'client2@example.com',
-            'firstName' => 'Client',
-            'lastName' => 'Two',
-            'company' => $company2,
-        ]);
-
-        $invoice1 = InvoiceFactory::createOne([
-            'status' => InvoiceStatus::Pending,
-            'due' => CarbonImmutable::yesterday(),
-            'invoiceId' => 'INV-COMPANY1-001',
-            'company' => $company1,
-            'client' => ClientFactory::createOne([
+        $invoice1 = $this->inCompany($company1, static function () use ($company1) {
+            $contact = ContactFactory::createOne([
+                'email' => 'client1@example.com',
+                'firstName' => 'Client',
+                'lastName' => 'One',
                 'company' => $company1,
-                'name' => 'Client One',
-                'currencyCode' => 'USD',
-            ]),
-        ]);
-        $invoice1->addUser($contact1);
-        save($invoice1);
+            ]);
+            $invoice = InvoiceFactory::createOne([
+                'status' => InvoiceStatus::Pending,
+                'due' => CarbonImmutable::yesterday(),
+                'invoiceId' => 'INV-COMPANY1-001',
+                'company' => $company1,
+                'client' => ClientFactory::createOne([
+                    'company' => $company1,
+                    'name' => 'Client One',
+                    'currencyCode' => 'USD',
+                ]),
+            ]);
+            $invoice->addUser($contact);
+            save($invoice);
 
-        $invoice2 = InvoiceFactory::createOne([
-            'status' => InvoiceStatus::Pending,
-            'due' => CarbonImmutable::yesterday(),
-            'invoiceId' => 'INV-COMPANY2-001',
-            'company' => $company2,
-            'client' => ClientFactory::createOne([
+            return $invoice;
+        });
+
+        $invoice2 = $this->inCompany($company2, static function () use ($company2) {
+            $contact = ContactFactory::createOne([
+                'email' => 'client2@example.com',
+                'firstName' => 'Client',
+                'lastName' => 'Two',
                 'company' => $company2,
-                'name' => 'Client Two',
-                'currencyCode' => 'EUR',
-            ]),
-        ]);
-        $invoice2->addUser($contact2);
-        save($invoice2);
+            ]);
+            $invoice = InvoiceFactory::createOne([
+                'status' => InvoiceStatus::Pending,
+                'due' => CarbonImmutable::yesterday(),
+                'invoiceId' => 'INV-COMPANY2-001',
+                'company' => $company2,
+                'client' => ClientFactory::createOne([
+                    'company' => $company2,
+                    'name' => 'Client Two',
+                    'currencyCode' => 'EUR',
+                ]),
+            ]);
+            $invoice->addUser($contact);
+            save($invoice);
+
+            return $invoice;
+        });
 
         // Dispatch messages for both invoices
         $bus = self::getContainer()->get(MessageBusInterface::class);
@@ -237,17 +244,19 @@ final class OverdueInvoiceFlowTest extends KernelTestCase
         /** @var EntityManagerInterface $entityManager */
         $entityManager = self::getContainer()->get('doctrine')->getManager();
         $filters = $entityManager->getFilters();
-        $companyFilterEnabled = $filters->isEnabled('company');
+        $companyFilterEnabled = $filters->isEnabled(TenantFilter::NAME);
 
         if ($companyFilterEnabled) {
-            $filters->disable('company');
+            $filters->suspend(TenantFilter::NAME);
         }
 
         $repository = self::getContainer()->get(InvoiceRepository::class);
         $overdueInvoices = iterator_to_array($repository->getPendingOverdueInvoices());
 
         if ($companyFilterEnabled) {
-            $filters->enable('company');
+            if ($filters->isSuspended(TenantFilter::NAME)) {
+                $filters->restore(TenantFilter::NAME);
+            }
         }
 
         // Should return exactly 2 overdue invoices

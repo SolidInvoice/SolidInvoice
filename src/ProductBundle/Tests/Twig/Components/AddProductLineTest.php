@@ -19,7 +19,6 @@ use Money\Money;
 use PHPUnit\Framework\Attributes\DataProvider;
 use SolidInvoice\ClientBundle\Test\Factory\ClientFactory;
 use SolidInvoice\ClientBundle\Test\Factory\ContactFactory;
-use SolidInvoice\CoreBundle\Company\CompanySelector;
 use SolidInvoice\CoreBundle\Test\Factory\CompanyFactory;
 use SolidInvoice\CoreBundle\Test\LiveComponentTest;
 use SolidInvoice\InvoiceBundle\DTO\InvoiceFormDTO;
@@ -134,13 +133,14 @@ final class AddProductLineTest extends LiveComponentTest
     #[DataProvider('documents')]
     public function testUnknownOrForeignProductIsIgnored(string $document): void
     {
-        // Built first: creating another company moves the active one, which redirects the editor.
+        // The user first, or it joins Other Inc too and the editor redirects to the company picker. Other Inc
+        // before the component signs that user in: putting a company in scope needs a member, or no user.
+        $this->getUser();
+        $other = CompanyFactory::createOne(['name' => 'Other Inc']);
+        $foreignId = (string) $this->inCompany($other, static fn () => ProductFactory::createOne(['company' => $other]))->getId();
+
         $component = $this->component($document);
         $count = count($this->linesOf($component));
-
-        $theirs = ProductFactory::createOne(['company' => CompanyFactory::createOne(['name' => 'Other Inc'])]);
-        $foreignId = (string) $theirs->getId();
-        self::getContainer()->get(CompanySelector::class)->switchCompany($this->company->getId());
 
         foreach ([(string) new Ulid(), $foreignId, 'not-a-ulid'] as $id) {
             $component->set($document . '.addProduct', $id);

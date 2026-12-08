@@ -17,10 +17,10 @@ use Doctrine\ORM\Query;
 use Doctrine\ORM\QueryBuilder;
 use Doctrine\Persistence\ManagerRegistry;
 use PHPUnit\Framework\TestCase;
-use ReflectionProperty;
 use SolidInvoice\ClientBundle\Repository\ClientRepository;
 use SolidInvoice\CoreBundle\Action\SearchSuggestions;
 use SolidInvoice\CoreBundle\Company\CompanySelector;
+use SolidInvoice\CoreBundle\Test\CompanySelectorFactory;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\Uid\Ulid;
 
@@ -30,13 +30,12 @@ final class SearchSuggestionsTest extends TestCase
 
     protected function setUp(): void
     {
-        $this->companySelector = new CompanySelector($this->createStub(ManagerRegistry::class));
+        $this->companySelector = CompanySelectorFactory::create($this->createStub(ManagerRegistry::class));
     }
 
     private function setCompany(): void
     {
-        $prop = new ReflectionProperty(CompanySelector::class, 'companyId');
-        $prop->setValue($this->companySelector, new Ulid());
+        $this->companySelector->switchCompany(new Ulid());
     }
 
     private function makeAction(ClientRepository $repository): SearchSuggestions

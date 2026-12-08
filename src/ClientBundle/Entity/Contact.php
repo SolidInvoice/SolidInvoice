@@ -34,6 +34,7 @@ use SolidInvoice\CoreBundle\Traits\Entity\TimeStampable;
 use SolidInvoice\InvoiceBundle\Entity\Invoice;
 use SolidInvoice\InvoiceBundle\Entity\RecurringInvoice;
 use SolidInvoice\QuoteBundle\Entity\Quote;
+use SolidWorx\Platform\PlatformBundle\Tenant\TenantAwareInterface;
 use Stringable;
 use Symfony\Bridge\Doctrine\IdGenerator\UlidGenerator;
 use Symfony\Bridge\Doctrine\Types\UlidType;
@@ -173,8 +174,8 @@ use Symfony\Component\Validator\Constraints as Assert;
 #[ORM\Table(name: Contact::TABLE_NAME)]
 #[ORM\Index(columns: ['email'])]
 #[ORM\Entity(repositoryClass: ContactRepository::class)]
-#[ORM\AssociationOverrides([new ORM\AssociationOverride(name: 'company', inversedBy: 'contacts')])]
-class Contact implements Serializable, Stringable
+#[ORM\AssociationOverrides([new ORM\AssociationOverride(name: 'tenant', inversedBy: 'contacts')])]
+class Contact implements Serializable, Stringable, TenantAwareInterface
 {
     final public const string TABLE_NAME = 'contacts';
 

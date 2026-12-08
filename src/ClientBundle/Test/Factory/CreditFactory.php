@@ -68,7 +68,7 @@ final class CreditFactory extends PersistentObjectFactory
     {
         return [
             'value' => new Money(self::faker()->randomNumber(), new Currency(self::faker()->currencyCode())),
-            'company' => CompanyFactory::random(),
+            'company' => CompanyFactory::inScope(),
         ];
     }
 

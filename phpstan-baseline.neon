@@ -319,12 +319,6 @@ parameters:
 			path: src/CoreBundle/Test/LiveComponentTest.php
 
 		-
-			message: '#^Call to static method PHPUnit\\Framework\\Assert\:\:assertTrue\(\) with true will always evaluate to true\.$#'
-			identifier: staticMethod.alreadyNarrowedType
-			count: 1
-			path: src/CoreBundle/Tests/Doctrine/Listener/CompanyListenerTest.php
-
-		-
 			message: '#^Parameter \#1 \$submittedData of method Symfony\\Component\\Form\\FormInterface\<mixed\>\:\:submit\(\) expects array\|string\|null, Symfony\\Component\\HttpFoundation\\File\\UploadedFile given\.$#'
 			identifier: argument.type
 			count: 5
@@ -359,18 +353,6 @@ parameters:
 			identifier: function.alreadyNarrowedType
 			count: 1
 			path: src/CoreBundle/Tests/Search/QualifiedResultFormatterInterfaceTest.php
-
-		-
-			message: '#^Property SolidInvoice\\CoreBundle\\Entity\\Company\:\:\$created type mapping mismatch\: property can contain DateTimeImmutable\|null but database expects DateTimeImmutable\.$#'
-			identifier: doctrine.columnType
-			count: 1
-			path: src/CoreBundle/Traits/Entity/TimeStampable.php
-
-		-
-			message: '#^Property SolidInvoice\\CoreBundle\\Entity\\Company\:\:\$updated type mapping mismatch\: property can contain DateTimeImmutable\|null but database expects DateTimeImmutable\.$#'
-			identifier: doctrine.columnType
-			count: 1
-			path: src/CoreBundle/Traits/Entity/TimeStampable.php
 
 		-
 			message: '#^Trait SolidInvoice\\CoreBundle\\Traits\\SerializeTrait is used zero times and is not analysed\.$#'

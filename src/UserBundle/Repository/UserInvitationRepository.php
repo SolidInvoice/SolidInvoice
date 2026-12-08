@@ -158,7 +158,7 @@ final class UserInvitationRepository extends EntityRepository
 
         $qb->select('COUNT(u.id)')
             ->where('u.status = :status')
-            ->andWhere('u.company = :companyId')
+            ->andWhere('u.tenant = :companyId')
             ->setParameter('status', InvitationStatus::Pending)
             ->setParameter('companyId', $company->getId(), UlidType::NAME);
 

@@ -50,7 +50,7 @@ class CustomFieldRepository extends EntityRepository
     public function findByTargetAndCompany(CustomFieldTarget $target, Ulid $companyId): array
     {
         return $this->createQueryBuilder('f')
-            ->innerJoin('f.company', 'c')
+            ->innerJoin('f.tenant', 'c')
             ->andWhere('f.target = :target')
             ->andWhere('c.id = :company')
             ->setParameter('target', $target->value)

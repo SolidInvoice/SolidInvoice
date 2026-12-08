@@ -15,7 +15,9 @@ namespace SolidInvoice\CoreBundle\Test\Factory;
 
 use SolidInvoice\CoreBundle\Entity\Company;
 use SolidInvoice\CoreBundle\Repository\CompanyRepository;
+use SolidWorx\Platform\PlatformBundle\Tenant\TenantContext;
 use Zenstruck\Foundry\FactoryCollection;
+use Zenstruck\Foundry\LazyValue;
 use Zenstruck\Foundry\Persistence\PersistentObjectFactory;
 use Zenstruck\Foundry\Persistence\RepositoryDecorator;
 
@@ -58,6 +60,26 @@ use Zenstruck\Foundry\Persistence\RepositoryDecorator;
  */
 final class CompanyFactory extends PersistentObjectFactory
 {
+    public function __construct(
+        private readonly ?TenantContext $tenantContext = null,
+    ) {
+        parent::__construct();
+    }
+
+    /**
+     * The default company of other factories: the one in scope, so the platform's write guard
+     * accepts the new row, or any company when none is.
+     */
+    public static function inScope(): LazyValue
+    {
+        return LazyValue::new(static function (): Company {
+            $id = self::new()->tenantContext?->getTenantId();
+            $company = $id !== null ? self::repository()->find($id) : null;
+
+            return $company instanceof Company ? $company : self::random();
+        });
+    }
+
     /**
      * @return array<string, mixed>
      */

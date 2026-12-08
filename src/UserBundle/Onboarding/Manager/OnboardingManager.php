@@ -52,10 +52,12 @@ final readonly class OnboardingManager
         $company->setCountry($data->companyCountry);
         $company->setOwner($user);
 
-        $this->companyRepository->save($company);
-
+        // Before save(), so the membership is written in the flush that creates the company:
+        // seeding the new company puts it in scope, which needs the user to be a member.
         $user->addCompany($company);
         $this->entityManager->persist($user);
+
+        $this->companyRepository->save($company);
 
         $this->markComplete($user, 'true');
 

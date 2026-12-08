@@ -50,7 +50,7 @@ final class ContactNormalizer implements NormalizerAwareInterface, NormalizerInt
 
         if (isset($context['uri_variables']['clientId'])) {
             $clientId = $context['uri_variables']['clientId'];
-            // findOneBy() and not find(), so the CompanyFilter applies, matching what
+            // findOneBy() and not find(), so the tenant filter applies, matching what
             // ContactPersistProcessor already does rather than relying on it.
             $client = $this->registry->getRepository(Client::class)
                 ->findOneBy(['id' => $clientId]);

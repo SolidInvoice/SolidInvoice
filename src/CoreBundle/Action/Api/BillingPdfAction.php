@@ -34,7 +34,7 @@ use function sprintf;
 
 /**
  * Renders an invoice or quote as a PDF for the API. API Platform has already loaded `$data` through the
- * CompanyFilter, so a document of another company never reaches this point (404).
+ * tenant filter, so a document of another company never reaches this point (404).
  *
  * The PDF is built exactly like the public view's (`ViewBilling`): the template comes from
  * {@see BillingTemplateResolver} on the PDF channel and goes through the same {@see Generator}.
