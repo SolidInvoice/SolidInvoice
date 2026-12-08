@@ -45,6 +45,7 @@ use SolidInvoice\InvoiceBundle\Enum\PaymentTerms;
 use SolidInvoice\PaymentBundle\Entity\Payment;
 use SolidInvoice\QuoteBundle\Entity\Quote;
 use SolidInvoice\TaxBundle\Entity\TaxIdentifier;
+use SolidWorx\Platform\PlatformBundle\Tenant\TenantAwareInterface;
 use Stringable;
 use Symfony\Bridge\Doctrine\IdGenerator\UlidGenerator;
 use Symfony\Bridge\Doctrine\Types\UlidType;
@@ -104,9 +105,9 @@ use function in_array;
 #[ORM\Entity(repositoryClass: ClientRepository::class)]
 #[ORM\HasLifecycleCallbacks]
 #[UniqueEntity('name')]
-#[ORM\AssociationOverrides([new ORM\AssociationOverride(name: 'company', inversedBy: 'clients')])]
+#[ORM\AssociationOverrides([new ORM\AssociationOverride(name: 'tenant', inversedBy: 'clients')])]
 #[WithinPlanClientLimit]
-class Client implements Stringable
+class Client implements Stringable, TenantAwareInterface
 {
     final public const string TABLE_NAME = 'clients';
 

@@ -16,7 +16,6 @@ namespace SolidInvoice\ProductBundle\Tests\Repository;
 use Doctrine\DBAL\Types\Type;
 use Doctrine\ORM\EntityManagerInterface;
 use PHPUnit\Framework\Attributes\CoversClass;
-use SolidInvoice\CoreBundle\Company\CompanySelector;
 use SolidInvoice\CoreBundle\Test\Factory\CompanyFactory;
 use SolidInvoice\InstallBundle\Test\EnsureApplicationInstalled;
 use SolidInvoice\ProductBundle\Entity\Product;
@@ -44,10 +43,7 @@ final class ProductRepositoryTest extends KernelTestCase
     {
         $mine = ProductFactory::createOne(['company' => $this->company]);
         $otherCompany = CompanyFactory::createOne();
-        $theirs = ProductFactory::createOne(['company' => $otherCompany]);
-
-        // Creating a company can move the active one, so pin it to the first.
-        self::getContainer()->get(CompanySelector::class)->switchCompany($this->company->getId());
+        $theirs = $this->inCompany($otherCompany, static fn () => ProductFactory::createOne(['company' => $otherCompany]));
 
         $this->repository->deleteProducts([$mine->getId(), $theirs->getId()]);
 

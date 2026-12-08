@@ -13,10 +13,8 @@ declare(strict_types=1);
 
 namespace SolidInvoice\CoreBundle\Tests\Company;
 
-use Doctrine\Common\Collections\ArrayCollection;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
-use ReflectionProperty;
 use SolidInvoice\CoreBundle\Company\AllUserCompanies;
 use SolidInvoice\CoreBundle\Entity\Company;
 use SolidInvoice\UserBundle\Entity\User;
@@ -54,10 +52,12 @@ final class AllUserCompaniesTest extends TestCase
         $companyB = new Company();
 
         $user = new User();
-        // Simulate a sparse collection by reflection — same shape as a removeCompany()
-        // followed by an addCompany().
-        $reflection = new ReflectionProperty(User::class, 'companies');
-        $reflection->setValue($user, new ArrayCollection([5 => $companyA, 9 => $companyB]));
+        // A removeCompany() leaves a gap in the keys of the backing collection.
+        $removed = new Company();
+        $user->addCompany($removed);
+        $user->addCompany($companyA);
+        $user->addCompany($companyB);
+        $user->removeCompany($removed);
 
         $companies = new AllUserCompanies()->getFor($user);
 

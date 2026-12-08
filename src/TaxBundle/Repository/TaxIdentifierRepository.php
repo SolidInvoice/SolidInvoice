@@ -38,7 +38,7 @@ final class TaxIdentifierRepository extends EntityRepository
     {
         return $this->createQueryBuilder('ti')
             ->andWhere('ti.client IS NULL')
-            ->andWhere('ti.company = :company')
+            ->andWhere('ti.tenant = :company')
             ->setParameter('company', $companyId, UlidType::NAME)
             ->orderBy('ti.primary', 'DESC')
             ->addOrderBy('ti.label', 'ASC')

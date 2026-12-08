@@ -68,7 +68,7 @@ final class TaxFactory extends PersistentObjectFactory
             'name' => self::faker()->unique()->word(),
             'rate' => self::faker()->randomFloat(2, 0, 100),
             'type' => self::faker()->randomElement([Tax::TYPE_INCLUSIVE, Tax::TYPE_EXCLUSIVE, Tax::TYPE_FLAT_RATE]),
-            'company' => CompanyFactory::random(),
+            'company' => CompanyFactory::inScope(),
         ];
     }
 

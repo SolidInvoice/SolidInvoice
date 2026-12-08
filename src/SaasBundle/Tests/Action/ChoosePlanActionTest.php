@@ -17,12 +17,12 @@ use Doctrine\DBAL\DriverManager;
 use Doctrine\Persistence\ManagerRegistry;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
-use ReflectionProperty;
 use SolidInvoice\CoreBundle\Company\CompanySelector;
 use SolidInvoice\CoreBundle\ConfigWriter;
 use SolidInvoice\CoreBundle\Entity\Company;
 use SolidInvoice\CoreBundle\Repository\CompanyRepository;
 use SolidInvoice\CoreBundle\Telemetry\Telemetry;
+use SolidInvoice\CoreBundle\Test\CompanySelectorFactory;
 use SolidInvoice\CoreBundle\Tests\Telemetry\CollectingMessageBus;
 use SolidInvoice\SaasBundle\Action\ChoosePlanAction;
 use SolidWorx\Platform\SaasBundle\Entity\Plan;
@@ -104,9 +104,9 @@ final class ChoosePlanActionTest extends TestCase
         $companyRepository = $this->createMock(CompanyRepository::class);
         $companyRepository->expects(self::once())->method('find')->willReturn(new Company());
 
-        // CompanySelector is final; use a real instance with a company id set.
-        $companySelector = new CompanySelector($this->createStub(ManagerRegistry::class));
-        new ReflectionProperty(CompanySelector::class, 'companyId')->setValue($companySelector, new Ulid());
+        // CompanySelector is final; use a real instance with a company selected.
+        $companySelector = CompanySelectorFactory::create($this->createStub(ManagerRegistry::class));
+        $companySelector->switchCompany(new Ulid());
 
         $action = new ChoosePlanAction(
             $planRepository,

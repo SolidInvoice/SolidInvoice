@@ -15,7 +15,7 @@ namespace SolidInvoice\InvoiceBundle\Tests\Repository;
 
 use Carbon\CarbonImmutable;
 use PHPUnit\Framework\Attributes\CoversClass;
-use SolidInvoice\CoreBundle\Test\Factory\CompanyFactory;
+use SolidInvoice\ClientBundle\Test\Factory\ClientFactory;
 use SolidInvoice\InstallBundle\Test\EnsureApplicationInstalled;
 use SolidInvoice\InvoiceBundle\Entity\InvoiceReminder;
 use SolidInvoice\InvoiceBundle\Entity\ReminderType;
@@ -41,8 +41,8 @@ final class InvoiceReminderRepositoryTest extends KernelTestCase
 
     public function testHasReminderBeenSentReturnsTrueWhenReminderExists(): void
     {
-        $company = CompanyFactory::createOne();
-        $invoice = InvoiceFactory::createOne(['company' => $company]);
+        $company = $this->company;
+        $invoice = InvoiceFactory::createOne(['company' => $company, 'client' => ClientFactory::createOne(['company' => $company])]);
 
         InvoiceReminderFactory::createOne([
             'invoice' => $invoice,
@@ -57,8 +57,8 @@ final class InvoiceReminderRepositoryTest extends KernelTestCase
 
     public function testHasReminderBeenSentReturnsFalseWhenReminderDoesNotExist(): void
     {
-        $company = CompanyFactory::createOne();
-        $invoice = InvoiceFactory::createOne(['company' => $company]);
+        $company = $this->company;
+        $invoice = InvoiceFactory::createOne(['company' => $company, 'client' => ClientFactory::createOne(['company' => $company])]);
 
         $result = $this->repository->hasReminderBeenSent($invoice, ReminderType::PreDue);
 
@@ -67,8 +67,8 @@ final class InvoiceReminderRepositoryTest extends KernelTestCase
 
     public function testHasReminderBeenSentReturnsFalseForDifferentReminderType(): void
     {
-        $company = CompanyFactory::createOne();
-        $invoice = InvoiceFactory::createOne(['company' => $company]);
+        $company = $this->company;
+        $invoice = InvoiceFactory::createOne(['company' => $company, 'client' => ClientFactory::createOne(['company' => $company])]);
 
         InvoiceReminderFactory::createOne([
             'invoice' => $invoice,
@@ -83,8 +83,8 @@ final class InvoiceReminderRepositoryTest extends KernelTestCase
 
     public function testGetReminderHistoryReturnsAllRemindersForInvoice(): void
     {
-        $company = CompanyFactory::createOne();
-        $invoice = InvoiceFactory::createOne(['company' => $company]);
+        $company = $this->company;
+        $invoice = InvoiceFactory::createOne(['company' => $company, 'client' => ClientFactory::createOne(['company' => $company])]);
 
         InvoiceReminderFactory::createOne([
             'invoice' => $invoice,
@@ -112,8 +112,8 @@ final class InvoiceReminderRepositoryTest extends KernelTestCase
 
     public function testGetReminderHistoryReturnsEmptyArrayWhenNoReminders(): void
     {
-        $company = CompanyFactory::createOne();
-        $invoice = InvoiceFactory::createOne(['company' => $company]);
+        $company = $this->company;
+        $invoice = InvoiceFactory::createOne(['company' => $company, 'client' => ClientFactory::createOne(['company' => $company])]);
 
         $history = $this->repository->getReminderHistory($invoice);
 
@@ -122,8 +122,8 @@ final class InvoiceReminderRepositoryTest extends KernelTestCase
 
     public function testGetReminderHistoryOrdersBysentAtAscending(): void
     {
-        $company = CompanyFactory::createOne();
-        $invoice = InvoiceFactory::createOne(['company' => $company]);
+        $company = $this->company;
+        $invoice = InvoiceFactory::createOne(['company' => $company, 'client' => ClientFactory::createOne(['company' => $company])]);
 
         $reminder1 = InvoiceReminderFactory::createOne([
             'invoice' => $invoice,
@@ -148,8 +148,8 @@ final class InvoiceReminderRepositoryTest extends KernelTestCase
 
     public function testGetReminderHistoryOrdersByIdWhenSentAtIsTied(): void
     {
-        $company = CompanyFactory::createOne();
-        $invoice = InvoiceFactory::createOne(['company' => $company]);
+        $company = $this->company;
+        $invoice = InvoiceFactory::createOne(['company' => $company, 'client' => ClientFactory::createOne(['company' => $company])]);
         $sentAt = CarbonImmutable::parse('2024-01-15');
 
         $reminder1 = InvoiceReminderFactory::createOne([
@@ -183,9 +183,9 @@ final class InvoiceReminderRepositoryTest extends KernelTestCase
 
     public function testGetReminderHistoryDoesNotReturnRemindersFromOtherInvoices(): void
     {
-        $company = CompanyFactory::createOne();
-        $invoice1 = InvoiceFactory::createOne(['company' => $company]);
-        $invoice2 = InvoiceFactory::createOne(['company' => $company]);
+        $company = $this->company;
+        $invoice1 = InvoiceFactory::createOne(['company' => $company, 'client' => ClientFactory::createOne(['company' => $company])]);
+        $invoice2 = InvoiceFactory::createOne(['company' => $company, 'client' => ClientFactory::createOne(['company' => $company])]);
 
         InvoiceReminderFactory::createOne([
             'invoice' => $invoice1,

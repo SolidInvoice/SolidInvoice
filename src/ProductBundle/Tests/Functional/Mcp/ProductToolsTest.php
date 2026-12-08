@@ -197,13 +197,12 @@ final class ProductToolsTest extends KernelTestCase
 
     private function foreignTax(): string
     {
-        $tax = TaxFactory::createOne(['company' => CompanyFactory::createOne(['name' => 'Foreign Co'])]);
+        $foreign = CompanyFactory::createOne(['name' => 'Foreign Co']);
+        $tax = $this->inCompany($foreign, static fn () => TaxFactory::createOne(['company' => $foreign]));
         $id = $tax->getId()->toRfc4122();
 
-        // find() hits the identity map before the SQL filter, so drop it; creating the other
-        // company also leaves the company filter unbound, so bind ours again.
+        // find() hits the identity map before the SQL filter, so drop it.
         self::getContainer()->get(EntityManagerInterface::class)->clear();
-        self::getContainer()->get(CompanySelector::class)->switchCompany($this->company->getId());
 
         return $id;
     }

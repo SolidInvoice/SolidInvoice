@@ -17,13 +17,13 @@ use Doctrine\Persistence\ManagerRegistry;
 use Meilisearch\Client;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
-use ReflectionProperty;
 use SolidInvoice\CoreBundle\Action\Search;
 use SolidInvoice\CoreBundle\Company\CompanySelector;
 use SolidInvoice\CoreBundle\Search\MultiSearchService;
 use SolidInvoice\CoreBundle\Search\ResultFormatterInterface;
 use SolidInvoice\CoreBundle\Search\SearchQueryParser;
 use SolidInvoice\CoreBundle\Search\SearchResult;
+use SolidInvoice\CoreBundle\Test\CompanySelectorFactory;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\Uid\Ulid;
 
@@ -36,14 +36,13 @@ final class SearchTest extends TestCase
     protected function setUp(): void
     {
         $this->client = $this->createMock(Client::class);
-        $this->companySelector = new CompanySelector($this->createStub(ManagerRegistry::class));
+        $this->companySelector = CompanySelectorFactory::create($this->createStub(ManagerRegistry::class));
     }
 
     private function setCompany(): Ulid
     {
         $companyId = new Ulid();
-        $prop = new ReflectionProperty(CompanySelector::class, 'companyId');
-        $prop->setValue($this->companySelector, $companyId);
+        $this->companySelector->switchCompany($companyId);
 
         return $companyId;
     }

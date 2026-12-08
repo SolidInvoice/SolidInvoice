@@ -34,6 +34,7 @@ use SolidInvoice\TaxBundle\Enum\TaxDirection;
 use SolidInvoice\TaxBundle\Enum\TaxType;
 use SolidInvoice\TaxBundle\Repository\InvoiceTaxRepository;
 use SolidInvoice\TaxBundle\Validator\Constraints\ExactlyOneDocument;
+use SolidWorx\Platform\PlatformBundle\Tenant\TenantAwareInterface;
 use Symfony\Bridge\Doctrine\IdGenerator\UlidGenerator;
 use Symfony\Bridge\Doctrine\Types\UlidType;
 use Symfony\Component\Serializer\Attribute\Groups;
@@ -47,7 +48,7 @@ use Symfony\Component\Validator\Constraints as Assert;
 #[ORM\Entity(repositoryClass: InvoiceTaxRepository::class)]
 #[ORM\HasLifecycleCallbacks]
 #[ExactlyOneDocument]
-class InvoiceTax
+class InvoiceTax implements TenantAwareInterface
 {
     final public const string TABLE_NAME = 'invoice_tax';
 
@@ -334,7 +335,7 @@ class InvoiceTax
     #[ORM\PrePersist]
     public function inheritCompanyFromParentDocument(PrePersistEventArgs $args): void
     {
-        if (isset($this->company)) {
+        if ($this->tenant !== null) {
             return;
         }
 
@@ -344,7 +345,7 @@ class InvoiceTax
             return;
         }
 
-        $this->company = $parent->getCompany();
+        $this->tenant = $parent->getCompany();
     }
 
     /**

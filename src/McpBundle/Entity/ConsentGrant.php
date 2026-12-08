@@ -19,6 +19,7 @@ use SolidInvoice\CoreBundle\Traits\Entity\CompanyAware;
 use SolidInvoice\CoreBundle\Traits\Entity\TimeStampable;
 use SolidInvoice\McpBundle\Repository\ConsentGrantRepository;
 use SolidInvoice\UserBundle\Entity\User;
+use SolidWorx\Platform\PlatformBundle\Tenant\TenantAwareInterface;
 use Symfony\Bridge\Doctrine\IdGenerator\UlidGenerator;
 use Symfony\Bridge\Doctrine\Types\UlidType;
 use Symfony\Component\Uid\Ulid;
@@ -26,7 +27,7 @@ use Symfony\Component\Uid\Ulid;
 #[ORM\Entity(repositoryClass: ConsentGrantRepository::class)]
 #[ORM\Table(name: ConsentGrant::TABLE_NAME)]
 #[ORM\UniqueConstraint(name: 'uniq_consent_grant', columns: ['client_id', 'user_id', 'company_id'])]
-class ConsentGrant
+class ConsentGrant implements TenantAwareInterface
 {
     final public const string TABLE_NAME = 'mcp_consent_grant';
 

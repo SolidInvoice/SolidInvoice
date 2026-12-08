@@ -46,7 +46,7 @@ final class ProductRepository extends EntityRepository
             $this->createQueryBuilder('p')
                 ->delete()
                 ->where('p.id = :id')
-                ->andWhere('p.company = :company')
+                ->andWhere('p.tenant = :company')
                 ->setParameter('id', $id instanceof Ulid ? $id : Ulid::fromString($id), UlidType::NAME)
                 ->setParameter('company', $this->companySelector->getCompany(), UlidType::NAME)
                 ->getQuery()

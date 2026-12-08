@@ -66,6 +66,7 @@ use SolidInvoice\QuoteBundle\Enum\QuoteStatus;
 use SolidInvoice\QuoteBundle\Repository\QuoteRepository;
 use SolidInvoice\QuoteBundle\Traits\QuoteStatusTrait;
 use SolidInvoice\TaxBundle\Entity\InvoiceTax;
+use SolidWorx\Platform\PlatformBundle\Tenant\TenantAwareInterface;
 use Symfony\Bridge\Doctrine\IdGenerator\UlidGenerator;
 use Symfony\Bridge\Doctrine\Types\UlidType;
 use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;
@@ -186,9 +187,9 @@ use Symfony\Component\Validator\Constraints as Assert;
         AbstractObjectNormalizer::SKIP_NULL_VALUES => false,
     ],
 )]
-#[ORM\AssociationOverrides([new ORM\AssociationOverride(name: 'company', inversedBy: 'quotes')])]
+#[ORM\AssociationOverrides([new ORM\AssociationOverride(name: 'tenant', inversedBy: 'quotes')])]
 #[UniqueEntity(fields: ['quoteId'], message: 'quote.quote_id.unique', repositoryMethod: 'findByQuoteIdIncludingArchived')]
-class Quote implements HasFrozenCurrencyInterface
+class Quote implements HasFrozenCurrencyInterface, TenantAwareInterface
 {
     final public const string TABLE_NAME = 'quotes';
 

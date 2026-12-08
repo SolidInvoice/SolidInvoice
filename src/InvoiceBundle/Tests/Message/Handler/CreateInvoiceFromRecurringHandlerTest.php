@@ -16,17 +16,11 @@ namespace SolidInvoice\InvoiceBundle\Tests\Message\Handler;
 use Carbon\CarbonImmutable;
 use DateTimeImmutable;
 use Doctrine\Bundle\DoctrineBundle\Registry;
-use Doctrine\DBAL\Connection;
-use Doctrine\DBAL\Driver\PDO\SQLite\Driver;
-use Doctrine\ORM\Configuration;
-use Doctrine\ORM\EntityManagerInterface;
-use Doctrine\ORM\Query\FilterCollection;
 use PHPUnit\Framework\Attributes\CoversClass;
 use Psr\Clock\ClockInterface;
 use Psr\Log\LoggerInterface;
 use Psr\Log\NullLogger;
-use SolidInvoice\CoreBundle\Company\CompanySelector;
-use SolidInvoice\CoreBundle\Doctrine\Filter\CompanyFilter;
+use SolidInvoice\CoreBundle\Test\CompanySelectorFactory;
 use SolidInvoice\CoreBundle\Test\Factory\CompanyFactory;
 use SolidInvoice\InstallBundle\Test\EnsureApplicationInstalled;
 use SolidInvoice\InvoiceBundle\Entity\Invoice;
@@ -56,20 +50,12 @@ final class CreateInvoiceFromRecurringHandlerTest extends KernelTestCase
         $company = CompanyFactory::createOne();
         $recurringInvoiceId = new Ulid();
         $invoice = new Invoice();
-        $configuration = new Configuration();
 
         $invoiceManager = $this->createMock(InvoiceManager::class);
         $invoiceStateMachine = $this->createMock(StateMachine::class);
-        $entityManager = $this->createMock(EntityManagerInterface::class);
-        $registry = $this->createMock(Registry::class);
+        $registry = $this->createStub(Registry::class);
         $recurringInvoiceRepository = $this->createMock(RecurringInvoiceRepository::class);
         $clock = $this->createMock(ClockInterface::class);
-
-        $entityManager->expects($this->once())
-            ->method('getConnection')
-            ->willReturn(new Connection([], new Driver()));
-
-        $configuration->addFilter('company', CompanyFilter::class);
 
         $recurringInvoiceRepository->expects(self::once())
             ->method('find')
@@ -112,21 +98,7 @@ final class CreateInvoiceFromRecurringHandlerTest extends KernelTestCase
             )
             ->willReturnArgument(0);
 
-        $registry->expects(self::atLeastOnce())
-            ->method('getManager')
-            ->willReturn($entityManager);
-
-        $entityManager->expects(self::once())
-            ->method('getConfiguration')
-            ->willReturn($configuration);
-
-        $filters = new FilterCollection($entityManager);
-
-        $entityManager->expects(self::atLeastOnce())
-            ->method('getFilters')
-            ->willReturn($filters);
-
-        $companySelector = new CompanySelector($registry);
+        $companySelector = CompanySelectorFactory::create($registry);
 
         $notificationManager = $this->createMock(NotificationManager::class);
         $notificationManager->expects(self::once())
@@ -151,19 +123,12 @@ final class CreateInvoiceFromRecurringHandlerTest extends KernelTestCase
         $recurringInvoice = $this->createMock(RecurringInvoice::class);
         $company = CompanyFactory::createOne();
         $recurringInvoiceId = new Ulid();
-        $configuration = new Configuration();
 
-        $entityManager = $this->createMock(EntityManagerInterface::class);
-        $registry = $this->createMock(Registry::class);
+        $registry = $this->createStub(Registry::class);
         $recurringInvoiceRepository = $this->createMock(RecurringInvoiceRepository::class);
         $clock = $this->createMock(ClockInterface::class);
         $invoiceManager = $this->createMock(InvoiceManager::class);
         $invoiceStateMachine = $this->createMock(StateMachine::class);
-
-        $entityManager->expects($this->once())
-            ->method('getConnection')
-            ->willReturn(new Connection([], new Driver()));
-        $configuration->addFilter('company', CompanyFilter::class);
 
         $recurringInvoiceRepository->expects(self::once())
             ->method('find')
@@ -196,21 +161,7 @@ final class CreateInvoiceFromRecurringHandlerTest extends KernelTestCase
         $eventDispatcher = $this->createMock(EventDispatcherInterface::class);
         $eventDispatcher->expects(self::never())->method('dispatch');
 
-        $registry->expects(self::atLeastOnce())
-            ->method('getManager')
-            ->willReturn($entityManager);
-
-        $entityManager->expects(self::once())
-            ->method('getConfiguration')
-            ->willReturn($configuration);
-
-        $filters = new FilterCollection($entityManager);
-
-        $entityManager->expects(self::atLeastOnce())
-            ->method('getFilters')
-            ->willReturn($filters);
-
-        $companySelector = new CompanySelector($registry);
+        $companySelector = CompanySelectorFactory::create($registry);
 
         $handler = new CreateInvoiceFromRecurringHandler(
             $invoiceManager,
@@ -255,7 +206,7 @@ final class CreateInvoiceFromRecurringHandlerTest extends KernelTestCase
         $invoiceStateMachine->expects(self::never())
             ->method('apply');
 
-        $companySelector = new CompanySelector($registry);
+        $companySelector = CompanySelectorFactory::create($registry);
 
         $handler = new CreateInvoiceFromRecurringHandler(
             $invoiceManager,

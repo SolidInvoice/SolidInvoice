@@ -84,7 +84,7 @@ final readonly class ClientEmailRisk
         }
 
         // Someone sending a real invoice wants to be paid; a callback scam wants a phone call.
-        if (0 === $this->registry->getRepository(PaymentMethod::class)->count(['company' => $document->getCompany(), 'enabled' => true])) {
+        if (0 === $this->registry->getRepository(PaymentMethod::class)->count(['tenant' => $document->getCompany(), 'enabled' => true])) {
             $signals['no_payment_method'] = 1;
         }
 

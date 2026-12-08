@@ -18,12 +18,12 @@ use Meilisearch\Client;
 use Meilisearch\Exceptions\ApiException;
 use Meilisearch\Exceptions\CommunicationException;
 use PHPUnit\Framework\TestCase;
-use ReflectionProperty;
 use SolidInvoice\CoreBundle\Company\CompanySelector;
 use SolidInvoice\CoreBundle\Search\MultiSearchService;
 use SolidInvoice\CoreBundle\Search\ParsedQuery;
 use SolidInvoice\CoreBundle\Search\ResultFormatterInterface;
 use SolidInvoice\CoreBundle\Search\SearchResult;
+use SolidInvoice\CoreBundle\Test\CompanySelectorFactory;
 use Symfony\Component\Uid\Ulid;
 
 final class MultiSearchServiceTest extends TestCase
@@ -49,11 +49,10 @@ final class MultiSearchServiceTest extends TestCase
 
     private function makeCompanySelector(bool $hasCompany = true): CompanySelector
     {
-        $selector = new CompanySelector($this->createStub(ManagerRegistry::class));
+        $selector = CompanySelectorFactory::create($this->createStub(ManagerRegistry::class));
 
         if ($hasCompany) {
-            $prop = new ReflectionProperty(CompanySelector::class, 'companyId');
-            $prop->setValue($selector, $this->companyId);
+            $selector->switchCompany($this->companyId);
         }
 
         return $selector;

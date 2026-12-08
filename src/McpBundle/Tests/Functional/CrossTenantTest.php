@@ -135,12 +135,10 @@ final class CrossTenantTest extends KernelTestCase
         $this->seedForeignTenant();
         self::assertNotNull($this->foreign);
 
-        $em = self::getContainer()->get(EntityManagerInterface::class);
-        $em->getFilters()->disable('company');
-        $product = ProductFactory::createOne(['company' => $this->foreign['company']]);
+        $foreignCompany = $this->foreign['company'];
+        $product = $this->inCompany($foreignCompany, static fn () => ProductFactory::createOne(['company' => $foreignCompany]));
         $foreignId = $product->getId()?->toRfc4122();
-        $em->clear();
-        self::getContainer()->get(CompanySelector::class)->switchCompany($this->company->getId());
+        self::getContainer()->get(EntityManagerInterface::class)->clear();
         self::assertNotNull($foreignId);
 
         $this->activateToken(McpScope::Read);
@@ -166,14 +164,6 @@ final class CrossTenantTest extends KernelTestCase
         $em = $registry->getManager();
         self::assertInstanceOf(EntityManagerInterface::class, $em);
 
-        // Disable the company filter so we can persist into a different tenant.
-        $filters = $em->getFilters();
-        $wasEnabled = $filters->isEnabled('company');
-
-        if ($wasEnabled) {
-            $filters->disable('company');
-        }
-
         $company = new Company();
         $company->setName('Foreign Co');
         $company->currency = 'EUR';
@@ -181,32 +171,32 @@ final class CrossTenantTest extends KernelTestCase
         $em->persist($company);
         $em->flush();
 
-        $client = new Client();
-        $client->setName('Foreign Client');
-        $client->setCurrencyCode('EUR');
-        $client->setStatus(ClientStatus::Active);
-        $client->setCompany($company);
+        // The platform refuses a write to any tenant but the one in scope.
+        [$client, $invoice] = $this->inCompany($company, static function () use ($em, $company): array {
+            $client = new Client();
+            $client->setName('Foreign Client');
+            $client->setCurrencyCode('EUR');
+            $client->setStatus(ClientStatus::Active);
+            $client->setCompany($company);
 
-        $em->persist($client);
+            $em->persist($client);
 
-        $invoice = new Invoice();
-        $invoice->setClient($client);
-        $invoice->setStatus(InvoiceStatus::Pending);
-        $invoice->setInvoiceId('FOREIGN-001');
-        $invoice->setInvoiceDate(CarbonImmutable::now());
-        $invoice->setCompany($company);
+            $invoice = new Invoice();
+            $invoice->setClient($client);
+            $invoice->setStatus(InvoiceStatus::Pending);
+            $invoice->setInvoiceId('FOREIGN-001');
+            $invoice->setInvoiceDate(CarbonImmutable::now());
+            $invoice->setCompany($company);
 
-        $em->persist($invoice);
-        $em->flush();
+            $em->persist($invoice);
+            $em->flush();
+
+            return [$client, $invoice];
+        });
 
         // Clear the EM identity map so subsequent `find()` calls hit the DB
         // (where the CompanyFilter will kick in) instead of returning cached entities.
         $em->clear();
-
-        // Re-enable the filter for the active (our) company.
-        if ($wasEnabled) {
-            self::getContainer()->get(CompanySelector::class)->switchCompany($this->company->getId());
-        }
 
         $this->foreign = [
             'company' => $company,

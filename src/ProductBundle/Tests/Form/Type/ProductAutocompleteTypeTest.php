@@ -16,7 +16,6 @@ namespace SolidInvoice\ProductBundle\Tests\Form\Type;
 use const JSON_THROW_ON_ERROR;
 use Brick\Math\BigDecimal;
 use PHPUnit\Framework\Attributes\Group;
-use SolidInvoice\CoreBundle\Company\CompanySelector;
 use SolidInvoice\CoreBundle\Test\Factory\CompanyFactory;
 use SolidInvoice\InstallBundle\Test\EnsureApplicationInstalled;
 use SolidInvoice\ProductBundle\Test\Factory\ProductFactory;
@@ -35,8 +34,8 @@ final class ProductAutocompleteTypeTest extends WebTestCase
     {
         ProductFactory::createOne(['name' => 'Website design', 'price' => BigDecimal::of('4500'), 'company' => $this->company]);
         ProductFactory::createOne(['name' => 'Logo', 'company' => $this->company]);
-        ProductFactory::createOne(['name' => 'Website hosting', 'company' => CompanyFactory::createOne(['name' => 'Other Inc'])]);
-        self::getContainer()->get(CompanySelector::class)->switchCompany($this->company->getId());
+        $other = CompanyFactory::createOne(['name' => 'Other Inc']);
+        $this->inCompany($other, static fn () => ProductFactory::createOne(['name' => 'Website hosting', 'company' => $other]));
 
         $client = $this->client();
         $client->request('GET', '/autocomplete/product_autocomplete_type?query=web');

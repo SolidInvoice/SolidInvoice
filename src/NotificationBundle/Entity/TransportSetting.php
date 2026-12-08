@@ -19,6 +19,7 @@ use SolidInvoice\CoreBundle\Export\Attribute\ExportIgnore;
 use SolidInvoice\CoreBundle\Traits\Entity\CompanyAware;
 use SolidInvoice\NotificationBundle\Repository\TransportSettingRepository;
 use SolidInvoice\UserBundle\Entity\User;
+use SolidWorx\Platform\PlatformBundle\Tenant\TenantAwareInterface;
 use Stringable;
 use Symfony\Bridge\Doctrine\IdGenerator\UlidGenerator;
 use Symfony\Bridge\Doctrine\Types\UlidType;
@@ -32,9 +33,9 @@ use Symfony\Component\Validator\Constraints as Assert;
 #[ORM\Entity(repositoryClass: TransportSettingRepository::class)]
 #[ORM\Table(name: TransportSetting::TABLE_NAME)]
 #[ORM\UniqueConstraint(name: 'unique_name_user', columns: ['name', 'company_id', 'user_id'])]
-#[UniqueEntity(fields: ['name', 'company', 'user'], message: 'notification.constraint.transport_setting.unique_name')]
-#[ORM\AssociationOverrides([new ORM\AssociationOverride(name: 'company', inversedBy: 'transportSettings')])]
-class TransportSetting implements Stringable
+#[UniqueEntity(fields: ['name', 'tenant', 'user'], message: 'notification.constraint.transport_setting.unique_name')]
+#[ORM\AssociationOverrides([new ORM\AssociationOverride(name: 'tenant', inversedBy: 'transportSettings')])]
+class TransportSetting implements Stringable, TenantAwareInterface
 {
     public const TABLE_NAME = 'notification_transport_setting';
 

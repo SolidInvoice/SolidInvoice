@@ -26,6 +26,7 @@ use SolidInvoice\InvoiceBundle\Enum\InvoiceStatus;
 use SolidInvoice\InvoiceBundle\Test\Factory\InvoiceFactory;
 use SolidInvoice\UserBundle\Entity\User;
 use SolidInvoice\UserBundle\Test\Factory\UserFactory;
+use SolidWorx\Platform\PlatformBundle\Tenant\TenantManager;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 use Zenstruck\Browser\Test\HasBrowser;
 
@@ -165,20 +166,13 @@ final class AccountIsolationTest extends WebTestCase
 
     /**
      * Creates a self-contained tenant: a company, a user that belongs only to it, and a
-     * client + invoice owned by it. The company filter is disabled while seeding so both
-     * tenants can be written regardless of which one is currently active.
+     * client + invoice owned by it. The client and invoice are written with that company in
+     * scope, as the platform refuses a write to any other tenant.
      *
      * @return array{company: Company, user: User, client: Client, invoice: Invoice}
      */
     private function seedAccount(string $slug): array
     {
-        $filters = $this->em->getFilters();
-        $wasEnabled = $filters->isEnabled('company');
-
-        if ($wasEnabled) {
-            $filters->disable('company');
-        }
-
         $company = CompanyFactory::createOne(['name' => $slug . ' Inc']);
 
         $user = UserFactory::createOne([
@@ -186,21 +180,19 @@ final class AccountIsolationTest extends WebTestCase
             'companies' => [$company],
         ]);
 
-        $client = ClientFactory::createOne([
-            'company' => $company,
-            'name' => $slug . ' Client',
-            'status' => ClientStatus::Active,
-        ]);
+        [$client, $invoice] = self::getContainer()->get(TenantManager::class)->runAs($company, static function () use ($company, $slug): array {
+            $client = ClientFactory::createOne([
+                'company' => $company,
+                'name' => $slug . ' Client',
+                'status' => ClientStatus::Active,
+            ]);
 
-        $invoice = InvoiceFactory::createOne([
-            'company' => $company,
-            'client' => $client,
-            'status' => InvoiceStatus::Pending,
-        ]);
-
-        if ($wasEnabled) {
-            $filters->enable('company');
-        }
+            return [$client, InvoiceFactory::createOne([
+                'company' => $company,
+                'client' => $client,
+                'status' => InvoiceStatus::Pending,
+            ])];
+        });
 
         return [
             'company' => $company,

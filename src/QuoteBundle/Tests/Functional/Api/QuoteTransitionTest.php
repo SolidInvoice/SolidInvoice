@@ -17,7 +17,6 @@ use PHPUnit\Framework\Attributes\Group;
 use SolidInvoice\ApiBundle\Test\ApiTestCase;
 use SolidInvoice\ClientBundle\Test\Factory\ClientFactory;
 use SolidInvoice\ClientBundle\Test\Factory\ContactFactory;
-use SolidInvoice\CoreBundle\Company\CompanySelector;
 use SolidInvoice\CoreBundle\Test\Factory\CompanyFactory;
 use SolidInvoice\InvoiceBundle\Entity\Invoice;
 use SolidInvoice\QuoteBundle\Entity\Line;
@@ -170,9 +169,7 @@ final class QuoteTransitionTest extends ApiTestCase
     public function testTransitionOnForeignCompanyQuote(): void
     {
         $otherCompany = CompanyFactory::new()->create();
-        self::getContainer()->get(CompanySelector::class)->switchCompany($otherCompany->getId());
-        $foreignQuote = QuoteFactory::createOne(['company' => $otherCompany, 'status' => QuoteStatus::Draft]);
-        self::getContainer()->get(CompanySelector::class)->switchCompany($this->company->getId());
+        $foreignQuote = $this->inCompany($otherCompany, static fn () => QuoteFactory::createOne(['company' => $otherCompany, 'client' => ClientFactory::createOne(['company' => $otherCompany]), 'status' => QuoteStatus::Draft]));
 
         self::$client->request('POST', sprintf('/api/quotes/%s/transitions/send', $foreignQuote->getId()), [
             'headers' => [
@@ -188,9 +185,7 @@ final class QuoteTransitionTest extends ApiTestCase
     public function testConvertForeignCompanyQuote(): void
     {
         $otherCompany = CompanyFactory::new()->create();
-        self::getContainer()->get(CompanySelector::class)->switchCompany($otherCompany->getId());
-        $foreignQuote = QuoteFactory::createOne(['company' => $otherCompany, 'status' => QuoteStatus::Draft]);
-        self::getContainer()->get(CompanySelector::class)->switchCompany($this->company->getId());
+        $foreignQuote = $this->inCompany($otherCompany, static fn () => QuoteFactory::createOne(['company' => $otherCompany, 'client' => ClientFactory::createOne(['company' => $otherCompany]), 'status' => QuoteStatus::Draft]));
 
         self::$client->request('POST', sprintf('/api/quotes/%s/invoice', $foreignQuote->getId()), [
             'headers' => [

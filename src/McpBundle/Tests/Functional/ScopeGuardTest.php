@@ -18,7 +18,7 @@ use Mcp\Exception\ToolCallException;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DoesNotPerformAssertions;
 use PHPUnit\Framework\TestCase;
-use SolidInvoice\CoreBundle\Company\CompanySelector;
+use SolidInvoice\CoreBundle\Test\CompanySelectorFactory;
 use SolidInvoice\McpBundle\Mcp\McpScopeGuard;
 use SolidInvoice\McpBundle\Mcp\McpSecurityContext;
 use SolidInvoice\McpBundle\Security\McpOAuthAuthenticator;
@@ -74,7 +74,7 @@ final class ScopeGuardTest extends TestCase
 
         $stack = new RequestStack([$request]);
 
-        $selector = new CompanySelector($this->createStub(ManagerRegistry::class));
+        $selector = CompanySelectorFactory::create($this->createStub(ManagerRegistry::class));
 
         return new McpScopeGuard(new McpSecurityContext($stack, $selector));
     }

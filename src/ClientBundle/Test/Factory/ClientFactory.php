@@ -73,7 +73,7 @@ final class ClientFactory extends PersistentObjectFactory
             'archived' => null,
             'created' => self::faker()->dateTime('2014-02-25 08:37:17'),
             'updated' => self::faker()->dateTime('2014-02-25 08:37:17'),
-            'company' => CompanyFactory::random(),
+            'company' => CompanyFactory::inScope(),
         ];
     }
 

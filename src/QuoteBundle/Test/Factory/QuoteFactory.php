@@ -73,7 +73,7 @@ final class QuoteFactory extends PersistentObjectFactory
     {
         return [
             'client' => ClientFactory::new(),
-            'company' => CompanyFactory::random(),
+            'company' => CompanyFactory::inScope(),
             'due' => DateTimeImmutable::createFromMutable(self::faker()->dateTime()),
             'status' => self::faker()->randomElement(QuoteStatus::cases()),
             'terms' => self::faker()->text(),

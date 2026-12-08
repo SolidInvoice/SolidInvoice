@@ -19,6 +19,7 @@ use SolidInvoice\CoreBundle\Enum\CustomFieldTarget;
 use SolidInvoice\CoreBundle\Repository\CustomFieldValueRepository;
 use SolidInvoice\CoreBundle\Traits\Entity\CompanyAware;
 use SolidInvoice\CoreBundle\Traits\Entity\TimeStampable;
+use SolidWorx\Platform\PlatformBundle\Tenant\TenantAwareInterface;
 use Symfony\Bridge\Doctrine\IdGenerator\UlidGenerator;
 use Symfony\Bridge\Doctrine\Types\UlidType;
 use Symfony\Component\Uid\Ulid;
@@ -28,7 +29,7 @@ use Symfony\Component\Uid\Ulid;
 #[ORM\Index(name: 'idx_cfv_field', columns: ['field_id'])]
 #[ORM\UniqueConstraint(name: 'uq_cfv_field_record', columns: ['field_id', 'target_id'])]
 #[ORM\Entity(repositoryClass: CustomFieldValueRepository::class)]
-class CustomFieldValue
+class CustomFieldValue implements TenantAwareInterface
 {
     final public const string TABLE_NAME = 'custom_field_value';
 

@@ -22,8 +22,8 @@ use function sprintf;
 /**
  * Hides disabled companies, and everything that belongs to them, as if they did not exist.
  *
- * Kept apart from CompanyFilter on purpose: the cron commands disable that one to scan every
- * tenant, and this one must still apply while they do.
+ * Kept apart from the platform's tenant filter on purpose: the cron commands suspend that one
+ * to scan every tenant, and this one must still apply while they do.
  *
  * @see \SolidInvoice\CoreBundle\Tests\Doctrine\Filter\CompanyEnabledFilterTest
  */

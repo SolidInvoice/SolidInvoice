@@ -13,32 +13,59 @@ declare(strict_types=1);
 
 namespace SolidInvoice\CoreBundle\Traits\Entity;
 
-use Doctrine\ORM\Mapping as ORM;
+use LogicException;
 use SolidInvoice\CoreBundle\Entity\Company;
-use Symfony\Component\Serializer\Attribute as Serialize;
+use SolidWorx\Platform\PlatformBundle\Model\TenantInterface;
+use SolidWorx\Platform\PlatformBundle\Tenant\TenantAwareTrait;
 use Symfony\Component\Serializer\Attribute\Groups;
+use Symfony\Component\Serializer\Attribute\Ignore;
+use Symfony\Component\Uid\Ulid;
+use function sprintf;
 
+/**
+ * The platform's tenant relation, named for SolidInvoice: the tenant is a {@see Company}.
+ *
+ * `platform.multi_tenancy.tenant_column` maps the relation to the `company_id` column. The platform
+ * fills it on persist from the company in scope, and its filter scopes every query to that
+ * company. A class using this trait must implement
+ * {@see \SolidWorx\Platform\PlatformBundle\Tenant\TenantAwareInterface}.
+ */
 trait CompanyAware
 {
-    #[ORM\ManyToOne(targetEntity: Company::class)]
-    #[ORM\JoinColumn(nullable: false, onDelete: 'CASCADE')]
-    #[Serialize\Ignore()]
-    protected Company $company;
+    use TenantAwareTrait;
 
+    #[Ignore]
     public function getCompany(): Company
     {
-        return $this->company;
+        if (! $this->tenant instanceof Company) {
+            throw new LogicException(sprintf('%s has no company yet: it is set when the entity is persisted.', static::class));
+        }
+
+        return $this->tenant;
     }
 
     public function setCompany(Company $company): self
     {
-        $this->company = $company;
+        $this->tenant = $company;
+
         return $this;
     }
 
     #[Groups(['searchable'])]
     public function getCompanyId(): ?string
     {
-        return isset($this->company) ? $this->company->getId()->toBase58() : null;
+        return $this->getTenantId()?->toBase58();
+    }
+
+    #[Ignore]
+    public function getTenant(): ?TenantInterface
+    {
+        return $this->tenant;
+    }
+
+    #[Ignore]
+    public function getTenantId(): ?Ulid
+    {
+        return $this->tenant?->getId();
     }
 }

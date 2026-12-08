@@ -44,17 +44,16 @@ class UserRepository extends \SolidWorx\Platform\PlatformBundle\Repository\UserR
 
     /**
      * Counts users associated with the given company. Used by the `team_seats`
-     * quota gate. Scoped explicitly via the user-companies join (not the global
-     * `CompanyFilter`, since `User` participates as the *inverse* side of the
-     * Many-to-Many on `Company::users`).
+     * quota gate. Scoped explicitly through the membership, so it counts the given
+     * company even when another one is in scope.
      */
     public function getUserCountForCompany(Company $company): int
     {
         $qb = $this->createQueryBuilder('u');
 
         $qb->select('COUNT(u.id)')
-            ->innerJoin('u.companies', 'c')
-            ->where('c.id = :companyId')
+            ->innerJoin('u.memberships', 'm')
+            ->where('m.tenant = :companyId')
             ->setParameter('companyId', $company->getId(), UlidType::NAME);
 
         try {

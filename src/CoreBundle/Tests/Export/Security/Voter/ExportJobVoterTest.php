@@ -18,12 +18,12 @@ use Mockery\Adapter\Phpunit\MockeryPHPUnitIntegration;
 use Mockery as M;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
-use ReflectionProperty;
 use SolidInvoice\CoreBundle\Company\CompanySelector;
 use SolidInvoice\CoreBundle\Entity\Company;
 use SolidInvoice\CoreBundle\Entity\ExportJob;
 use SolidInvoice\CoreBundle\Export\Enum\ExportFormat;
 use SolidInvoice\CoreBundle\Export\Security\Voter\ExportJobVoter;
+use SolidInvoice\CoreBundle\Test\CompanySelectorFactory;
 use SolidInvoice\UserBundle\Entity\User;
 use stdClass;
 use Symfony\Component\Security\Core\Authentication\Token\TokenInterface;
@@ -116,13 +116,12 @@ final class ExportJobVoterTest extends TestCase
 
     private function makeVoter(?Ulid $activeCompany): ExportJobVoter
     {
-        // CompanySelector is final, so we construct a real instance with a dummy
-        // registry (only touched by switchCompany/reset which the voter never calls)
-        // and force the active company via reflection.
-        $selector = new CompanySelector(M::mock(ManagerRegistry::class));
+        // CompanySelector is final, so we use a real instance with the active company selected.
+        $selector = CompanySelectorFactory::create(M::mock(ManagerRegistry::class));
 
-        $companyIdProp = new ReflectionProperty(CompanySelector::class, 'companyId');
-        $companyIdProp->setValue($selector, $activeCompany);
+        if ($activeCompany instanceof Ulid) {
+            $selector->switchCompany($activeCompany);
+        }
 
         return new ExportJobVoter($selector);
     }

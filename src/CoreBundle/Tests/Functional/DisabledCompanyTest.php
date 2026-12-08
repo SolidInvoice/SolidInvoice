@@ -24,6 +24,7 @@ use SolidInvoice\InvoiceBundle\Entity\Invoice;
 use SolidInvoice\InvoiceBundle\Test\Factory\InvoiceFactory;
 use SolidInvoice\UserBundle\Entity\User;
 use SolidInvoice\UserBundle\Test\Factory\UserFactory;
+use SolidWorx\Platform\PlatformBundle\Doctrine\Filter\TenantFilter;
 use Symfony\Bridge\Doctrine\Types\UlidType;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 use function array_map;
@@ -40,10 +41,10 @@ final class DisabledCompanyTest extends KernelTestCase
     public function testADisabledCompanyAndItsDataAreHiddenWithTheCompanyFilterDisabled(): void
     {
         $disabled = CompanyFactory::createOne();
-        $disabledInvoice = InvoiceFactory::createOne([
+        $disabledInvoice = $this->inCompany($disabled, static fn () => InvoiceFactory::createOne([
             'company' => $disabled,
             'client' => ClientFactory::createOne(['company' => $disabled]),
-        ]);
+        ]));
 
         $enabledInvoice = InvoiceFactory::createOne([
             'company' => $this->company,
@@ -64,7 +65,7 @@ final class DisabledCompanyTest extends KernelTestCase
             ->execute();
 
         $em->clear();
-        $em->getFilters()->disable('company');
+        $em->getFilters()->suspend(TenantFilter::NAME);
 
         self::assertNull($em->find(Company::class, $disabled->getId()));
         self::assertNotNull($em->find(Company::class, $this->company->getId()));

@@ -48,7 +48,7 @@ final readonly class ConnectedAppsList
         $tokens = $this->accessTokenRepository->createQueryBuilder('t')
             ->select('t, c, co')
             ->join('t.oauthClient', 'c')
-            ->join('t.company', 'co')
+            ->join('t.tenant', 'co')
             ->andWhere('t.user = :user')
             ->andWhere('t.revoked = :revoked')
             ->setParameter('user', $user->getId(), UlidType::NAME)

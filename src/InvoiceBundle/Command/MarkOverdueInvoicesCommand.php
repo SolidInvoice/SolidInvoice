@@ -19,6 +19,7 @@ use SolidInvoice\InvoiceBundle\Entity\Invoice;
 use SolidInvoice\InvoiceBundle\Message\MarkInvoiceOverdue;
 use SolidInvoice\InvoiceBundle\Repository\InvoiceRepository;
 use SolidWorx\Platform\PlatformBundle\Console\Command;
+use SolidWorx\Platform\PlatformBundle\Doctrine\Filter\TenantFilter;
 use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Messenger\Exception\ExceptionInterface;
 use Symfony\Component\Messenger\MessageBusInterface;
@@ -51,10 +52,10 @@ final class MarkOverdueInvoicesCommand extends Command
 
         // Disable company filter to query across all companies
         $filters = $entityManager->getFilters();
-        $companyFilterEnabled = $filters->isEnabled('company');
+        $companyFilterEnabled = $filters->isEnabled(TenantFilter::NAME);
 
         if ($companyFilterEnabled) {
-            $filters->disable('company');
+            $filters->suspend(TenantFilter::NAME);
         }
 
         $processedCount = 0;
@@ -97,7 +98,9 @@ final class MarkOverdueInvoicesCommand extends Command
         } finally {
             // Re-enable company filter if it was enabled
             if ($companyFilterEnabled) {
-                $filters->enable('company');
+                if ($filters->isSuspended(TenantFilter::NAME)) {
+                    $filters->restore(TenantFilter::NAME);
+                }
             }
         }
 

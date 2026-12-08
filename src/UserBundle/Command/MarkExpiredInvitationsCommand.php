@@ -19,6 +19,7 @@ use Doctrine\Persistence\ManagerRegistry;
 use SolidInvoice\UserBundle\Entity\UserInvitation;
 use SolidInvoice\UserBundle\Repository\UserInvitationRepository;
 use SolidWorx\Platform\PlatformBundle\Console\Command;
+use SolidWorx\Platform\PlatformBundle\Doctrine\Filter\TenantFilter;
 use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Scheduler\Attribute\AsCronTask;
 use function assert;
@@ -48,17 +49,19 @@ final class MarkExpiredInvitationsCommand extends Command
 
         // Disable the company filter so invitations across all companies are processed.
         $filters = $entityManager->getFilters();
-        $companyFilterEnabled = $filters->isEnabled('company');
+        $companyFilterEnabled = $filters->isEnabled(TenantFilter::NAME);
 
         if ($companyFilterEnabled) {
-            $filters->disable('company');
+            $filters->suspend(TenantFilter::NAME);
         }
 
         try {
             $expired = $this->invitationRepository->markExpired(CarbonImmutable::now());
         } finally {
             if ($companyFilterEnabled) {
-                $filters->enable('company');
+                if ($filters->isSuspended(TenantFilter::NAME)) {
+                    $filters->restore(TenantFilter::NAME);
+                }
             }
         }
 

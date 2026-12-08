@@ -69,7 +69,7 @@ final class UserNotificationFactory extends PersistentObjectFactory
             'event' => self::faker()->word(),
             'email' => self::faker()->boolean(),
             'user' => UserFactory::random(),
-            'company' => CompanyFactory::random(),
+            'company' => CompanyFactory::inScope(),
         ];
     }
 

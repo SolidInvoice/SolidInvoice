@@ -28,13 +28,14 @@ use SolidInvoice\CoreBundle\Traits\Entity\TimeStampable;
 use SolidInvoice\McpBundle\OAuth\ScopeEntity;
 use SolidInvoice\McpBundle\Repository\McpAccessTokenRepository;
 use SolidInvoice\UserBundle\Entity\User;
+use SolidWorx\Platform\PlatformBundle\Tenant\TenantAwareInterface;
 use Symfony\Bridge\Doctrine\IdGenerator\UlidGenerator;
 use Symfony\Bridge\Doctrine\Types\UlidType;
 use Symfony\Component\Uid\Ulid;
 
 #[ORM\Entity(repositoryClass: McpAccessTokenRepository::class)]
 #[ORM\Table(name: McpAccessToken::TABLE_NAME)]
-class McpAccessToken implements AccessTokenEntityInterface
+class McpAccessToken implements AccessTokenEntityInterface, TenantAwareInterface
 {
     final public const string TABLE_NAME = 'mcp_access_token';
 
@@ -48,7 +49,7 @@ class McpAccessToken implements AccessTokenEntityInterface
     #[ORM\CustomIdGenerator(class: UlidGenerator::class)]
     private ?Ulid $id = null;
 
-    #[ORM\Column(type: Types::STRING, length: 128, unique: true)]
+    #[ORM\Column(type: Types::STRING, length: 128, unique: true, options: ['forceUnique' => true])]
     private string $jti;
 
     #[ORM\ManyToOne(targetEntity: OAuthClient::class)]
@@ -157,7 +158,7 @@ class McpAccessToken implements AccessTokenEntityInterface
 
     public function hasCompany(): bool
     {
-        return isset($this->company);
+        return $this->tenant !== null;
     }
 
     /**

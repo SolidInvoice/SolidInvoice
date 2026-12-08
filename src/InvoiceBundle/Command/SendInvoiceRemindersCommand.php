@@ -26,6 +26,7 @@ use SolidInvoice\InvoiceBundle\Entity\ReminderType;
 use SolidInvoice\InvoiceBundle\Message\SendInvoiceReminderMessage;
 use SolidInvoice\InvoiceBundle\Repository\InvoiceRepository;
 use SolidWorx\Platform\PlatformBundle\Console\Command;
+use SolidWorx\Platform\PlatformBundle\Doctrine\Filter\TenantFilter;
 use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Input\InputArgument;
 use Symfony\Component\Messenger\Exception\ExceptionInterface;
@@ -86,10 +87,10 @@ final class SendInvoiceRemindersCommand extends Command
 
         // Disable company filter to query across all companies
         $filters = $entityManager->getFilters();
-        $companyFilterEnabled = $filters->isEnabled('company');
+        $companyFilterEnabled = $filters->isEnabled(TenantFilter::NAME);
 
         if ($companyFilterEnabled) {
-            $filters->suspend('company');
+            $filters->suspend(TenantFilter::NAME);
         }
 
         try {
@@ -109,10 +110,10 @@ final class SendInvoiceRemindersCommand extends Command
             // message would leave nothing for restore() to restore. It throws in that case, which
             // in a finally block would mask any exception already on its way out.
             if ($companyFilterEnabled) {
-                if ($filters->isSuspended('company')) {
-                    $filters->restore('company');
-                } elseif (! $filters->isEnabled('company')) {
-                    $filters->enable('company');
+                if ($filters->isSuspended(TenantFilter::NAME)) {
+                    $filters->restore(TenantFilter::NAME);
+                } elseif (! $filters->isEnabled(TenantFilter::NAME)) {
+                    $filters->enable(TenantFilter::NAME);
                 }
             }
         }

@@ -22,6 +22,7 @@ use SolidInvoice\CoreBundle\ConfigWriter;
 use SolidInvoice\CoreBundle\Entity\Company;
 use SolidInvoice\CoreBundle\Repository\CompanyRepository;
 use SolidInvoice\CoreBundle\Telemetry\Telemetry;
+use SolidInvoice\CoreBundle\Test\CompanySelectorFactory;
 use SolidInvoice\CoreBundle\Tests\Telemetry\CollectingMessageBus;
 use SolidInvoice\SaasBundle\Action\SelectPlanAction;
 use SolidInvoice\SaasBundle\Tests\BillingModeFactory;
@@ -56,7 +57,7 @@ final class SelectPlanActionTest extends TestCase
         // CompanySelector is final; a real instance with no selected company
         // returns null from getCompany(), which short-circuits subscription
         // lookup and lets the action fall through to the pricing render.
-        $companySelector = new CompanySelector($this->createStub(ManagerRegistry::class));
+        $companySelector = CompanySelectorFactory::create($this->createStub(ManagerRegistry::class));
 
         $action = new SelectPlanAction(
             $planRepository,
@@ -91,7 +92,7 @@ final class SelectPlanActionTest extends TestCase
 
         $subscriptionProvider = $this->createStub(SubscriptionProviderInterface::class);
         $companyRepository = $this->createStub(CompanyRepository::class);
-        $companySelector = new CompanySelector($this->createStub(ManagerRegistry::class));
+        $companySelector = CompanySelectorFactory::create($this->createStub(ManagerRegistry::class));
 
         $action = new SelectPlanAction(
             $planRepository,

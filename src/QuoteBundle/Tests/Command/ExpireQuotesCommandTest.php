@@ -114,12 +114,12 @@ final class ExpireQuotesCommandTest extends KernelTestCase
 
     private function quote(Company $company, QuoteStatus $status, ?CarbonImmutable $due): Quote
     {
-        return QuoteFactory::createOne([
+        return $this->inCompany($company, static fn () => QuoteFactory::createOne([
             'company' => $company,
             'client' => ClientFactory::createOne(['company' => $company]),
             'status' => $status,
             'due' => $due,
-        ]);
+        ]));
     }
 
     private function statusOf(Quote $quote): ?QuoteStatus

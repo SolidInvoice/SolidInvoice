@@ -25,6 +25,7 @@ use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 use SolidInvoice\CoreBundle\Traits\Entity\CompanyAware;
 use SolidInvoice\CoreBundle\Traits\Entity\TimeStampable;
+use SolidWorx\Platform\PlatformBundle\Tenant\TenantAwareInterface;
 use Stringable;
 use Symfony\Bridge\Doctrine\IdGenerator\UlidGenerator;
 use Symfony\Bridge\Doctrine\Types\UlidType;
@@ -113,8 +114,8 @@ use function array_filter;
         AbstractObjectNormalizer::SKIP_NULL_VALUES => false,
     ]
 )]
-#[ORM\AssociationOverrides([new ORM\AssociationOverride(name: 'company', inversedBy: 'addresses')])]
-class Address implements Stringable
+#[ORM\AssociationOverrides([new ORM\AssociationOverride(name: 'tenant', inversedBy: 'addresses')])]
+class Address implements Stringable, TenantAwareInterface
 {
     final public const string TABLE_NAME = 'addresses';
 

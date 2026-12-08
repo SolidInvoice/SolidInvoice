@@ -24,6 +24,7 @@ use SolidInvoice\SaasBundle\Onboarding\OnboardingDispatcher;
 use SolidInvoice\SaasBundle\Onboarding\Step\FreeFeedbackStep;
 use SolidInvoice\UserBundle\Entity\User;
 use SolidWorx\Platform\PlatformBundle\Console\Command;
+use SolidWorx\Platform\PlatformBundle\Doctrine\Filter\TenantFilter;
 use SolidWorx\Platform\SaasBundle\Entity\Subscription;
 use SolidWorx\Platform\SaasBundle\Entity\Trial;
 use SolidWorx\Platform\SaasBundle\Enum\SubscriptionStatus;
@@ -59,15 +60,15 @@ final class DispatchOnboardingEmailsCommand extends Command
         $entityManager = $this->registry->getManagerForClass(Trial::class);
         assert($entityManager instanceof EntityManagerInterface);
 
-        // Trials span companies; suspend the CompanyFilter for the duration of
+        // Trials span companies; suspend the tenant filter for the duration of
         // the scan so queries can see every tenant's data. suspend()/restore()
         // preserves the filter instance and its parameters — disable()/enable()
         // would drop the companyId and risk re-enabling an unscoped filter.
         $filters = $entityManager->getFilters();
-        $companyFilterEnabled = $filters->isEnabled('company');
+        $companyFilterEnabled = $filters->isEnabled(TenantFilter::NAME);
 
         if ($companyFilterEnabled) {
-            $filters->suspend('company');
+            $filters->suspend(TenantFilter::NAME);
         }
 
         $processed = 0;
@@ -106,7 +107,7 @@ final class DispatchOnboardingEmailsCommand extends Command
             }
         } finally {
             if ($companyFilterEnabled) {
-                $filters->restore('company');
+                $filters->restore(TenantFilter::NAME);
             }
         }
 

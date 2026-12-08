@@ -96,7 +96,7 @@ final class ConsentGrantTest extends KernelTestCase
         $grants = $registry->getRepository(ConsentGrant::class)->findBy([
             'client' => $client,
             'user' => $user,
-            'company' => $this->company,
+            'tenant' => $this->company,
         ]);
 
         self::assertCount(1, $grants);

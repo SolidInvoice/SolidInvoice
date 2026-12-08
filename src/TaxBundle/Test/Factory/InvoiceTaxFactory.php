@@ -73,7 +73,7 @@ final class InvoiceTaxFactory extends PersistentObjectFactory
             'direction' => self::faker()->randomElement(TaxDirection::cases()),
             'sequence' => 0,
             'amount' => 0,
-            'company' => CompanyFactory::random(),
+            'company' => CompanyFactory::inScope(),
         ];
     }
 

@@ -21,6 +21,7 @@ use Doctrine\ORM\Mapping as ORM;
 use SolidInvoice\CoreBundle\Traits\Entity\CompanyAware;
 use SolidInvoice\UserBundle\Enum\InvitationStatus;
 use SolidInvoice\UserBundle\Repository\UserInvitationRepository;
+use SolidWorx\Platform\PlatformBundle\Tenant\TenantAwareInterface;
 use Symfony\Bridge\Doctrine\IdGenerator\UlidGenerator;
 use Symfony\Bridge\Doctrine\Types\UlidType;
 use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;
@@ -29,9 +30,9 @@ use Symfony\Component\Validator\Constraints as Assert;
 
 #[ORM\Table(name: UserInvitation::TABLE_NAME)]
 #[ORM\Entity(repositoryClass: UserInvitationRepository::class)]
-#[UniqueEntity(fields: ['email', 'company'], message: 'user.invitation.exists')]
-#[ORM\AssociationOverrides([new ORM\AssociationOverride(name: 'company', inversedBy: 'userInvitations')])]
-class UserInvitation
+#[UniqueEntity(fields: ['email', 'tenant'], message: 'user.invitation.exists')]
+#[ORM\AssociationOverrides([new ORM\AssociationOverride(name: 'tenant', inversedBy: 'userInvitations')])]
+class UserInvitation implements TenantAwareInterface
 {
     final public const string TABLE_NAME = 'user_invitations';
 

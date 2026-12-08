@@ -20,6 +20,7 @@ use SolidInvoice\CoreBundle\DummyData\DummyDataLoader;
 use SolidInvoice\CoreBundle\Entity\Company;
 use SolidInvoice\CoreBundle\Repository\CompanyRepository;
 use SolidWorx\Platform\PlatformBundle\Console\Command;
+use SolidWorx\Platform\PlatformBundle\Doctrine\Filter\TenantFilter;
 use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Input\InputOption;
 use Symfony\Component\Uid\Ulid;
@@ -58,10 +59,10 @@ final class LoadDummyDataCommand extends Command
         assert($em instanceof EntityManagerInterface);
 
         $filters = $em->getFilters();
-        $companyFilterEnabled = $filters->isEnabled('company');
+        $companyFilterEnabled = $filters->isEnabled(TenantFilter::NAME);
 
         if ($companyFilterEnabled) {
-            $filters->disable('company');
+            $filters->suspend(TenantFilter::NAME);
         }
 
         try {
@@ -84,7 +85,9 @@ final class LoadDummyDataCommand extends Command
             $this->companySelector->reset();
 
             if ($companyFilterEnabled) {
-                $filters->enable('company');
+                if ($filters->isSuspended(TenantFilter::NAME)) {
+                    $filters->restore(TenantFilter::NAME);
+                }
             }
         }
 

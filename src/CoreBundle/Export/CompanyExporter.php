@@ -39,7 +39,7 @@ use function sys_get_temp_dir;
  * Produces a ZIP archive containing one file per company-owned entity plus a manifest.
  *
  * Expected to run inside a company-scoped context (CompanySelector::switchCompany()
- * has been called) so the CompanyFilter transparently limits queries to the export's
+ * has been called) so the tenant filter transparently limits queries to the export's
  * company.
  *
  * TODO(streaming): the current implementation materializes each entity's full result
@@ -151,7 +151,7 @@ final readonly class CompanyExporter
     /**
      * Fetches the entity rows to export.
      *
-     * For CompanyAware roots, we rely on the active CompanyFilter to scope rows.
+     * For CompanyAware roots, we rely on the tenant filter to scope rows.
      * For child entities (no `company_id`), we explicitly join through the spec's
      * `companyScopeAssociation` so a child's parent must belong to the active
      * company — this prevents cross-tenant leakage.
@@ -176,7 +176,7 @@ final readonly class CompanyExporter
         $result = $manager->getRepository($spec->entityClass)
             ->createQueryBuilder('e')
             ->innerJoin('e.' . $spec->companyScopeAssociation, 'p')
-            ->andWhere('p.company = :company')
+            ->andWhere('p.tenant = :company')
             ->setParameter('company', $activeCompanyId, UlidType::NAME)
             ->getQuery()
             ->getResult();

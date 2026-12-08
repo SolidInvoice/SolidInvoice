@@ -17,6 +17,20 @@ platform:
                 subject: "Please Confirm your Email"
     models:
         user: SolidInvoice\UserBundle\Entity\User
+    multi_tenancy:
+        enabled: true
+        models:
+            tenant: SolidInvoice\CoreBundle\Entity\Company
+            user_tenant: SolidInvoice\CoreBundle\Entity\CompanyUser
+        # The tenant relation keeps SolidInvoice's column.
+        tenant_column:
+            name: company_id
+            nullable: false
+        # CompanySelector and CompanyEventSubscriber still pick the company for each request.
+        require_tenant: false
+        resolvers:
+            domain: false
+            session: false
 
 licensing:
     app_id: solidinvoice

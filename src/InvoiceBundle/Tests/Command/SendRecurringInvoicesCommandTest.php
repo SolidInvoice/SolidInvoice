@@ -14,6 +14,7 @@ declare(strict_types=1);
 namespace SolidInvoice\InvoiceBundle\Tests\Command;
 
 use PHPUnit\Framework\Attributes\CoversClass;
+use SolidInvoice\ClientBundle\Test\Factory\ClientFactory;
 use SolidInvoice\CoreBundle\Test\Factory\CompanyFactory;
 use SolidInvoice\CoreBundle\Test\Traits\ConsoleTesterTrait;
 use SolidInvoice\InstallBundle\Test\EnsureApplicationInstalled;
@@ -42,21 +43,24 @@ final class SendRecurringInvoicesCommandTest extends KernelTestCase
         $company2 = CompanyFactory::createOne();
 
         // Create active recurring invoices
-        RecurringInvoiceFactory::createOne([
+        $this->inCompany($company1, static fn () => RecurringInvoiceFactory::createOne([
             'status' => RecurringInvoiceStatus::Active,
             'company' => $company1,
-        ]);
+            'client' => ClientFactory::createOne(['company' => $company1]),
+        ]));
 
-        RecurringInvoiceFactory::createOne([
+        $this->inCompany($company2, static fn () => RecurringInvoiceFactory::createOne([
             'status' => RecurringInvoiceStatus::Active,
             'company' => $company2,
-        ]);
+            'client' => ClientFactory::createOne(['company' => $company2]),
+        ]));
 
         // Create inactive recurring invoice (should not be processed)
-        RecurringInvoiceFactory::createOne([
+        $this->inCompany($company1, static fn () => RecurringInvoiceFactory::createOne([
             'status' => RecurringInvoiceStatus::Complete,
             'company' => $company1,
-        ]);
+            'client' => ClientFactory::createOne(['company' => $company1]),
+        ]));
 
         $this->runTestCommand();
         self::assertThat($this->statusCode, new CommandIsSuccessful());
@@ -67,10 +71,11 @@ final class SendRecurringInvoicesCommandTest extends KernelTestCase
         // No active recurring invoices
         $company = CompanyFactory::createOne();
 
-        RecurringInvoiceFactory::createOne([
+        $this->inCompany($company, static fn () => RecurringInvoiceFactory::createOne([
             'status' => RecurringInvoiceStatus::Complete,
             'company' => $company,
-        ]);
+            'client' => ClientFactory::createOne(['company' => $company]),
+        ]));
 
         $this->runTestCommand();
         self::assertThat($this->statusCode, new CommandIsSuccessful());
@@ -83,20 +88,23 @@ final class SendRecurringInvoicesCommandTest extends KernelTestCase
         $company3 = CompanyFactory::createOne();
 
         // Create one active recurring invoice per company
-        RecurringInvoiceFactory::createOne([
+        $this->inCompany($company1, static fn () => RecurringInvoiceFactory::createOne([
             'status' => RecurringInvoiceStatus::Active,
             'company' => $company1,
-        ]);
+            'client' => ClientFactory::createOne(['company' => $company1]),
+        ]));
 
-        RecurringInvoiceFactory::createOne([
+        $this->inCompany($company2, static fn () => RecurringInvoiceFactory::createOne([
             'status' => RecurringInvoiceStatus::Active,
             'company' => $company2,
-        ]);
+            'client' => ClientFactory::createOne(['company' => $company2]),
+        ]));
 
-        RecurringInvoiceFactory::createOne([
+        $this->inCompany($company3, static fn () => RecurringInvoiceFactory::createOne([
             'status' => RecurringInvoiceStatus::Active,
             'company' => $company3,
-        ]);
+            'client' => ClientFactory::createOne(['company' => $company3]),
+        ]));
 
         $this->runTestCommand();
         self::assertThat($this->statusCode, new CommandIsSuccessful());

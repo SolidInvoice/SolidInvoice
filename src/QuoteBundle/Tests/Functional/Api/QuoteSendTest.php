@@ -16,14 +16,16 @@ namespace SolidInvoice\QuoteBundle\Tests\Functional\Api;
 use PHPUnit\Framework\Attributes\Group;
 use SolidInvoice\ApiBundle\Test\ApiTestCase;
 use SolidInvoice\ClientBundle\Entity\Contact;
+use SolidInvoice\ClientBundle\Notification\ClientCreateNotification;
 use SolidInvoice\ClientBundle\Test\Factory\ClientFactory;
 use SolidInvoice\ClientBundle\Test\Factory\ContactFactory;
-use SolidInvoice\CoreBundle\Company\CompanySelector;
 use SolidInvoice\CoreBundle\Test\Factory\CompanyFactory;
+use SolidInvoice\NotificationBundle\Test\Factory\UserNotificationFactory;
 use SolidInvoice\QuoteBundle\Email\QuoteEmail;
 use SolidInvoice\QuoteBundle\Entity\Line;
 use SolidInvoice\QuoteBundle\Entity\Quote;
 use SolidInvoice\QuoteBundle\Enum\QuoteStatus;
+use SolidInvoice\QuoteBundle\Notification\QuoteStatusNotification;
 use SolidInvoice\QuoteBundle\Test\Factory\QuoteFactory;
 use Symfony\Component\Mime\Address;
 use function array_map;
@@ -34,6 +36,17 @@ final class QuoteSendTest extends ApiTestCase
     protected function getResourceClass(): string
     {
         return Quote::class;
+    }
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        // The user belongs to the company, so its own notifications (a new client, a status
+        // change) reach them by email too. These tests count only the document's emails.
+        foreach ([ClientCreateNotification::EVENT, QuoteStatusNotification::EVENT] as $event) {
+            UserNotificationFactory::createOne(['event' => $event, 'email' => false, 'user' => $this->user, 'company' => $this->company]);
+        }
     }
 
     public function testSendFromDraftEmailsOnceAndMovesToPending(): void
@@ -91,10 +104,11 @@ final class QuoteSendTest extends ApiTestCase
     public function testQuoteOfAnotherCompanyIsNotFound(): void
     {
         $otherCompany = CompanyFactory::new()->create();
-        self::getContainer()->get(CompanySelector::class)->switchCompany($otherCompany->getId());
-        $client = ClientFactory::createOne(['company' => $otherCompany]);
-        $foreign = QuoteFactory::createOne(['client' => $client, 'company' => $otherCompany, 'status' => QuoteStatus::Draft, 'users' => ContactFactory::createMany(1, ['client' => $client])]);
-        self::getContainer()->get(CompanySelector::class)->switchCompany($this->company->getId());
+        $foreign = $this->inCompany($otherCompany, static function () use ($otherCompany) {
+            $client = ClientFactory::createOne(['company' => $otherCompany]);
+
+            return QuoteFactory::createOne(['client' => $client, 'company' => $otherCompany, 'status' => QuoteStatus::Draft, 'users' => ContactFactory::createMany(1, ['client' => $client, 'company' => $otherCompany])]);
+        });
 
         self::$client->request('POST', $this->getIriFromResource($foreign) . '/send', ['json' => []]);
 

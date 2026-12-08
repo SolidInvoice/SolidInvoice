@@ -15,9 +15,9 @@ namespace SolidInvoice\CoreBundle\Tests\Twig\Extension;
 
 use Doctrine\Persistence\ManagerRegistry;
 use PHPUnit\Framework\TestCase;
-use SolidInvoice\CoreBundle\Company\CompanySelector;
 use SolidInvoice\CoreBundle\Pdf\Generator;
 use SolidInvoice\CoreBundle\SolidInvoiceCoreBundle;
+use SolidInvoice\CoreBundle\Test\CompanySelectorFactory;
 use SolidInvoice\CoreBundle\Twig\Extension\GlobalExtension;
 use SolidInvoice\MoneyBundle\Calculator;
 use SolidInvoice\SettingsBundle\SystemConfig;
@@ -54,7 +54,7 @@ final class GlobalExtensionTest extends TestCase
             $this->createStub(Generator::class),
             $this->createStub(SystemConfig::class),
             new RequestStack(),
-            new CompanySelector($this->createStub(ManagerRegistry::class)),
+            CompanySelectorFactory::create($this->createStub(ManagerRegistry::class)),
             'default',
             $toggler,
         );

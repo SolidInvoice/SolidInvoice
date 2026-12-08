@@ -19,6 +19,7 @@ use Psr\Clock\ClockInterface;
 use Psr\Log\LoggerInterface;
 use SolidInvoice\SaasBundle\Message\SendTrialDowngradedEmailMessage;
 use SolidWorx\Platform\PlatformBundle\Console\Command;
+use SolidWorx\Platform\PlatformBundle\Doctrine\Filter\TenantFilter;
 use SolidWorx\Platform\SaasBundle\Entity\Subscription;
 use SolidWorx\Platform\SaasBundle\Repository\SubscriptionRepositoryInterface;
 use SolidWorx\Platform\SaasBundle\Subscription\SubscriptionManager;
@@ -63,14 +64,14 @@ final class DowngradeExpiredTrialsCommand extends Command
         $entityManager = $this->registry->getManagerForClass(Subscription::class);
         assert($entityManager instanceof EntityManagerInterface);
 
-        // Trials span companies; suspend the CompanyFilter for the scan so the
+        // Trials span companies; suspend the tenant filter for the scan so the
         // query sees every tenant's subscriptions. suspend()/restore() preserves
         // the filter's companyId — disable()/enable() would drop it.
         $filters = $entityManager->getFilters();
-        $companyFilterEnabled = $filters->isEnabled('company');
+        $companyFilterEnabled = $filters->isEnabled(TenantFilter::NAME);
 
         if ($companyFilterEnabled) {
-            $filters->suspend('company');
+            $filters->suspend(TenantFilter::NAME);
         }
 
         $downgraded = 0;
@@ -116,7 +117,7 @@ final class DowngradeExpiredTrialsCommand extends Command
             }
         } finally {
             if ($companyFilterEnabled) {
-                $filters->restore('company');
+                $filters->restore(TenantFilter::NAME);
             }
         }
 

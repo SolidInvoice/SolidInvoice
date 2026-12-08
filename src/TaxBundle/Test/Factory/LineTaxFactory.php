@@ -74,7 +74,7 @@ final class LineTaxFactory extends PersistentObjectFactory
             'compound' => false,
             'sequence' => 0,
             'amount' => 0,
-            'company' => CompanyFactory::random(),
+            'company' => CompanyFactory::inScope(),
         ];
     }
 

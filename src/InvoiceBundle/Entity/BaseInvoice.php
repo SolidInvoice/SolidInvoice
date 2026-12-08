@@ -26,10 +26,11 @@ use SolidInvoice\CoreBundle\Entity\Discount;
 use SolidInvoice\CoreBundle\Traits\Entity\CompanyAware;
 use SolidInvoice\CoreBundle\Traits\Entity\HasFrozenCurrency;
 use SolidInvoice\InvoiceBundle\Enum\PaymentTerms;
+use SolidWorx\Platform\PlatformBundle\Tenant\TenantAwareInterface;
 use Symfony\Component\Serializer\Attribute\Groups;
 
 #[ORM\MappedSuperclass]
-abstract class BaseInvoice implements HasFrozenCurrencyInterface
+abstract class BaseInvoice implements HasFrozenCurrencyInterface, TenantAwareInterface
 {
     use CompanyAware;
     use HasFrozenCurrency;

@@ -46,35 +46,35 @@ final class MarkOverdueInvoicesCommandTest extends KernelTestCase
         $company2 = CompanyFactory::createOne();
 
         // Create overdue invoices from different companies
-        InvoiceFactory::createOne([
+        $this->inCompany($company1, static fn () => InvoiceFactory::createOne([
             'status' => InvoiceStatus::Pending,
             'due' => CarbonImmutable::parse('2 days ago'),
             'company' => $company1,
             'client' => ClientFactory::createOne(['company' => $company1]),
-        ]);
+        ]));
 
-        InvoiceFactory::createOne([
+        $this->inCompany($company2, static fn () => InvoiceFactory::createOne([
             'status' => InvoiceStatus::Pending,
             'due' => CarbonImmutable::yesterday(),
             'company' => $company2,
             'client' => ClientFactory::createOne(['company' => $company2]),
-        ]);
+        ]));
 
         // Create non-overdue invoice (should not be processed)
-        InvoiceFactory::createOne([
+        $this->inCompany($company1, static fn () => InvoiceFactory::createOne([
             'status' => InvoiceStatus::Pending,
             'due' => CarbonImmutable::tomorrow(),
             'company' => $company1,
             'client' => ClientFactory::createOne(['company' => $company1]),
-        ]);
+        ]));
 
         // Create paid invoice (should not be processed)
-        InvoiceFactory::createOne([
+        $this->inCompany($company1, static fn () => InvoiceFactory::createOne([
             'status' => InvoiceStatus::Paid,
             'due' => CarbonImmutable::yesterday(),
             'company' => $company1,
             'client' => ClientFactory::createOne(['company' => $company1]),
-        ]);
+        ]));
 
         $output = $this->runTestCommand();
         self::assertStringContainsString('Processed 2 overdue invoices', $output);
@@ -86,12 +86,12 @@ final class MarkOverdueInvoicesCommandTest extends KernelTestCase
         // No overdue invoices
         $company = CompanyFactory::createOne();
 
-        InvoiceFactory::createOne([
+        $this->inCompany($company, static fn () => InvoiceFactory::createOne([
             'status' => InvoiceStatus::Pending,
             'due' => CarbonImmutable::tomorrow(),
             'company' => $company,
             'client' => ClientFactory::createOne(['company' => $company]),
-        ]);
+        ]));
 
         $output = $this->runTestCommand();
 
@@ -106,26 +106,26 @@ final class MarkOverdueInvoicesCommandTest extends KernelTestCase
         $company3 = CompanyFactory::createOne();
 
         // Create one overdue invoice per company
-        InvoiceFactory::createOne([
+        $this->inCompany($company1, static fn () => InvoiceFactory::createOne([
             'status' => InvoiceStatus::Pending,
             'due' => CarbonImmutable::yesterday(),
             'company' => $company1,
             'client' => ClientFactory::createOne(['company' => $company1]),
-        ]);
+        ]));
 
-        InvoiceFactory::createOne([
+        $this->inCompany($company2, static fn () => InvoiceFactory::createOne([
             'status' => InvoiceStatus::Pending,
             'due' => CarbonImmutable::yesterday(),
             'company' => $company2,
             'client' => ClientFactory::createOne(['company' => $company2]),
-        ]);
+        ]));
 
-        InvoiceFactory::createOne([
+        $this->inCompany($company3, static fn () => InvoiceFactory::createOne([
             'status' => InvoiceStatus::Pending,
             'due' => CarbonImmutable::yesterday(),
             'company' => $company3,
             'client' => ClientFactory::createOne(['company' => $company3]),
-        ]);
+        ]));
 
         $output = $this->runTestCommand();
 
@@ -146,9 +146,9 @@ final class MarkOverdueInvoicesCommandTest extends KernelTestCase
     public function testCommandHandlesMultipleOverdueInvoicesWithLines(): void
     {
         $company = CompanyFactory::createOne();
-        $client = ClientFactory::createOne(['company' => $company]);
+        $client = $this->inCompany($company, static fn () => ClientFactory::createOne(['company' => $company]));
 
-        InvoiceFactory::createOne([
+        $this->inCompany($company, static fn () => InvoiceFactory::createOne([
             'status' => InvoiceStatus::Pending,
             'due' => CarbonImmutable::parse('2 days ago'),
             'company' => $company,
@@ -163,9 +163,9 @@ final class MarkOverdueInvoicesCommandTest extends KernelTestCase
                     ->setQty(2)
                     ->setPrice(2500),
             ],
-        ]);
+        ]));
 
-        InvoiceFactory::createOne([
+        $this->inCompany($company, static fn () => InvoiceFactory::createOne([
             'status' => InvoiceStatus::Pending,
             'due' => CarbonImmutable::yesterday(),
             'company' => $company,
@@ -176,7 +176,7 @@ final class MarkOverdueInvoicesCommandTest extends KernelTestCase
                     ->setQty(1)
                     ->setPrice(7500),
             ],
-        ]);
+        ]));
 
         $output = $this->runTestCommand();
 

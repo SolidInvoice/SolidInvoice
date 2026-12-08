@@ -30,7 +30,7 @@ final class ExportJobRepository extends EntityRepository
     }
 
     /**
-     * Returns all export jobs for the currently-active company (CompanyFilter applies),
+     * Returns all export jobs for the currently-active company (the tenant filter applies),
      * requested by the given user, most recent first.
      *
      * @return list<ExportJob>

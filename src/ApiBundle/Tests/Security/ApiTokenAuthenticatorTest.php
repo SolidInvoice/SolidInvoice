@@ -13,12 +13,6 @@ declare(strict_types=1);
 
 namespace SolidInvoice\ApiBundle\Tests\Security;
 
-use Doctrine\DBAL\Connection;
-use Doctrine\DBAL\Platforms\SQLitePlatform;
-use Doctrine\ORM\EntityManagerInterface;
-use Doctrine\ORM\Mapping\ClassMetadata;
-use Doctrine\ORM\Query\Filter\SQLFilter;
-use Doctrine\ORM\Query\FilterCollection;
 use Doctrine\Persistence\ManagerRegistry;
 use Mockery\Adapter\Phpunit\MockeryPHPUnitIntegration;
 use Mockery as M;
@@ -33,6 +27,7 @@ use SolidInvoice\CoreBundle\Company\HostType;
 use SolidInvoice\CoreBundle\Company\ResolvedHost;
 use SolidInvoice\CoreBundle\Entity\Company;
 use SolidInvoice\CoreBundle\Listener\HostRoutingListener;
+use SolidInvoice\CoreBundle\Test\CompanySelectorFactory;
 use SolidInvoice\UserBundle\Entity\ApiToken;
 use SolidInvoice\UserBundle\Entity\ApiTokenHistory;
 use SolidInvoice\UserBundle\Repository\ApiTokenHistoryRepository;
@@ -44,8 +39,6 @@ use Symfony\Component\Security\Core\Exception\CustomUserMessageAuthenticationExc
 use Symfony\Component\Security\Http\Authenticator\Passport\Badge\UserBadge;
 use Symfony\Component\Security\Http\Authenticator\Passport\SelfValidatingPassport;
 use Symfony\Component\Uid\Ulid;
-use function strtoupper;
-use function substr;
 
 final class ApiTokenAuthenticatorTest extends TestCase
 {
@@ -116,7 +109,7 @@ final class ApiTokenAuthenticatorTest extends TestCase
         $authorizationChecker = M::mock(AuthorizationCheckerInterface::class);
         $authorizationChecker->shouldNotReceive('isGranted');
 
-        $companySelector = new CompanySelector($registry);
+        $companySelector = CompanySelectorFactory::create($registry);
 
         $request = $this->requestWithToken('a-valid-token');
         $request->attributes->set(
@@ -154,8 +147,6 @@ final class ApiTokenAuthenticatorTest extends TestCase
             ->with(ApiTokenHistory::class)
             ->andReturn($this->historyRepositoryExpectingAddHistory());
 
-        $filter = $this->expectSwitchCompanyCalls($registry, $company);
-
         $apiTokenRepository = M::mock(ApiTokenRepository::class);
         $apiTokenRepository->shouldReceive('findOneByPlaintext')
             ->once()
@@ -165,7 +156,7 @@ final class ApiTokenAuthenticatorTest extends TestCase
         $authorizationChecker = M::mock(AuthorizationCheckerInterface::class);
         $authorizationChecker->shouldReceive('isGranted')->once()->andReturn(true);
 
-        $companySelector = new CompanySelector($registry);
+        $companySelector = CompanySelectorFactory::create($registry);
 
         $request = $this->requestWithToken('a-valid-token');
         $request->attributes->set(
@@ -184,7 +175,6 @@ final class ApiTokenAuthenticatorTest extends TestCase
 
         self::assertNull($response);
         self::assertSame($company->getId(), $companySelector->getCompany());
-        self::assertSame($company->getId()->toHex(), $filter->getParameter('companyId'));
     }
 
     /**
@@ -226,61 +216,6 @@ final class ApiTokenAuthenticatorTest extends TestCase
     /**
      * @param ManagerRegistry&M\MockInterface $registry
      */
-    private function expectSwitchCompanyCalls($registry, Company $company): SQLFilter
-    {
-        $filterCollection = M::mock(FilterCollection::class);
-        $em = M::mock(EntityManagerInterface::class);
-        $connection = M::mock(Connection::class);
-
-        $filter = new class($em) extends SQLFilter {
-            /**
-             * @param ClassMetadata<object> $targetEntity
-             */
-            public function addFilterConstraint(ClassMetadata $targetEntity, string $targetTableAlias): string
-            {
-                return '';
-            }
-        };
-
-        $registry
-            ->shouldReceive('getManager')
-            ->once()
-            ->andReturn($em);
-
-        $em
-            ->shouldReceive('getFilters')
-            ->twice()
-            ->andReturn($filterCollection);
-
-        $em
-            ->shouldReceive('getConnection')
-            ->zeroOrMoreTimes()
-            ->andReturn($connection);
-
-        $filterCollection
-            ->shouldReceive('enable')
-            ->once()
-            ->with('company')
-            ->andReturn($filter);
-
-        $filterCollection
-            ->shouldReceive('setFiltersStateDirty')
-            ->once()
-            ->withNoArgs();
-
-        $connection
-            ->shouldReceive('getDatabasePlatform')
-            ->zeroOrMoreTimes()
-            ->andReturn(new SQLitePlatform());
-
-        $connection
-            ->shouldReceive('quote')
-            ->once()
-            ->with(strtoupper(substr($company->getId()->toHex(), 2)))
-            ->andReturn($company->getId()->toHex());
-
-        return $filter;
-    }
 
     /**
      * The constructor pulls in several final, infrastructure-bound services that

@@ -14,12 +14,6 @@ declare(strict_types=1);
 namespace SolidInvoice\CoreBundle\Tests\Listener;
 
 use Carbon\Carbon;
-use Doctrine\DBAL\Connection;
-use Doctrine\DBAL\Platforms\SQLitePlatform;
-use Doctrine\ORM\EntityManagerInterface;
-use Doctrine\ORM\Mapping\ClassMetadata;
-use Doctrine\ORM\Query\Filter\SQLFilter;
-use Doctrine\ORM\Query\FilterCollection;
 use Doctrine\Persistence\ManagerRegistry;
 use Mockery as M;
 use PHPUnit\Framework\Attributes\CoversClass;
@@ -33,6 +27,7 @@ use SolidInvoice\CoreBundle\Company\ResolvedHost;
 use SolidInvoice\CoreBundle\Entity\Company;
 use SolidInvoice\CoreBundle\Listener\CompanyEventSubscriber;
 use SolidInvoice\CoreBundle\Listener\HostRoutingListener;
+use SolidInvoice\CoreBundle\Test\CompanySelectorFactory;
 use SolidInvoice\UserBundle\Entity\User;
 use Symfony\Bundle\SecurityBundle\Security;
 use Symfony\Component\HttpFoundation\RedirectResponse;
@@ -44,7 +39,6 @@ use Symfony\Component\HttpKernel\HttpKernelInterface;
 use Symfony\Component\Routing\RouterInterface;
 use Symfony\Component\Security\Core\Exception\AccessDeniedException;
 use Symfony\Component\Uid\Ulid;
-use function strtoupper;
 
 #[CoversClass(CompanyEventSubscriber::class)]
 final class CompanyEventSubscriberTest extends TestCase
@@ -56,7 +50,7 @@ final class CompanyEventSubscriberTest extends TestCase
         // Test that it redirects to the company select page if a company is not set and the user has multiple companies
 
         $router = M::mock(RouterInterface::class);
-        $companySelector = new CompanySelector(M::mock(ManagerRegistry::class));
+        $companySelector = CompanySelectorFactory::create(M::mock(ManagerRegistry::class));
         $security = M::mock(Security::class);
         $security->shouldReceive('getToken')->andReturnNull();
 
@@ -97,7 +91,7 @@ final class CompanyEventSubscriberTest extends TestCase
         $security = M::mock(Security::class);
         $security->shouldReceive('getToken')->andReturnNull();
 
-        $companySelector = new CompanySelector($registry);
+        $companySelector = CompanySelectorFactory::create($registry);
 
         $user = new User();
         $company = new Company();
@@ -109,8 +103,6 @@ final class CompanyEventSubscriberTest extends TestCase
             ->shouldReceive('getUser')
             ->once()
             ->andReturn($user);
-
-        $filter = $this->expectSwitchCompanyCalls($registry, $company);
 
         $router->shouldNotReceive('generate');
 
@@ -125,7 +117,6 @@ final class CompanyEventSubscriberTest extends TestCase
 
         self::assertNull($event->getResponse());
         self::assertSame($company->getId(), $companySelector->getCompany());
-        self::assertSame($company->getId()->toHex(), $filter->getParameter('companyId'));
     }
 
     #[DataProvider('provideCompanySelectionRoutes')]
@@ -134,7 +125,7 @@ final class CompanyEventSubscriberTest extends TestCase
         // Test that it continues the request when a company is not set and the user is on a company select page
 
         $router = M::mock(RouterInterface::class);
-        $companySelector = new CompanySelector(M::mock(ManagerRegistry::class));
+        $companySelector = CompanySelectorFactory::create(M::mock(ManagerRegistry::class));
         $security = M::mock(Security::class);
         $security->shouldReceive('getToken')->andReturnNull();
 
@@ -169,7 +160,7 @@ final class CompanyEventSubscriberTest extends TestCase
         $request->attributes->set('_route', 'some_oauth_authorize');
         $request->attributes->set('_company_selection', true);
 
-        $listener = new CompanyEventSubscriber($router, new CompanySelector($this->createStub(ManagerRegistry::class)), $security, Carbon::now()->format('Y'));
+        $listener = new CompanyEventSubscriber($router, CompanySelectorFactory::create($this->createStub(ManagerRegistry::class)), $security, Carbon::now()->format('Y'));
 
         $event = new RequestEvent($this->createStub(HttpKernelInterface::class), $request, HttpKernelInterface::MAIN_REQUEST);
         $listener->onKernelRequest($event);
@@ -182,7 +173,7 @@ final class CompanyEventSubscriberTest extends TestCase
         $router = M::mock(RouterInterface::class);
         $router->shouldNotReceive('generate');
 
-        $companySelector = new CompanySelector(M::mock(ManagerRegistry::class));
+        $companySelector = CompanySelectorFactory::create(M::mock(ManagerRegistry::class));
         $security = M::mock(Security::class);
         $security->shouldReceive('getToken')->andReturn(M::mock(TwoFactorTokenInterface::class));
         $security->shouldNotReceive('getUser');
@@ -206,7 +197,7 @@ final class CompanyEventSubscriberTest extends TestCase
         // Test that it continues execution when no company is set and no user is logged in
 
         $router = M::mock(RouterInterface::class);
-        $companySelector = new CompanySelector(M::mock(ManagerRegistry::class));
+        $companySelector = CompanySelectorFactory::create(M::mock(ManagerRegistry::class));
         $security = M::mock(Security::class);
         $security->shouldReceive('getToken')->andReturnNull();
 
@@ -237,13 +228,12 @@ final class CompanyEventSubscriberTest extends TestCase
         $security = M::mock(Security::class);
         $security->shouldReceive('getToken')->andReturnNull();
 
-        $companySelector = new CompanySelector($registry);
+        $companySelector = CompanySelectorFactory::create($registry);
 
         $router->shouldNotReceive('generate');
 
         $company = new Company();
         $this->setCompanyId($company, new Ulid());
-        $filter = $this->expectSwitchCompanyCalls($registry, $company);
 
         $user = new User();
         $user->addCompany($company);
@@ -262,7 +252,6 @@ final class CompanyEventSubscriberTest extends TestCase
 
         self::assertNull($event->getResponse());
         self::assertSame($company->getId(), $companySelector->getCompany());
-        self::assertSame($company->getId()->toHex(), $filter->getParameter('companyId'));
     }
 
     /**
@@ -272,7 +261,7 @@ final class CompanyEventSubscriberTest extends TestCase
     public function testItForgetsASessionCompanyTheUserNoLongerHas(): void
     {
         $router = M::mock(RouterInterface::class);
-        $companySelector = new CompanySelector(M::mock(ManagerRegistry::class));
+        $companySelector = CompanySelectorFactory::create(M::mock(ManagerRegistry::class));
         $security = M::mock(Security::class);
         $security->shouldReceive('getToken')->andReturnNull();
 
@@ -312,7 +301,7 @@ final class CompanyEventSubscriberTest extends TestCase
         $security = M::mock(Security::class);
         $security->shouldReceive('getToken')->andReturnNull();
 
-        $companySelector = new CompanySelector($registry);
+        $companySelector = CompanySelectorFactory::create($registry);
 
         $security
             ->shouldReceive('getUser')
@@ -322,7 +311,6 @@ final class CompanyEventSubscriberTest extends TestCase
 
         $company = new Company();
         $this->setCompanyId($company, new Ulid());
-        $filter = $this->expectSwitchCompanyCalls($registry, $company);
 
         $session = new Session(new MockArraySessionStorage());
         $request = new Request();
@@ -340,7 +328,6 @@ final class CompanyEventSubscriberTest extends TestCase
         self::assertNull($event->getResponse());
         self::assertSame($company->getId(), $companySelector->getCompany());
         self::assertSame($company->getId(), $session->get('company'));
-        self::assertSame($company->getId()->toHex(), $filter->getParameter('companyId'));
     }
 
     public function testItSwitchesToTheResolvedCompanyOnACustomDomainForAMemberAndSkipsRedirect(): void
@@ -350,7 +337,7 @@ final class CompanyEventSubscriberTest extends TestCase
         $security = M::mock(Security::class);
         $security->shouldReceive('getToken')->andReturnNull();
 
-        $companySelector = new CompanySelector($registry);
+        $companySelector = CompanySelectorFactory::create($registry);
 
         $company = new Company();
         $this->setCompanyId($company, new Ulid());
@@ -364,8 +351,6 @@ final class CompanyEventSubscriberTest extends TestCase
             ->andReturn($user);
         $router->shouldNotReceive('generate');
 
-        $filter = $this->expectSwitchCompanyCalls($registry, $company);
-
         $session = new Session(new MockArraySessionStorage());
         $request = new Request();
         $request->setSession($session);
@@ -382,7 +367,6 @@ final class CompanyEventSubscriberTest extends TestCase
         self::assertNull($event->getResponse());
         self::assertSame($company->getId(), $companySelector->getCompany());
         self::assertSame($company->getId(), $session->get('company'));
-        self::assertSame($company->getId()->toHex(), $filter->getParameter('companyId'));
     }
 
     public function testItDeniesAccessWhenAnAuthenticatedUserIsNotAMemberOfTheCustomDomainCompany(): void
@@ -396,7 +380,7 @@ final class CompanyEventSubscriberTest extends TestCase
         $security = M::mock(Security::class);
         $security->shouldReceive('getToken')->andReturnNull();
 
-        $companySelector = new CompanySelector($registry);
+        $companySelector = CompanySelectorFactory::create($registry);
 
         $victimCompany = new Company();
         $this->setCompanyId($victimCompany, new Ulid());
@@ -447,11 +431,10 @@ final class CompanyEventSubscriberTest extends TestCase
         $security = M::mock(Security::class);
         $security->shouldReceive('getToken')->andReturnNull();
 
-        $companySelector = new CompanySelector($registry);
+        $companySelector = CompanySelectorFactory::create($registry);
 
         $company = new Company();
         $this->setCompanyId($company, new Ulid());
-        $filter = $this->expectSwitchCompanyCalls($registry, $company);
         $companySelector->switchCompany($company->getId());
 
         $security->shouldNotReceive('getUser');
@@ -468,7 +451,6 @@ final class CompanyEventSubscriberTest extends TestCase
 
         self::assertNull($event->getResponse());
         self::assertSame($company->getId(), $companySelector->getCompany());
-        self::assertSame($company->getId()->toHex(), $filter->getParameter('companyId'));
     }
 
     /**
@@ -479,65 +461,6 @@ final class CompanyEventSubscriberTest extends TestCase
         yield ['_select_company'];
         yield ['_switch_company'];
         yield ['_create_company'];
-    }
-
-    /**
-     * @param ManagerRegistry&M\MockInterface $registry
-     */
-    private function expectSwitchCompanyCalls($registry, Company $company): SQLFilter
-    {
-        $filterCollection = M::mock(FilterCollection::class);
-        $em = M::mock(EntityManagerInterface::class);
-        $connection = M::mock(Connection::class);
-
-        $filter = new class($em) extends SQLFilter {
-            /**
-             * @param ClassMetadata<object> $targetEntity
-             */
-            public function addFilterConstraint(ClassMetadata $targetEntity, string $targetTableAlias): string
-            {
-                return '';
-            }
-        };
-
-        $registry
-            ->shouldReceive('getManager')
-            ->once()
-            ->andReturn($em);
-
-        $em
-            ->shouldReceive('getFilters')
-            ->twice()
-            ->andReturn($filterCollection);
-
-        $em
-            ->shouldReceive('getConnection')
-            ->zeroOrMoreTimes()
-            ->andReturn($connection);
-
-        $filterCollection
-            ->shouldReceive('enable')
-            ->once()
-            ->with('company')
-            ->andReturn($filter);
-
-        $filterCollection
-            ->shouldReceive('setFiltersStateDirty')
-            ->once()
-            ->withNoArgs();
-
-        $connection
-            ->shouldReceive('getDatabasePlatform')
-            ->zeroOrMoreTimes()
-            ->andReturn(new SQLitePlatform());
-
-        $connection
-            ->shouldReceive('quote')
-            ->once()
-            ->with(strtoupper(substr($company->getId()->toHex(), 2)))
-            ->andReturn($company->getId()->toHex());
-
-        return $filter;
     }
 
     private function setCompanyId(Company $company, Ulid $id): void

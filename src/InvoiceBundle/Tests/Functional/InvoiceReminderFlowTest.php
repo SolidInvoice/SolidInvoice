@@ -326,7 +326,7 @@ final class InvoiceReminderFlowTest extends KernelTestCase
         $entityManager = self::getContainer()->get('doctrine')->getManager();
 
         $setting = $this->settingRepository->findOneBy([
-            'company' => $this->company,
+            'tenant' => $this->company,
             'key' => $key,
         ]);
 

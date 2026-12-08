@@ -61,7 +61,7 @@ class InvoiceRepository extends EntityRepository
     /**
      * Backs the UniqueEntity constraint on Invoice::$invoiceId. Archived documents keep their
      * number, so they count; a blank number is not a number, so it never collides. The
-     * CompanyFilter scopes the lookup to the current company.
+     * The tenant filter scopes the lookup to the current company.
      *
      * @param array<string, mixed> $criteria
      *
@@ -164,12 +164,12 @@ class InvoiceRepository extends EntityRepository
     /**
      * Invoices the company has issued to a client, so drafts never count. The
      * company is explicit because the onboarding email scan runs with the
-     * CompanyFilter suspended.
+     * tenant filter suspended.
      */
     public function countIssued(Company $company): int
     {
         return $this->count([
-            'company' => $company,
+            'tenant' => $company,
             'status' => [InvoiceStatus::Pending, InvoiceStatus::Paid, InvoiceStatus::Overdue],
         ]);
     }
@@ -177,7 +177,7 @@ class InvoiceRepository extends EntityRepository
     /**
      * Counts non-recurring invoices created in the calendar month containing
      * `$date`. Used by the `invoices_per_month` quota gate. Scoping to the
-     * active company is handled by the global `CompanyFilter`.
+     * active company is handled by the tenant filter.
      */
     public function countCreatedInMonth(DateTimeInterface $date): int
     {
@@ -575,8 +575,8 @@ class InvoiceRepository extends EntityRepository
         $qb = $this->createReminderCandidateQueryBuilder(ReminderType::PreDue, $targetDate);
 
         $qb
-            ->innerJoin(Setting::class, 's_pre_due', 'WITH', 's_pre_due.company = c AND s_pre_due.key = :preDueKey AND s_pre_due.value = :enabled')
-            ->innerJoin(Setting::class, 's_days', 'WITH', 's_days.company = c AND s_days.key = :daysKey AND s_days.value = :days')
+            ->innerJoin(Setting::class, 's_pre_due', 'WITH', 's_pre_due.tenant = c AND s_pre_due.key = :preDueKey AND s_pre_due.value = :enabled')
+            ->innerJoin(Setting::class, 's_days', 'WITH', 's_days.tenant = c AND s_days.key = :daysKey AND s_days.value = :days')
             ->andWhere('i.status = :status')
             ->setParameter('status', InvoiceStatus::Pending)
             ->setParameter('preDueKey', 'invoice/reminder/pre_due_enabled')
@@ -641,8 +641,8 @@ class InvoiceRepository extends EntityRepository
     {
         return $this->createQueryBuilder('i')
             ->select('i.id AS invoiceId', 'c.id AS companyId', 'i.due AS due')
-            ->innerJoin('i.company', 'c')
-            ->innerJoin(Setting::class, 's_enabled', 'WITH', 's_enabled.company = c AND s_enabled.key = :enabledKey AND s_enabled.value = :enabled')
+            ->innerJoin('i.tenant', 'c')
+            ->innerJoin(Setting::class, 's_enabled', 'WITH', 's_enabled.tenant = c AND s_enabled.key = :enabledKey AND s_enabled.value = :enabled')
             ->leftJoin(InvoiceReminder::class, 'r', 'WITH', 'r.invoice = i.id AND r.reminderType = :reminderType')
             ->where('i.due = :targetDate')
             ->andWhere('r.id IS NULL')

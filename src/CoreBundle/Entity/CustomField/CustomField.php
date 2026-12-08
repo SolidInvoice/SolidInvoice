@@ -30,6 +30,7 @@ use SolidInvoice\CoreBundle\Enum\CustomFieldVisibility;
 use SolidInvoice\CoreBundle\Repository\CustomFieldRepository;
 use SolidInvoice\CoreBundle\Traits\Entity\CompanyAware;
 use SolidInvoice\CoreBundle\Traits\Entity\TimeStampable;
+use SolidWorx\Platform\PlatformBundle\Tenant\TenantAwareInterface;
 use Symfony\Bridge\Doctrine\IdGenerator\UlidGenerator;
 use Symfony\Bridge\Doctrine\Types\UlidType;
 use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;
@@ -72,9 +73,9 @@ use function in_array;
 #[ORM\Index(name: 'idx_cf_company_target_pos', columns: ['company_id', 'target', 'position'])]
 #[ORM\UniqueConstraint(name: 'uq_cf_company_target_key', columns: ['company_id', 'target', 'field_key'])]
 #[ORM\Entity(repositoryClass: CustomFieldRepository::class)]
-#[UniqueEntity(fields: ['company', 'target', 'label'], message: 'core.custom_field.unique_label', errorPath: 'label')]
-#[UniqueEntity(fields: ['company', 'target', 'fieldKey'], message: 'core.custom_field.similar_label', errorPath: 'label')]
-class CustomField
+#[UniqueEntity(fields: ['tenant', 'target', 'label'], message: 'core.custom_field.unique_label', errorPath: 'label')]
+#[UniqueEntity(fields: ['tenant', 'target', 'fieldKey'], message: 'core.custom_field.similar_label', errorPath: 'label')]
+class CustomField implements TenantAwareInterface
 {
     final public const string TABLE_NAME = 'custom_field';
 

@@ -17,6 +17,7 @@ use Doctrine\ORM\EntityManagerInterface;
 use InvalidArgumentException;
 use SolidInvoice\SaasBundle\Entity\HeldEmail;
 use SolidWorx\Platform\PlatformBundle\Console\Command;
+use SolidWorx\Platform\PlatformBundle\Doctrine\Filter\TenantFilter;
 use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Input\InputArgument;
 use Symfony\Component\Mailer\Envelope;
@@ -61,10 +62,10 @@ final class HeldEmailsCommand extends Command
     {
         // Held emails span companies.
         $filters = $this->entityManager->getFilters();
-        $companyFilterEnabled = $filters->isEnabled('company');
+        $companyFilterEnabled = $filters->isEnabled(TenantFilter::NAME);
 
         if ($companyFilterEnabled) {
-            $filters->suspend('company');
+            $filters->suspend(TenantFilter::NAME);
         }
 
         try {
@@ -76,7 +77,7 @@ final class HeldEmailsCommand extends Command
             };
         } finally {
             if ($companyFilterEnabled) {
-                $filters->restore('company');
+                $filters->restore(TenantFilter::NAME);
             }
         }
     }

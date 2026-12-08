@@ -140,11 +140,14 @@ class Kernel extends BaseKernel
         return $this->getProjectDir() . '/config';
     }
 
-    public static function resolveEnvValues(mixed $value, ContainerBuilder $container = new ContainerBuilder()): mixed
+    /**
+     * @param list<string> $path
+     */
+    public static function resolveEnvValues(mixed $value, ContainerBuilder $container = new ContainerBuilder(), array $path = []): mixed
     {
         $container->setParameter('email_verification_enabled', false);
 
-        return parent::resolveEnvValues($value, $container);
+        return parent::resolveEnvValues($value, $container, $path);
     }
 
     #[Override]

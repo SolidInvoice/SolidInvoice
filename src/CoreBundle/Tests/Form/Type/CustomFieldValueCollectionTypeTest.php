@@ -22,7 +22,6 @@ use SolidInvoice\CoreBundle\Enum\CustomFieldTarget;
 use SolidInvoice\CoreBundle\Enum\CustomFieldType;
 use SolidInvoice\CoreBundle\Form\Type\CustomFieldValueCollectionType;
 use SolidInvoice\CoreBundle\Repository\CustomFieldValueRepository;
-use SolidInvoice\CoreBundle\Test\Factory\CompanyFactory;
 use SolidInvoice\InstallBundle\Test\EnsureApplicationInstalled;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 use Symfony\Component\Uid\Ulid;
@@ -34,7 +33,7 @@ final class CustomFieldValueCollectionTypeTest extends KernelTestCase
 
     public function testSubmitCreatesValue(): void
     {
-        $company = CompanyFactory::createOne();
+        $company = $this->company;
         $client = ClientFactory::createOne(['company' => $company]);
 
         $em = self::getContainer()->get('doctrine.orm.entity_manager');
@@ -67,7 +66,7 @@ final class CustomFieldValueCollectionTypeTest extends KernelTestCase
 
     public function testSubmitOnNewRecordCreatesValue(): void
     {
-        $company = CompanyFactory::createOne();
+        $company = $this->company;
         // CRITICAL: do NOT persist the client first — simulate the form-submit-then-persist flow.
         $client = new Client();
         $client->setName('Test')
@@ -104,7 +103,7 @@ final class CustomFieldValueCollectionTypeTest extends KernelTestCase
 
     public function testConstructorAssignedUlidPersists(): void
     {
-        $company = CompanyFactory::createOne();
+        $company = $this->company;
         $client = new Client();
         $client->setName('Test')
             ->setStatus(ClientStatus::Active)->setCompany($company);

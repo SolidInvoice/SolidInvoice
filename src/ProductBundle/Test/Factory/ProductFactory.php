@@ -69,7 +69,7 @@ final class ProductFactory extends PersistentObjectFactory
             'name' => self::faker()->words(2, true),
             'price' => BigDecimal::of('100.00'),
             'quantity' => BigDecimal::one(),
-            'company' => CompanyFactory::random(),
+            'company' => CompanyFactory::inScope(),
         ];
     }
 

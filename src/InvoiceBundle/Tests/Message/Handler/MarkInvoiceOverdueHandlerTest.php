@@ -21,6 +21,7 @@ use Mockery as M;
 use PHPUnit\Framework\Attributes\CoversClass;
 use Psr\Log\LoggerInterface;
 use Psr\Log\NullLogger;
+use SolidInvoice\ClientBundle\Test\Factory\ClientFactory;
 use SolidInvoice\CoreBundle\Company\CompanySelector;
 use SolidInvoice\CoreBundle\Test\Factory\CompanyFactory;
 use SolidInvoice\InstallBundle\Test\EnsureApplicationInstalled;
@@ -45,11 +46,12 @@ final class MarkInvoiceOverdueHandlerTest extends KernelTestCase
     public function testHandlerMarksInvoiceOverdue(): void
     {
         $company = CompanyFactory::createOne();
-        $invoice = InvoiceFactory::createOne([
+        $invoice = $this->inCompany($company, static fn () => InvoiceFactory::createOne([
             'status' => InvoiceStatus::Pending,
             'due' => CarbonImmutable::yesterday(),
             'company' => $company,
-        ]);
+            'client' => ClientFactory::createOne(['company' => $company]),
+        ]));
 
         $invoiceStateMachine = M::mock(WorkflowInterface::class);
         $registry = M::mock(ManagerRegistry::class);
@@ -97,11 +99,12 @@ final class MarkInvoiceOverdueHandlerTest extends KernelTestCase
     public function testHandlerSkipsNonPendingInvoice(): void
     {
         $company = CompanyFactory::createOne();
-        $invoice = InvoiceFactory::createOne([
+        $invoice = $this->inCompany($company, static fn () => InvoiceFactory::createOne([
             'status' => InvoiceStatus::Paid,
             'due' => CarbonImmutable::yesterday(),
             'company' => $company,
-        ]);
+            'client' => ClientFactory::createOne(['company' => $company]),
+        ]));
 
         $transitionService = new InvoiceStatusTransitionService(
             M::mock(WorkflowInterface::class),
@@ -165,11 +168,12 @@ final class MarkInvoiceOverdueHandlerTest extends KernelTestCase
     public function testHandlerLogsErrorOnInvalidTransition(): void
     {
         $company = CompanyFactory::createOne();
-        $invoice = InvoiceFactory::createOne([
+        $invoice = $this->inCompany($company, static fn () => InvoiceFactory::createOne([
             'status' => InvoiceStatus::Pending,
             'due' => CarbonImmutable::yesterday(),
             'company' => $company,
-        ]);
+            'client' => ClientFactory::createOne(['company' => $company]),
+        ]));
 
         $invoiceStateMachine = M::mock(WorkflowInterface::class);
         $transitionService = new InvoiceStatusTransitionService(
