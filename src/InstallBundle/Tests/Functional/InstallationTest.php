@@ -183,7 +183,7 @@ final class InstallationTest extends PantherTestCase
             ->assertSee('Installation Complete!')
             ->click('button[name="installation[navigator][finish]"]')
             ->waitUntilSeeIn('h2', "Who's sending the invoice?")
-            ->assertOn('/onboarding');
+            ->assertOn('/tenant/onboarding');
     }
 
     public function testStartPageDisplaysWelcomeInformation(): void
