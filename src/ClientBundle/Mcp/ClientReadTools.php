@@ -36,6 +36,7 @@ use SolidInvoice\McpBundle\Mcp\Tool\EntityNormalizer;
 use SolidInvoice\McpBundle\Mcp\Tool\Paginator;
 use SolidInvoice\McpBundle\Mcp\Tool\UlidParser;
 use SolidInvoice\McpBundle\Security\McpScope;
+use SortDirection;
 use Symfony\Bridge\Doctrine\Types\UlidType;
 
 final readonly class ClientReadTools
@@ -85,7 +86,7 @@ final readonly class ClientReadTools
     {
         $this->scopeGuard->require(McpScope::Read);
 
-        return $this->paginator->paginate($this->clientRepository->createQueryBuilder('c')->orderBy('c.created', 'DESC'), $page, $items_per_page);
+        return $this->paginator->paginate($this->clientRepository->createQueryBuilder('c')->orderBy('c.created', SortDirection::Descending), $page, $items_per_page);
     }
 
     /**
@@ -123,7 +124,7 @@ final readonly class ClientReadTools
     {
         $this->scopeGuard->require(McpScope::Read);
 
-        $qb = $this->contactRepository->createQueryBuilder('c')->orderBy('c.created', 'DESC');
+        $qb = $this->contactRepository->createQueryBuilder('c')->orderBy('c.created', SortDirection::Descending);
 
         if ($client_id !== null) {
             $client = $this->clientRepository->find(UlidParser::parse($client_id, 'client_id'));

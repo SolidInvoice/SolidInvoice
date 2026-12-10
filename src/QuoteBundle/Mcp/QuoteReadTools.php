@@ -30,6 +30,7 @@ use SolidInvoice\McpBundle\Security\McpScope;
 use SolidInvoice\QuoteBundle\Entity\Quote;
 use SolidInvoice\QuoteBundle\Enum\QuoteStatus;
 use SolidInvoice\QuoteBundle\Repository\QuoteRepository;
+use SortDirection;
 use Symfony\Bridge\Doctrine\Types\UlidType;
 
 final readonly class QuoteReadTools
@@ -79,7 +80,7 @@ final readonly class QuoteReadTools
     {
         $this->scopeGuard->require(McpScope::Read);
 
-        $qb = $this->quoteRepository->createQueryBuilder('q')->orderBy('q.created', 'DESC');
+        $qb = $this->quoteRepository->createQueryBuilder('q')->orderBy('q.created', SortDirection::Descending);
 
         if ($status !== null) {
             $statusEnum = QuoteStatus::tryFrom($status) ?? throw new ToolCallException(sprintf(

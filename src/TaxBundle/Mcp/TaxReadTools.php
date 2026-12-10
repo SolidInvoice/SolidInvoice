@@ -27,6 +27,7 @@ use SolidInvoice\McpBundle\Mcp\Tool\UlidParser;
 use SolidInvoice\McpBundle\Security\McpScope;
 use SolidInvoice\TaxBundle\Entity\Tax;
 use SolidInvoice\TaxBundle\Repository\TaxRepository;
+use SortDirection;
 
 final readonly class TaxReadTools
 {
@@ -72,6 +73,6 @@ final readonly class TaxReadTools
     {
         $this->scopeGuard->require(McpScope::Read);
 
-        return $this->paginator->paginate($this->repository->createQueryBuilder('t')->orderBy('t.name', 'ASC'), $page, $items_per_page);
+        return $this->paginator->paginate($this->repository->createQueryBuilder('t')->orderBy('t.name', SortDirection::Ascending), $page, $items_per_page);
     }
 }
