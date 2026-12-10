@@ -30,6 +30,7 @@ use SolidInvoice\McpBundle\Mcp\Tool\EntityNormalizer;
 use SolidInvoice\McpBundle\Mcp\Tool\Paginator;
 use SolidInvoice\McpBundle\Mcp\Tool\UlidParser;
 use SolidInvoice\McpBundle\Security\McpScope;
+use SortDirection;
 use Symfony\Bridge\Doctrine\Types\UlidType;
 
 final readonly class InvoiceReadTools
@@ -93,9 +94,9 @@ final readonly class InvoiceReadTools
         }
 
         if ($status === InvoiceStatus::Overdue->value) {
-            $qb->orderBy('i.due', 'ASC');
+            $qb->orderBy('i.due', SortDirection::Ascending);
         } else {
-            $qb->orderBy('i.created', 'DESC');
+            $qb->orderBy('i.created', SortDirection::Descending);
         }
 
         if ($client_id !== null) {

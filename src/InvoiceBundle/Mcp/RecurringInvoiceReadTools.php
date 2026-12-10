@@ -30,6 +30,7 @@ use SolidInvoice\McpBundle\Mcp\Tool\EntityNormalizer;
 use SolidInvoice\McpBundle\Mcp\Tool\Paginator;
 use SolidInvoice\McpBundle\Mcp\Tool\UlidParser;
 use SolidInvoice\McpBundle\Security\McpScope;
+use SortDirection;
 use Symfony\Bridge\Doctrine\Types\UlidType;
 
 final readonly class RecurringInvoiceReadTools
@@ -79,7 +80,7 @@ final readonly class RecurringInvoiceReadTools
     {
         $this->scopeGuard->require(McpScope::Read);
 
-        $qb = $this->recurringInvoiceRepository->createQueryBuilder('r')->orderBy('r.created', 'DESC');
+        $qb = $this->recurringInvoiceRepository->createQueryBuilder('r')->orderBy('r.created', SortDirection::Descending);
 
         if ($status !== null) {
             $statusEnum = RecurringInvoiceStatus::tryFrom($status) ?? throw new ToolCallException(sprintf(

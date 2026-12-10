@@ -31,6 +31,7 @@ use SolidInvoice\McpBundle\Mcp\Tool\UlidParser;
 use SolidInvoice\McpBundle\Security\McpScope;
 use SolidInvoice\PaymentBundle\Entity\Payment;
 use SolidInvoice\PaymentBundle\Repository\PaymentRepository;
+use SortDirection;
 use Symfony\Bridge\Doctrine\Types\UlidType;
 
 final readonly class PaymentReadTools
@@ -81,7 +82,7 @@ final readonly class PaymentReadTools
     {
         $this->scopeGuard->require(McpScope::Read);
 
-        $qb = $this->paymentRepository->createQueryBuilder('p')->orderBy('p.created', 'DESC');
+        $qb = $this->paymentRepository->createQueryBuilder('p')->orderBy('p.created', SortDirection::Descending);
 
         if ($invoice_id !== null) {
             $invoice = $this->invoiceRepository->find(UlidParser::parse($invoice_id, 'invoice_id'));

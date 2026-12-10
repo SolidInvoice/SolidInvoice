@@ -27,6 +27,7 @@ use SolidInvoice\McpBundle\Mcp\Tool\UlidParser;
 use SolidInvoice\McpBundle\Security\McpScope;
 use SolidInvoice\PaymentBundle\Entity\PaymentMethod;
 use SolidInvoice\PaymentBundle\Repository\PaymentMethodRepository;
+use SortDirection;
 
 final readonly class PaymentMethodReadTools
 {
@@ -72,6 +73,6 @@ final readonly class PaymentMethodReadTools
     {
         $this->scopeGuard->require(McpScope::Read);
 
-        return $this->paginator->paginate($this->repository->createQueryBuilder('m')->orderBy('m.name', 'ASC'), $page, $items_per_page);
+        return $this->paginator->paginate($this->repository->createQueryBuilder('m')->orderBy('m.name', SortDirection::Ascending), $page, $items_per_page);
     }
 }
