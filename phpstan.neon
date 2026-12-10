@@ -16,10 +16,10 @@ parameters:
         containerXmlPath: var/cache/dev/SolidInvoice_KernelDevDebugContainer.xml
     treatPhpDocTypesAsCertain: false
     ignoreErrors:
-        # The Postgres `uuid` filter parameter needs the RFC 4122 form.
+        # Raw inserts into a Postgres `uuid` column need the RFC 4122 form.
         -
             message: '#^Use toBase58\(\) instead of toRfc4122\(\)#'
-            path: src/CoreBundle/Company/CompanySelector.php
+            path: src/CoreBundle/Tests/Migration/Version30104_1MigrationTest.php
 
 rules:
     - SolidInvoice\CoreBundle\PHPStan\NoRfc4122Rule
