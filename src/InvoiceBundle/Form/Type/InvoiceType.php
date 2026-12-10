@@ -36,6 +36,7 @@ use SolidInvoice\SaasBundle\Feature\Feature;
 use SolidInvoice\SettingsBundle\SystemConfig;
 use SolidInvoice\TaxBundle\Form\Type\InvoiceTaxType;
 use SolidWorx\Platform\PlatformBundle\Feature\FeatureGate;
+use SortDirection;
 use Symfony\Bridge\Doctrine\Form\Type\EntityType;
 use Symfony\Bridge\Doctrine\Types\UlidType;
 use Symfony\Component\Form\AbstractType;
@@ -229,7 +230,8 @@ class InvoiceType extends AbstractType
                     'multiple' => true,
                     'query_builder' => fn (EntityRepository $repo) => $repo->createQueryBuilder('c')
                         ->where('c.client = :client')
-                        ->setParameter('client', $clientId, UlidType::NAME),
+                        ->setParameter('client', $clientId, UlidType::NAME)
+                        ->orderBy('c.id', SortDirection::Ascending),
                 ]
             );
         });
