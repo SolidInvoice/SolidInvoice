@@ -428,7 +428,7 @@ private Ulid $id;
 
 IDs are serialised with `toBase58()` everywhere (API, MCP, cache keys, OAuth identifiers);
 inputs accept any ULID form via `Ulid::fromString()`. `toRfc4122()` is banned by
-`NoRfc4122Rule` (PHPStan). The one exception is `CompanySelector` (Postgres `uuid` filter parameter).
+`NoRfc4122Rule` (PHPStan). The one exception is raw SQL written to a Postgres `uuid` column (see `phpstan.neon`).
 
 ### Migrations — `migrations/`, `DoctrineMigrations` namespace
 
