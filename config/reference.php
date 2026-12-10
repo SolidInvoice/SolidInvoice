@@ -2670,7 +2670,7 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *             prefix?: string|Param, // Key prefix for the "cache" and "framework" stores and a "session.lock.factory" lock. Defaults to "mcp-<name>-". // Default: null
  *             ttl?: int|Param, // Default: 3600
  *             lock?: bool|array{ // Serializes the concurrent requests of one session, so none of them overwrites what another saved.
- *                 enabled?: bool|Param, // Default: false
+ *                 enabled?: bool|Param, // Resolved at compile time // Default: false
  *                 factory?: string|Param, // Service id of a Symfony\Component\Lock\LockFactory, for a store shared across machines. Unset, the "file" store locks with flock() next to its session files. // Default: null
  *                 timeout?: float|Param, // Seconds to wait for a lock held by another request of the same session. // Default: 30.0
  *                 ttl?: float|Param, // Seconds a "factory" lock lives before its store expires it; must exceed the longest handler run. Ignored by the file lock. // Default: 300.0
