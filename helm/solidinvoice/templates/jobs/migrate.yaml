@@ -27,7 +27,6 @@ spec:
         {{- toYaml .Values.podSecurityContext | nindent 8 }}
       {{- $mysqlInit := trim (include "solidinvoice.mysqlInitContainer" .) }}
       {{- $postgresqlInit := trim (include "solidinvoice.postgresqlInitContainer" .) }}
-      {{- if or $mysqlInit $postgresqlInit }}
       initContainers:
         {{- if $mysqlInit }}
         {{- $mysqlInit | nindent 8 }}
@@ -35,7 +34,22 @@ spec:
         {{- if $postgresqlInit }}
         {{- $postgresqlInit | nindent 8 }}
         {{- end }}
-      {{- end }}
+        # Encrypting existing data needs the master key; production never generates one implicitly.
+        - name: kms-key
+          image: {{ include "solidinvoice.imageName" . }}
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          command:
+            - /usr/local/bin/solidinvoice
+            - console
+            - platform:kms:generate-key
+            - --if-missing
+            - --no-interaction
+            - --no-ansi
+          {{- include "solidinvoice.commonEnv" . | nindent 10 }}
+          volumeMounts:
+            {{- include "solidinvoice.configVolumeMount" . | nindent 12 }}
+          securityContext:
+            {{- toYaml .Values.containerSecurityContext | nindent 12 }}
       containers:
         - name: migrate
           image: {{ include "solidinvoice.imageName" . }}

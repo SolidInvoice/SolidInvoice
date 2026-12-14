@@ -20,6 +20,7 @@ use SolidInvoice\CoreBundle\Repository\VersionRepository;
 use SolidInvoice\CoreBundle\SolidInvoiceCoreBundle;
 use SolidInvoice\InstallBundle\DTO\Installation;
 use SolidInvoice\InstallBundle\Installer\Database\Migration;
+use SolidWorx\Platform\PlatformBundle\Kms\LocalKeyManager;
 use Symfony\Component\DependencyInjection\Attribute\AsTaggedItem;
 
 /**
@@ -31,6 +32,7 @@ final readonly class RunMigrationsStep implements InstallationStepInterface
     public function __construct(
         private Migration $migration,
         private ManagerRegistry $registry,
+        private ?LocalKeyManager $keys = null,
     ) {
     }
 
@@ -41,6 +43,14 @@ final readonly class RunMigrationsStep implements InstallationStepInterface
 
     public function execute(Installation $installationData, ?callable $callback = null): Generator
     {
+        // A fresh install has no data keys yet, so a missing local master key is simply generated. At boot
+        // the database may not have existed yet, so platform:kms:generate-key could not run then.
+        $keyPath = $this->keys?->keyPath();
+
+        if (null !== $keyPath && ! file_exists($keyPath)) {
+            $this->keys->generate();
+        }
+
         yield from $this->migration->migrate($callback);
 
         $version = SolidInvoiceCoreBundle::VERSION;

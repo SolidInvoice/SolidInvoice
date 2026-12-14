@@ -490,6 +490,12 @@ func setupCommands() {
 					if err := runConsoleCommand("cache:clear"); err != nil {
 						log.Error(ctx, errors.Join(errors.New("failed to clear cache"), err))
 					}
+					// The master key for encrypted columns, in SOLIDINVOICE_CONFIG_DIR/kms/. Before the
+					// migrations, which encrypt existing values. Idempotent; refuses to replace a lost
+					// key while data keys wrapped by it still exist.
+					if err := runConsoleCommand("platform:kms:generate-key", "--if-missing"); err != nil {
+						log.Error(ctx, errors.Join(errors.New("failed to generate the KMS master key"), err))
+					}
 					// Runs before any process starts, so Caddy and the messenger workers never see a
 					// half-migrated schema. On failure the app still boots, so the error is visible.
 					if err := migrateOnStartup(ctx); err != nil {
