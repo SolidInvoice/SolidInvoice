@@ -95,6 +95,7 @@
         "symfony/discord-notifier": "^8.1",
         "symfony/doctrine-bridge": "^8.1",
         "symfony/doctrine-messenger": "^8.1",
+        "symfony/doctrine-orm-key-management": "^8.2",
         "symfony/dotenv": "^8.1",
         "symfony/esendex-notifier": "^8.1",
         "symfony/event-dispatcher": "^8.1",
@@ -254,17 +255,17 @@
     "autoload": {
         "psr-4": {
             "SolidInvoice\\": "src/"
-        }
+        },
+        "classmap": [
+            "migrations/"
+        ]
     },
     "autoload-dev": {
         "psr-4": {
             "App\\Mate\\": "mate/src/",
             "Mate\\": "mate/src/",
             "SolidInvoice\\Test\\": "tests/Test"
-        },
-        "classmap": [
-            "migrations/"
-        ]
+        }
     },
     "config": {
         "allow-plugins": {

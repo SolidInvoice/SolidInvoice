@@ -85,7 +85,9 @@ final class ApiTokenHistoryGrid extends Grid
                 ])),
             StringColumn::new('ip')
                 ->label(new TranslatableMessage('profile.api.history.list.ip'))
-                ->sortable(false),
+                // Encrypted at rest, so the database cannot match or order it.
+                ->sortable(false)
+                ->searchable(false),
             StringColumn::new('userAgent')
                 ->label(new TranslatableMessage('profile.api.history.list.user_agent'))
                 ->sortable(false)

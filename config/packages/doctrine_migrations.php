@@ -22,6 +22,8 @@ return App::config([
             'DoctrineMigrations' => param('kernel.project_dir') . '/migrations',
         ],
         'enable_profiler' => false,
+        // Lets a migration that needs services (e.g. to encrypt existing values) be a service.
+        'enable_service_migrations' => true,
         'storage' => [
             'table_storage' => [
                 'table_name' => 'migration_versions',

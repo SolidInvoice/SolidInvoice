@@ -58,6 +58,9 @@ final class NotificationTransportConfigurationTest extends LiveComponentTest
             client: $this->client,
         )->actingAs($user);
 
+        // The transport settings are encrypted under the company the request runs as.
+        $this->selectCompany($user->getCompanies()->first()->getId());
+
         $rendered = $component->render()->toString();
         $this->assertMatchesHtmlSnapshot($this->replaceChecksum($this->replaceUuid($rendered)));
 
@@ -86,6 +89,9 @@ final class NotificationTransportConfigurationTest extends LiveComponentTest
             ],
             client: $this->client,
         )->actingAs($user);
+
+        // The transport settings are encrypted under the company the request runs as.
+        $this->selectCompany($user->getCompanies()->first()->getId());
 
         // Initially, showDeleteConfirmation should be false
         $rendered = $component->render()->toString();
@@ -121,6 +127,9 @@ final class NotificationTransportConfigurationTest extends LiveComponentTest
             ],
             client: $this->client,
         )->actingAs($user);
+
+        // The transport settings are encrypted under the company the request runs as.
+        $this->selectCompany($user->getCompanies()->first()->getId());
 
         // First show the delete confirmation
         $component = $component->call('showDeleteConfirmation');
@@ -162,6 +171,9 @@ final class NotificationTransportConfigurationTest extends LiveComponentTest
             client: $this->client,
         )->actingAs($user);
 
+        // The transport settings are encrypted under the company the request runs as.
+        $this->selectCompany($user->getCompanies()->first()->getId());
+
         $component->call('confirmDelete');
         self::assertInstanceOf(Ulid::class, $settingId);
 
@@ -193,6 +205,9 @@ final class NotificationTransportConfigurationTest extends LiveComponentTest
             client: $this->client,
         )->actingAs($user);
 
+        // The transport settings are encrypted under the company the request runs as.
+        $this->selectCompany($user->getCompanies()->first()->getId());
+
         $rendered = $component->render()->toString();
         $this->assertMatchesHtmlSnapshot($this->replaceChecksum($this->replaceUuid($rendered)));
         self::assertStringContainsString('SMS', $rendered);
@@ -220,6 +235,9 @@ final class NotificationTransportConfigurationTest extends LiveComponentTest
             ],
             client: $this->client,
         )->actingAs($user);
+
+        // The transport settings are encrypted under the company the request runs as.
+        $this->selectCompany($user->getCompanies()->first()->getId());
 
         $rendered = $component->render()->toString();
         $this->assertMatchesHtmlSnapshot($this->replaceChecksum($this->replaceUuid($rendered)));
@@ -250,6 +268,9 @@ final class NotificationTransportConfigurationTest extends LiveComponentTest
             client: $this->client,
         )->actingAs($user);
 
+        // The transport settings are encrypted under the company the request runs as.
+        $this->selectCompany($user->getCompanies()->first()->getId());
+
         $rendered = $component->render()->toString();
         $this->assertMatchesHtmlSnapshot($this->replaceChecksum($this->replaceUuid($rendered)));
         self::assertStringContainsString('Load By ID Test', $rendered);
@@ -278,6 +299,9 @@ final class NotificationTransportConfigurationTest extends LiveComponentTest
             ],
             client: $this->client,
         )->actingAs($user);
+
+        // The transport settings are encrypted under the company the request runs as.
+        $this->selectCompany($user->getCompanies()->first()->getId());
 
         $rendered = $component->render()->toString();
         $this->assertMatchesHtmlSnapshot($this->replaceChecksum($this->replaceUuid($rendered)));

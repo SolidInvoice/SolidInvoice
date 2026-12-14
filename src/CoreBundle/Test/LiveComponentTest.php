@@ -22,10 +22,12 @@ use SolidInvoice\UserBundle\Entity\User;
 use Spatie\Snapshots\MatchesSnapshots;
 use Symfony\Bundle\FrameworkBundle\KernelBrowser;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
+use Symfony\Component\BrowserKit\Cookie;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Session\Session;
 use Symfony\Component\HttpFoundation\Session\Storage\MockFileSessionStorage;
 use Symfony\Component\Security\Csrf\CsrfTokenManagerInterface;
+use Symfony\Component\Uid\Ulid;
 use Symfony\UX\LiveComponent\Test\InteractsWithLiveComponents;
 use function password_hash;
 
@@ -101,6 +103,26 @@ abstract class LiveComponentTest extends KernelTestCase
         }
 
         return $user;
+    }
+
+    /**
+     * Selects the company the component's requests run as, the way the tenant switcher stores it in the
+     * session. Call it after actingAs(): logging in starts a new session.
+     */
+    protected function selectCompany(Ulid $companyId): void
+    {
+        $container = $this->client->getContainer();
+        $session = $container->get('session.factory')->createSession();
+        $cookie = $this->client->getCookieJar()->get($session->getName());
+
+        if ($cookie instanceof Cookie) {
+            $session->setId($cookie->getValue());
+        }
+
+        $session->set($container->getParameter('solidworx_platform.multi_tenancy.session_key'), $companyId->toBase58());
+        $session->save();
+
+        $this->client->getCookieJar()->set(new Cookie($session->getName(), $session->getId()));
     }
 
     protected function tearDown(): void

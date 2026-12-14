@@ -93,11 +93,9 @@ final class ApiTokenAuthenticatorTest extends TestCase
         $apiTokenEntity = new ApiToken();
         $apiTokenEntity->setCompany($ownCompany);
 
+        // A rejected token records no history: it is written under the token's company, never reached here.
         $registry = M::mock(ManagerRegistry::class);
-        $registry->shouldReceive('getRepository')
-            ->once()
-            ->with(ApiTokenHistory::class)
-            ->andReturn($this->historyRepositoryExpectingAddHistory());
+        $registry->shouldNotReceive('getRepository');
         $registry->shouldNotReceive('getManager');
 
         $apiTokenRepository = M::mock(ApiTokenRepository::class);

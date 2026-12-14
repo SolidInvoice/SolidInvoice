@@ -23,7 +23,9 @@ use Stringable;
 use Symfony\Bridge\Doctrine\IdGenerator\UlidGenerator;
 use Symfony\Bridge\Doctrine\Types\UlidType;
 use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;
+use Symfony\Component\KeyManagement\Bridge\DoctrineOrm\Attribute\Encrypted;
 use Symfony\Component\Uid\Ulid;
+use function in_array;
 
 #[ORM\Table(name: Setting::TABLE_NAME)]
 #[ORM\UniqueConstraint(columns: ['setting_key', 'company_id'])]
@@ -33,6 +35,11 @@ use Symfony\Component\Uid\Ulid;
 class Setting implements Stringable, Serializable, TenantAwareInterface
 {
     final public const string TABLE_NAME = 'app_config';
+
+    /**
+     * Settings whose value is a secret (credentials), stored encrypted in secret_value instead of setting_value.
+     */
+    final public const array SECRET_KEYS = ['email/sending_options/provider'];
 
     use CompanyAware;
 
@@ -47,6 +54,10 @@ class Setting implements Stringable, Serializable, TenantAwareInterface
 
     #[ORM\Column(name: 'setting_value', type: Types::TEXT, nullable: true)]
     protected ?string $value = null;
+
+    #[ORM\Column(name: 'secret_value', type: Types::TEXT, nullable: true)]
+    #[Encrypted]
+    protected ?string $secretValue = null;
 
     #[ORM\Column(name: 'description', type: Types::TEXT, nullable: true)]
     protected ?string $description = null;
@@ -80,14 +91,31 @@ class Setting implements Stringable, Serializable, TenantAwareInterface
         return $this;
     }
 
+    public static function isSecret(string $key): bool
+    {
+        return in_array($key, self::SECRET_KEYS, true);
+    }
+
+    /**
+     * The field holding this setting's value: "secretValue" for secrets, "value" otherwise.
+     */
+    public static function valueField(string $key): string
+    {
+        return self::isSecret($key) ? 'secretValue' : 'value';
+    }
+
     public function getValue(): ?string
     {
-        return $this->value;
+        return null !== $this->key && self::isSecret($this->key) ? $this->secretValue : $this->value;
     }
 
     public function setValue(mixed $value): self
     {
-        $this->value = $value;
+        if (null !== $this->key && self::isSecret($this->key)) {
+            $this->secretValue = $value;
+        } else {
+            $this->value = $value;
+        }
 
         return $this;
     }
@@ -148,7 +176,7 @@ class Setting implements Stringable, Serializable, TenantAwareInterface
 
     public function __toString(): string
     {
-        return (string) $this->value;
+        return (string) $this->getValue();
     }
 
     /**
@@ -159,7 +187,7 @@ class Setting implements Stringable, Serializable, TenantAwareInterface
         return [
             $this->id,
             $this->key,
-            $this->value,
+            $this->getValue(),
             $this->description,
             $this->type,
             $this->formOptions,
@@ -175,12 +203,14 @@ class Setting implements Stringable, Serializable, TenantAwareInterface
         [
             $this->id,
             $this->key,
-            $this->value,
+            $value,
             $this->description,
             $this->type,
             $this->formOptions,
             $this->defaultValue,
         ] = $data;
+
+        $this->setValue($value);
     }
 
     public function serialize(): string

@@ -70,11 +70,6 @@ class ApiTokenAuthenticator extends AbstractAuthenticator
             ->setUserAgent($request->server->get('HTTP_USER_AGENT'))
             ->setResource($request->getPathInfo());
 
-        /** @var ApiTokenHistoryRepository $repository */
-        $repository = $this->registry->getRepository(ApiTokenHistory::class);
-
-        $repository->addHistory($history, $apiToken);
-
         $apiTokenEntity = $this->apiTokenRepository->findOneByPlaintext($apiToken);
 
         if ($apiTokenEntity instanceof ApiToken) {
@@ -85,6 +80,11 @@ class ApiTokenAuthenticator extends AbstractAuthenticator
             }
 
             $this->companySelector->switchCompany($apiTokenEntity->getCompany()->getId());
+
+            // After the switch: the history's IP is encrypted under the company in context.
+            /** @var ApiTokenHistoryRepository $repository */
+            $repository = $this->registry->getRepository(ApiTokenHistory::class);
+            $repository->addHistory($history, $apiToken);
 
             $decision = new AccessDecision();
 

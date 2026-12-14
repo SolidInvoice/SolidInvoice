@@ -33,6 +33,10 @@ platform:
         default_route: _dashboard
         onboarding:
             form_type: SolidInvoice\CoreBundle\Form\Type\CompanyType
+    kms:
+        enabled: true
+        key_id: !php/const SolidInvoice\CoreBundle\SolidInvoiceCoreBundle::APP_NAME
+        allow_local_key_in_prod: true
 
 licensing:
     app_id: solidinvoice

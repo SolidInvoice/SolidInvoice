@@ -55,12 +55,15 @@ class SettingsRepository extends EntityRepository
                         $value = $companyRepository->updateCustomDomain(empty($value) ? null : $value);
                     }
 
+                    // Secrets live in an encrypted column; the explicit type is what encrypts the bound value.
+                    $field = Setting::valueField($key);
+
                     $this->createQueryBuilder('s')
                         ->update()
-                        ->set('s.value', ':val')
+                        ->set('s.' . $field, ':val')
                         ->where('s.key = :key')
                         ->setParameter('key', $key)
-                        ->setParameter('val', empty($value) ? null : $value)
+                        ->setParameter('val', empty($value) ? null : $value, $this->getClassMetadata()->getTypeOfField($field))
                         ->getQuery()
                         ->execute();
 

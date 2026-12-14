@@ -24,6 +24,7 @@ use Stringable;
 use Symfony\Bridge\Doctrine\IdGenerator\UlidGenerator;
 use Symfony\Bridge\Doctrine\Types\UlidType;
 use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;
+use Symfony\Component\KeyManagement\Bridge\DoctrineOrm\Attribute\Encrypted;
 use Symfony\Component\Uid\Ulid;
 use Symfony\Component\Validator\Constraints as Assert;
 
@@ -60,6 +61,7 @@ class TransportSetting implements Stringable, TenantAwareInterface
      */
     #[ORM\Column(type: Types::JSON)]
     #[ExportIgnore]
+    #[Encrypted]
     private array $settings = [];
 
     #[ORM\ManyToOne(targetEntity: User::class)]

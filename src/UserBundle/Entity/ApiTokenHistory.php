@@ -23,6 +23,7 @@ use SolidInvoice\UserBundle\Repository\ApiTokenHistoryRepository;
 use SolidWorx\Platform\PlatformBundle\Tenant\TenantAwareInterface;
 use Symfony\Bridge\Doctrine\IdGenerator\UlidGenerator;
 use Symfony\Bridge\Doctrine\Types\UlidType;
+use Symfony\Component\KeyManagement\Bridge\DoctrineOrm\Attribute\Encrypted;
 use Symfony\Component\Uid\Ulid;
 
 #[ORM\Table(name: ApiTokenHistory::TABLE_NAME)]
@@ -43,6 +44,7 @@ class ApiTokenHistory implements TenantAwareInterface
     private ?Ulid $id = null;
 
     #[ORM\Column(type: Types::STRING)]
+    #[Encrypted]
     private ?string $ip = null;
 
     #[ORM\Column(type: Types::STRING, length: 125)]

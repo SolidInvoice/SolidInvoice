@@ -28,8 +28,6 @@ use SortDirection;
 use Symfony\Bridge\Doctrine\Types\UlidType;
 use Symfony\Component\Security\Core\User\UserInterface;
 use Symfony\Component\Uid\Ulid;
-use function array_column;
-use function array_combine;
 use function array_map;
 
 /**
@@ -91,23 +89,19 @@ class ApiTokenRepository extends EntityRepository
             ->getQuery()
             ->getArrayResult();
 
-        $subQb = $this->getEntityManager()
-            ->createQueryBuilder()
-            ->select('IDENTITY(h2.token) AS token_id', 'MAX(h2.created) AS max_created', 'h2.ip')
-            ->from(ApiTokenHistory::class, 'h2')
-            ->groupBy('h2.token', 'h2.ip');
+        $history = $this->getEntityManager()->getRepository(ApiTokenHistory::class);
 
-        /** @var list<array{token_id: string, max_created: DateTimeInterface, ip: string}> $history */
-        $history = $subQb->getQuery()->getArrayResult();
+        // One lookup per token: the IP is encrypted, so the database cannot group on it.
+        return array_map(static function (#[SensitiveParameter] array $token) use ($history): array {
+            $latest = $history->findOneBy(['token' => $token['id']], ['created' => 'DESC']);
 
-        $historyMap = array_combine(array_column($history, 'token_id'), $history);
-
-        return array_map(static fn (#[SensitiveParameter] array $token) => [
-            'id' => $token['id'],
-            'name' => $token['name'],
-            'ip' => $historyMap[$token['id']->toBinary()]['ip'] ?? null,
-            'lastUsed' => $historyMap[$token['id']->toBinary()]['max_created'] ?? null,
-        ], $tokens);
+            return [
+                'id' => $token['id'],
+                'name' => $token['name'],
+                'ip' => $latest?->getIp(),
+                'lastUsed' => $latest?->getCreated(),
+            ];
+        }, $tokens);
     }
 
     public function revoke(#[SensitiveParameter] ApiToken $token): void

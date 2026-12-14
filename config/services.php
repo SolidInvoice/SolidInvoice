@@ -11,6 +11,7 @@ declare(strict_types=1);
  * with this source code in the file LICENSE.
  */
 
+use DoctrineMigrations\Version30200_19;
 use Monolog\Handler\HandlerInterface;
 use Monolog\Level;
 use Monolog\Processor\PsrLogMessageProcessor;
@@ -31,6 +32,11 @@ return static function (ContainerConfigurator $containerConfigurator): void {
     $parameters = $containerConfigurator->parameters();
 
     $parameters->set('env(SOLIDINVOICE_DATABASE_URL)', 'sqlite:///%env(SOLIDINVOICE_CONFIG_DIR)%/db/solidinvoice.db');
+    // The master key of encrypted columns lives with the rest of the install's state, not in the
+    // application directory, which an upgrade replaces. Losing it makes every encrypted value unreadable.
+    // The platform reads KMS_DSN; SolidInvoice's own name is SOLIDINVOICE_KMS_DSN.
+    $parameters->set('env(SOLIDINVOICE_KMS_DSN)', 'sodium+dir://%env(SOLIDINVOICE_CONFIG_DIR)%/kms?ext=.key');
+    $parameters->set('env(KMS_DSN)', '%env(SOLIDINVOICE_KMS_DSN)%');
     $parameters->set('env(SOLIDINVOICE_LOCALE)', 'en');
     $parameters->set('env(SOLIDINVOICE_APP_SECRET)', null);
     // Fallback until the installer writes SOLIDINVOICE_APP_SECRET; framework.secret only uses it while that env var is unset or empty
@@ -111,6 +117,11 @@ return static function (ContainerConfigurator $containerConfigurator): void {
         ->tag('doctrine.event_listener', ['event' => 'postPersist'])
         ->tag('doctrine.event_listener', ['event' => 'postUpdate'])
         ->tag('doctrine.event_listener', ['event' => 'preRemove']);
+
+    // A service so it receives the KMS column encrypter (doctrine_migrations.enable_service_migrations).
+    $services->set(Version30200_19::class)
+        ->autowire()
+        ->autoconfigure();
 
     $services->set(LogsHandler::class)->arg('$level', Level::Info);
 

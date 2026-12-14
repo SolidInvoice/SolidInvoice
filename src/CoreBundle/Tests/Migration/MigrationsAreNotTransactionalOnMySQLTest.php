@@ -30,6 +30,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use Psr\Log\NullLogger;
 use ReflectionClass;
+use ReflectionMethod;
 use RuntimeException;
 use function basename;
 use function dirname;
@@ -78,7 +79,9 @@ final class MigrationsAreNotTransactionalOnMySQLTest extends TestCase
         $connection->shouldReceive('getDatabasePlatform')->andReturn($platform);
         $connection->shouldReceive('createSchemaManager')->andReturn(M::mock(AbstractSchemaManager::class));
 
-        $migration = new $migrationClass($connection, new NullLogger());
+        // Only AbstractMigration's state matters here; service migrations take more constructor arguments.
+        $migration = new ReflectionClass($migrationClass)->newInstanceWithoutConstructor();
+        new ReflectionMethod(AbstractMigration::class, '__construct')->invoke($migration, $connection, new NullLogger());
 
         self::assertSame($expected, $migration->isTransactional());
     }
