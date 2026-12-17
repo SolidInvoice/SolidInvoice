@@ -15,7 +15,7 @@ namespace SolidInvoice\Test;
 
 use Override;
 use SolidInvoice\AppMode;
-use SolidWorx\Platform\PlatformBundle\Kernel as PlatformKernel;
+use SolidInvoice\Kernel;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
 use Symfony\Component\DependencyInjection\Loader\Configurator\ContainerConfigurator;
 use function str_contains;
@@ -33,7 +33,7 @@ use function str_replace;
  * only builds the schemas of the two standard kernels, and this kernel already shares the
  * SaaS kernel's static DAMA connection key (config/packages/saas/dama_doctrine_test.yaml).
  */
-final class EmailVerificationKernel extends \SolidInvoice\Kernel
+final class EmailVerificationKernel extends Kernel
 {
     public function __construct(string $environment, bool $debug)
     {
@@ -75,9 +75,9 @@ final class EmailVerificationKernel extends \SolidInvoice\Kernel
     #[Override]
     public static function resolveEnvValues(mixed $value, ContainerBuilder $container = new ContainerBuilder(), array $path = []): mixed
     {
-        // Skips \SolidInvoice\Kernel, whose override pins the default to off.
+        // Skips \SolidInvoice\Kernel's override, which pins the default to off.
         $container->setParameter('email_verification_enabled', true);
 
-        return PlatformKernel::resolveEnvValues($value, $container, $path);
+        return self::resolveWithAppDefaults($value, $container, $path);
     }
 }
