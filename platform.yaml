@@ -91,6 +91,8 @@ notification:
         # The same anonymous id licensing uses.
         install_id: '%env(SOLIDINVOICE_BUILD_ID)%'
         app_version: !php/const SolidInvoice\CoreBundle\SolidInvoiceCoreBundle::VERSION
+        # Read at runtime; unset detects docker or bare.
+        deployment: '%env(SOLIDINVOICE_INSTALL_TYPE)%'
 
 saas:
     doctrine:

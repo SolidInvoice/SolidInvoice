@@ -9899,12 +9899,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/SolidWorx/platform.git",
-                "reference": "1a128bbf43ca292eb44cf1636c87749d231d6cd6"
+                "reference": "777900d9fe3fe5cb534e55f51820777236208e7d"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/SolidWorx/platform/zipball/1a128bbf43ca292eb44cf1636c87749d231d6cd6",
-                "reference": "1a128bbf43ca292eb44cf1636c87749d231d6cd6",
+                "url": "https://api.github.com/repos/SolidWorx/platform/zipball/777900d9fe3fe5cb534e55f51820777236208e7d",
+                "reference": "777900d9fe3fe5cb534e55f51820777236208e7d",
                 "shasum": ""
             },
             "require": {
@@ -10009,8 +10009,8 @@
                 "issues": "https://github.com/SolidWorx/platform/issues",
                 "source": "https://github.com/SolidWorx/platform/tree/feature/notification-center"
             },
-            "time": "2026-12-17T11:01:40+00:00",
-            "published-time": "2026-12-17T11:01:49+00:00"
+            "time": "2026-12-17T13:55:53+00:00",
+            "published-time": "2026-12-17T13:56:02+00:00"
         },
         {
             "name": "solidworx/toggler",
