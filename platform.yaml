@@ -84,6 +84,17 @@ licensing:
             label: licensing.product.template.label
             description: licensing.product.template.description
 
+notification:
+    remote:
+        # On by default; self-hosters opt out with SOLIDINVOICE_NOTIFICATIONS_ENABLED=false.
+        # Both defaults are parameters set in Kernel::resolveEnvValues(), since this file is resolved at build time.
+        enabled: '%env(bool:default:notifications_remote_default:SOLIDINVOICE_NOTIFICATIONS_ENABLED)%'
+        url: '%env(default:notifications_url_default:SOLIDINVOICE_NOTIFICATIONS_URL)%'
+        app_id: solidinvoice
+        # The same anonymous id licensing uses.
+        install_id: '%env(SOLIDINVOICE_BUILD_ID)%'
+        app_version: !php/const SolidInvoice\CoreBundle\SolidInvoiceCoreBundle::VERSION
+
 saas:
     doctrine:
         subscriptions:

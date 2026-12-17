@@ -42,6 +42,7 @@ use SolidInvoice\QuoteBundle\SolidInvoiceQuoteBundle;
 use SolidInvoice\SettingsBundle\SolidInvoiceSettingsBundle;
 use SolidInvoice\TaxBundle\SolidInvoiceTaxBundle;
 use SolidInvoice\UserBundle\SolidInvoiceUserBundle;
+use SolidWorx\Platform\NotificationBundle\SolidWorxPlatformNotificationBundle;
 use SolidWorx\Platform\UiBundle\SolidWorxPlatformUiBundle;
 use SolidWorx\Toggler\Symfony\TogglerBundle;
 use Stof\DoctrineExtensionsBundle\StofDoctrineExtensionsBundle;
@@ -112,6 +113,7 @@ return [
     TogglePasswordBundle::class => ['all' => true],
     ZenstruckMailerTestBundle::class => ['dev' => true, 'test' => true],
     SolidWorxPlatformUiBundle::class => ['all' => true],
+    SolidWorxPlatformNotificationBundle::class => ['all' => true],
     ChartjsBundle::class => ['all' => true],
     MeilisearchBundle::class => ['all' => true],
     McpBundle::class => ['all' => true],
