@@ -60,8 +60,6 @@
     <!-- Read when the SaaS container is built (config/packages/saas/nelmio_cors.php), so it can't be set per test. -->
     <server name="SOLIDINVOICE_ONE_TAP_ALLOWED_ORIGINS" value="https://marketing.example.test"/>
     <server name="BROWSER_ALWAYS_START_WEBSERVER" value="1"/>
-    <!-- Tests never call the real notification feed; the sync test builds its own enabled synchronizer. -->
-    <server name="SOLIDINVOICE_NOTIFICATIONS_ENABLED" value="0"/>
   </php>
   <extensions>
     <bootstrap class="DAMA\DoctrineTestBundle\PHPUnit\PHPUnitExtension" />
