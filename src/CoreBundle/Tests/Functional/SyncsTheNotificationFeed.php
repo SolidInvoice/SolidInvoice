@@ -65,7 +65,7 @@ trait SyncsTheNotificationFeed
             ]));
         });
 
-        $synchronizer = self::getContainer()->get('test.notification.feed_synchronizer');
+        $synchronizer = self::getContainer()->get('test.' . FeedSynchronizer::class);
         self::assertInstanceOf(FeedSynchronizer::class, $synchronizer);
         $command = new SyncNotificationsCommand($synchronizer);
         $input = new ArrayInput([]);
