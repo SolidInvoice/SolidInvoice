@@ -1,6 +1,6 @@
 ---
 title: In-app notifications and the notification feed
-description: What the SolidWorx notification feed is, exactly what your install sends to it, and how to turn it off.
+description: What the SolidWorx notification feed is, exactly and exactly what your install sends to it.
 sidebar_position: 10
 ---
 
@@ -33,15 +33,11 @@ Each sync sends anonymous facts only. It never sends names, email addresses, dom
 
 For each company in your install, it also sends the company's random id and its country code, such as `ZA`, if one is set in the company settings.
 
-## Turning it off
+The feed can't be turned off. Security notices and releases have to reach every install.
 
-Set this environment variable, then clear the cache (`php bin/console cache:clear`) or restart the container:
-
-```bash
-SOLIDINVOICE_NOTIFICATIONS_ENABLED=false
-```
-
-Your install then never contacts the feed. The bell stays, but it only shows notices from your own install.
+:::info
+If your server can't reach `https://notifications.solidworx.co`, the sync logs a warning every 4 hours and keeps running. Everything else works as normal, and the bell still shows notices from your own install.
+:::
 
 ## How the sync runs
 
