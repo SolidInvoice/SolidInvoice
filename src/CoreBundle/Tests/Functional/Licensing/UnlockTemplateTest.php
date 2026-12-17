@@ -109,7 +109,7 @@ final class UnlockTemplateTest extends WebTestCase
 
         self::assertResponseIsSuccessful();
         self::assertSelectorTextContains('h2', 'Unlock "Modern" for ' . $this->company->getName());
-        self::assertSelectorTextContains('.card-body', '$8.00, one-time.');
+        self::assertSelectorTextContains('.page-body .card-body', '$8.00, one-time.');
 
         $form = $crawler->filter('form[action="/add-ons/template_modern/buy"]');
         self::assertCount(1, $form);

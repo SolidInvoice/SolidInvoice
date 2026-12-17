@@ -147,6 +147,19 @@ class Kernel extends BaseKernel
     {
         $container->setParameter('email_verification_enabled', false);
 
+        return self::resolveWithAppDefaults($value, $container, $path);
+    }
+
+    /**
+     * The `%env(default:...)%` fallbacks platform.yaml names. Every kernel's resolveEnvValues() must end here.
+     *
+     * @param list<string> $path
+     */
+    protected static function resolveWithAppDefaults(mixed $value, ContainerBuilder $container, array $path): mixed
+    {
+        $container->setParameter('notifications_remote_default', true);
+        $container->setParameter('notifications_url_default', 'https://notifications.solidworx.co');
+
         return parent::resolveEnvValues($value, $container, $path);
     }
 
