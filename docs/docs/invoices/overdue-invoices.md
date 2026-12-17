@@ -6,6 +6,8 @@ sidebar_position: 6
 
 # Overdue invoices
 
+An **overdue invoice** is an invoice that is still unpaid after its due date. The usual follow-up is a series of reminders, then escalation: a phone call, a [late fee](https://solidinvoice.co/glossary/late-fee) if your terms allow it, and finally a collections step. For a step-by-step escalation plan, read [what to do when an invoice is overdue](https://solidinvoice.co/blog/overdue-invoice-escalation).
+
 SolidInvoice can automatically mark unpaid invoices as overdue once their due date passes, and send escalating reminder emails to clients at configurable intervals.
 
 ## How it works
@@ -61,3 +63,8 @@ See [Invoice statuses](./invoice-statuses.md) for the full status lifecycle.
 - [Payment reminders](./payment-reminders.md)
 - [Invoice statuses](./invoice-statuses.md)
 - [Creating an invoice](./creating-an-invoice.md)
+
+## Further reading
+
+- [Late fee calculator](https://solidinvoice.co/late-fee-calculator)
+- [What is dunning?](https://solidinvoice.co/glossary/dunning)

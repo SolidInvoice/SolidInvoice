@@ -50,3 +50,8 @@ When you pick that client on a new invoice, their terms are selected for you. Yo
 - [Creating an invoice](./creating-an-invoice.md)
 - [Overdue invoices](./overdue-invoices.md)
 - [Creating a recurring invoice](../recurring-invoices/creating-a-recurring-invoice.md)
+
+## Further reading
+
+- [Invoice payment terms explained](https://solidinvoice.co/blog/invoice-payment-terms-explained)
+- [Net 30 payment terms](https://solidinvoice.co/blog/net-30-payment-terms)

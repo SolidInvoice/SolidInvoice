@@ -4,6 +4,7 @@
   "link": {
     "type": "generated-index",
     "title": "Using SolidInvoice",
-    "description": "General tips for using SolidInvoice: global search, your user profile, two-factor authentication, email verification and data export."
+    "description": "General tips for using SolidInvoice: global search, your user profile, two-factor authentication, email verification and data export.",
+    "slug": "/using-solidinvoice"
   }
 }

@@ -1,10 +1,11 @@
 ---
-title: Google OAuth
+title: Google sign-in (OAuth) for SolidInvoice
+sidebar_label: Google OAuth
 description: Let users sign in or register with their Google account, and link existing SolidInvoice accounts to Google, by configuring Google OAuth.
 sidebar_position: 3
 ---
 
-# Google OAuth
+# Google sign-in (OAuth) for SolidInvoice
 
 SolidInvoice can use Google as an identity provider, letting users sign in or register with a Google account instead of an email and password. Users who already have a SolidInvoice account can also link it to Google from their profile page so they can sign in with either method afterwards.
 

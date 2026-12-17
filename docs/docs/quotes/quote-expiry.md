@@ -6,6 +6,8 @@ sidebar_position: 4
 
 # Quote expiry
 
+A **quote expiration date** (or validity period) is the last day a client can accept a quote at the quoted price. It protects you when your costs or availability change, and it gives the client a reason to decide. Common validity periods are 14, 30 and 60 days.
+
 A quote can be valid for a limited time, such as 14 or 30 days. When that time runs out before the client answers, SolidInvoice marks the quote **Expired** for you.
 
 ## Set how long a quote is valid
@@ -52,3 +54,7 @@ You can also clone the expired quote, which leaves the original as it is. See [C
 
 - [Quote statuses](./quote-statuses.md)
 - [Creating a quote](./creating-a-quote.md)
+
+## Further reading
+
+- [Estimate and quote software](https://solidinvoice.co/estimate-software)

@@ -1,13 +1,14 @@
 ---
-title: Cron job setup
-description: Schedule the SolidInvoice background worker on your platform — systemd, cron, Plesk, cPanel, or Windows.
+title: Cron job setup for SolidInvoice
+sidebar_label: Cron job setup
+description: "Schedule the SolidInvoice background worker on your platform: systemd, cron, Plesk, cPanel, or Windows."
 sidebar_position: 2
 ---
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-# Cron job setup
+# Cron job setup for SolidInvoice
 
 SolidInvoice uses a single background worker for both async messages (email, webhooks) and scheduled tasks (recurring invoices, reminders, overdue checks). The command is the same in every case:
 

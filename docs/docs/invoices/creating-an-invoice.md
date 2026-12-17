@@ -76,3 +76,8 @@ Click the dropdown arrow next to `Save as Draft` to see all save options:
 :::tip
 Use **Save as Draft** while you're still working on an invoice. Use **Publish** or **Save and Send** when it's ready for the client.
 :::
+
+## Further reading
+
+- [How to write an invoice](https://solidinvoice.co/blog/how-to-write-an-invoice)
+- [What is a line item?](https://solidinvoice.co/glossary/line-item)

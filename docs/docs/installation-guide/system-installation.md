@@ -1,10 +1,11 @@
 ---
-title: System Installation
+title: Run the SolidInvoice installation wizard
+sidebar_label: System Installation
 description: "Walk through the SolidInvoice installation wizard: system checks, database setup, your admin account, and finishing the install."
 sidebar_position: 8
 ---
 
-# System Installation
+# Run the SolidInvoice installation wizard
 
 When you open SolidInvoice for the first time, you're sent to `/install`. The wizard checks your system, sets up the database, configures the application, and creates your admin user.
 

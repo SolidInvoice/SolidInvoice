@@ -118,7 +118,7 @@ solidinvoice run
 **Linux one-liner:**
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/SolidInvoice/SolidInvoice/3.0.x/packaging/install.sh | sh
+curl -fsSL https://raw.githubusercontent.com/SolidInvoice/SolidInvoice/3.2.x/packaging/install.sh | sh
 solidinvoice run
 ```
 

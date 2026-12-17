@@ -20,7 +20,7 @@ function HomepageHeader() {
             Everything you need to bill clients{' '}
             <span className={styles.heroTitleAccent}>your way.</span>
           </Heading>
-          <p className={styles.heroSubtitle}>{siteConfig.tagline}. Run it on your own server, or use the hosted version — free to start, with paid plans from $9/month.</p>
+          <p className={styles.heroSubtitle}>{siteConfig.tagline}. Run it on your own server, or use the hosted version: free to start, with paid plans from $9/month.</p>
           <div className={styles.buttons}>
             <Link className="button button--primary button--lg" to="/intro">
               Get Started →

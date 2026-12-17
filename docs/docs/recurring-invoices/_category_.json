@@ -4,6 +4,7 @@
   "link": {
     "type": "generated-index",
     "title": "Recurring Invoices",
-    "description": "Automate billing with recurring invoices on daily, weekly, monthly, or yearly schedules."
+    "description": "Automate billing with recurring invoices on daily, weekly, monthly, or yearly schedules.",
+    "slug": "/recurring-invoices"
   }
 }

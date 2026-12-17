@@ -1,0 +1,29 @@
+# Copied to build/_redirects by the build script (Workers static assets read it from the asset root).
+# Old emoji category URLs, still indexed by Google.
+/docs/category/-ai /docs/ai/ 301
+/docs/category/-ai/ /docs/ai/ 301
+/docs/category/-api /docs/api/ 301
+/docs/category/-api/ /docs/api/ 301
+/docs/category/%EF%B8%8F-api /docs/api/ 301
+/docs/category/%EF%B8%8F-api/ /docs/api/ 301
+/docs/category/-companies /docs/companies/ 301
+/docs/category/-companies/ /docs/companies/ 301
+/docs/category/-integrations /docs/integrations/ 301
+/docs/category/-integrations/ /docs/integrations/ 301
+/docs/category/-invoices /docs/invoices/ 301
+/docs/category/-invoices/ /docs/invoices/ 301
+/docs/category/-quotes /docs/quotes/ 301
+/docs/category/-quotes/ /docs/quotes/ 301
+/docs/category/-managing-clients /docs/managing-clients/ 301
+/docs/category/-managing-clients/ /docs/managing-clients/ 301
+/docs/category/-using-solidinvoice /docs/using-solidinvoice/ 301
+/docs/category/-using-solidinvoice/ /docs/using-solidinvoice/ 301
+/docs/category/-recurring-invoices /docs/recurring-invoices/ 301
+/docs/category/-recurring-invoices/ /docs/recurring-invoices/ 301
+/docs/category/-taxes /docs/taxes/ 301
+/docs/category/-taxes/ /docs/taxes/ 301
+/docs/category/-installation-guide /docs/installation-guide/ 301
+/docs/category/-installation-guide/ /docs/installation-guide/ 301
+# Snap package was dropped; native packages replaced it.
+/docs/installation-guide/snap /docs/installation-guide/linux-packages/ 301
+/docs/installation-guide/snap/ /docs/installation-guide/linux-packages/ 301

@@ -1,13 +1,14 @@
 ---
-title: Quick install
-description: Install SolidInvoice from the self-contained download — no PHP, webserver, or Composer required.
+title: "Quick install: self-hosted SolidInvoice"
+sidebar_label: Quick install
+description: "Install SolidInvoice from the self-contained download: no PHP, webserver, or Composer required."
 sidebar_position: 2
 ---
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-# Quick install
+# Quick install: self-hosted SolidInvoice
 
 The quick install bundles SolidInvoice, PHP, and a webserver into a single self-contained download. It is the fastest way to get a production-ready instance running and is the recommended install method for most users.
 
@@ -30,14 +31,14 @@ There is no native Windows build. Run the Linux binary inside [WSL2](https://lea
   **One-liner install** — downloads the binary and installs it to `/usr/local/bin`:
 
   ```bash
-  curl -fsSL https://raw.githubusercontent.com/SolidInvoice/SolidInvoice/3.0.x/packaging/install.sh | sh
+  curl -fsSL https://raw.githubusercontent.com/SolidInvoice/SolidInvoice/3.2.x/packaging/install.sh | sh
   solidinvoice run
   ```
 
   To also install a systemd service so SolidInvoice starts on boot:
 
   ```bash
-  curl -fsSL https://raw.githubusercontent.com/SolidInvoice/SolidInvoice/3.0.x/packaging/install.sh | INSTALL_SERVICE=1 sh
+  curl -fsSL https://raw.githubusercontent.com/SolidInvoice/SolidInvoice/3.2.x/packaging/install.sh | INSTALL_SERVICE=1 sh
   ```
 
   **Manual download** — grab the binary for your architecture from the [releases page](https://github.com/SolidInvoice/SolidInvoice/releases/latest), then make it executable and start it:

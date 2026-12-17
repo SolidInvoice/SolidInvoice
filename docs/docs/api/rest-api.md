@@ -1,10 +1,11 @@
 ---
-title: REST API
+title: SolidInvoice REST API
+sidebar_label: REST API
 description: Create an API token and use the SolidInvoice REST API to manage clients, invoices, quotes, payments and recurring invoices.
 sidebar_position: 1
 ---
 
-# REST API
+# SolidInvoice REST API
 
 SolidInvoice exposes a REST API at `/api/*` that mirrors the web UI: clients, invoices, quotes, payments, recurring invoices, taxes, and more. Authentication is via a per-user API token. The full endpoint reference is auto-generated and served by your SolidInvoice instance at `/api/docs`.
 

@@ -91,3 +91,8 @@ Overdue → Cancelled
 ```
 
 Any status can be cloned to create a fresh **New** invoice.
+
+## Further reading
+
+- [What is a partial payment?](https://solidinvoice.co/glossary/partial-payment)
+- [Accounts receivable aging](https://solidinvoice.co/glossary/accounts-receivable-aging)

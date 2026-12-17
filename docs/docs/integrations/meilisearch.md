@@ -1,10 +1,11 @@
 ---
-title: Meilisearch
+title: Meilisearch search for SolidInvoice
+sidebar_label: Meilisearch
 description: Power SolidInvoice's global search across clients, invoices, quotes and payments by connecting a Meilisearch instance.
 sidebar_position: 2
 ---
 
-# Meilisearch
+# Meilisearch search for SolidInvoice
 
 SolidInvoice uses [Meilisearch](https://www.meilisearch.com/) to power the global search bar in the top navigation. When a Meilisearch instance is configured, you can search across clients, contacts, invoices, recurring invoices, quotes, and payments from a single query box, with typo tolerance and per-entity filters.
 

@@ -60,3 +60,8 @@ When you edit an existing quote, the main button is `Update`, with the same `Pub
 - [Quote statuses](./quote-statuses.md)
 - [Managing quotes](./managing-quotes.md)
 - [Quote expiry](./quote-expiry.md)
+
+## Further reading
+
+- [Estimate and quote software](https://solidinvoice.co/estimate-software)
+- [Quote vs proforma vs invoice vs receipt](https://solidinvoice.co/blog/quote-vs-proforma-vs-invoice-vs-receipt)

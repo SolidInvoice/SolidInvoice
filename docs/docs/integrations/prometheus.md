@@ -1,10 +1,11 @@
 ---
-title: Prometheus metrics
+title: Prometheus metrics for SolidInvoice
+sidebar_label: Prometheus metrics
 description: Expose Caddy HTTP and FrankenPHP worker metrics for Prometheus scraping.
 sidebar_position: 4
 ---
 
-# Prometheus metrics
+# Prometheus metrics for SolidInvoice
 
 When running the SolidInvoice [distribution package](../installation-guide/distribution-package/index.mdx) (single binary), you can expose a Prometheus-compatible metrics endpoint that reports Caddy HTTP metrics and FrankenPHP worker and thread statistics.
 

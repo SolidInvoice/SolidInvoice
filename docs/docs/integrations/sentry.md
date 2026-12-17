@@ -1,10 +1,11 @@
 ---
-title: Sentry
+title: Sentry error tracking for SolidInvoice
+sidebar_label: Sentry
 description: Send SolidInvoice errors, logs, and optional performance traces and profiles to Sentry by setting a single DSN.
 sidebar_position: 1
 ---
 
-# Sentry
+# Sentry error tracking for SolidInvoice
 
 SolidInvoice integrates with [Sentry](https://sentry.io/) so you can monitor errors, logs, and performance for your installation. The integration is built in — you only need to provide a DSN to enable it.
 

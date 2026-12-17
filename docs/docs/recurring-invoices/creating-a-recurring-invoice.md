@@ -52,3 +52,8 @@ After saving you land on the recurring invoice's view page. From there you can `
 :::warning
 Generated invoices only get created if SolidInvoice's background scheduler is running. Set this up once during installation — see [Cron job setup](../installation-guide/distribution-package/cron-job-setup.md). Without it, an active recurring invoice still won't produce any invoices.
 :::
+
+## Further reading
+
+- [Recurring billing software](https://solidinvoice.co/recurring-billing-software)
+- [How to set up recurring invoices](https://solidinvoice.co/blog/how-to-set-up-recurring-invoices)

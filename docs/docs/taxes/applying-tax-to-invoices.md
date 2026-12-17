@@ -72,3 +72,8 @@ When an invoice is issued, SolidInvoice records a snapshot of each tax rate — 
 - [Setting up tax rates](./tax-rates.md)
 - [Adding client tax identifiers](./client-tax-identifiers.md)
 - [Creating an invoice](../invoices/creating-an-invoice.md)
+
+## Further reading
+
+- [Sales tax on services invoices](https://solidinvoice.co/blog/sales-tax-on-services-invoices)
+- [What is a tax invoice?](https://solidinvoice.co/glossary/tax-invoice)

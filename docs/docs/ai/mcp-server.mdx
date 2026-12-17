@@ -1,5 +1,6 @@
 ---
-title: MCP server
+title: SolidInvoice MCP server for AI agents
+sidebar_label: MCP server
 description: Connect AI agents like Claude, Cursor, and Codex to SolidInvoice over the Model Context Protocol.
 sidebar_position: 1
 ---
@@ -7,7 +8,7 @@ sidebar_position: 1
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 
-# MCP server
+# SolidInvoice MCP server for AI agents
 
 SolidInvoice ships with a built-in [Model Context Protocol](https://modelcontextprotocol.io/) (MCP) server. Once you connect an AI agent to it, the agent can read your invoices, quotes, clients, and payments — and, if you grant write access, create and update them on your behalf.
 
@@ -274,3 +275,8 @@ The token expired or was revoked. Most agents refresh automatically; if not, rec
 SolidInvoice must be reachable from the agent's browser over HTTPS at the same hostname the agent was configured with. Mixed `http`/`https` or hostname mismatches between the configured URL and the redirect target will break the flow.
 
 </details>
+
+## Further reading
+
+- [AI assistants for invoicing](https://solidinvoice.co/ai-assistants)
+- [Connect your invoicing to AI with MCP](https://solidinvoice.co/blog/connect-invoicing-to-ai-with-mcp)

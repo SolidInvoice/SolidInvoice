@@ -1,10 +1,11 @@
 ---
-title: Overview
+title: How companies work in SolidInvoice
+sidebar_label: Overview
 description: "How companies work in SolidInvoice: what data each company workspace holds, its default currency, and how users belong to companies."
 sidebar_position: 1
 ---
 
-# Overview
+# How companies work in SolidInvoice
 
 A company in SolidInvoice is a self-contained workspace. Everything you do in the app — adding clients, sending quotes, issuing invoices, tracking payments — happens inside one company at a time.
 

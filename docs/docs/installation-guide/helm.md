@@ -1,10 +1,11 @@
 ---
-title: Helm (Kubernetes)
+title: Deploy SolidInvoice on Kubernetes (Helm)
+sidebar_label: Helm (Kubernetes)
 description: Deploy SolidInvoice to a Kubernetes cluster using the official Helm chart.
 sidebar_position: 8
 ---
 
-# Helm (Kubernetes)
+# Deploy SolidInvoice on Kubernetes (Helm)
 
 The official SolidInvoice Helm chart deploys the application, a background worker, and a scheduler to any Kubernetes cluster. It can also bring up MySQL, PostgreSQL, and Redis via Bitnami subcharts.
 

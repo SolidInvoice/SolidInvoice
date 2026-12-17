@@ -89,3 +89,8 @@ The invoice must have at least one contact with an email address. If the client 
 After the day-14 automated reminder is sent, SolidInvoice stops sending automated reminders for that invoice and sends an **escalation notification** to your internal users. This notification signals that the automated cycle is complete and manual follow-up is needed — for example, contacting the client by phone, offering a payment plan, or reviewing next steps.
 
 Manual reminders via the UI remain available at any time even after the automated cycle ends.
+
+## Further reading
+
+- [Invoice reminder software](https://solidinvoice.co/invoice-reminder-software)
+- [How to handle late-paying clients](https://solidinvoice.co/blog/how-to-handle-late-paying-clients)

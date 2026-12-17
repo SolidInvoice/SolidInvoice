@@ -1,10 +1,11 @@
 ---
-title: Proxmox VE
+title: Install SolidInvoice on Proxmox VE
+sidebar_label: Proxmox VE
 description: Install SolidInvoice in a Proxmox VE LXC container using the Community Scripts helper script.
 sidebar_position: 5
 ---
 
-# Proxmox VE
+# Install SolidInvoice on Proxmox VE
 
 The [Community Scripts](https://community-scripts.org/scripts/solidinvoice) helper script creates a Debian LXC container on your Proxmox VE host, installs SolidInvoice into it, and registers it as a systemd service — one command, no manual container setup.
 

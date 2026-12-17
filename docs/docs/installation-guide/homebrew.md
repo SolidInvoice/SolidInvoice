@@ -1,10 +1,11 @@
 ---
-title: Homebrew
+title: Install SolidInvoice with Homebrew
+sidebar_label: Homebrew
 description: Install SolidInvoice from the SolidWorx Homebrew tap on macOS or Linux.
 sidebar_position: 3
 ---
 
-# Homebrew
+# Install SolidInvoice with Homebrew
 
 The Homebrew tap installs the same self-contained build used in the [quick install](./quick-install.mdx) under a managed path and keeps it up to date with `brew upgrade`.
 

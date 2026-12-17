@@ -1,10 +1,11 @@
 ---
-title: Searching
+title: Searching in SolidInvoice
+sidebar_label: Searching
 description: Find clients, invoices, quotes, and payments using the global search bar.
 sidebar_position: 1
 ---
 
-# Searching
+# Searching in SolidInvoice
 
 The search bar at the top of every SolidInvoice page is a single entry point for finding any record across your account — clients, contacts, invoices, recurring invoices, quotes, and payments. Type a few characters, and matching records group by type in a dropdown. Hit `↵` (or click a row) to jump straight to a record.
 

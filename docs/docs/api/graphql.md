@@ -1,10 +1,11 @@
 ---
-title: GraphQL API
+title: SolidInvoice GraphQL API
+sidebar_label: GraphQL API
 description: Query and mutate SolidInvoice clients, invoices, quotes and payments with the GraphQL API, and test queries in the built-in GraphiQL explorer.
 sidebar_position: 2
 ---
 
-# GraphQL API
+# SolidInvoice GraphQL API
 
 SolidInvoice's GraphQL API gives you a flexible, typed interface to the same data as the REST API. Instead of calling multiple fixed endpoints, you write a single query that describes exactly what you need — and the server returns precisely that, nothing more.
 

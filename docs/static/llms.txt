@@ -1,38 +1,105 @@
 # SolidInvoice Documentation
 
-> SolidInvoice is open-source invoicing software for freelancers and small businesses. Built on Symfony 8.1 and PHP 8.4. Self-hostable with full data ownership, or available as a hosted SaaS with a Free plan and paid plans from $9/month (Solo $9, Pro $19, Business $39; see https://solidinvoice.co/pricing). Features include quotes, invoices (recurring and one-off), client management, payments via Payum (Stripe, PayPal), multi-currency, tax/discount handling, and a REST API.
+> SolidInvoice is open-source invoicing software for freelancers and small businesses. Built on Symfony and PHP 8.4. Self-hostable with full data ownership, or available as a hosted SaaS with a Free plan and paid plans from $9/month (Solo $9, Pro $19, Business $39; see https://solidinvoice.co/pricing). Features include quotes, invoices (recurring and one-off), client management, online payments (Stripe, PayPal), multi-currency, taxes and discounts, a REST and GraphQL API, and an MCP server for AI agents.
 
 ## Getting Started
 
-- [SolidInvoice Documentation](https://solidinvoice.co/docs/intro): Overview of SolidInvoice, key features, and entry points to the rest of the docs.
+- [SolidInvoice Documentation](https://solidinvoice.co/docs/intro/): Documentation for SolidInvoice, the open-source invoicing app for freelancers and small businesses. Install it, then create quotes and invoices.
 
-## Installation
+## Installation Guide
 
-- [Installation Guide](https://solidinvoice.co/docs/installation-guide): Overview of all installation methods with a decision matrix to pick the right one.
-- [Quick install](https://solidinvoice.co/docs/installation-guide/quick-install): Recommended install — self-contained executable that bundles PHP, the webserver, and the messenger consumer. SSL via Let's Encrypt or custom certs.
-- [Homebrew](https://solidinvoice.co/docs/installation-guide/homebrew): Install via the SolidWorx Homebrew tap on macOS or Linux.
-- [Docker](https://solidinvoice.co/docs/installation-guide/docker): Run as a container, with a Docker Compose example covering app + MySQL.
-- [Distribution package](https://solidinvoice.co/docs/installation-guide/distribution-package): Install on an existing PHP webserver (Nginx/Apache) — covers webserver config, cron, and the messenger consumer.
-- [Cron job setup](https://solidinvoice.co/docs/installation-guide/distribution-package/cron-job-setup): Recurring task cron on Linux, Windows, cPanel, or Plesk. Only needed for distribution-package and Git installs.
-- [Git (advanced)](https://solidinvoice.co/docs/installation-guide/git): Clone the source for contributors or developers — not for production use.
-- [System Installation](https://solidinvoice.co/docs/installation-guide/system-installation): Running the web-based installation wizard to configure database, admin user, locale, and currency.
+- [How to install SolidInvoice](https://solidinvoice.co/docs/installation-guide/): Choose how to install SolidInvoice: quick install, Homebrew, Docker, distribution package, or from source.
+- [Cron job setup for SolidInvoice](https://solidinvoice.co/docs/installation-guide/distribution-package/cron-job-setup/): Schedule the SolidInvoice background worker on your platform: systemd, cron, Plesk, cPanel, or Windows.
+- [Quick install: self-hosted SolidInvoice](https://solidinvoice.co/docs/installation-guide/quick-install/): Install SolidInvoice from the self-contained download: no PHP, webserver, or Composer required.
+- [Install SolidInvoice with Homebrew](https://solidinvoice.co/docs/installation-guide/homebrew/): Install SolidInvoice from the SolidWorx Homebrew tap on macOS or Linux.
+- [Install SolidInvoice from Linux packages](https://solidinvoice.co/docs/installation-guide/linux-packages/): Install SolidInvoice natively on Debian, Ubuntu, RHEL, Fedora, CentOS, or Alpine Linux using apt, dnf, or apk.
+- [Install SolidInvoice on Proxmox VE](https://solidinvoice.co/docs/installation-guide/proxmox/): Install SolidInvoice in a Proxmox VE LXC container using the Community Scripts helper script.
+- [Install SolidInvoice with Docker](https://solidinvoice.co/docs/installation-guide/docker/): Run SolidInvoice as a Docker container, optionally alongside a database via Docker Compose.
+- [Install SolidInvoice on a PHP web server](https://solidinvoice.co/docs/installation-guide/distribution-package/): Install SolidInvoice from the distribution archive on an existing PHP webserver, covering download, extraction, permissions, and the first-run setup wizard.
+- [Deploy SolidInvoice on Kubernetes (Helm)](https://solidinvoice.co/docs/installation-guide/helm/): Deploy SolidInvoice to a Kubernetes cluster using the official Helm chart.
+- [Run the SolidInvoice installation wizard](https://solidinvoice.co/docs/installation-guide/system-installation/): Walk through the SolidInvoice installation wizard: system checks, database setup, your admin account, and finishing the install.
+- [Install SolidInvoice from source (Git)](https://solidinvoice.co/docs/installation-guide/git/): Clone the SolidInvoice source for contributing or hacking on the code.
+
+## Using SolidInvoice
+
+- [Searching in SolidInvoice](https://solidinvoice.co/docs/using-solidinvoice/searching/): Find clients, invoices, quotes, and payments using the global search bar.
+- [Two-factor authentication](https://solidinvoice.co/docs/using-solidinvoice/two-factor-authentication/): Protect your SolidInvoice account with a second verification step at login.
+- [Email verification](https://solidinvoice.co/docs/using-solidinvoice/email-verification/): Verify your email address to unlock sending invoices and quotes and activating recurring invoices in SolidInvoice.
+- [User profile](https://solidinvoice.co/docs/using-solidinvoice/user-profile/): Update your personal details, change your password, and manage account settings.
+- [Exporting data](https://solidinvoice.co/docs/using-solidinvoice/exporting-data/): Export individual grids or a full copy of your company data as CSV, JSON, or XML.
+- [Buying add-ons](https://solidinvoice.co/docs/using-solidinvoice/add-ons/): Remove the SolidInvoice branding from a self-hosted installation by buying the Remove Branding add-on.
+- [Buying design templates](https://solidinvoice.co/docs/using-solidinvoice/buying-design-templates/): Unlock a design template for invoices and quotes on a self-hosted installation, and move it to a new server.
 
 ## Companies
 
-- [Overview](https://solidinvoice.co/docs/companies/overview): SolidInvoice supports multiple companies per user; each company has isolated clients, invoices, and settings.
-- [Creating a company](https://solidinvoice.co/docs/companies/creating-a-company): Step-by-step guide to creating a new company entity from the company dropdown.
-- [Switching between companies](https://solidinvoice.co/docs/companies/switching-between-companies): How to switch the active company context.
+- [Companies](https://solidinvoice.co/docs/companies/): Manage one or more companies in SolidInvoice, each with its own clients, invoices, currency and settings.
+- [How companies work in SolidInvoice](https://solidinvoice.co/docs/companies/overview/): How companies work in SolidInvoice: what data each company workspace holds, its default currency, and how users belong to companies.
+- [Creating a company](https://solidinvoice.co/docs/companies/creating-a-company/): Add a new company workspace in SolidInvoice and set the name and default currency used on its invoices and quotes.
+- [Switching between companies](https://solidinvoice.co/docs/companies/switching-between-companies/): Switch between the SolidInvoice companies you belong to, from the company picker at login or the dropdown in the top bar.
+- [Deleting a company](https://solidinvoice.co/docs/companies/deleting-a-company/): Permanently delete a company in SolidInvoice, including all its clients, quotes, invoices and payments. Read this before you delete.
 
 ## Managing Clients
 
-- [Create new Client](https://solidinvoice.co/docs/managing-clients/create-new-client): Adding a new client to your company.
+- [Client list](https://solidinvoice.co/docs/managing-clients/client-list/): Browse, search, filter, and archive clients in SolidInvoice, restore archived clients, and see client stats at a glance.
+- [Creating a client](https://solidinvoice.co/docs/managing-clients/create-new-client/): Add a new client to SolidInvoice with their company details, contacts, and addresses.
+- [Viewing a client](https://solidinvoice.co/docs/managing-clients/viewing-a-client/): The client detail page: financial summary, contacts, addresses, credit, and related quotes/invoices.
+- [Client credit](https://solidinvoice.co/docs/managing-clients/client-credit/): Hold a prepaid balance on a client's account and apply it against their invoices.
+- [Client currency](https://solidinvoice.co/docs/managing-clients/client-currency/): How the per-client currency choice flows through to quotes, invoices, payments, and credit.
+- [Custom fields](https://solidinvoice.co/docs/managing-clients/custom-fields/): Add extra fields to clients, contacts, invoices, and quotes to capture information specific to your business.
+
+## Invoices
+
+- [Creating an invoice](https://solidinvoice.co/docs/invoices/creating-an-invoice/): Create a new invoice in SolidInvoice: pick or add a client, add line items, taxes and discounts, then save it and send it to the client.
+- [Invoice statuses](https://solidinvoice.co/docs/invoices/invoice-statuses/): Understand every invoice status in SolidInvoice and what actions are available at each stage.
+- [Send, print, and download invoices](https://solidinvoice.co/docs/invoices/sending-invoices/): Email an invoice to a client, download it as a PDF, or print it directly from SolidInvoice.
+- [Managing invoices](https://solidinvoice.co/docs/invoices/managing-invoices/): View, search, filter, clone, cancel, and archive invoices in SolidInvoice, and see each invoice's status, totals and due date.
+- [Payment reminders](https://solidinvoice.co/docs/invoices/payment-reminders/): Automatically chase unpaid invoices with scheduled email reminders, or send a manual reminder at any time.
+- [Overdue invoices](https://solidinvoice.co/docs/invoices/overdue-invoices/): Automatically mark invoices as overdue and notify clients with escalating payment reminders.
+- [Payment terms](https://solidinvoice.co/docs/invoices/payment-terms/): Set when an invoice is due, such as Net 30 or Due on receipt, and let SolidInvoice fill in the due date.
+
+## Quotes
+
+- [Creating a quote](https://solidinvoice.co/docs/quotes/creating-a-quote/): Create a new quote in SolidInvoice, set how long it is valid, and send it to a client.
+- [Quote statuses](https://solidinvoice.co/docs/quotes/quote-statuses/): Understand every quote status in SolidInvoice, the actions available at each one, and how an accepted quote becomes an invoice.
+- [Managing quotes](https://solidinvoice.co/docs/quotes/managing-quotes/): Find, view, send, edit, clone and archive quotes in SolidInvoice, and track each quote's status until the client accepts it.
+- [Quote expiry](https://solidinvoice.co/docs/quotes/quote-expiry/): Give quotes a validity period so they expire automatically, and keep track of quotes that are about to expire.
+
+## Taxes
+
+- [Setting up tax rates](https://solidinvoice.co/docs/taxes/tax-rates/): Create and manage the tax rates you apply to invoices and quotes in SolidInvoice, including percentage, flat and withholding taxes.
+- [Adding company tax identifiers](https://solidinvoice.co/docs/taxes/company-tax-identifiers/): Record your business's tax registration numbers so they appear on every invoice and quote you issue.
+- [Adding client tax identifiers](https://solidinvoice.co/docs/taxes/client-tax-identifiers/): Store a client's tax registration numbers so they appear on the invoices and quotes you send them.
+- [Applying taxes to invoices](https://solidinvoice.co/docs/taxes/applying-tax-to-invoices/): Add line-level taxes per item and invoice-level adjustments such as withholding tax.
+
+## Recurring Invoices
+
+- [Creating a recurring invoice](https://solidinvoice.co/docs/recurring-invoices/creating-a-recurring-invoice/): Set up a recurring invoice template that issues invoices automatically on a schedule.
+- [Understanding the schedule](https://solidinvoice.co/docs/recurring-invoices/understanding-the-schedule/): How the recurring invoice schedule decides when invoices get generated.
+- [Managing the schedule](https://solidinvoice.co/docs/recurring-invoices/managing-the-schedule/): Activate, pause, resume, cancel, archive, edit or clone a recurring invoice in SolidInvoice, and understand each schedule state.
+- [Viewing generated invoices](https://solidinvoice.co/docs/recurring-invoices/viewing-generated-invoices/): Find the invoices a recurring schedule has produced and manage them like any other invoice.
+
+## API
+
+- [API](https://solidinvoice.co/docs/api/): Integrate with SolidInvoice programmatically using the REST API or the GraphQL API, on hosted or self-hosted installs.
+- [SolidInvoice REST API](https://solidinvoice.co/docs/api/rest-api/): Create an API token and use the SolidInvoice REST API to manage clients, invoices, quotes, payments and recurring invoices.
+- [SolidInvoice GraphQL API](https://solidinvoice.co/docs/api/graphql/): Query and mutate SolidInvoice clients, invoices, quotes and payments with the GraphQL API, and test queries in the built-in GraphiQL explorer.
+
+## AI
+
+- [AI](https://solidinvoice.co/docs/ai/): Connect AI agents and assistants like Claude, Cursor and Codex to SolidInvoice to read and manage your invoicing data.
+- [SolidInvoice MCP server for AI agents](https://solidinvoice.co/docs/ai/mcp-server/): Connect AI agents like Claude, Cursor, and Codex to SolidInvoice over the Model Context Protocol.
 
 ## Integrations
 
-- [Sentry](https://solidinvoice.co/docs/integrations/sentry): Configuring Sentry error tracking via the `SENTRY_DSN` environment variable, for both Docker and distribution-package deployments.
+- [Integrations](https://solidinvoice.co/docs/integrations/): Connect SolidInvoice with external services like Sentry, Meilisearch, Google sign-in and Prometheus monitoring.
+- [Sentry error tracking for SolidInvoice](https://solidinvoice.co/docs/integrations/sentry/): Send SolidInvoice errors, logs, and optional performance traces and profiles to Sentry by setting a single DSN.
+- [Meilisearch search for SolidInvoice](https://solidinvoice.co/docs/integrations/meilisearch/): Power SolidInvoice's global search across clients, invoices, quotes and payments by connecting a Meilisearch instance.
+- [Google sign-in (OAuth) for SolidInvoice](https://solidinvoice.co/docs/integrations/google-oauth/): Let users sign in or register with their Google account, and link existing SolidInvoice accounts to Google, by configuring Google OAuth.
+- [Prometheus metrics for SolidInvoice](https://solidinvoice.co/docs/integrations/prometheus/): Expose Caddy HTTP and FrankenPHP worker metrics for Prometheus scraping.
 
 ## External Resources
 
-- [REST API Documentation](https://solidinvoice.app/api/docs): Auto-generated OpenAPI/Swagger reference for the SolidInvoice REST API. Authentication via `X-API-TOKEN` header.
-- [GitHub Repository](https://github.com/SolidInvoice/SolidInvoice): Source code, issues, contributions, releases.
-- [Contribution Guide](https://github.com/SolidInvoice/SolidInvoice/blob/3.0.x/CONTRIBUTING.md): How to contribute to SolidInvoice.
+- [Hosted SolidInvoice](https://solidinvoice.co): Sign up for the hosted version, no server needed.
+- [REST API Reference](https://solidinvoice.app/api/docs): Auto-generated OpenAPI reference for the SolidInvoice REST API.
+- [GitHub Repository](https://github.com/SolidInvoice/SolidInvoice): Source code, issues, releases.
+- [Contribution Guide](https://github.com/SolidInvoice/SolidInvoice/blob/3.2.x/CONTRIBUTING.md): How to contribute to SolidInvoice.

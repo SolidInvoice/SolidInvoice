@@ -1,6 +1,6 @@
 ---
 title: Viewing a client
-description: The client detail page — financial summary, contacts, addresses, credit, and related quotes/invoices.
+description: "The client detail page: financial summary, contacts, addresses, credit, and related quotes/invoices."
 sidebar_position: 3
 ---
 

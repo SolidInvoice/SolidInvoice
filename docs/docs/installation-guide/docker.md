@@ -1,10 +1,11 @@
 ---
-title: Docker
+title: Install SolidInvoice with Docker
+sidebar_label: Docker
 description: Run SolidInvoice as a Docker container, optionally alongside a database via Docker Compose.
 sidebar_position: 6
 ---
 
-# Docker
+# Install SolidInvoice with Docker
 
 The official Docker image runs the same self-contained build used in the [quick install](./quick-install.mdx). Multi-architecture images are published — Docker pulls the right one for your host automatically.
 
@@ -86,3 +87,8 @@ Recurring tasks and async work (email sending) run automatically inside the cont
 docker pull solidinvoice/solidinvoice:latest
 docker compose up -d   # or `docker stop` + `docker run` again
 ```
+
+## Further reading
+
+- [Self-host invoicing software with Docker](https://solidinvoice.co/blog/self-host-invoicing-software-docker)
+- [Open source invoicing](https://solidinvoice.co/open-source)

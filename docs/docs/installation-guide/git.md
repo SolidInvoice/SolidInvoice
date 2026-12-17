@@ -1,10 +1,11 @@
 ---
-title: Git (advanced)
+title: Install SolidInvoice from source (Git)
+sidebar_label: Git (advanced)
 description: Clone the SolidInvoice source for contributing or hacking on the code.
 sidebar_position: 9
 ---
 
-# Git (advanced)
+# Install SolidInvoice from source (Git)
 
 :::warning
 Installing from Git is intended for contributors and developers who want to hack on the SolidInvoice source. **It is not recommended for production use** — for that, use the [quick install](./quick-install.mdx), [Homebrew](./homebrew.md), or [Docker](./docker.md).
@@ -74,6 +75,6 @@ If you'd rather use Nginx or Apache directly, point the document root at `public
 
 Open the URL Symfony CLI prints (typically `https://127.0.0.1:7005`) and finish setup with the [first-run wizard](./system-installation.md).
 
-For development workflow, code conventions, and how to run the test suite, read [`CONTRIBUTING.md`](https://github.com/SolidInvoice/SolidInvoice/blob/3.0.x/CONTRIBUTING.md) in the repository.
+For development workflow, code conventions, and how to run the test suite, read [`CONTRIBUTING.md`](https://github.com/SolidInvoice/SolidInvoice/blob/3.2.x/CONTRIBUTING.md) in the repository.
 
 If you encounter issues, please [open a bug report](https://github.com/SolidInvoice/SolidInvoice/issues).

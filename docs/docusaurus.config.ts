@@ -88,7 +88,7 @@ const config: Config = {
           sidebarPath: './sidebars.ts',
           routeBasePath: '/',
           editUrl:
-            'https://github.com/SolidInvoice/SolidInvoice/edit/3.0.x/docs/',
+            'https://github.com/SolidInvoice/SolidInvoice/edit/3.2.x/docs/',
         },
         blog: false,
         theme: {

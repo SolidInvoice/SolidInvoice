@@ -75,3 +75,8 @@ Credit is the right tool when you've **already received the money** but haven't 
 - A refund you'd prefer to credit back to the account rather than send out.
 
 It's **not** the right tool for discounts (use line-item discounts on the invoice) or for unpaid balances you're carrying as informal IOU (issue an invoice and leave it open).
+
+## Further reading
+
+- [What is a retainer fee?](https://solidinvoice.co/glossary/retainer-fee)
+- [What is a credit note?](https://solidinvoice.co/glossary/credit-note)

@@ -1,10 +1,11 @@
 ---
-title: Installation Guide
-description: Choose how to install SolidInvoice — quick install, Homebrew, Docker, distribution package, or from source.
+title: How to install SolidInvoice
+sidebar_label: Installation Guide
+description: "Choose how to install SolidInvoice: quick install, Homebrew, Docker, distribution package, or from source."
 sidebar_position: 1
 ---
 
-# Installation Guide
+# How to install SolidInvoice
 
 SolidInvoice runs anywhere you can run a binary, a Docker container, or PHP. Pick the method that fits your environment — each path below is self-contained, so you only follow the steps that apply to it.
 
