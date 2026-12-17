@@ -1,6 +1,6 @@
 ---
 title: Meilisearch
-description: Power SolidInvoice's global search with a Meilisearch instance.
+description: Power SolidInvoice's global search across clients, invoices, quotes and payments by connecting a Meilisearch instance.
 sidebar_position: 2
 ---
 

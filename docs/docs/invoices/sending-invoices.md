@@ -1,5 +1,5 @@
 ---
-title: Sending, printing, and downloading invoices
+title: Send, print, and download invoices
 description: Email an invoice to a client, download it as a PDF, or print it directly from SolidInvoice.
 sidebar_position: 3
 ---

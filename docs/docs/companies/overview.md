@@ -1,6 +1,6 @@
 ---
 title: Overview
-description: How companies work in SolidInvoice.
+description: "How companies work in SolidInvoice: what data each company workspace holds, its default currency, and how users belong to companies."
 sidebar_position: 1
 ---
 

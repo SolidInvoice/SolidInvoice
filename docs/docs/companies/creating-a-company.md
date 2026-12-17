@@ -1,6 +1,6 @@
 ---
 title: Creating a company
-description: Add a new company workspace in SolidInvoice.
+description: Add a new company workspace in SolidInvoice and set the name and default currency used on its invoices and quotes.
 sidebar_position: 2
 ---
 

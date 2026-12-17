@@ -1,6 +1,6 @@
 ---
 title: Email verification
-description: Verify your email address to unlock all SolidInvoice features.
+description: Verify your email address to unlock sending invoices and quotes and activating recurring invoices in SolidInvoice.
 sidebar_position: 3
 ---
 

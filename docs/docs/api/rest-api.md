@@ -1,6 +1,6 @@
 ---
 title: REST API
-description: Authenticate and use the SolidInvoice REST API.
+description: Create an API token and use the SolidInvoice REST API to manage clients, invoices, quotes, payments and recurring invoices.
 sidebar_position: 1
 ---
 

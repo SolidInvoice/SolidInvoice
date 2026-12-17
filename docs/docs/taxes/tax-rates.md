@@ -1,6 +1,6 @@
 ---
 title: Setting up tax rates
-description: Create and manage the tax rates you can apply to invoices and quotes.
+description: Create and manage the tax rates you apply to invoices and quotes in SolidInvoice, including percentage, flat and withholding taxes.
 sidebar_position: 1
 ---
 

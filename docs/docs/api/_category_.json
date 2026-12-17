@@ -2,8 +2,7 @@
   "label": "🛠️ API",
   "position": 10,
   "link": {
-    "type": "generated-index",
-    "title": "API",
-    "description": "Integrate with SolidInvoice programmatically via REST or GraphQL."
+    "type": "doc",
+    "id": "api/index"
   }
 }

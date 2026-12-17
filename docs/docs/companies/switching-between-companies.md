@@ -1,6 +1,6 @@
 ---
 title: Switching between companies
-description: Move between the companies you belong to.
+description: Switch between the SolidInvoice companies you belong to, from the company picker at login or the dropdown in the top bar.
 sidebar_position: 3
 ---
 

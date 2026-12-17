@@ -1,6 +1,6 @@
 ---
 title: GraphQL API
-description: Query and mutate SolidInvoice data using the GraphQL API.
+description: Query and mutate SolidInvoice clients, invoices, quotes and payments with the GraphQL API, and test queries in the built-in GraphiQL explorer.
 sidebar_position: 2
 ---
 

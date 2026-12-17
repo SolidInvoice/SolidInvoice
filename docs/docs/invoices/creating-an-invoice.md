@@ -1,6 +1,6 @@
 ---
 title: Creating an invoice
-description: Create a new invoice in SolidInvoice and send it to a client.
+description: "Create a new invoice in SolidInvoice: pick or add a client, add line items, taxes and discounts, then save it and send it to the client."
 sidebar_position: 1
 ---
 

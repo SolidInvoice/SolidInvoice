@@ -1,6 +1,6 @@
 ---
 title: Google OAuth
-description: Let users sign in to SolidInvoice with their Google account.
+description: Let users sign in or register with their Google account, and link existing SolidInvoice accounts to Google, by configuring Google OAuth.
 sidebar_position: 3
 ---
 

@@ -1,6 +1,6 @@
 ---
 title: Managing invoices
-description: View, search, clone, cancel, and archive invoices in SolidInvoice.
+description: View, search, filter, clone, cancel, and archive invoices in SolidInvoice, and see each invoice's status, totals and due date.
 sidebar_position: 4
 ---
 

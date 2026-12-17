@@ -1,6 +1,6 @@
 ---
 title: Client list
-description: Browse, search, filter, and archive clients in SolidInvoice.
+description: Browse, search, filter, and archive clients in SolidInvoice, restore archived clients, and see client stats at a glance.
 sidebar_position: 1
 ---
 

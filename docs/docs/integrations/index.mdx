@@ -1,0 +1,24 @@
+---
+title: Integrations
+description: Connect SolidInvoice with external services like Sentry, Meilisearch, Google sign-in and Prometheus monitoring.
+slug: /category/-integrations
+---
+
+import DocCardList from '@theme/DocCardList';
+
+# Integrations
+
+SolidInvoice works on its own with no extra services. The integrations in this section are optional add-ons, mostly for self-hosted installs, that improve search, sign-in or monitoring. Each one is switched on by setting a few environment variables, and SolidInvoice keeps running normally if you leave it unset.
+
+| Integration | What it adds | When to use it |
+| --- | --- | --- |
+| [Sentry](./sentry.md) | Error tracking, logs and optional performance traces | You want alerts when something breaks on your install |
+| [Meilisearch](./meilisearch.md) | The global search bar across clients, invoices, quotes and payments | You have enough data that browsing lists gets slow |
+| [Google OAuth](./google-oauth.md) | "Login with Google" and "Sign up with Google" buttons | Your team already uses Google accounts |
+| [Prometheus metrics](./prometheus.md) | HTTP and worker metrics for scraping | You run the single-binary distribution package and monitor it with Prometheus |
+
+If you use the hosted version of SolidInvoice, the infrastructure is managed for you and you do not need to configure these services yourself.
+
+## In this section
+
+<DocCardList />

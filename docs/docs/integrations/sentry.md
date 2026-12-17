@@ -1,6 +1,6 @@
 ---
 title: Sentry
-description: Send SolidInvoice errors, logs, and performance data to Sentry.
+description: Send SolidInvoice errors, logs, and optional performance traces and profiles to Sentry by setting a single DSN.
 sidebar_position: 1
 ---
 

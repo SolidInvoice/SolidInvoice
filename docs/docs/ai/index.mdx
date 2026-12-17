@@ -1,0 +1,24 @@
+---
+title: AI
+description: Connect AI agents and assistants like Claude, Cursor and Codex to SolidInvoice to read and manage your invoicing data.
+slug: /category/-ai
+---
+
+import DocCardList from '@theme/DocCardList';
+
+# AI
+
+SolidInvoice works with AI agents through a built-in [Model Context Protocol](https://modelcontextprotocol.io/) (MCP) server. Once you connect an agent such as Claude, Cursor or Codex, you can ask it questions about your business in plain language, like "which invoices are overdue?" or "how much did Acme pay us this quarter?". If you grant write access, the agent can also draft quotes, create invoices and record payments for you.
+
+## How it works
+
+- **No API keys to copy.** Agents connect with OAuth 2.1. You approve each agent in your browser and choose what it is allowed to do.
+- **One company per connection.** Every connection is bound to a single company, so an agent connected to one company never sees another company's data.
+- **Read by default.** Read access is always granted. Write access is opt-in and only offered when the agent asks for it.
+- **Revoke at any time.** Review and disconnect agents from `Profile → Connected apps`.
+
+The MCP server is available on the hosted version at `https://solidinvoice.app/_mcp` and is enabled by default on self-hosted installs from SolidInvoice 3.0.
+
+## In this section
+
+<DocCardList />

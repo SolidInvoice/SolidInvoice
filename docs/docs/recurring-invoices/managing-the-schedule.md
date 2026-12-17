@@ -1,6 +1,6 @@
 ---
 title: Managing the schedule
-description: Pause, resume, cancel, archive, or edit a recurring invoice.
+description: Activate, pause, resume, cancel, archive, edit or clone a recurring invoice in SolidInvoice, and understand each schedule state.
 sidebar_position: 3
 ---
 

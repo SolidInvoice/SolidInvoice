@@ -2,8 +2,7 @@
   "label": "🤖 AI",
   "position": 11,
   "link": {
-    "type": "generated-index",
-    "title": "AI",
-    "description": "Use SolidInvoice with AI agents and assistants."
+    "type": "doc",
+    "id": "ai/index"
   }
 }

@@ -1,0 +1,28 @@
+---
+title: API
+description: Integrate with SolidInvoice programmatically using the REST API or the GraphQL API, on hosted or self-hosted installs.
+slug: "/category/\uFE0F-api"
+---
+
+import DocCardList from '@theme/DocCardList';
+
+# API
+
+SolidInvoice has two APIs that give you access to the same data you see in the web app: clients, contacts, invoices, quotes, payments, recurring invoices and tax rates. Use them to sync invoices into your accounting tool, build custom reports, or automate billing from your own systems.
+
+## Which API should I use?
+
+| If you want to… | Use |
+| --- | --- |
+| Connect automation tools like Zapier or n8n | [REST API](./rest-api.md) |
+| Read or update one resource at a time with simple HTTP calls | [REST API](./rest-api.md) |
+| Fetch related data (for example a client with its invoices) in one request | [GraphQL API](./graphql.md) |
+| Control exactly which fields come back | [GraphQL API](./graphql.md) |
+
+Both APIs authenticate with a per-user API token that you create under `Settings → API Keys`. Requests are scoped to the company the token belongs to.
+
+On the hosted version, the APIs are served from `https://solidinvoice.app/api`. On a self-hosted install, use your own domain. Each instance also publishes a full, auto-generated endpoint reference at `/api/docs`.
+
+## In this section
+
+<DocCardList />

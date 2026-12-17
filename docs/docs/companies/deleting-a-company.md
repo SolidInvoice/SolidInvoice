@@ -1,6 +1,6 @@
 ---
 title: Deleting a company
-description: Permanently remove a company and all its data.
+description: Permanently delete a company in SolidInvoice, including all its clients, quotes, invoices and payments. Read this before you delete.
 sidebar_position: 4
 ---
 

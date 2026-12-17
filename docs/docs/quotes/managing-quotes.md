@@ -1,6 +1,6 @@
 ---
 title: Managing quotes
-description: Find, view, send, edit, clone and archive quotes in SolidInvoice.
+description: Find, view, send, edit, clone and archive quotes in SolidInvoice, and track each quote's status until the client accepts it.
 sidebar_position: 3
 ---
 

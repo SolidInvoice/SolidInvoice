@@ -1,6 +1,6 @@
 ---
 title: System Installation
-description: Walk through the SolidInvoice installation wizard.
+description: "Walk through the SolidInvoice installation wizard: system checks, database setup, your admin account, and finishing the install."
 sidebar_position: 8
 ---
 
