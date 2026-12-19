@@ -85,6 +85,8 @@ licensing:
             description: licensing.product.template.description
 
 notification:
+    # Replaces the bundle default, so its solidworx.co entries are repeated here.
+    allowed_link_hosts: [solidworx.co, '*.solidworx.co', solidinvoice.co, github.com]
     remote:
         # Always on: security notices must reach every install.
         enabled: true
