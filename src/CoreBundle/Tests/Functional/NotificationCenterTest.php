@@ -81,7 +81,7 @@ final class NotificationCenterTest extends WebTestCase
         $this->client->request(Request::METHOD_GET, '/dashboard');
 
         self::assertResponseIsSuccessful();
-        self::assertSelectorTextSame('.badge-notification', '1 unread notifications');
+        self::assertSelectorTextSame('header.navbar [data-notification-target="unread"]', '1 unread notifications');
         // The urgent one is the banner and in the bell; the other company's notice is nowhere.
         self::assertSelectorTextContains('.page-body', self::ALPHA_TITLE);
         self::assertStringContainsString(self::ALPHA_TITLE, $this->html());
@@ -129,7 +129,7 @@ final class NotificationCenterTest extends WebTestCase
 
         $this->client->request(Request::METHOD_GET, '/dashboard');
         self::assertStringNotContainsString(self::ALPHA_TITLE, $this->html());
-        self::assertSelectorNotExists('.badge-notification');
+        self::assertSelectorNotExists('[data-notification-target="badge"]');
 
         $this->client->request(Request::METHOD_GET, '/notifications');
         self::assertStringContainsString(self::ALPHA_TITLE, $this->html());
