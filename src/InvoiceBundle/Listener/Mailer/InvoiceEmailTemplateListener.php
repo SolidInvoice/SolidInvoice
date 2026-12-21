@@ -13,7 +13,6 @@ declare(strict_types=1);
 
 namespace SolidInvoice\InvoiceBundle\Listener\Mailer;
 
-use SolidInvoice\CoreBundle\Templates\BillingTemplateChannel;
 use SolidInvoice\CoreBundle\Templates\BillingTemplateResolver;
 use SolidInvoice\InvoiceBundle\Email\InvoiceEmail;
 use Symfony\Component\EventDispatcher\Attribute\AsEventListener;
@@ -42,10 +41,6 @@ readonly class InvoiceEmailTemplateListener
             return;
         }
 
-        $template = $this->templateResolver->customTemplate($message->getInvoice(), BillingTemplateChannel::Email);
-
-        if (null !== $template) {
-            $message->htmlTemplate($template);
-        }
+        $this->templateResolver->applyToEmail($message, $message->getInvoice());
     }
 }

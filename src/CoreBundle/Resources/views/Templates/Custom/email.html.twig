@@ -1,0 +1,16 @@
+{% extends invoice is defined ? '@SolidInvoiceInvoice/Email/invoice.html.twig' : '@SolidInvoiceQuote/Email/quote.html.twig' %}
+{% import '@SolidInvoiceCore/Layout/Email/components.html.twig' as components %}
+
+{% block content %}
+    {% if personal_note|default('') is not empty %}
+        <p>{{ personal_note|nl2br }}</p>
+    {% endif %}
+    {{ customBody }}
+    {% if invoice is defined %}
+        {% if payments_configured(false) %}
+            {{ components.button('invoice.pay_now'|trans([], 'email'), url('_payments_create', {uuid: invoice.uuid}), 'primary', 'large') }}
+        {% endif %}
+    {% else %}
+        {{ components.button('quote.view'|trans([], 'email'), url('_view_quote_external', {uuid: quote.uuid}), 'primary', 'large') }}
+    {% endif %}
+{% endblock %}

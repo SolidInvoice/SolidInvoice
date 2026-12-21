@@ -1,0 +1,67 @@
+{% extends '@SolidInvoiceCore/Layout/default.html.twig' %}
+
+{% block title %}{{ template ? 'billing_template.edit'|trans : 'billing_template.new'|trans }}{% endblock %}
+
+{% block content %}
+    {% set channelLabels = {view: 'billing_template.channel.view'|trans, email: 'billing_template.channel.email'|trans, pdf: 'billing_template.channel.pdf'|trans} %}
+    <div class="mb-4">
+        <div class="page-pretitle">
+            {{ type.value == 'invoice' ? 'label.invoice'|trans : 'label.quote'|trans }} · {{ channelLabels[channel.value] }}
+        </div>
+        <h1 class="mb-1">{{ block('title') }}</h1>
+        <p class="text-secondary">{{ template and template.active ? 'billing_template.edit_active'|trans : 'billing_template.draft'|trans }}</p>
+    </div>
+    {{ form_start(form, {attr: {'data-controller': 'billing-template-preview', 'data-billing-template-preview-error-value': 'billing_template.error.preview'|trans}}) }}
+        <twig:Ui:Card>
+            {{ form_errors(form) }}
+            <div class="row g-4">
+                <div class="col-12 col-xl-7">
+                    {{ form_row(form.name) }}
+                    {{ form_row(form.content) }}
+                    <details class="mt-3">
+                        <summary class="fw-medium">{{ 'billing_template.fields'|trans }}</summary>
+                        <p class="text-secondary my-2">{{ 'billing_template.help'|trans }}</p>
+                        {% set fields = ['client.name', 'client.addresses', 'currency', 'status', 'due', 'baseTotal', 'discount', 'tax', 'withholdingAmount', 'total', 'terms', 'lines']|merge(type.value == 'invoice' ? ['invoiceId', 'invoiceDate', 'balance'] : ['quoteId', 'created']) %}
+                        <div class="d-flex flex-wrap gap-2">
+                            {% for field in ['company.name', 'company.address', 'company.email', 'company.phone', 'labels.document', 'labels.total'] %}<code>{{ field }}</code>{% endfor %}
+                            {% for field in fields %}<code>{{ type.value }}.{{ field }}</code>{% endfor %}
+                        </div>
+                        <div class="d-flex flex-wrap gap-2 mt-2">
+                            {% for field in ['name', 'description', 'qty', 'price', 'total'] %}<code>{{ 'line.' ~ field }}</code>{% endfor %}
+                        </div>
+                    </details>
+                </div>
+                <div class="col-12 col-xl-5">
+                    <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-3">
+                        <h2 class="card-title mb-0">{{ 'billing_template.preview_title'|trans }}</h2>
+                        <div class="d-flex gap-2">
+                            <button type="button" class="btn btn-outline-primary btn-sm" value="html" data-action="billing-template-preview#preview">
+                                {{ ux_icon('tabler:eye') }} {{ 'billing_template.preview'|trans }}
+                            </button>
+                            {% if channel.value == 'pdf' and canPrint %}
+                                <button type="button" class="btn btn-outline-secondary btn-sm" value="pdf" data-action="billing-template-preview#preview">
+                                    {{ ux_icon('tabler:download') }} {{ 'billing_template.preview_pdf'|trans }}
+                                </button>
+                            {% endif %}
+                        </div>
+                    </div>
+                    <div data-billing-template-preview-target="error" role="alert" hidden>
+                        <twig:Ui:Alert type="danger"><span data-billing-template-preview-target="message"></span></twig:Ui:Alert>
+                    </div>
+                    <div class="billing-template-preview border rounded p-4 text-center text-secondary" data-billing-template-preview-target="hint">
+                        {{ ux_icon('tabler:eye', {width: 32, height: 32, class: 'mb-2'}) }}
+                        <p>{{ 'billing_template.preview_help'|trans }}</p>
+                    </div>
+                    {# Integrity-checked stylesheets need the app origin. Scripts, forms and navigation out of the frame stay blocked. #}
+                    <iframe sandbox="allow-same-origin" class="billing-template-preview w-100 border rounded" data-billing-template-preview-target="frame" title="{{ 'billing_template.preview_title'|trans }}" hidden></iframe>
+                </div>
+            </div>
+            <twig:block name="footer">
+                <div class="d-flex justify-content-between">
+                    <a href="{{ path('_billing_templates') }}" class="btn btn-ghost">{{ 'action.cancel'|trans }}</a>
+                    <button type="submit" class="btn btn-primary">{{ ux_icon('tabler:device-floppy') }} {{ 'action.save'|trans }}</button>
+                </div>
+            </twig:block>
+        </twig:Ui:Card>
+    {{ form_end(form) }}
+{% endblock %}

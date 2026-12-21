@@ -478,6 +478,11 @@
                         <p class="text-secondary mb-0">
                             {{ 'settings.page.design.template.subtitle'|trans }}
                         </p>
+                        {% if is_granted('MANAGE_BILLING_TEMPLATES') %}
+                            <a href="{{ path('_billing_templates') }}" class="btn btn-outline-primary mt-3">
+                                {{ ux_icon('tabler:code') }} {{ 'billing_template.manage'|trans }}
+                            </a>
+                        {% endif %}
                     </div>
 
                     {% if form.template.vars.feature_gated_active|default(false) %}

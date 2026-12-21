@@ -99,7 +99,7 @@ class Company extends Tenant implements SubscribableInterface
     #[ORM\Column(name: 'enabled', type: Types::BOOLEAN, options: ['default' => true])]
     private bool $enabled = true;
 
-    // Who created the company. Informational only: it grants nothing.
+    // The creator can manage billing templates while still a member of the company.
     #[ORM\ManyToOne(targetEntity: User::class)]
     #[ORM\JoinColumn(name: 'owner_id', nullable: true, onDelete: 'SET NULL')]
     #[Ignore]

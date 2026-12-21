@@ -13,10 +13,18 @@ declare(strict_types=1);
 
 namespace SolidInvoice\CoreBundle\Templates;
 
+use SolidInvoice\InvoiceBundle\Entity\Invoice;
+use SolidInvoice\QuoteBundle\Entity\Quote;
+
 enum BillingDocumentType: string
 {
     case Invoice = 'invoice';
     case Quote = 'quote';
+
+    public static function forDocument(Invoice | Quote $document): self
+    {
+        return $document instanceof Quote ? self::Quote : self::Invoice;
+    }
 
     public function twigNamespace(): string
     {

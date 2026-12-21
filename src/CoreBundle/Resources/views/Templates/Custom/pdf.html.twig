@@ -1,0 +1,3 @@
+{% extends invoice is defined ? '@SolidInvoiceInvoice/Templates/_pdf_base.html.twig' : '@SolidInvoiceQuote/Templates/_pdf_base.html.twig' %}
+
+{% block body %}{{ customBody }}{% endblock %}

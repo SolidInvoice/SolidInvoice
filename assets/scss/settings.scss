@@ -351,3 +351,47 @@
         }
     }
 }
+
+.billing-template-editor.cm-editor {
+    height: clamp(24rem, 52vh, 48rem);
+    overflow: hidden;
+    background: var(--tblr-surface);
+    border: 1px solid var(--tblr-border-color);
+    border-radius: var(--tblr-input-radius);
+
+    &.cm-focused {
+        outline: none;
+        border-color: var(--tblr-input-focus-border);
+        box-shadow: var(--tblr-input-focus-ring);
+    }
+
+    .cm-scroller {
+        font-family: var(--tblr-font-monospace);
+        line-height: 1.6;
+    }
+
+    .cm-gutters {
+        background: var(--tblr-gray-50);
+        border-color: var(--tblr-border-light);
+        color: var(--tblr-text-muted);
+    }
+
+    .cm-twig-field {
+        color: var(--tblr-primary-dark);
+        font-weight: var(--tblr-font-semibold);
+    }
+
+    .cm-twig-tag {
+        color: var(--tblr-secondary-text);
+        font-weight: var(--tblr-font-semibold);
+    }
+
+    .cm-twig-comment {
+        color: var(--tblr-text-muted);
+        font-style: italic;
+    }
+}
+
+.billing-template-preview {
+    min-height: clamp(24rem, 60vh, 56rem);
+}

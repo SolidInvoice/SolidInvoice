@@ -16,7 +16,6 @@ namespace SolidInvoice\InvoiceBundle\Listener\Mailer;
 use Mpdf\MpdfException;
 use SolidInvoice\ClientBundle\Repository\ClientRepository;
 use SolidInvoice\CoreBundle\Pdf\Generator;
-use SolidInvoice\CoreBundle\Templates\BillingTemplateChannel;
 use SolidInvoice\CoreBundle\Templates\BillingTemplateResolver;
 use SolidInvoice\InvoiceBundle\Email\InvoiceEmail;
 use SolidInvoice\InvoiceBundle\Email\InvoiceTestCopyEmail;
@@ -52,7 +51,7 @@ readonly class InvoicePdfListener
             $this->clientRepository->initializeArchived($message->getInvoice()->getClient());
 
             $content = $this->generator->generate(
-                $this->twig->render($this->templateResolver->resolve($message->getInvoice(), BillingTemplateChannel::Pdf), ['invoice' => $message->getInvoice()])
+                $this->templateResolver->renderPdf($this->twig, $message->getInvoice())
             );
 
             $message->attach($content, sprintf('invoice_%s.pdf', $message->getInvoice()->getInvoiceId()), 'application/pdf');

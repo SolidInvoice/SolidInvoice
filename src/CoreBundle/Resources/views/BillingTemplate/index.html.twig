@@ -1,0 +1,71 @@
+{% extends '@SolidInvoiceCore/Layout/default.html.twig' %}
+
+{% block title %}{{ 'billing_template.title'|trans }}{% endblock %}
+
+{% block content %}
+    <div class="settings-page">
+        <a class="btn btn-ghost mb-3" href="{{ path('_settings', {section: 'design'}) }}">
+            {{ ux_icon('tabler:arrow-left') }} {{ 'settings.page.tab.design'|trans }}
+        </a>
+        <h1>{{ 'billing_template.title'|trans }}</h1>
+        <p class="text-secondary mb-4">{{ 'billing_template.intro'|trans }}</p>
+
+        {% set channelLabels = {view: 'billing_template.channel.view'|trans, email: 'billing_template.channel.email'|trans, pdf: 'billing_template.channel.pdf'|trans} %}
+        {% for type in types %}
+            <twig:Ui:Card class="mb-4">
+                <twig:block name="header">
+                    <h2 class="card-title mb-0">
+                        {{ ux_icon(type.value == 'invoice' ? 'tabler:file-invoice' : 'tabler:file-text') }}
+                        {{ type.value == 'invoice' ? 'label.invoice'|trans : 'label.quote'|trans }}
+                    </h2>
+                </twig:block>
+                {% for channel in channels %}
+                    {% set params = {type: type.value, channel: channel.value} %}
+                    <section class="{{ loop.first ? '' : 'border-top mt-3 pt-3' }}">
+                        <div class="d-flex align-items-center justify-content-between gap-2">
+                            <h3 class="mb-0">{{ channelLabels[channel.value] }}</h3>
+                            <a class="btn btn-sm btn-outline-primary" href="{{ path('_billing_template_edit', params) }}">
+                                {{ ux_icon('tabler:plus') }} {{ 'billing_template.new'|trans }}
+                            </a>
+                        </div>
+                        {% for item in templates[type.value][channel.value]|default([]) %}
+                            {% set templateId = item.id.toBase58 %}
+                            {% set operation = item.active ? 'deactivate' : 'activate' %}
+                            <div class="d-flex align-items-center flex-wrap gap-2 mt-2">
+                                <a class="text-break" href="{{ path('_billing_template_edit', params|merge({id: templateId})) }}">
+                                    {{ ux_icon('tabler:pencil', {width: 16, height: 16}) }} {{ item.name }}
+                                </a>
+                                {% if item.active %}
+                                    <span class="badge bg-green-lt">{{ 'status.active'|trans }}</span>
+                                {% endif %}
+                                <form class="ms-auto" action="{{ path('_billing_template_change', {id: templateId, operation: operation}) }}" method="post">
+                                    <input type="hidden" name="_token" value="{{ csrf_token('billing_template_' ~ operation ~ '_' ~ templateId) }}">
+                                    <button class="btn btn-sm btn-ghost" type="submit">
+                                        {{ item.active ? 'billing_template.restore'|trans : 'action.activate'|trans }}
+                                    </button>
+                                </form>
+                                {% if not item.active %}
+                                    <button type="button" class="btn btn-sm btn-outline-danger" data-bs-toggle="modal" data-bs-target="#delete-{{ templateId }}" aria-label="{{ 'billing_template.delete'|trans({'%name%': item.name}) }}">
+                                        {{ ux_icon('tabler:trash') }}
+                                    </button>
+                                    <twig:Ui:Modal id="{{ 'delete-' ~ templateId }}" title="{{ 'action.delete'|trans }}" status="danger">
+                                        {{ 'billing_template.delete'|trans({'%name%': item.name}) }}
+                                        <twig:block name="footer">
+                                            <button type="button" class="btn btn-ghost" data-bs-dismiss="modal">{{ 'action.cancel'|trans }}</button>
+                                            <form action="{{ path('_billing_template_change', {id: templateId, operation: 'delete'}) }}" method="post">
+                                                <input type="hidden" name="_token" value="{{ csrf_token('billing_template_delete_' ~ templateId) }}">
+                                                <button type="submit" class="btn btn-danger">{{ ux_icon('tabler:trash') }} {{ 'action.delete'|trans }}</button>
+                                            </form>
+                                        </twig:block>
+                                    </twig:Ui:Modal>
+                                {% endif %}
+                            </div>
+                        {% else %}
+                            <p class="text-secondary mb-0">{{ 'billing_template.default'|trans }}</p>
+                        {% endfor %}
+                    </section>
+                {% endfor %}
+            </twig:Ui:Card>
+        {% endfor %}
+    </div>
+{% endblock %}

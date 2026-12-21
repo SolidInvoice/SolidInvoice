@@ -11,6 +11,9 @@ declare(strict_types=1);
  * with this source code in the file LICENSE.
  */
 
+use SolidInvoice\CoreBundle\Action\BillingTemplate\Change;
+use SolidInvoice\CoreBundle\Action\BillingTemplate\Edit;
+use SolidInvoice\CoreBundle\Action\BillingTemplate\Index;
 use SolidInvoice\CoreBundle\Action\DeleteCompany;
 use SolidInvoice\CoreBundle\Action\MessengerMonitorController;
 use SolidInvoice\CoreBundle\Action\Search;
@@ -53,6 +56,23 @@ return static function (RoutingConfigurator $routingConfigurator) use ($env): vo
         ->controller(DeleteCompany::class)
         ->methods(['POST'])
     ;
+
+    $routingConfigurator
+        ->add('_billing_templates', '/settings/billing-templates')
+        ->controller(Index::class)
+        ->methods(['GET']);
+
+    $routingConfigurator
+        ->add('_billing_template_edit', '/settings/billing-templates/{type}/{channel}/edit/{id}')
+        ->controller(Edit::class)
+        ->defaults(['id' => null])
+        ->methods(['GET', 'POST']);
+
+    $routingConfigurator
+        ->add('_billing_template_change', '/settings/billing-templates/{id}/{operation}')
+        ->controller(Change::class)
+        ->requirements(['operation' => 'activate|deactivate|delete'])
+        ->methods(['POST']);
 
     $routingConfigurator
         ->add('_template_preview', '/templates/preview/{slug}')

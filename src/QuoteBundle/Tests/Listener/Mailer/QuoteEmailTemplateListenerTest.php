@@ -20,6 +20,7 @@ use SolidInvoice\CoreBundle\Contracts\PaidSubscriptionGateInterface;
 use SolidInvoice\CoreBundle\Entity\Company;
 use SolidInvoice\CoreBundle\Templates\BillingDocumentType;
 use SolidInvoice\CoreBundle\Templates\BillingTemplateRegistry;
+use SolidInvoice\CoreBundle\Templates\BillingTemplateRenderer;
 use SolidInvoice\CoreBundle\Templates\BillingTemplateResolver;
 use SolidInvoice\CoreBundle\Test\Traits\EventListenerAttributeTrait;
 use SolidInvoice\QuoteBundle\Email\QuoteEmail;
@@ -113,6 +114,6 @@ final class QuoteEmailTemplateListenerTest extends TestCase
             ->with(Feature::CustomTemplates->value, $company)
             ->andReturnTrue();
 
-        return new BillingTemplateResolver($registry, $systemConfig, $featureGate, $subscriptionGate, $toggle);
+        return new BillingTemplateResolver($registry, $systemConfig, $featureGate, $subscriptionGate, $toggle, $this->createStub(BillingTemplateRenderer::class));
     }
 }
