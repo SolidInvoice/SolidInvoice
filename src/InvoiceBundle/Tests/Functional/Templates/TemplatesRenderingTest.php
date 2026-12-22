@@ -654,6 +654,26 @@ final class TemplatesRenderingTest extends KernelTestCase
         }
     }
 
+    public function testOverpaymentShowsCapturedPaymentAndNegativeBalance(): void
+    {
+        $invoice = $this->createFixtureInvoice(status: InvoiceStatus::Paid);
+        $invoice->addPayment(PaymentFactory::createOne([
+            'company' => $this->company,
+            'status' => PaymentStatus::Captured,
+            'totalAmount' => 175000,
+            'currencyCode' => 'USD',
+        ]));
+        $invoice->setBalance(-25000);
+
+        $twig = self::getContainer()->get(Environment::class);
+        foreach (['Pdf/invoice', 'Email/invoice'] as $design) {
+            $html = $twig->render('@SolidInvoiceInvoice/' . $design . '.html.twig', ['invoice' => $invoice]);
+            $body = explode('</head>', (string) $html, 2)[1];
+            self::assertStringContainsString('-$1,750.00', $body, $design);
+            self::assertStringContainsString('-$250.00', $body, $design);
+        }
+    }
+
     private function addCapturedPayment(Invoice $invoice): void
     {
         $method = PaymentMethodFactory::createOne([

@@ -16,6 +16,7 @@ namespace SolidInvoice\InvoiceBundle\Tests\Listener\Mailer;
 use Mockery\Adapter\Phpunit\MockeryPHPUnitIntegration;
 use Mockery as M;
 use PHPUnit\Framework\TestCase;
+use SolidInvoice\ClientBundle\Repository\ClientRepository;
 use SolidInvoice\CoreBundle\Contracts\PaidSubscriptionGateInterface;
 use SolidInvoice\CoreBundle\Entity\Company;
 use SolidInvoice\CoreBundle\Templates\BillingDocumentType;
@@ -65,7 +66,7 @@ final class InvoiceEmailTemplateListenerTest extends TestCase
         $invoice = new Invoice();
         $invoice->setCompany(new Company());
 
-        $listener = new InvoiceEmailTemplateListener($this->createResolver($invoice->getCompany(), 'sleek'));
+        $listener = new InvoiceEmailTemplateListener($this->createResolver($invoice->getCompany(), 'sleek'), $this->createStub(ClientRepository::class));
 
         $message = new InvoiceEmail($invoice);
         $listener(new MessageEvent($message, Envelope::create($message->to('test@example.com')->from('from@example.com')), 'smtp'));
@@ -78,7 +79,7 @@ final class InvoiceEmailTemplateListenerTest extends TestCase
         $invoice = new Invoice();
         $invoice->setCompany(new Company());
 
-        $listener = new InvoiceEmailTemplateListener($this->createResolver($invoice->getCompany(), null));
+        $listener = new InvoiceEmailTemplateListener($this->createResolver($invoice->getCompany(), null), $this->createStub(ClientRepository::class));
 
         $message = new InvoiceEmail($invoice);
         $listener(new MessageEvent($message, Envelope::create($message->to('test@example.com')->from('from@example.com')), 'smtp'));
@@ -88,7 +89,7 @@ final class InvoiceEmailTemplateListenerTest extends TestCase
 
     public function testIgnoresOtherMessages(): void
     {
-        $listener = new InvoiceEmailTemplateListener($this->createResolver(new Company(), 'sleek'));
+        $listener = new InvoiceEmailTemplateListener($this->createResolver(new Company(), 'sleek'), $this->createStub(ClientRepository::class));
 
         $message = new Email()->to('test@example.com')->from('from@example.com')->text('hi');
         $listener(new MessageEvent($message, Envelope::create($message), 'smtp'));

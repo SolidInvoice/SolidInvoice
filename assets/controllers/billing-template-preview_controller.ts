@@ -22,6 +22,7 @@ export default class extends Controller<HTMLFormElement> {
     schedule(): void {
         window.clearTimeout(this.timer);
         this.previewRequest?.abort();
+        this.pdfRequest?.abort();
         this.timer = window.setTimeout(() => void this.refresh(), 350);
     }
 

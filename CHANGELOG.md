@@ -40,7 +40,7 @@ Changelog
 
 ### Fixes
 
-* Invoice views, PDFs and emails now show captured payments even when no payment method was recorded
+* Invoice views, PDFs and emails now show captured payments even when no payment method was recorded. The default PDF and email show the negative balance on overpaid invoices
 * MCP clients that connect without a token now receive a `WWW-Authenticate` header pointing them to the OAuth metadata, so they can start sign-in automatically
 * The installer no longer stops with a JavaScript error when installation finishes
 * Deleting a custom field whose name contains an apostrophe now shows its confirmation prompt

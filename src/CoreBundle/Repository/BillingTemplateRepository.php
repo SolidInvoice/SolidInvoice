@@ -13,6 +13,9 @@ declare(strict_types=1);
 
 namespace SolidInvoice\CoreBundle\Repository;
 
+use Doctrine\DBAL\LockMode;
+use Doctrine\DBAL\Platforms\SQLitePlatform;
+use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\Persistence\ManagerRegistry;
 use SolidInvoice\CoreBundle\Entity\BillingTemplate;
 use SolidInvoice\CoreBundle\Entity\Company;
@@ -37,15 +40,25 @@ class BillingTemplateRepository extends EntityRepository
 
     public function activate(BillingTemplate $template): void
     {
-        $this->getEntityManager()->wrapInTransaction(function () use ($template): void {
-            $current = $this->findActive($template->getCompany(), $template->getDocumentType(), $template->getChannel());
+        $this->getEntityManager()->wrapInTransaction(function (EntityManagerInterface $em) use ($template): void {
+            $company = $template->getCompany();
+            $connection = $em->getConnection();
+            if ($connection->getDatabasePlatform() instanceof SQLitePlatform) {
+                // SQLite ignores row locks. Reserve the writer before reading, without changing any rows.
+                $connection->executeStatement('UPDATE ' . Company::TABLE_NAME . ' SET id = id WHERE 1 = 0');
+            } else {
+                // The first activation has no active template to lock.
+                $em->lock($company, LockMode::PESSIMISTIC_WRITE);
+            }
+
+            $current = $this->findActive($company, $template->getDocumentType(), $template->getChannel());
             if ($current === $template) {
                 return;
             }
 
             if ($current instanceof BillingTemplate) {
                 $current->setActive(false);
-                $this->getEntityManager()->flush();
+                $em->flush();
             }
 
             $template->setActive(true);

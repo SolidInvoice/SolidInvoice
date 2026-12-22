@@ -115,21 +115,19 @@
         {{ email.info_row('invoice.discount'|trans({}, 'email'), '-' ~ discount(invoice)|formatCurrency(invoice.currency)) }}
     {% endif %}
 
-    {% set hasOutstandingBalance = invoice_has_outstanding_balance(invoice) %}
-    {% if hasOutstandingBalance %}
-        {% for payment in invoice_captured_payments(invoice) %}
-            {{ email.spacer('xs') }}
-            {% set paymentLabel = payment.method ? 'invoice.payment_method'|trans({'%method%': payment.method.name}, 'email') : 'invoice.payment.label'|trans %}
-            {{ email.info_row(paymentLabel, '-' ~ payment.totalAmount|formatCurrency(invoice.currency)) }}
-        {% endfor %}
-    {% endif %}
+    {% set payments = invoice.balance.isZero ? [] : invoice_captured_payments(invoice) %}
+    {% for payment in payments %}
+        {{ email.spacer('xs') }}
+        {% set paymentLabel = payment.method ? 'invoice.payment_method'|trans({'%method%': payment.method.name}, 'email') : 'invoice.payment.label'|trans %}
+        {{ email.info_row(paymentLabel, '-' ~ payment.totalAmount|formatCurrency(invoice.currency)) }}
+    {% endfor %}
 
     {{ email.spacer('sm') }}
 
     {# Total/Balance - highlighted #}
     {{ email.info_row(
-        hasOutstandingBalance ? 'invoice.balance'|trans({}, 'email') : 'invoice.total'|trans({}, 'email'),
-        (hasOutstandingBalance ? invoice.balance : invoice.total)|formatCurrency(invoice.currency),
+        payments ? 'invoice.balance'|trans({}, 'email') : 'invoice.total'|trans({}, 'email'),
+        (payments ? invoice.balance : invoice.total)|formatCurrency(invoice.currency),
         true
     ) }}
 

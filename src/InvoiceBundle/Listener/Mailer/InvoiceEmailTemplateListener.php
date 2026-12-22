@@ -13,6 +13,7 @@ declare(strict_types=1);
 
 namespace SolidInvoice\InvoiceBundle\Listener\Mailer;
 
+use SolidInvoice\ClientBundle\Repository\ClientRepository;
 use SolidInvoice\CoreBundle\Templates\BillingTemplateResolver;
 use SolidInvoice\InvoiceBundle\Email\InvoiceEmail;
 use Symfony\Component\EventDispatcher\Attribute\AsEventListener;
@@ -29,6 +30,7 @@ readonly class InvoiceEmailTemplateListener
 {
     public function __construct(
         private BillingTemplateResolver $templateResolver,
+        private ClientRepository $clientRepository,
     ) {
     }
 
@@ -41,6 +43,8 @@ readonly class InvoiceEmailTemplateListener
             return;
         }
 
-        $this->templateResolver->applyToEmail($message, $message->getInvoice());
+        $invoice = $message->getInvoice();
+        $this->clientRepository->initializeArchived($invoice->getClient());
+        $this->templateResolver->applyToEmail($message, $invoice);
     }
 }

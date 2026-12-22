@@ -42,9 +42,12 @@ final class BillingTemplateEditorTest extends WebTestCase
 
     private const string DESIGN = '/settings?section=design';
 
-    private function login(bool $owner = true): KernelBrowser
+    /**
+     * @param list<string> $roles
+     */
+    private function login(bool $owner = true, array $roles = []): KernelBrowser
     {
-        $user = UserFactory::createOne(['companies' => [$this->company]]);
+        $user = UserFactory::createOne(['companies' => [$this->company], 'roles' => $roles]);
         if ($owner) {
             $this->company->setOwner($user);
             self::getContainer()->get(EntityManagerInterface::class)->flush();
@@ -153,6 +156,13 @@ final class BillingTemplateEditorTest extends WebTestCase
         $client->submit($form);
         self::assertResponseStatusCodeSame(422);
         self::assertSame(0, self::getContainer()->get(BillingTemplateRepository::class)->count([]));
+    }
+
+    public function testMemberWithInheritedAdminRoleCanEdit(): void
+    {
+        $client = $this->login(false, ['ROLE_SUPER_ADMIN']);
+        $client->request('GET', self::BASE . '/invoice/view/edit');
+        self::assertResponseIsSuccessful();
     }
 
     public function testOrdinaryMemberCannotEditOrPreview(): void

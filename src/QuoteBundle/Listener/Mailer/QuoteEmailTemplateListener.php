@@ -13,6 +13,7 @@ declare(strict_types=1);
 
 namespace SolidInvoice\QuoteBundle\Listener\Mailer;
 
+use SolidInvoice\ClientBundle\Repository\ClientRepository;
 use SolidInvoice\CoreBundle\Templates\BillingTemplateResolver;
 use SolidInvoice\QuoteBundle\Email\QuoteEmail;
 use Symfony\Component\EventDispatcher\Attribute\AsEventListener;
@@ -29,6 +30,7 @@ readonly class QuoteEmailTemplateListener
 {
     public function __construct(
         private BillingTemplateResolver $templateResolver,
+        private ClientRepository $clientRepository,
     ) {
     }
 
@@ -41,6 +43,8 @@ readonly class QuoteEmailTemplateListener
             return;
         }
 
-        $this->templateResolver->applyToEmail($message, $message->getQuote());
+        $quote = $message->getQuote();
+        $this->clientRepository->initializeArchived($quote->getClient());
+        $this->templateResolver->applyToEmail($message, $quote);
     }
 }
