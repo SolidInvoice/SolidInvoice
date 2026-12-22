@@ -37,7 +37,12 @@ final class BillingTemplateType extends AbstractType
             ->add('content', TextareaType::class, [
                 'label' => 'billing_template.source',
                 'trim' => false,
-                'attr' => ['rows' => 18, 'spellcheck' => 'false', 'data-controller' => 'code-editor'],
+                'attr' => [
+                    'rows' => 18,
+                    'spellcheck' => 'false',
+                    'data-controller' => 'code-editor',
+                    'data-action' => 'input->billing-template-preview#schedule',
+                ],
                 'constraints' => [
                     new NotBlank(),
                     new Length(max: BillingTemplateRenderer::MAX_SOURCE_BYTES, countUnit: Length::COUNT_BYTES),

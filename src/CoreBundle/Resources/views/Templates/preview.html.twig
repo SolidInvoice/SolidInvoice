@@ -20,13 +20,13 @@
     {{ encore_entry_link_tags('_platform_ui') }}
     {{ encore_entry_link_tags('app') }}
     <style>
-        body {
+        body:not(.billing-template-sample) {
             background: #f1f5f9;
             padding: 1.5rem;
         }
     </style>
 </head>
-<body>
+<body{% if browserPreview|default(false) %} class="billing-template-sample"{% endif %}>
     <div class="container-xl">
         {% include documentTemplate %}
     </div>

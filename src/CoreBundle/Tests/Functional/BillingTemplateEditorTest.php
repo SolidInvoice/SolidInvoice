@@ -40,6 +40,8 @@ final class BillingTemplateEditorTest extends WebTestCase
 
     private const string BASE = '/settings/billing-templates';
 
+    private const string DESIGN = '/settings?section=design';
+
     private function login(bool $owner = true): KernelBrowser
     {
         $user = UserFactory::createOne(['companies' => [$this->company]]);
@@ -58,15 +60,18 @@ final class BillingTemplateEditorTest extends WebTestCase
     public function testEveryStarterPreviewsWithoutSaving(): void
     {
         $client = $this->login();
-        $client->request('GET', '/settings?section=design');
-        self::assertSelectorExists('a[href="' . self::BASE . '"]');
+        $client->request('GET', self::BASE);
+        self::assertResponseRedirects(self::DESIGN);
+        $gallery = $client->followRedirect();
+        self::assertSelectorExists('.template-picker > .row button[data-bs-target="#new-billing-template"]');
 
         foreach (BillingDocumentType::cases() as $type) {
             foreach (BillingTemplateChannel::cases() as $channel) {
                 $path = self::BASE . '/' . $type->value . '/' . $channel->value . '/edit';
-                $page = $client->request('GET', $path);
+                $page = $client->click($gallery->filter('#new-billing-template a[href="' . $path . '"]')->link());
                 self::assertResponseIsSuccessful();
-                self::assertSelectorExists('textarea[data-controller="code-editor"]');
+                self::assertSelectorExists('textarea[data-controller="code-editor"][data-action="input->billing-template-preview#schedule"]');
+                self::assertSelectorCount(BillingTemplateChannel::Pdf === $channel ? 1 : 0, 'button[data-action="billing-template-preview#previewPdf"]');
                 $data = $page->filter('form[name="billing_template"]')->form()->getPhpValues();
                 $client->request('POST', $path, $data + ['preview' => 'html']);
                 self::assertResponseIsSuccessful();
@@ -94,26 +99,33 @@ final class BillingTemplateEditorTest extends WebTestCase
             'billing_template[name]' => 'Letterhead',
             'billing_template[content]' => $source,
         ]));
-        self::assertResponseRedirects(self::BASE);
+        self::assertResponseRedirects(self::DESIGN);
         $page = $client->followRedirect();
+        self::assertSelectorTextContains('.template-picker-custom', 'Letterhead');
+        self::assertSelectorTextContains('.template-picker-custom', 'Browser view');
+        $client->request('GET', $page->filter('.template-picker-custom iframe')->attr('src'));
+        self::assertResponseIsSuccessful();
+        self::assertSelectorTextContains('h1', 'Acme Studios');
         $editor = $client->click($page->selectLink('Letterhead')->link());
         $form = $editor->filter('form[name="billing_template"]')->form();
         self::assertSame($source, $form['billing_template[content]']->getValue());
         $client->submit($form, ['billing_template[content]' => '<h2>{{ invoice.invoiceId }}</h2>']);
-        self::assertResponseRedirects(self::BASE);
+        self::assertResponseRedirects(self::DESIGN);
         $page = $client->followRedirect();
         $delete = $page->filter('form[action$="/delete"]')->form();
+        self::assertSelectorExists('.template-picker-custom button[data-bs-toggle="modal"]');
         $client->submit($page->filter('form[action$="/activate"]')->form());
-        self::assertResponseRedirects(self::BASE);
+        self::assertResponseRedirects(self::DESIGN);
         $page = $client->followRedirect();
-        self::assertSelectorTextContains('.settings-page .badge', 'Active');
+        self::assertSelectorTextContains('.template-picker-custom .badge', 'Active');
+        self::assertSelectorNotExists('.template-picker-custom button[data-bs-toggle="modal"]');
         $client->submit($delete);
         self::assertResponseStatusCodeSame(409);
         $client->submit($page->filter('form[action$="/deactivate"]')->form());
-        self::assertResponseRedirects(self::BASE);
+        self::assertResponseRedirects(self::DESIGN);
         $page = $client->followRedirect();
         $client->submit($page->filter('form[action$="/delete"]')->form());
-        self::assertResponseRedirects(self::BASE);
+        self::assertResponseRedirects(self::DESIGN);
         $client->followRedirect();
         self::assertSelectorTextNotContains('.settings-page', 'Letterhead');
     }
@@ -146,7 +158,12 @@ final class BillingTemplateEditorTest extends WebTestCase
     public function testOrdinaryMemberCannotEditOrPreview(): void
     {
         $client = $this->login(false);
+        $client->request('GET', self::DESIGN);
+        self::assertResponseIsSuccessful();
+        self::assertSelectorNotExists('#new-billing-template');
         $client->request('GET', self::BASE);
+        self::assertResponseStatusCodeSame(403);
+        $client->request('GET', self::BASE . '/' . $this->company->getId()->toBase58() . '/preview');
         self::assertResponseStatusCodeSame(403);
         $client->request('POST', self::BASE . '/invoice/pdf/edit', ['preview' => 'pdf']);
         self::assertResponseStatusCodeSame(403);
@@ -159,8 +176,10 @@ final class BillingTemplateEditorTest extends WebTestCase
         $this->inCompany($other, static fn () => self::getContainer()->get(BillingTemplateRepository::class)->save($template));
         $id = $template->getId()?->toBase58();
         $client = $this->login();
-        $client->request('GET', self::BASE);
+        $client->request('GET', self::DESIGN);
         self::assertSelectorTextNotContains('.settings-page', 'Private');
+        $client->request('GET', self::BASE . '/' . $id . '/preview');
+        self::assertResponseStatusCodeSame(404);
         $client->request('GET', self::BASE . '/invoice/view/edit/' . $id);
         self::assertResponseStatusCodeSame(404);
         $client->request('POST', self::BASE . '/' . $id . '/activate');

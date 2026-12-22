@@ -14,6 +14,7 @@ declare(strict_types=1);
 use SolidInvoice\CoreBundle\Action\BillingTemplate\Change;
 use SolidInvoice\CoreBundle\Action\BillingTemplate\Edit;
 use SolidInvoice\CoreBundle\Action\BillingTemplate\Index;
+use SolidInvoice\CoreBundle\Action\BillingTemplate\Preview;
 use SolidInvoice\CoreBundle\Action\DeleteCompany;
 use SolidInvoice\CoreBundle\Action\MessengerMonitorController;
 use SolidInvoice\CoreBundle\Action\Search;
@@ -67,6 +68,11 @@ return static function (RoutingConfigurator $routingConfigurator) use ($env): vo
         ->controller(Edit::class)
         ->defaults(['id' => null])
         ->methods(['GET', 'POST']);
+
+    $routingConfigurator
+        ->add('_billing_template_preview', '/settings/billing-templates/{id}/preview')
+        ->controller(Preview::class)
+        ->methods(['GET']);
 
     $routingConfigurator
         ->add('_billing_template_change', '/settings/billing-templates/{id}/{operation}')

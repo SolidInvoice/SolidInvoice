@@ -159,13 +159,28 @@
    Self-contained styling (see settings.scss) — no Tabler form-imagecheck dependency. #}
 {% block invoice_template_widget %}
     {# Unlocked templates first, then the ones still for sale, so the two are told apart at a glance. #}
+    {% set canManage = customTemplates is defined and customTemplates is not null %}
     <div id="{{ id }}" class="template-picker{% if disabled %} template-picker-disabled{% endif %}">
-        {% if locked is not empty %}
+        {% if locked is not empty or canManage %}
             <div class="subheader mb-3">{{ 'settings.page.design.template.available'|trans }}</div>
         {% endif %}
         <div class="row g-4">
+            {% if canManage %}
+                <div class="col-sm-6 col-xl-4">
+                    <button type="button" class="template-picker-new w-100 h-100 d-flex flex-column align-items-center justify-content-center gap-3"
+                            data-bs-toggle="modal" data-bs-target="#new-billing-template" aria-haspopup="dialog">
+                        <span class="avatar avatar-lg rounded-circle bg-primary-lt">
+                            {{ ux_icon('tabler:plus', {width: 28, height: 28, 'aria-hidden': 'true'}) }}
+                        </span>
+                        <span class="fw-semibold">{{ 'billing_template.new'|trans }}</span>
+                    </button>
+                </div>
+            {% endif %}
             {% for child in form|filter(child => locked[child.vars.value] is not defined) %}
                 {{ block('invoice_template_card') }}
+            {% endfor %}
+            {% for item in customTemplates|default([]) %}
+                {{ block('custom_template_card') }}
             {% endfor %}
         </div>
 
@@ -184,6 +199,51 @@
         {% endif %}
     </div>
 {% endblock invoice_template_widget %}
+
+{% block custom_template_card %}
+    {% set templateId = item.id.toBase58 %}
+    {% set editUrl = path('_billing_template_edit', {id: templateId, type: item.documentType.value, channel: item.channel.value}) %}
+    <div class="col-sm-6 col-xl-4">
+        <twig:Ui:Card class="card template-picker-card template-picker-custom h-100">
+            <twig:block name="full_content">
+                <div class="position-relative">
+                    <a class="template-picker-thumb" href="{{ editUrl }}" tabindex="-1" aria-hidden="true">
+                        <iframe src="{{ path('_billing_template_preview', {id: templateId}) }}" sandbox="allow-same-origin" title="{{ item.name }}" loading="lazy" tabindex="-1" scrolling="no"></iframe>
+                    </a>
+                    {% if item.active %}
+                        <span class="badge bg-green-lt position-absolute top-0 end-0 m-2">{{ 'status.active'|trans }}</span>
+                    {% endif %}
+                </div>
+                <div class="card-body d-flex align-items-center gap-1 p-3">
+                    <div class="flex-fill text-truncate">
+                        <a href="{{ editUrl }}" class="d-block fw-semibold text-truncate text-reset" title="{{ item.name }}">
+                            {{ item.name }}
+                        </a>
+                        <div class="text-secondary small">
+                            {{ documentLabels[item.documentType.value] }} · {{ channelLabels[item.channel.value] }}
+                        </div>
+                    </div>
+                    <a class="btn btn-sm btn-icon btn-ghost-secondary" href="{{ editUrl }}" aria-label="{{ 'action.edit'|trans }}: {{ item.name }}" title="{{ 'action.edit'|trans }}">
+                        {{ ux_icon('tabler:pencil', {width: 16, height: 16}) }}
+                    </a>
+                    {% if not item.active %}
+                        <button type="button" class="btn btn-sm btn-icon btn-ghost-danger" data-bs-toggle="modal" data-bs-target="#delete-{{ templateId }}"
+                                aria-label="{{ 'action.delete'|trans }}: {{ item.name }}" title="{{ 'action.delete'|trans }}">
+                            {{ ux_icon('tabler:trash', {width: 16, height: 16}) }}
+                        </button>
+                    {% endif %}
+                </div>
+                <div class="card-footer bg-transparent pt-0 pb-3 px-3 border-0">
+                    <button type="submit" form="switch-{{ templateId }}" class="btn btn-sm w-100 {{ item.active ? 'btn-outline-secondary' : 'btn-outline-primary' }}">
+                        {{ ux_icon(item.active ? 'tabler:arrow-back-up' : 'tabler:check', {width: 16, height: 16}) }}
+                        {{ item.active ? 'billing_template.restore'|trans : 'action.activate'|trans }}
+                        <span class="visually-hidden">{{ item.name }}</span>
+                    </button>
+                </div>
+            </twig:block>
+        </twig:Ui:Card>
+    </div>
+{% endblock custom_template_card %}
 
 {% block invoice_template_card %}
     {% set previewUrl = path('_template_preview', {slug: child.vars.value}) %}

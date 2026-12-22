@@ -34,31 +34,22 @@
                 <div class="col-12 col-xl-5">
                     <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-3">
                         <h2 class="card-title mb-0">{{ 'billing_template.preview_title'|trans }}</h2>
-                        <div class="d-flex gap-2">
-                            <button type="button" class="btn btn-outline-primary btn-sm" value="html" data-action="billing-template-preview#preview">
-                                {{ ux_icon('tabler:eye') }} {{ 'billing_template.preview'|trans }}
+                        {% if channel.value == 'pdf' and canPrint %}
+                            <button type="button" class="btn btn-outline-primary btn-sm" data-action="billing-template-preview#previewPdf">
+                                {{ ux_icon('tabler:file-type-pdf') }} {{ 'billing_template.preview_pdf'|trans }}
                             </button>
-                            {% if channel.value == 'pdf' and canPrint %}
-                                <button type="button" class="btn btn-outline-secondary btn-sm" value="pdf" data-action="billing-template-preview#preview">
-                                    {{ ux_icon('tabler:download') }} {{ 'billing_template.preview_pdf'|trans }}
-                                </button>
-                            {% endif %}
-                        </div>
+                        {% endif %}
                     </div>
                     <div data-billing-template-preview-target="error" role="alert" hidden>
                         <twig:Ui:Alert type="danger"><span data-billing-template-preview-target="message"></span></twig:Ui:Alert>
                     </div>
-                    <div class="billing-template-preview border rounded p-4 text-center text-secondary" data-billing-template-preview-target="hint">
-                        {{ ux_icon('tabler:eye', {width: 32, height: 32, class: 'mb-2'}) }}
-                        <p>{{ 'billing_template.preview_help'|trans }}</p>
-                    </div>
                     {# Integrity-checked stylesheets need the app origin. Scripts, forms and navigation out of the frame stay blocked. #}
-                    <iframe sandbox="allow-same-origin" class="billing-template-preview w-100 border rounded" data-billing-template-preview-target="frame" title="{{ 'billing_template.preview_title'|trans }}" hidden></iframe>
+                    <iframe sandbox="allow-same-origin" class="billing-template-preview w-100 border rounded" data-billing-template-preview-target="frame" title="{{ 'billing_template.preview_title'|trans }}"></iframe>
                 </div>
             </div>
             <twig:block name="footer">
                 <div class="d-flex justify-content-between">
-                    <a href="{{ path('_billing_templates') }}" class="btn btn-ghost">{{ 'action.cancel'|trans }}</a>
+                    <a href="{{ path('_settings', {section: 'design'}) }}" class="btn btn-ghost">{{ 'action.cancel'|trans }}</a>
                     <button type="submit" class="btn btn-primary">{{ ux_icon('tabler:device-floppy') }} {{ 'action.save'|trans }}</button>
                 </div>
             </twig:block>

@@ -13,36 +13,16 @@ declare(strict_types=1);
 
 namespace SolidInvoice\CoreBundle\Action\BillingTemplate;
 
-use SolidInvoice\CoreBundle\Repository\BillingTemplateRepository;
 use SolidInvoice\CoreBundle\Security\BillingTemplateVoter;
-use SolidInvoice\CoreBundle\Templates\BillingDocumentType;
-use SolidInvoice\CoreBundle\Templates\BillingTemplateChannel;
-use Symfony\Bridge\Twig\Attribute\Template;
+use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
 
 #[IsGranted(BillingTemplateVoter::MANAGE)]
-final readonly class Index
+final class Index extends AbstractController
 {
-    public function __construct(
-        private BillingTemplateRepository $templates
-    ) {
-    }
-
-    /**
-     * @return array<string, mixed>
-     */
-    #[Template('@SolidInvoiceCore/BillingTemplate/index.html.twig')]
-    public function __invoke(): array
+    public function __invoke(): RedirectResponse
     {
-        $grouped = [];
-        foreach ($this->templates->findBy([], ['name' => 'ASC']) as $template) {
-            $grouped[$template->getDocumentType()->value][$template->getChannel()->value][] = $template;
-        }
-
-        return [
-            'types' => BillingDocumentType::cases(),
-            'channels' => BillingTemplateChannel::cases(),
-            'templates' => $grouped,
-        ];
+        return $this->redirectToRoute('_settings', ['section' => 'design']);
     }
 }

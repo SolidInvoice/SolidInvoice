@@ -1,0 +1,40 @@
+{% set icons = {view: 'tabler:world', pdf: 'tabler:file-type-pdf', email: 'tabler:mail'} %}
+<twig:Ui:Modal id="new-billing-template" title="{{ 'billing_template.new'|trans }}" :centered="true">
+    <p class="text-secondary">{{ 'billing_template.choose'|trans }}</p>
+    <div class="row g-3">
+        {% for type, documentLabel in documentLabels %}
+            <div class="col-sm-6">
+                <h3 class="subheader mb-2">{{ documentLabel }}</h3>
+                <div class="d-grid gap-2">
+                    {% for channel, channelLabel in channelLabels %}
+                        <a class="btn btn-outline-secondary justify-content-start" href="{{ path('_billing_template_edit', {type, channel}) }}">
+                            {{ ux_icon(icons[channel], {width: 18, height: 18, 'aria-hidden': 'true'}) }}
+                            <span class="visually-hidden">{{ documentLabel }}</span>
+                            {{ channelLabel }}
+                        </a>
+                    {% endfor %}
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+</twig:Ui:Modal>
+
+{% for item in customTemplates %}
+    {% set templateId = item.id.toBase58 %}
+    {% set operation = item.active ? 'deactivate' : 'activate' %}
+    <form id="switch-{{ templateId }}" action="{{ path('_billing_template_change', {id: templateId, operation}) }}" method="post">
+        <input type="hidden" name="_token" value="{{ csrf_token('billing_template_' ~ operation ~ '_' ~ templateId) }}">
+    </form>
+    {% if not item.active %}
+        <twig:Ui:Modal id="{{ 'delete-' ~ templateId }}" title="{{ 'action.delete'|trans }}" status="danger" :centered="true">
+            {{ 'billing_template.delete'|trans({'%name%': item.name}) }}
+            <twig:block name="footer">
+                <button type="button" class="btn btn-ghost" data-bs-dismiss="modal">{{ 'action.cancel'|trans }}</button>
+                <form action="{{ path('_billing_template_change', {id: templateId, operation: 'delete'}) }}" method="post">
+                    <input type="hidden" name="_token" value="{{ csrf_token('billing_template_delete_' ~ templateId) }}">
+                    <button type="submit" class="btn btn-danger">{{ ux_icon('tabler:trash') }} {{ 'action.delete'|trans }}</button>
+                </form>
+            </twig:block>
+        </twig:Ui:Modal>
+    {% endif %}
+{% endfor %}

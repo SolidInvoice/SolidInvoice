@@ -50,6 +50,6 @@ final class Change extends AbstractController
             $this->templates->remove($template);
         }
 
-        return $this->redirectToRoute('_billing_templates');
+        return $this->redirectToRoute('_settings', ['section' => 'design']);
     }
 }

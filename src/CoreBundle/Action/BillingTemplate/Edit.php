@@ -23,8 +23,8 @@ use SolidInvoice\CoreBundle\Response\PdfResponse;
 use SolidInvoice\CoreBundle\Security\BillingTemplateVoter;
 use SolidInvoice\CoreBundle\Templates\BillingDocumentType;
 use SolidInvoice\CoreBundle\Templates\BillingTemplateChannel;
+use SolidInvoice\CoreBundle\Templates\BillingTemplatePreview;
 use SolidInvoice\CoreBundle\Templates\BillingTemplateRenderer;
-use SolidInvoice\CoreBundle\Templates\PreviewInvoiceFactory;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\Form\FormError;
 use Symfony\Component\HttpFoundation\Request;
@@ -42,7 +42,7 @@ final class Edit extends AbstractController
         private readonly CompanySelectorInterface $selector,
         private readonly CompanyRepository $companies,
         private readonly BillingTemplateRepository $templates,
-        private readonly PreviewInvoiceFactory $samples,
+        private readonly BillingTemplatePreview $preview,
         private readonly BillingTemplateRenderer $renderer,
         private readonly Generator $pdf,
         private readonly TranslatorInterface $translator,
@@ -71,19 +71,14 @@ final class Edit extends AbstractController
 
         if ($form->isSubmitted() && $form->isValid()) {
             ['name' => $name, 'content' => $content] = $form->getData();
-            $sample = BillingDocumentType::Invoice === $type ? $this->samples->create() : $this->samples->createQuote();
-            $sample->setCompany($company);
+            // Keep previews and invalid edits off the managed entity.
+            $draft = new BillingTemplate($type, $channel, $name ?? '', $content)->setCompany($company);
+            $forPdf = 'pdf' === $preview && BillingTemplateChannel::Pdf === $channel && $this->pdf->canPrintPdf();
 
             try {
-                $body = $this->renderer->render($content, $sample);
+                $html = $this->preview->render($draft, $forPdf);
                 if ('' !== $preview) {
-                    $layout = $channel->customLayout();
-                    $html = $this->renderView(BillingTemplateChannel::View === $channel ? '@SolidInvoiceCore/Templates/preview.html.twig' : $layout, [
-                        $type->value => $sample,
-                        'documentTemplate' => $layout,
-                        'customBody' => $body,
-                    ]);
-                    if ('pdf' === $preview && BillingTemplateChannel::Pdf === $channel && $this->pdf->canPrintPdf()) {
+                    if ($forPdf) {
                         return new PdfResponse($this->pdf->generate($html), 'preview.pdf');
                     }
 
@@ -91,8 +86,7 @@ final class Edit extends AbstractController
                 }
 
                 if (null === $template) {
-                    $template = new BillingTemplate($type, $channel, $name, $content);
-                    $template->setCompany($company);
+                    $template = $draft;
                 } else {
                     $template->edit($name, $content);
                 }
@@ -100,7 +94,7 @@ final class Edit extends AbstractController
                 $this->templates->save($template);
                 $this->addFlash('success', 'billing_template.saved');
 
-                return $this->redirectToRoute('_billing_templates');
+                return $this->redirectToRoute('_settings', ['section' => 'design']);
             } catch (TwigError $error) {
                 $form->get('content')->addError(new FormError($this->translator->trans('billing_template.error.invalid', [
                     '%line%' => max(1, $error->getTemplateLine()),
