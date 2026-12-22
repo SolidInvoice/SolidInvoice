@@ -14,7 +14,7 @@ const twig = EditorView.decorations.compute(['doc'], ({ doc }) => {
         const pair = source.slice(i, i + 2);
         const closer = closers[pair];
         if (closer) {
-            pending.set(closer, i);
+            if (!pending.has(closer)) pending.set(closer, i);
             continue;
         }
 
