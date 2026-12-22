@@ -115,10 +115,12 @@
         {{ email.info_row('invoice.discount'|trans({}, 'email'), '-' ~ discount(invoice)|formatCurrency(invoice.currency)) }}
     {% endif %}
 
-    {% if invoice.payments|length > 0 and not invoice.balance.zero %}
-        {% for payment in invoice.payments|filter((v) => v.status == enum('SolidInvoice\\PaymentBundle\\Enum\\PaymentStatus').Captured) %}
+    {% set hasOutstandingBalance = invoice_has_outstanding_balance(invoice) %}
+    {% if hasOutstandingBalance %}
+        {% for payment in invoice_captured_payments(invoice) %}
             {{ email.spacer('xs') }}
-            {{ email.info_row('invoice.payment_method'|trans({'%method%': payment.method.name}, 'email'), (payment.total * -1)|formatCurrency(invoice.currency)) }}
+            {% set paymentLabel = payment.method ? 'invoice.payment_method'|trans({'%method%': payment.method.name}, 'email') : 'invoice.payment.label'|trans %}
+            {{ email.info_row(paymentLabel, '-' ~ payment.totalAmount|formatCurrency(invoice.currency)) }}
         {% endfor %}
     {% endif %}
 
@@ -126,8 +128,8 @@
 
     {# Total/Balance - highlighted #}
     {{ email.info_row(
-        invoice.payments|length > 0 and not invoice.balance.zero ? 'invoice.balance'|trans({}, 'email') : 'invoice.total'|trans({}, 'email'),
-        invoice.payments|length > 0 and not invoice.balance.zero ? invoice.balance|formatCurrency(invoice.currency) : invoice.total|formatCurrency(invoice.currency),
+        hasOutstandingBalance ? 'invoice.balance'|trans({}, 'email') : 'invoice.total'|trans({}, 'email'),
+        (hasOutstandingBalance ? invoice.balance : invoice.total)|formatCurrency(invoice.currency),
         true
     ) }}
 

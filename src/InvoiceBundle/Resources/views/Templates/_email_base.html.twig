@@ -117,7 +117,8 @@
     {% if hasOutstandingBalance %}
         {% for payment in invoice_captured_payments(invoice) %}
             {{ email.spacer('xs') }}
-            {{ email.info_row('invoice.payment_method'|trans({'%method%': payment.method.name}, 'email'), '-' ~ payment.totalAmount|formatCurrency(invoice.currency)) }}
+            {% set paymentLabel = payment.method ? 'invoice.payment_method'|trans({'%method%': payment.method.name}, 'email') : 'invoice.payment.label'|trans %}
+            {{ email.info_row(paymentLabel, '-' ~ payment.totalAmount|formatCurrency(invoice.currency)) }}
         {% endfor %}
     {% endif %}
 

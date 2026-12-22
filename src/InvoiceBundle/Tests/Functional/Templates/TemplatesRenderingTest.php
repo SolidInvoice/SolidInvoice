@@ -34,6 +34,10 @@ use SolidInvoice\PaymentBundle\Test\Factory\PaymentFactory;
 use SolidInvoice\PaymentBundle\Test\Factory\PaymentMethodFactory;
 use SolidInvoice\SettingsBundle\Entity\Setting;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
+use Symfony\Component\HttpFoundation\Request;
+use Symfony\Component\HttpFoundation\RequestStack;
+use Symfony\Component\HttpFoundation\Session\Session;
+use Symfony\Component\HttpFoundation\Session\Storage\MockArraySessionStorage;
 use Twig\Environment;
 use function preg_match;
 use function preg_quote;
@@ -616,6 +620,38 @@ final class TemplatesRenderingTest extends KernelTestCase
         $output = $this->renderInvoicePdf('editorial', $invoice);
 
         self::assertStringContainsString('background-color: #7c4a1e; padding: 10px 20px; border-radius: 6px;', $output);
+    }
+
+    public function testPaymentWithoutAMethodStillAppearsInInvoiceDesigns(): void
+    {
+        $invoice = $this->createFixtureInvoice();
+        $invoice->addPayment(PaymentFactory::createOne([
+            'company' => $this->company,
+            'status' => PaymentStatus::Captured,
+            'totalAmount' => 50000,
+            'currencyCode' => 'USD',
+        ]));
+        $invoice->setBalance(100000);
+
+        $twig = self::getContainer()->get(Environment::class);
+
+        $request = Request::create('/');
+        $request->setSession(new Session(new MockArraySessionStorage()));
+
+        $stack = self::getContainer()->get(RequestStack::class);
+        $stack->push($request);
+        try {
+            $page = $twig->load('@SolidInvoiceInvoice/Default/view.html.twig');
+            self::assertStringContainsString('$500.00', (string) $page->renderBlock('content', ['invoice' => $invoice, 'payments' => []]));
+        } finally {
+            $stack->pop();
+        }
+
+        foreach (['external_invoice_view', 'Pdf/invoice', 'Email/invoice', 'Templates/classic/pdf', 'Templates/classic/email'] as $design) {
+            $html = $twig->render('@SolidInvoiceInvoice/' . $design . '.html.twig', ['invoice' => $invoice]);
+            self::assertStringContainsString('$500.00', (string) $html, $design);
+            self::assertStringContainsString('$1,000.00', (string) $html, $design);
+        }
     }
 
     private function addCapturedPayment(Invoice $invoice): void
