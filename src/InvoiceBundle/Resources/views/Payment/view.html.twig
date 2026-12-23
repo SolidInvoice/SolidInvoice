@@ -78,7 +78,7 @@
                         </div>
                         <div class="datagrid-item">
                             <div class="datagrid-title">{{ 'payment.receipt.sent_at'|trans }}</div>
-                            <div class="datagrid-content">{{ payment.receiptSentAt ? payment.receiptSentAt|format_datetime('medium', 'short') : 'payment.receipt.never_sent'|trans }}</div>
+                            <div class="datagrid-content">{{ payment.receiptSentAt ? payment.receiptSentAt|user_datetime : 'payment.receipt.never_sent'|trans }}</div>
                         </div>
                     {% endif %}
                     <div class="datagrid-item">

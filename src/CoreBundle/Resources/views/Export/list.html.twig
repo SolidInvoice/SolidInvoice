@@ -74,7 +74,7 @@
                     <tbody>
                         {% for job in jobs %}
                             <tr>
-                                <td>{{ job.createdAt|date('Y-m-d H:i') }}</td>
+                                <td>{{ job.createdAt|user_datetime }}</td>
                                 <td><span class="status-chip status-chip--neutral">{{ job.format.value|upper }}</span></td>
                                 <td>
                                     {% set status = job.status.value %}
@@ -98,7 +98,7 @@
                                 </td>
                                 <td>
                                     {% if job.completedAt %}
-                                        {{ job.completedAt|date('Y-m-d H:i') }}
+                                        {{ job.completedAt|user_datetime }}
                                     {% else %}
                                         &mdash;
                                     {% endif %}

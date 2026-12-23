@@ -93,6 +93,7 @@ final class PaymentsGrid extends Grid
                 ->searchable(false)
                 ->sortableField('totalAmount'),
             DateTimeColumn::new('created')
+                ->inUserTimezone()
                 ->label('label.created')
                 ->format('d F Y')
                 ->filter(new DateRangeFilter('created')),
