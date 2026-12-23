@@ -15,8 +15,10 @@ namespace SolidInvoice\ProductBundle\Tests\Functional;
 
 use Doctrine\DBAL\Connection;
 use Doctrine\DBAL\DriverManager;
+use Doctrine\DBAL\Schema\Schema;
 use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\ORM\Tools\SchemaTool;
+use Doctrine\ORM\Tools\ToolEvents;
 use Money\Currency;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Group;
@@ -35,6 +37,7 @@ use SolidInvoice\ProductBundle\Test\Factory\ProductFactory;
 use SolidInvoice\QuoteBundle\Cloner\QuoteCloner;
 use SolidInvoice\QuoteBundle\Entity\Line as QuoteLine;
 use SolidInvoice\QuoteBundle\Test\Factory\QuoteFactory;
+use Symfony\Bridge\Doctrine\SchemaListener\AbstractSchemaListener;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 use Symfony\Component\Form\FormFactoryInterface;
 use function array_key_exists;
@@ -141,7 +144,7 @@ final class LineProductLinkTest extends KernelTestCase
         $connection->executeStatement('PRAGMA foreign_keys = OFF');
 
         // Rendered for this connection's platform: the suite's own may be MySQL or PostgreSQL.
-        $schema = new SchemaTool($this->em)->getSchemaFromMetadata($this->em->getMetadataFactory()->getAllMetadata());
+        $schema = $this->schemaWithoutSchemaListeners();
 
         foreach ($schema->toSql($connection->getDatabasePlatform()) as $sql) {
             $connection->executeStatement($sql);
@@ -173,6 +176,35 @@ final class LineProductLinkTest extends KernelTestCase
 
     /**
      * @param array<string, mixed> $values
+     */
+    /**
+     * The mapped schema, without Symfony's schema listeners. Those add tables of the suite's own database (the
+     * KMS data keys) and probe it with a CREATE TABLE first, which on MySQL commits the transaction
+     * dama/doctrine-test-bundle wraps every test in.
+     */
+    private function schemaWithoutSchemaListeners(): Schema
+    {
+        $events = $this->em->getEventManager();
+        $listeners = array_filter(
+            $events->getListeners(ToolEvents::postGenerateSchema),
+            static fn (object $listener): bool => $listener instanceof AbstractSchemaListener,
+        );
+
+        foreach ($listeners as $listener) {
+            $events->removeEventListener(ToolEvents::postGenerateSchema, $listener);
+        }
+
+        try {
+            return new SchemaTool($this->em)->getSchemaFromMetadata($this->em->getMetadataFactory()->getAllMetadata());
+        } finally {
+            foreach ($listeners as $listener) {
+                $events->addEventListener(ToolEvents::postGenerateSchema, $listener);
+            }
+        }
+    }
+
+    /**
+     * @param array<string, string> $values
      */
     private function insert(Connection $connection, string $table, array $values): void
     {
