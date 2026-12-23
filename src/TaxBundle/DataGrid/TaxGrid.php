@@ -54,6 +54,7 @@ final class TaxGrid extends Grid
                 ->label('tax.grid.category')
                 ->filter(ChoiceFilter::new('category', array_column(array_map(static fn (TaxCategory $c) => [$c->value, $c->getLabel()], TaxCategory::cases()), 1, 0))->multiple()),
             DateTimeColumn::new('created')
+                ->inUserTimezone()
                 ->label('label.created')
                 ->format('d F Y'),
         ];

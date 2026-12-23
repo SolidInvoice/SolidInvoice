@@ -90,6 +90,7 @@ abstract class BaseClientGrid extends Grid
                     return $totalOutstanding;
                 }),
             DateTimeColumn::new('created')
+                ->inUserTimezone()
                 ->label('label.created')
                 ->format('d F Y')
                 ->filter(new DateRangeFilter('created')),

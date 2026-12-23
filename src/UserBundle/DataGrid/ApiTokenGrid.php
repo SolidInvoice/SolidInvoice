@@ -71,6 +71,7 @@ final class ApiTokenGrid extends Grid
                 ->sortable(false)
                 ->formatValue(static fn ($value, #[SensitiveParameter] ApiToken $token) => $token->getUsageCount()),
             RelativeDateColumn::new('lastUsed')
+                ->inUserTimezone()
                 ->label('profile.api.grid.last_used')
                 ->searchable(false)
                 ->sortable(false)
@@ -79,6 +80,7 @@ final class ApiTokenGrid extends Grid
                     return $history->count() > 0 ? $history->first()->getCreated() : null;
                 }),
             RelativeDateColumn::new('created')
+                ->inUserTimezone()
                 ->label('label.created')
                 ->sortable(true),
         ];
