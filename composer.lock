@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "e9800bc7edb8f3f0bf3ab48c95466b4d",
+    "content-hash": "80bfa1dac6d7e81f0e7320e5fe3304af",
     "packages": [
         {
             "name": "alcohol/iso4217",
@@ -9953,12 +9953,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/SolidWorx/platform.git",
-                "reference": "75a4faed2e98ab1fadbce3c4216fa8fda4f6a53d"
+                "reference": "4e24ab07312510d1d4310dbbb666740ea396e24d"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/SolidWorx/platform/zipball/75a4faed2e98ab1fadbce3c4216fa8fda4f6a53d",
-                "reference": "75a4faed2e98ab1fadbce3c4216fa8fda4f6a53d",
+                "url": "https://api.github.com/repos/SolidWorx/platform/zipball/4e24ab07312510d1d4310dbbb666740ea396e24d",
+                "reference": "4e24ab07312510d1d4310dbbb666740ea396e24d",
                 "shasum": ""
             },
             "require": {
@@ -10069,8 +10069,8 @@
                 "issues": "https://github.com/SolidWorx/platform/issues",
                 "source": "https://github.com/SolidWorx/platform/tree/main"
             },
-            "time": "2026-12-23T14:57:40+00:00",
-            "published-time": "2026-12-23T14:57:46+00:00"
+            "time": "2026-12-23T15:44:04+00:00",
+            "published-time": "2026-12-23T15:44:10+00:00"
         },
         {
             "name": "solidworx/toggler",
@@ -30500,7 +30500,7 @@
     "prefer-stable": false,
     "prefer-lowest": false,
     "platform": {
-        "php": ">=8.4.28",
+        "php": ">=8.4.29",
         "ext-curl": "*",
         "ext-gd": "*",
         "ext-intl": "*",
@@ -30512,7 +30512,7 @@
     },
     "platform-dev": {},
     "platform-overrides": {
-        "php": "8.4.28"
+        "php": "8.4.29"
     },
     "plugin-api-version": "2.11.0"
 }
