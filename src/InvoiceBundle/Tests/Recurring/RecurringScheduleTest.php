@@ -53,6 +53,40 @@ final class RecurringScheduleTest extends TestCase
     }
 
     /**
+     * @param list<int> $months
+     */
+    #[DataProvider('getYearlyNextRunDateProvider')]
+    public function testGetNextRunDateForYearlySchedule(string $dateStart, array $months, string $now, string $expected): void
+    {
+        $recurringInvoice = new RecurringInvoice();
+        $recurringInvoice->setDateStart(CarbonImmutable::parse($dateStart));
+
+        $options = new RecurringOptions();
+        $options->setRecurringInvoice($recurringInvoice);
+        $options->setType(ScheduleRecurringType::YEARLY);
+        $options->setDays($months);
+        $options->setEndType(ScheduleEndType::NEVER);
+
+        $schedule = new RecurringSchedule('en', new MockClock($now), new IdentityTranslator());
+
+        self::assertSame($expected, $schedule->getNextRunDate($options)?->format('Y-m-d'));
+    }
+
+    /**
+     * @return iterable<array{string, list<int>, string, string}>
+     */
+    public static function getYearlyNextRunDateProvider(): iterable
+    {
+        yield 'before the day' => ['2026-01-15', [1], '2027-01-14 09:00', '2027-01-15'];
+        yield 'on the day' => ['2026-01-15', [1], '2027-01-15 09:00', '2027-01-15'];
+        yield 'after the day' => ['2026-01-15', [1], '2027-01-16 09:00', '2028-01-15'];
+        yield 'next chosen month' => ['2026-01-15', [1, 7], '2027-01-16 09:00', '2027-07-15'];
+        yield 'before the start date' => ['2027-01-15', [1, 7], '2026-07-15 09:00', '2027-01-15'];
+        yield 'day missing from a short month' => ['2026-01-31', [2], '2027-01-31 09:00', '2027-02-28'];
+        yield 'day missing from a short month in a leap year' => ['2026-01-31', [2], '2028-02-01 09:00', '2028-02-29'];
+    }
+
+    /**
      * @param list<int> $days
      */
     #[DataProvider('getFrequencyProvider')]

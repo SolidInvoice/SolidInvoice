@@ -28,6 +28,7 @@ use SolidInvoice\InvoiceBundle\Entity\RecurringOptions;
 use Symfony\Contracts\Translation\TranslatorInterface;
 use function array_slice;
 use function array_sum;
+use function min;
 
 /**
  * @see \SolidInvoice\InvoiceBundle\Tests\Recurring\RecurringScheduleTest
@@ -63,12 +64,12 @@ readonly class RecurringSchedule
             ScheduleRecurringType::DAILY => $start->range($start->addDays($options->getEndOccurrence() ?? $limit), Unit::Day->interval()),
             ScheduleRecurringType::WEEKLY => $start->range($start->addWeeks($options->getEndOccurrence() ?? $limit)),
             ScheduleRecurringType::MONTHLY => $start->range($start->addMonths($options->getEndOccurrence() ?? $limit)),
-            ScheduleRecurringType::YEARLY => $start->range($start->addYears($options->getEndOccurrence() ?? $limit), Unit::Month->interval()),
+            ScheduleRecurringType::YEARLY => $this->getMonthlyDates($options, $start, $options->getEndOccurrence() ?? $limit),
         };
 
         $endDate = $this->getEndDate($options);
 
-        foreach ($dates->getIterator() as $date) {
+        foreach ($dates as $date) {
             if (match ($options->getType()) {
                 ScheduleRecurringType::DAILY => true,
                 ScheduleRecurringType::WEEKLY => in_array($date->dayOfWeek, $options->getDays(), true),
@@ -90,6 +91,26 @@ readonly class RecurringSchedule
 
             if ($endDate instanceof CarbonInterface && $date->greaterThanOrEqualTo($endDate) && $options->getEndType()->isOn()) {
                 break;
+            }
+        }
+    }
+
+    /**
+     * One date per month, on the day of the month the schedule started. A month without that day uses its last day.
+     *
+     * @return iterable<CarbonImmutable>
+     */
+    private function getMonthlyDates(RecurringOptions $options, CarbonImmutable $from, int $years): iterable
+    {
+        $scheduleStart = CarbonImmutable::instance($options->getRecurringInvoice()->getDateStart() ?? $from);
+        $from = $from->max($scheduleStart)->startOfDay();
+
+        for ($i = 0; $i <= $years * 12; ++$i) {
+            $month = $from->startOfMonth()->addMonths($i);
+            $date = $month->setDay(min($scheduleStart->day, $month->daysInMonth));
+
+            if ($date->greaterThanOrEqualTo($from)) {
+                yield $date;
             }
         }
     }

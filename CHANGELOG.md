@@ -45,6 +45,7 @@ Changelog
 * Deleting a custom field whose name contains an apostrophe now shows its confirmation prompt
 * Apostrophes in plain-text emails no longer show up as `&#039;`
 * Adding a new client while creating an invoice or quote now respects the plan's client limit
+* A yearly recurring invoice is now created once in each chosen month, on the day of its start date. Before, a new invoice was created every day of that month
 
 
 3.1.3 / Unreleased
