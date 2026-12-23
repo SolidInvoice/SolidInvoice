@@ -21,6 +21,10 @@
                 "enabled": true,
                 "fetch": "lazy"
             },
+            "notification": {
+                "enabled": true,
+                "fetch": "lazy"
+            },
             "text-editor": {
                 "enabled": true,
                 "fetch": "lazy"
