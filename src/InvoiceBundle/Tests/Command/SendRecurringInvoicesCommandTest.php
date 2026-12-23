@@ -13,20 +13,28 @@ declare(strict_types=1);
 
 namespace SolidInvoice\InvoiceBundle\Tests\Command;
 
+use Carbon\CarbonImmutable;
 use PHPUnit\Framework\Attributes\CoversClass;
 use SolidInvoice\ClientBundle\Test\Factory\ClientFactory;
 use SolidInvoice\CoreBundle\Test\Factory\CompanyFactory;
 use SolidInvoice\CoreBundle\Test\Traits\ConsoleTesterTrait;
+use SolidInvoice\CronBundle\Enum\ScheduleEndType;
+use SolidInvoice\CronBundle\Enum\ScheduleRecurringType;
 use SolidInvoice\InstallBundle\Test\EnsureApplicationInstalled;
 use SolidInvoice\InvoiceBundle\Command\SendRecurringInvoicesCommand;
+use SolidInvoice\InvoiceBundle\Entity\Invoice;
+use SolidInvoice\InvoiceBundle\Entity\RecurringOptions;
 use SolidInvoice\InvoiceBundle\Enum\RecurringInvoiceStatus;
+use SolidInvoice\InvoiceBundle\Test\Factory\InvoiceFactory;
 use SolidInvoice\InvoiceBundle\Test\Factory\RecurringInvoiceFactory;
 use SolidWorx\Platform\PlatformBundle\Console\IO;
 use Symfony\Bundle\FrameworkBundle\Console\Application;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
+use Symfony\Component\Clock\Test\ClockSensitiveTrait;
 use Symfony\Component\Console\Command\LazyCommand;
 use Symfony\Component\Console\Input\ArrayInput;
 use Symfony\Component\Console\Tester\Constraint\CommandIsSuccessful;
+use function array_map;
 use function rewind;
 use function str_replace;
 use function stream_get_contents;
@@ -35,6 +43,7 @@ use function stream_get_contents;
 final class SendRecurringInvoicesCommandTest extends KernelTestCase
 {
     use EnsureApplicationInstalled;
+    use ClockSensitiveTrait;
     use ConsoleTesterTrait;
 
     public function testCommandExecutesSuccessfully(): void
@@ -108,6 +117,39 @@ final class SendRecurringInvoicesCommandTest extends KernelTestCase
 
         $this->runTestCommand();
         self::assertThat($this->statusCode, new CommandIsSuccessful());
+    }
+
+    public function testYearlyInvoiceIsCreatedOnceInItsMonth(): void
+    {
+        $this->inCompany($this->company, fn () => RecurringInvoiceFactory::createOne([
+            'status' => RecurringInvoiceStatus::Active,
+            'company' => $this->company,
+            'client' => ClientFactory::createOne(['company' => $this->company]),
+            'dateStart' => CarbonImmutable::parse('2026-01-15'),
+            'recurringOptions' => new RecurringOptions()
+                ->setType(ScheduleRecurringType::YEARLY)
+                ->setDays([1])
+                ->setEndType(ScheduleEndType::NEVER),
+        ]));
+
+        try {
+            for ($now = CarbonImmutable::parse('2027-01-01 09:00'); $now->year === 2027 && $now->month === 1; $now = $now->addDay()) {
+                self::mockTime($now);
+                CarbonImmutable::setTestNow($now);
+
+                $this->runTestCommand();
+                self::assertThat($this->statusCode, new CommandIsSuccessful());
+            }
+        } finally {
+            CarbonImmutable::setTestNow();
+        }
+
+        $invoiceDates = $this->inCompany($this->company, static fn () => array_map(
+            static fn (Invoice $invoice): string => $invoice->getInvoiceDate()->format('Y-m-d'),
+            InvoiceFactory::all(),
+        ));
+
+        self::assertSame(['2027-01-15'], $invoiceDates);
     }
 
     private function runTestCommand(): string
