@@ -21,6 +21,7 @@ use SolidInvoice\CoreBundle\Contracts\PaidSubscriptionGateInterface;
 use SolidInvoice\CoreBundle\Entity\Company;
 use SolidInvoice\CoreBundle\Pdf\Generator;
 use SolidInvoice\CoreBundle\Templates\BillingTemplateRegistry;
+use SolidInvoice\CoreBundle\Templates\BillingTemplateRenderer;
 use SolidInvoice\CoreBundle\Templates\BillingTemplateResolver;
 use SolidInvoice\CoreBundle\Test\Traits\EventListenerAttributeTrait;
 use SolidInvoice\QuoteBundle\Email\QuoteEmail;
@@ -102,6 +103,7 @@ final class QuotePdfListenerTest extends TestCase
             M::mock(FeatureGate::class),
             M::mock(PaidSubscriptionGateInterface::class),
             $toggle,
+            $this->createStub(BillingTemplateRenderer::class),
         );
     }
 }

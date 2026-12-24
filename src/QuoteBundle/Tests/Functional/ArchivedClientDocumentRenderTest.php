@@ -18,8 +18,13 @@ use SolidInvoice\ClientBundle\Repository\ClientRepository;
 use SolidInvoice\ClientBundle\Test\Factory\ClientFactory;
 use SolidInvoice\CoreBundle\Action\ViewBilling;
 use SolidInvoice\CoreBundle\Company\CompanySelector;
+use SolidInvoice\CoreBundle\Entity\BillingTemplate;
+use SolidInvoice\CoreBundle\Mailer\DocumentSendOptions;
 use SolidInvoice\CoreBundle\Pdf\Generator;
+use SolidInvoice\CoreBundle\Repository\BillingTemplateRepository;
 use SolidInvoice\CoreBundle\Response\PdfResponse;
+use SolidInvoice\CoreBundle\Templates\BillingDocumentType;
+use SolidInvoice\CoreBundle\Templates\BillingTemplateChannel;
 use SolidInvoice\CoreBundle\Templates\BillingTemplateResolver;
 use SolidInvoice\CoreBundle\Test\Traits\DoctrineTestTrait;
 use SolidInvoice\DataGridBundle\Export\GridQueryService;
@@ -35,6 +40,7 @@ use SolidInvoice\QuoteBundle\DataGrid\QuoteGrid;
 use SolidInvoice\QuoteBundle\Email\QuoteEmail;
 use SolidInvoice\QuoteBundle\Entity\Quote;
 use SolidInvoice\QuoteBundle\Enum\QuoteStatus;
+use SolidInvoice\QuoteBundle\Listener\Mailer\QuoteEmailTemplateListener;
 use SolidInvoice\QuoteBundle\Listener\Mailer\QuotePdfListener;
 use SolidInvoice\QuoteBundle\Repository\QuoteRepository;
 use SolidInvoice\QuoteBundle\Test\Factory\QuoteFactory;
@@ -85,6 +91,20 @@ final class ArchivedClientDocumentRenderTest extends KernelTestCase
         $result = self::getContainer()->get(View::class)($request, $quote);
 
         self::assertInstanceOf(PdfResponse::class, $result);
+    }
+
+    public function testCustomQuoteEmailRendersForArchivedClientWithoutPdf(): void
+    {
+        $template = new BillingTemplate(BillingDocumentType::Quote, BillingTemplateChannel::Email, 'Greeting', '{{ quote.client.name }}');
+        $template->setActive(true);
+        self::getContainer()->get(BillingTemplateRepository::class)->save($template);
+        $quote = $this->reloadQuote($this->createQuoteWithArchivedClient());
+        $message = new QuoteEmail($quote, new DocumentSendOptions(attachPdf: false));
+
+        self::getContainer()->get(QuoteEmailTemplateListener::class)(new MessageEvent($message, Envelope::create($message), 'smtp'));
+
+        self::assertArrayHasKey('customBody', $message->getContext());
+        self::assertSame($quote->getClient()?->getName(), html_entity_decode((string) $message->getContext()['customBody']));
     }
 
     public function testQuoteEmailAttachmentRendersAfterClientIsArchived(): void

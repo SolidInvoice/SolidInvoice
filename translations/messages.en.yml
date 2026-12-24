@@ -49,6 +49,30 @@ billing:
     tax: Tax
     total: Total
     withholding: 'Withholding & adjustments'
+billing_template:
+    channel:
+        email: Email
+        pdf: PDF
+        view: 'Browser view'
+    choose: 'Choose the document and where the template will be used.'
+    delete: 'Delete the template “%name%”? This cannot be undone.'
+    draft: 'Save the template, then activate it when you’re ready to use it.'
+    edit: 'Edit template'
+    edit_active: 'This template is active. Saving changes updates the documents your clients see.'
+    error:
+        complexity: 'Nested loops and regular expressions are not supported.'
+        empty: 'The template must produce visible content.'
+        invalid: 'Line %line%: %message%'
+        preview: 'Could not render this preview. Check your template and try again.'
+        too_large: 'The template or its output is too large.'
+    fields: 'Available fields and formatting'
+    help: 'Use double braces around fields and Twig if and for tags for conditions and line items. Amounts include the document currency. Use basic HTML, tables, HTTPS or email links, and inline colors, alignment, font size, weight, padding or percentage widths. Scripts, embedded resources and unsupported formatting are removed.'
+    new: 'New template'
+    preview_pdf: 'Preview PDF'
+    preview_title: 'Live preview'
+    restore: 'Use selected design'
+    saved: 'Template saved.'
+    source: 'HTML and Twig'
 change_password:
     form:
         confirm_password: 'Confirm New Password'

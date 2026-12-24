@@ -17,7 +17,6 @@ use Mpdf\MpdfException;
 use SolidInvoice\ClientBundle\Repository\ClientRepository;
 use SolidInvoice\CoreBundle\Pdf\Generator;
 use SolidInvoice\CoreBundle\Response\PdfResponse;
-use SolidInvoice\CoreBundle\Templates\BillingTemplateChannel;
 use SolidInvoice\CoreBundle\Templates\BillingTemplateResolver;
 use SolidInvoice\InvoiceBundle\Entity\Invoice;
 use SolidInvoice\PaymentBundle\Repository\PaymentRepository;
@@ -56,13 +55,13 @@ final readonly class View
         $this->clientRepository->initializeArchived($invoice->getClient());
 
         if ('pdf' === $request->getRequestFormat() && $this->pdfGenerator->canPrintPdf()) {
-            return new PdfResponse($this->pdfGenerator->generate($this->twig->render($this->templateResolver->resolve($invoice, BillingTemplateChannel::Pdf), ['invoice' => $invoice])), sprintf('invoice_%s.pdf', $invoice->getInvoiceId()));
+            return new PdfResponse($this->pdfGenerator->generate($this->templateResolver->renderPdf($this->twig, $invoice)), sprintf('invoice_%s.pdf', $invoice->getInvoiceId()));
         }
 
         return [
             'invoice' => $invoice,
             'payments' => $this->paymentRepository->getPaymentsForInvoice($invoice),
-            'documentTemplate' => $this->templateResolver->customTemplate($invoice, BillingTemplateChannel::View),
+            ...$this->templateResolver->viewContext($invoice),
         ];
     }
 }

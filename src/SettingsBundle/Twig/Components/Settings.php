@@ -14,7 +14,10 @@ declare(strict_types=1);
 namespace SolidInvoice\SettingsBundle\Twig\Components;
 
 use Generator;
+use SolidInvoice\CoreBundle\Entity\BillingTemplate;
+use SolidInvoice\CoreBundle\Repository\BillingTemplateRepository;
 use SolidInvoice\CoreBundle\Response\FlashResponse;
+use SolidInvoice\CoreBundle\Security\BillingTemplateVoter;
 use SolidInvoice\SaasBundle\Service\SubscriptionService;
 use SolidInvoice\SettingsBundle\Entity\Setting;
 use SolidInvoice\SettingsBundle\Form\Type\SettingsType;
@@ -64,9 +67,22 @@ final class Settings extends AbstractController
     public function __construct(
         private readonly SettingsRepository $settingsRepository,
         private readonly PropertyAccessorInterface $propertyAccessor,
+        private readonly BillingTemplateRepository $billingTemplates,
         private readonly ?SubscriptionService $subscriptionService = null,
         private readonly string $customDomainDnsRecord = '',
     ) {
+    }
+
+    /**
+     * @return list<BillingTemplate>|null Null when the gallery is read-only for this user.
+     */
+    public function getCustomTemplates(): ?array
+    {
+        if (! $this->isGranted(BillingTemplateVoter::MANAGE)) {
+            return null;
+        }
+
+        return $this->billingTemplates->findBy([], ['name' => 'ASC']);
     }
 
     #[ExposeInTemplate('custom_domain_dns_record')]

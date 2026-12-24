@@ -193,7 +193,7 @@
         "twig/intl-extra": "^3.24",
         "twig/markdown-extra": "^3.28",
         "twig/string-extra": "^3.24",
-        "twig/twig": "^3.28",
+        "twig/twig": "^3.29",
         "webmozart/assert": "^2.4",
         "webonyx/graphql-php": "^15.34",
         "willdurand/negotiation": "^3.1",

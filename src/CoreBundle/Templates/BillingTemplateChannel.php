@@ -24,6 +24,11 @@ enum BillingTemplateChannel: string
      */
     case View = 'view';
 
+    public function customLayout(): string
+    {
+        return '@SolidInvoiceCore/Templates/Custom/' . $this->value . '.html.twig';
+    }
+
     public function fileName(): string
     {
         return match ($this) {

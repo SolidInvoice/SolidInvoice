@@ -23,6 +23,7 @@ use SolidInvoice\CoreBundle\Entity\Company;
 use SolidInvoice\CoreBundle\Templates\BillingDocumentType;
 use SolidInvoice\CoreBundle\Templates\BillingTemplateChannel;
 use SolidInvoice\CoreBundle\Templates\BillingTemplateRegistry;
+use SolidInvoice\CoreBundle\Templates\BillingTemplateRenderer;
 use SolidInvoice\CoreBundle\Templates\BillingTemplateResolver;
 use SolidInvoice\CoreBundle\Tests\Licensing\TestLicenseKeys;
 use SolidInvoice\InvoiceBundle\Entity\Invoice;
@@ -90,7 +91,7 @@ final class BillingTemplateResolverTest extends TestCase
     /**
      * @param array{saasEnabled?: bool, slug?: string|null, subscriptionActive?: bool, featureEnabled?: bool, entitlements?: Entitlements|null} $config
      */
-    private function createResolver(array $config = []): BillingTemplateResolver
+    private function createResolver(array $config = [], ?BillingTemplateRenderer $renderer = null): BillingTemplateResolver
     {
         $registry = new BillingTemplateRegistry([
             BillingDocumentType::Invoice->value => $this->invoiceDir,
@@ -113,7 +114,7 @@ final class BillingTemplateResolverTest extends TestCase
             ->with(Feature::CustomTemplates->value, $this->company)
             ->andReturn($config['featureEnabled'] ?? true);
 
-        return new BillingTemplateResolver($registry, $systemConfig, $featureGate, $subscriptionGate, $toggle, $config['entitlements'] ?? null);
+        return new BillingTemplateResolver($registry, $systemConfig, $featureGate, $subscriptionGate, $toggle, $renderer ?? $this->createStub(BillingTemplateRenderer::class), $config['entitlements'] ?? null);
     }
 
     /**
@@ -189,6 +190,18 @@ final class BillingTemplateResolverTest extends TestCase
             '@SolidInvoiceInvoice/Templates/sleek/preview.html.twig',
             $resolver->customTemplate($this->createInvoice(), BillingTemplateChannel::View),
         );
+    }
+
+    public function testHostedTemplatesCannotRenderAfterDowngradeOrExpiry(): void
+    {
+        $renderer = $this->createMock(BillingTemplateRenderer::class);
+        $renderer->expects(self::never())->method('renderActive');
+
+        foreach ([['subscriptionActive' => false], ['featureEnabled' => false]] as $config) {
+            $resolver = $this->createResolver($config, $renderer);
+            self::assertFalse($resolver->canCustomize($this->company));
+            self::assertSame(['documentTemplate' => null], $resolver->viewContext($this->createInvoice()));
+        }
     }
 
     public function testFallsBackToDefaultWhenSaasIsDisabled(): void

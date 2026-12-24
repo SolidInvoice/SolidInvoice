@@ -248,6 +248,26 @@
 
 .template-picker {
 
+    .template-picker-new {
+        min-height: calc(2 * var(--tblr-space-24));
+        border: 2px dashed var(--tblr-border-dark);
+        border-radius: var(--tblr-radius-lg);
+        background: var(--tblr-surface-hover);
+        color: var(--tblr-primary-dark);
+        transition: background-color 150ms ease, border-color 150ms ease;
+
+        &:hover,
+        &:focus-visible {
+            background: var(--tblr-primary-lighter);
+            border-color: var(--tblr-primary);
+        }
+
+        &:focus-visible {
+            outline: 2px solid var(--tblr-primary-dark);
+            outline-offset: var(--tblr-space-1);
+        }
+    }
+
     .template-picker-card {
         overflow: hidden;
         transition: border-color 0.15s ease, box-shadow 0.15s ease;
@@ -349,5 +369,63 @@
         .template-picker-thumb {
             opacity: 0.6;
         }
+    }
+}
+
+.billing-template-editor.cm-editor {
+    height: clamp(24rem, 52vh, 48rem);
+    overflow: hidden;
+    background: var(--tblr-surface);
+    border: 1px solid var(--tblr-border-color);
+    border-radius: var(--tblr-input-radius);
+
+    &.cm-focused {
+        outline: none;
+        border-color: var(--tblr-input-focus-border);
+        box-shadow: var(--tblr-input-focus-ring);
+    }
+
+    .cm-scroller {
+        font-family: var(--tblr-font-monospace);
+        line-height: 1.6;
+    }
+
+    .cm-gutters {
+        background: var(--tblr-gray-50);
+        border-color: var(--tblr-border-light);
+        color: var(--tblr-text-muted);
+    }
+
+    .cm-twig-field {
+        color: var(--tblr-primary-dark);
+        font-weight: var(--tblr-font-semibold);
+    }
+
+    .cm-twig-tag {
+        color: var(--tblr-secondary-text);
+        font-weight: var(--tblr-font-semibold);
+    }
+
+    .cm-twig-comment {
+        color: var(--tblr-text-muted);
+        font-style: italic;
+    }
+}
+
+.billing-template-preview {
+    min-height: clamp(24rem, 60vh, 56rem);
+    background: var(--tblr-surface-hover);
+}
+
+body.billing-template-sample {
+    padding: clamp(var(--tblr-space-3), 4vw, var(--tblr-space-6));
+    background: var(--tblr-gray-100);
+
+    > .container-xl {
+        padding: clamp(var(--tblr-space-4), 6vw, var(--tblr-space-10));
+        background: var(--tblr-surface);
+        border-radius: var(--tblr-radius-sm);
+        box-shadow: var(--tblr-shadow-sm);
+        overflow-wrap: break-word;
     }
 }

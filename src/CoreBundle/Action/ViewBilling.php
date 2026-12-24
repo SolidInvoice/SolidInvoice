@@ -21,7 +21,6 @@ use SolidInvoice\CoreBundle\Company\CompanySelector;
 use SolidInvoice\CoreBundle\Entity\Company;
 use SolidInvoice\CoreBundle\Pdf\Generator;
 use SolidInvoice\CoreBundle\Response\PdfResponse;
-use SolidInvoice\CoreBundle\Templates\BillingTemplateChannel;
 use SolidInvoice\CoreBundle\Templates\BillingTemplateResolver;
 use SolidInvoice\InvoiceBundle\Entity\Invoice;
 use SolidInvoice\QuoteBundle\Entity\Quote;
@@ -133,7 +132,7 @@ class ViewBilling
 
         // Handle PDF format
         if ('pdf' === $request->getRequestFormat() && $this->pdfGenerator->canPrintPdf()) {
-            $html = $this->twig->render($this->templateResolver->resolve($entity, BillingTemplateChannel::Pdf), [$options['entity'] => $entity]);
+            $html = $this->templateResolver->renderPdf($this->twig, $entity);
             $filename = sprintf('%s_%s.pdf', $options['entity'], $entityId);
 
             return new PdfResponse($this->pdfGenerator->generate($html), $filename);
@@ -143,7 +142,7 @@ class ViewBilling
             $options['entity'] => $entity,
             'title' => $options['entity'] . ' #' . $entityId,
             'template' => $options['template'],
-            'documentTemplate' => $this->templateResolver->customTemplate($entity, BillingTemplateChannel::View),
+            ...$this->templateResolver->viewContext($entity),
         ];
     }
 

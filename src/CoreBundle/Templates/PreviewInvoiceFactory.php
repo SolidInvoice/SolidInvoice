@@ -22,6 +22,9 @@ use SolidInvoice\CoreBundle\Entity\Discount;
 use SolidInvoice\InvoiceBundle\Entity\Invoice;
 use SolidInvoice\InvoiceBundle\Entity\Line;
 use SolidInvoice\InvoiceBundle\Enum\InvoiceStatus;
+use SolidInvoice\QuoteBundle\Entity\Line as QuoteLine;
+use SolidInvoice\QuoteBundle\Entity\Quote;
+use SolidInvoice\QuoteBundle\Enum\QuoteStatus;
 use SolidInvoice\SettingsBundle\SystemConfig;
 use Symfony\Component\Uid\Ulid;
 use Symfony\Component\Uid\Uuid;
@@ -94,5 +97,31 @@ final readonly class PreviewInvoiceFactory
         new ReflectionProperty(Invoice::class, 'id')->setValue($invoice, new Ulid());
 
         return $invoice;
+    }
+
+    public function createQuote(): Quote
+    {
+        $invoice = $this->create();
+        $quote = new Quote();
+        $quote->setQuoteId('QUO-2025-0042');
+        $quote->setUuid(Uuid::v4());
+        $quote->setStatus(QuoteStatus::Pending);
+        $quote->setClient($invoice->getClient());
+        $quote->setCreated($invoice->getInvoiceDate());
+        $quote->setDue($invoice->getDue());
+        $quote->setBaseTotal($invoice->getBaseTotal());
+        $quote->setTax($invoice->getTax());
+        $quote->setTotal($invoice->getTotal());
+
+        foreach ($invoice->getLines() as $item) {
+            $line = new QuoteLine();
+            $line->setName($item->getName());
+            $line->setPrice($item->getPrice());
+            $line->setQty($item->getQty());
+            $line->setTotal($item->getTotal());
+            $quote->addLine($line);
+        }
+
+        return $quote;
     }
 }

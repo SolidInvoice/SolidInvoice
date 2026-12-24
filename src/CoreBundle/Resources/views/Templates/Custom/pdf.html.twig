@@ -1,0 +1,18 @@
+{% extends invoice is defined ? '@SolidInvoiceInvoice/Templates/_pdf_base.html.twig' : '@SolidInvoiceQuote/Templates/_pdf_base.html.twig' %}
+
+{% block extra_styles %}
+    {% if browserPreview|default(false) %}
+        html { background: #f1f5f9; padding: clamp(12px, 4vw, 24px); }
+        body { display: flex; flex-direction: column; box-sizing: border-box; max-width: 210mm; margin: auto; background: white; overflow-wrap: break-word; }
+        {# Match the PDF layout's 20/15/25 mm margins, scaled to the sheet width. #}
+        body { padding: min(9.52%, 20mm) min(7.14%, 15mm) min(11.9%, 25mm); }
+        {# Browsers treat mPDF's self-closing watermark as a wrapper around the document. #}
+        watermarktext { display: contents; }
+        htmlpagefooter { order: 1; margin-top: 2rem; }
+        htmlpagefooter td:last-child { display: none; }
+    {% endif %}
+{% endblock %}
+
+{% block body %}
+    {% if browserPreview|default(false) %}<main>{{ customBody }}</main>{% else %}{{ customBody }}{% endif %}
+{% endblock %}

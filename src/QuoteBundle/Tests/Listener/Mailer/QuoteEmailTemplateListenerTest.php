@@ -16,10 +16,12 @@ namespace SolidInvoice\QuoteBundle\Tests\Listener\Mailer;
 use Mockery\Adapter\Phpunit\MockeryPHPUnitIntegration;
 use Mockery as M;
 use PHPUnit\Framework\TestCase;
+use SolidInvoice\ClientBundle\Repository\ClientRepository;
 use SolidInvoice\CoreBundle\Contracts\PaidSubscriptionGateInterface;
 use SolidInvoice\CoreBundle\Entity\Company;
 use SolidInvoice\CoreBundle\Templates\BillingDocumentType;
 use SolidInvoice\CoreBundle\Templates\BillingTemplateRegistry;
+use SolidInvoice\CoreBundle\Templates\BillingTemplateRenderer;
 use SolidInvoice\CoreBundle\Templates\BillingTemplateResolver;
 use SolidInvoice\CoreBundle\Test\Traits\EventListenerAttributeTrait;
 use SolidInvoice\QuoteBundle\Email\QuoteEmail;
@@ -63,7 +65,7 @@ final class QuoteEmailTemplateListenerTest extends TestCase
         $quote = new Quote();
         $quote->setCompany(new Company());
 
-        $listener = new QuoteEmailTemplateListener($this->createResolver($quote->getCompany(), 'sleek'));
+        $listener = new QuoteEmailTemplateListener($this->createResolver($quote->getCompany(), 'sleek'), $this->createStub(ClientRepository::class));
 
         $message = new QuoteEmail($quote);
         $listener(new MessageEvent($message, Envelope::create($message->to('test@example.com')->from('from@example.com')), 'smtp'));
@@ -76,7 +78,7 @@ final class QuoteEmailTemplateListenerTest extends TestCase
         $quote = new Quote();
         $quote->setCompany(new Company());
 
-        $listener = new QuoteEmailTemplateListener($this->createResolver($quote->getCompany(), null));
+        $listener = new QuoteEmailTemplateListener($this->createResolver($quote->getCompany(), null), $this->createStub(ClientRepository::class));
 
         $message = new QuoteEmail($quote);
         $listener(new MessageEvent($message, Envelope::create($message->to('test@example.com')->from('from@example.com')), 'smtp'));
@@ -113,6 +115,6 @@ final class QuoteEmailTemplateListenerTest extends TestCase
             ->with(Feature::CustomTemplates->value, $company)
             ->andReturnTrue();
 
-        return new BillingTemplateResolver($registry, $systemConfig, $featureGate, $subscriptionGate, $toggle);
+        return new BillingTemplateResolver($registry, $systemConfig, $featureGate, $subscriptionGate, $toggle, $this->createStub(BillingTemplateRenderer::class));
     }
 }

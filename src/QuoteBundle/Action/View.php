@@ -17,7 +17,6 @@ use Mpdf\MpdfException;
 use SolidInvoice\ClientBundle\Repository\ClientRepository;
 use SolidInvoice\CoreBundle\Pdf\Generator;
 use SolidInvoice\CoreBundle\Response\PdfResponse;
-use SolidInvoice\CoreBundle\Templates\BillingTemplateChannel;
 use SolidInvoice\CoreBundle\Templates\BillingTemplateResolver;
 use SolidInvoice\QuoteBundle\Entity\Quote;
 use Symfony\Bridge\Twig\Attribute\Template;
@@ -50,12 +49,12 @@ final readonly class View
         $this->clientRepository->initializeArchived($quote->getClient());
 
         if ('pdf' === $request->getRequestFormat() && $this->pdfGenerator->canPrintPdf()) {
-            return new PdfResponse($this->pdfGenerator->generate($this->engine->render($this->templateResolver->resolve($quote, BillingTemplateChannel::Pdf), ['quote' => $quote])), sprintf('quote_%s.pdf', $quote->getQuoteId()));
+            return new PdfResponse($this->pdfGenerator->generate($this->templateResolver->renderPdf($this->engine, $quote)), sprintf('quote_%s.pdf', $quote->getQuoteId()));
         }
 
         return [
             'quote' => $quote,
-            'documentTemplate' => $this->templateResolver->customTemplate($quote, BillingTemplateChannel::View),
+            ...$this->templateResolver->viewContext($quote),
         ];
     }
 }

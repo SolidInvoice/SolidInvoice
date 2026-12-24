@@ -16,7 +16,6 @@ namespace SolidInvoice\QuoteBundle\Listener\Mailer;
 use Mpdf\MpdfException;
 use SolidInvoice\ClientBundle\Repository\ClientRepository;
 use SolidInvoice\CoreBundle\Pdf\Generator;
-use SolidInvoice\CoreBundle\Templates\BillingTemplateChannel;
 use SolidInvoice\CoreBundle\Templates\BillingTemplateResolver;
 use SolidInvoice\QuoteBundle\Email\QuoteEmail;
 use Symfony\Component\EventDispatcher\Attribute\AsEventListener;
@@ -52,7 +51,7 @@ readonly class QuotePdfListener
             $this->clientRepository->initializeArchived($message->getQuote()->getClient());
 
             $content = $this->generator->generate(
-                $this->twig->render($this->templateResolver->resolve($message->getQuote(), BillingTemplateChannel::Pdf), ['quote' => $message->getQuote()])
+                $this->templateResolver->renderPdf($this->twig, $message->getQuote())
             );
 
             $message->attach($content, sprintf('quote_%s.pdf', $message->getQuote()->getQuoteId()), 'application/pdf');

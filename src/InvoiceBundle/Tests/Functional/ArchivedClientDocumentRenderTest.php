@@ -19,8 +19,13 @@ use SolidInvoice\ClientBundle\Repository\ClientRepository;
 use SolidInvoice\ClientBundle\Test\Factory\ClientFactory;
 use SolidInvoice\CoreBundle\Action\ViewBilling;
 use SolidInvoice\CoreBundle\Company\CompanySelector;
+use SolidInvoice\CoreBundle\Entity\BillingTemplate;
+use SolidInvoice\CoreBundle\Mailer\DocumentSendOptions;
 use SolidInvoice\CoreBundle\Pdf\Generator;
+use SolidInvoice\CoreBundle\Repository\BillingTemplateRepository;
 use SolidInvoice\CoreBundle\Response\PdfResponse;
+use SolidInvoice\CoreBundle\Templates\BillingDocumentType;
+use SolidInvoice\CoreBundle\Templates\BillingTemplateChannel;
 use SolidInvoice\CoreBundle\Templates\BillingTemplateResolver;
 use SolidInvoice\CoreBundle\Test\Traits\DoctrineTestTrait;
 use SolidInvoice\DataGridBundle\Export\GridQueryService;
@@ -38,6 +43,7 @@ use SolidInvoice\InvoiceBundle\Email\InvoiceEmail;
 use SolidInvoice\InvoiceBundle\Entity\Invoice;
 use SolidInvoice\InvoiceBundle\Enum\InvoiceStatus;
 use SolidInvoice\InvoiceBundle\Enum\RecurringInvoiceStatus;
+use SolidInvoice\InvoiceBundle\Listener\Mailer\InvoiceEmailTemplateListener;
 use SolidInvoice\InvoiceBundle\Listener\Mailer\InvoicePdfListener;
 use SolidInvoice\InvoiceBundle\Repository\InvoiceRepository;
 use SolidInvoice\InvoiceBundle\Repository\RecurringInvoiceRepository;
@@ -96,6 +102,20 @@ final class ArchivedClientDocumentRenderTest extends KernelTestCase
         $result = self::getContainer()->get(View::class)($request, $invoice);
 
         self::assertInstanceOf(PdfResponse::class, $result);
+    }
+
+    public function testCustomInvoiceEmailRendersForArchivedClientWithoutPdf(): void
+    {
+        $template = new BillingTemplate(BillingDocumentType::Invoice, BillingTemplateChannel::Email, 'Greeting', '{{ invoice.client.name }}');
+        $template->setActive(true);
+        self::getContainer()->get(BillingTemplateRepository::class)->save($template);
+        $invoice = $this->reloadInvoice($this->createInvoiceWithArchivedClient());
+        $message = new InvoiceEmail($invoice, new DocumentSendOptions(attachPdf: false));
+
+        self::getContainer()->get(InvoiceEmailTemplateListener::class)(new MessageEvent($message, Envelope::create($message), 'smtp'));
+
+        self::assertArrayHasKey('customBody', $message->getContext());
+        self::assertSame($invoice->getClient()?->getName(), html_entity_decode((string) $message->getContext()['customBody']));
     }
 
     public function testInvoiceEmailAttachmentRendersAfterClientIsArchived(): void

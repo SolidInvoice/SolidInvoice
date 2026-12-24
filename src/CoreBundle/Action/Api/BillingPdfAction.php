@@ -17,7 +17,6 @@ use Mpdf\MpdfException;
 use SolidInvoice\ClientBundle\Repository\ClientRepository;
 use SolidInvoice\CoreBundle\Pdf\Generator;
 use SolidInvoice\CoreBundle\Response\PdfResponse;
-use SolidInvoice\CoreBundle\Templates\BillingTemplateChannel;
 use SolidInvoice\CoreBundle\Templates\BillingTemplateResolver;
 use SolidInvoice\InvoiceBundle\Entity\Invoice;
 use SolidInvoice\QuoteBundle\Entity\Quote;
@@ -56,7 +55,13 @@ final readonly class BillingPdfAction
     {
         [$entity, $number] = $data instanceof Invoice ? ['invoice', $data->getInvoiceId()] : ['quote', $data->getQuoteId()];
 
-        $etag = hash('xxh128', sprintf('%s|%s', $data->getId(), $data->getUpdated()?->format('U.u')));
+        if (! $this->pdfGenerator->canPrintPdf()) {
+            throw new ServiceUnavailableHttpException();
+        }
+
+        $this->clientRepository->initializeArchived($data->getClient());
+        $html = $this->templateResolver->renderPdf($this->twig, $data);
+        $etag = hash('xxh128', sprintf('%s|%s|%s', $data->getId(), $data->getUpdated()?->format('U.u'), $html));
 
         $notModified = new Response();
         $notModified->setPrivate();
@@ -65,14 +70,6 @@ final readonly class BillingPdfAction
         if ($notModified->isNotModified($request)) {
             return $notModified;
         }
-
-        if (! $this->pdfGenerator->canPrintPdf()) {
-            throw new ServiceUnavailableHttpException();
-        }
-
-        $this->clientRepository->initializeArchived($data->getClient());
-
-        $html = $this->twig->render($this->templateResolver->resolve($data, BillingTemplateChannel::Pdf), [$entity => $data]);
 
         // The document number is free text; keep the header ASCII and free of quotes and separators.
         $response = new PdfResponse($this->pdfGenerator->generate($html), sprintf('%s_%s.pdf', $entity, preg_replace('/[^A-Za-z0-9._-]/', '_', $number)));

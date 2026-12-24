@@ -61,6 +61,9 @@
         "webpack-cli": "^7.2.1"
     },
     "dependencies": {
+        "@codemirror/lang-html": "^6.4.12",
+        "@codemirror/state": "^6.7.6",
+        "@codemirror/view": "^6.44.3",
         "@fortawesome/fontawesome-free": "^7.3.0",
         "@popperjs/core": "^2.11.8",
         "@stimulus-components/checkbox-select-all": "^6.1.0",
@@ -74,6 +77,7 @@
         "@tiptap/starter-kit": "^3.27.4",
         "baseline-browser-mapping": "^2.10.43",
         "caniuse-lite": "^1.0.30001805",
+        "codemirror": "^6.0.2",
         "intl-messageformat": "^12.1.2",
         "jquery": "^3.7.1",
         "regenerator-runtime": "^0.14.1",
