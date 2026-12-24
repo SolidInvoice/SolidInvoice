@@ -19,7 +19,6 @@ use Doctrine\DBAL\Platforms\OraclePlatform;
 use Doctrine\DBAL\Schema\Schema;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\Migrations\AbstractMigration;
-use SolidInvoice\UserBundle\Entity\UserInvitation;
 
 final class Version30000_12 extends AbstractMigration
 {
@@ -37,7 +36,7 @@ final class Version30000_12 extends AbstractMigration
 
     public function up(Schema $schema): void
     {
-        $table = $schema->getTable(UserInvitation::TABLE_NAME);
+        $table = $schema->getTable('user_invitations');
 
         if (! $table->hasColumn('expires_at')) {
             $table->addColumn('expires_at', Types::DATETIMETZ_IMMUTABLE, ['notnull' => false]);
@@ -53,18 +52,18 @@ final class Version30000_12 extends AbstractMigration
         $qb = $this->connection->createQueryBuilder();
         $rows = $qb
             ->select('i.id', 'i.created')
-            ->from(UserInvitation::TABLE_NAME, 'i')
+            ->from('user_invitations', 'i')
             ->where($qb->expr()->isNull('i.expires_at'))
             ->executeQuery()
             ->fetchAllAssociative();
 
         foreach ($rows as $row) {
             $expiresAt = CarbonImmutable::parse((string) $row['created'])
-                ->addDays(UserInvitation::VALIDITY_DAYS);
+                ->addDays(7);
 
             $updateQb = $this->connection->createQueryBuilder();
             $updateQb
-                ->update(UserInvitation::TABLE_NAME)
+                ->update('user_invitations')
                 ->set('expires_at', ':expires_at')
                 ->where($updateQb->expr()->eq('id', ':id'))
                 ->setParameter('expires_at', $expiresAt, Types::DATETIMETZ_IMMUTABLE)
@@ -75,7 +74,7 @@ final class Version30000_12 extends AbstractMigration
 
     public function down(Schema $schema): void
     {
-        $table = $schema->getTable(UserInvitation::TABLE_NAME);
+        $table = $schema->getTable('user_invitations');
 
         if ($table->hasColumn('reminder_sent_at')) {
             $table->dropColumn('reminder_sent_at');

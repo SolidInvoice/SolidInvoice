@@ -145,7 +145,7 @@
             </div>
 
             <div class="tab-pane" id="invitations-tab" role="tabpanel" aria-labelledby="invitations-tab-btn">
-                {% if totalPendingInvitations == 0 %}
+                {% if invitations is empty %}
                     <div class="empty">
                         <div class="empty-icon">
                             {{ ux_icon('tabler:mail-opened', {width: 48, height: 48, class: 'text-secondary'}) }}
@@ -162,7 +162,50 @@
                         </div>
                     </div>
                 {% else %}
-                    <twig:DataGrid name="user_invitations" />
+                    {% set csrf = csrf_token(constant('SolidWorx\\Platform\\PlatformBundle\\Controller\\Tenant\\Members\\ManageMember::CSRF_TOKEN_ID')) %}
+                    <div class="table-responsive">
+                        <table class="table table-vcenter card-table">
+                            <thead>
+                                <tr>
+                                    <th>{{ 'label.email_address'|trans }}</th>
+                                    <th>{{ 'users.grid.invitation.invited'|trans }}</th>
+                                    <th>{{ 'users.grid.invitation.expires'|trans }}</th>
+                                    <th>{{ 'label.status'|trans }}</th>
+                                    <th>{{ 'users.grid.invitation.invited_by'|trans }}</th>
+                                    <th class="w-1"></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for invitation in invitations %}
+                                    <tr>
+                                        <td>{{ invitation.email }}</td>
+                                        <td>{{ invitation.createdAt|user_datetime }}</td>
+                                        <td>{{ invitation.expiresAt|user_datetime }}</td>
+                                        <td>
+                                            {% if invitation.expired %}
+                                                <span class="status-chip status-chip--danger">{{ 'status.expired'|trans }}</span>
+                                            {% else %}
+                                                <span class="status-chip status-chip--warning">{{ 'status.pending'|trans }}</span>
+                                            {% endif %}
+                                        </td>
+                                        <td>{{ invitation.invitedBy.email|default('') }}</td>
+                                        <td>
+                                            <div class="btn-list flex-nowrap">
+                                                <form method="post" action="{{ path('solidworx_platform_tenant_invitation_resend', {id: invitation.id}) }}">
+                                                    <input type="hidden" name="_token" value="{{ csrf }}">
+                                                    <button type="submit" class="btn btn-sm">{{ 'users.grid.invitation.actions.resend'|trans }}</button>
+                                                </form>
+                                                <form method="post" action="{{ path('solidworx_platform_tenant_invitation_revoke', {id: invitation.id}) }}" onsubmit="return confirm('{{ 'users.grid.invitation.delete_confirm'|trans|e('js') }}')">
+                                                    <input type="hidden" name="_token" value="{{ csrf }}">
+                                                    <button type="submit" class="btn btn-sm btn-outline-danger">{{ 'action.delete'|trans }}</button>
+                                                </form>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
                 {% endif %}
             </div>
         </div>

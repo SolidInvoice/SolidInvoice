@@ -13,44 +13,42 @@ declare(strict_types=1);
 
 namespace SolidInvoice\UserBundle\Action;
 
-use SolidInvoice\CoreBundle\Company\CompanySelector;
-use SolidInvoice\CoreBundle\Entity\Company;
-use SolidInvoice\CoreBundle\Repository\CompanyRepository;
-use SolidInvoice\UserBundle\Repository\UserInvitationRepository;
 use SolidInvoice\UserBundle\Repository\UserRepository;
+use SolidWorx\Platform\PlatformBundle\Controller\Tenant\Members\CurrentTenant;
+use SolidWorx\Platform\PlatformBundle\Entity\Invitation;
+use SolidWorx\Platform\PlatformBundle\Repository\InvitationRepository;
+use SolidWorx\Platform\PlatformBundle\Repository\UserTenantRepository;
 use Symfony\Bridge\Twig\Attribute\Template;
 
 final readonly class Users
 {
     public function __construct(
         private UserRepository $userRepository,
-        private UserInvitationRepository $invitationRepository,
-        private CompanySelector $companySelector,
-        private CompanyRepository $companyRepository,
+        private UserTenantRepository $memberships,
+        private InvitationRepository $invitations,
+        private CurrentTenant $currentTenant,
     ) {
     }
 
     /**
-     * @return array{totalActiveUsers: int, totalPendingInvitations: int, recentlyJoinedCount: int, seatsUsage: int}
+     * @return array{totalActiveUsers: int, totalPendingInvitations: int, recentlyJoinedCount: int, seatsUsage: int, invitations: array<Invitation>}
      */
     #[Template('@SolidInvoiceUser/Users/index.html.twig')]
     public function __invoke(): array
     {
-        $totalActiveUsers = $this->userRepository->getUserCount();
-        $totalPendingInvitations = $this->invitationRepository->countPendingInvitations();
-        $recentlyJoinedCount = $this->userRepository->getRecentlyJoinedCount(30);
-
-        $company = $this->companyRepository->find($this->companySelector->getCompany());
-        $seatsUsage = $company instanceof Company
-            ? $this->userRepository->getUserCountForCompany($company)
-                + $this->invitationRepository->countPending($company)
-            : 0;
+        $company = $this->currentTenant->get();
+        $pending = $this->invitations->countPending($company);
 
         return [
-            'totalActiveUsers' => $totalActiveUsers,
-            'totalPendingInvitations' => $totalPendingInvitations,
-            'recentlyJoinedCount' => $recentlyJoinedCount,
-            'seatsUsage' => $seatsUsage,
+            'totalActiveUsers' => $this->userRepository->getUserCount(),
+            'totalPendingInvitations' => $pending,
+            'recentlyJoinedCount' => $this->userRepository->getRecentlyJoinedCount(30),
+            'seatsUsage' => $this->memberships->countActive($company) + $pending,
+            // Expired ones too, so they can be sent again.
+            'invitations' => $this->invitations->findBy(
+                ['tenant' => $company, 'acceptedAt' => null, 'revokedAt' => null],
+                ['createdAt' => 'DESC'],
+            ),
         ];
     }
 }

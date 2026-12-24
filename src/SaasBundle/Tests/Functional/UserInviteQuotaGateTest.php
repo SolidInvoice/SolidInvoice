@@ -20,13 +20,14 @@ use SolidInvoice\InstallBundle\Test\EnsureApplicationInstalled;
 use SolidInvoice\UserBundle\Entity\User;
 use SolidInvoice\UserBundle\Test\Factory\UserFactory;
 use SolidWorx\Platform\PlatformBundle\Feature\FeatureGate;
+use SolidWorx\Platform\PlatformBundle\Tenant\Member\MemberSeats;
 use Symfony\Bundle\FrameworkBundle\KernelBrowser;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 use Symfony\Component\HttpFoundation\Request;
 
 /**
  * Verifies the SaaS feature-gate short-circuits the UserBundle InviteUser action
- * with the upgrade banner when the `team_seats` quota is exhausted, and lets
+ * with the upgrade banner when the company has no free seat, and lets
  * the form render normally when under quota or in self-hosted mode.
  */
 #[Group('functional')]
@@ -38,7 +39,7 @@ final class UserInviteQuotaGateTest extends WebTestCase
 
     public function testAtLimitRendersUpgradeBanner(): void
     {
-        $client = $this->bootClient($this->buildFeatureGate(['team_seats' => false]));
+        $client = $this->bootClient($this->buildFeatureGate([MemberSeats::FEATURE_KEY => false]));
 
         $client->request(Request::METHOD_GET, '/users/invite');
 
@@ -48,7 +49,7 @@ final class UserInviteQuotaGateTest extends WebTestCase
 
     public function testUnderQuotaBypassesBanner(): void
     {
-        $client = $this->bootClient($this->buildFeatureGate(['team_seats' => true]));
+        $client = $this->bootClient($this->buildFeatureGate([MemberSeats::FEATURE_KEY => true]));
 
         $client->request(Request::METHOD_GET, '/users/invite');
 

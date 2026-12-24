@@ -16,9 +16,10 @@ namespace SolidInvoice\SaasBundle\Tests\Functional;
 use Override;
 use PHPUnit\Framework\Attributes\Group;
 use SolidInvoice\SaasBundle\Feature\Feature;
+use SolidInvoice\SaasBundle\Feature\MemberSeatsFeatureGate;
 use SolidInvoice\Test\SaasKernel;
 use SolidWorx\Platform\PlatformBundle\Feature\FeatureGate;
-use SolidWorx\Platform\SaasBundle\Feature\PlanFeatureGate;
+use SolidWorx\Platform\SaasBundle\Exception\UndefinedFeatureException;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 use Twig\Environment;
 
@@ -49,7 +50,12 @@ final class FeatureTwigFunctionsTest extends KernelTestCase
 
         $gateId = 'test.' . FeatureGate::class;
         self::assertTrue($container->has($gateId));
-        self::assertInstanceOf(PlanFeatureGate::class, $container->get($gateId));
+        $gate = $container->get($gateId);
+        self::assertInstanceOf(MemberSeatsFeatureGate::class, $gate);
+
+        // Only the PlanFeatureGate behind it knows which features exist; the no-op gate allows any key.
+        $this->expectException(UndefinedFeatureException::class);
+        $gate->isEnabled('not_a_feature');
     }
 
     public function testFeatureEnabledHonoursConfigDefaultsWhenNoPlanAttached(): void

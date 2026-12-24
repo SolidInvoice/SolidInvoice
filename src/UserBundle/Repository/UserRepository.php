@@ -18,9 +18,7 @@ use Doctrine\DBAL\Exception;
 use Doctrine\ORM\NonUniqueResultException;
 use Doctrine\ORM\NoResultException;
 use Doctrine\ORM\QueryBuilder;
-use SolidInvoice\CoreBundle\Entity\Company;
 use SolidInvoice\UserBundle\Entity\User;
-use Symfony\Bridge\Doctrine\Types\UlidType;
 
 /**
  * @see \SolidInvoice\UserBundle\Tests\Repository\UserRepositoryTest
@@ -34,27 +32,6 @@ class UserRepository extends \SolidWorx\Platform\PlatformBundle\Repository\UserR
         $qb = $this->createQueryBuilder('u');
 
         $qb->select('COUNT(u.id)');
-
-        try {
-            return (int) $qb->getQuery()->getSingleScalarResult();
-        } catch (NoResultException | NonUniqueResultException | Exception) {
-            return 0;
-        }
-    }
-
-    /**
-     * Counts users associated with the given company. Used by the `team_seats`
-     * quota gate. Scoped explicitly through the membership, so it counts the given
-     * company even when another one is in scope.
-     */
-    public function getUserCountForCompany(Company $company): int
-    {
-        $qb = $this->createQueryBuilder('u');
-
-        $qb->select('COUNT(u.id)')
-            ->innerJoin('u.memberships', 'm')
-            ->where('m.tenant = :companyId')
-            ->setParameter('companyId', $company->getId(), UlidType::NAME);
 
         try {
             return (int) $qb->getQuery()->getSingleScalarResult();
