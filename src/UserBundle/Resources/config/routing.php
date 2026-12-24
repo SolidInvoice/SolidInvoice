@@ -11,23 +11,21 @@ declare(strict_types=1);
  * with this source code in the file LICENSE.
  */
 
-use SolidInvoice\UserBundle\Action\AcceptInvitation;
 use SolidInvoice\UserBundle\Action\Affiliate\DismissPrompt;
 use SolidInvoice\UserBundle\Action\Affiliate\Join;
 use SolidInvoice\UserBundle\Action\Affiliate\ReferAndEarn;
 use SolidInvoice\UserBundle\Action\ApiIndex;
-use SolidInvoice\UserBundle\Action\DeleteUserInvite;
 use SolidInvoice\UserBundle\Action\EditProfile;
 use SolidInvoice\UserBundle\Action\InviteUser;
 use SolidInvoice\UserBundle\Action\Notifications;
 use SolidInvoice\UserBundle\Action\Profile;
 use SolidInvoice\UserBundle\Action\Register;
-use SolidInvoice\UserBundle\Action\ResendUserInvite;
 use SolidInvoice\UserBundle\Action\Security\ChangePassword;
 use SolidInvoice\UserBundle\Action\Security\OAuthConnect;
 use SolidInvoice\UserBundle\Action\Security\OAuthConnectCheck;
 use SolidInvoice\UserBundle\Action\Security\TwoFactorIndex;
 use SolidInvoice\UserBundle\Action\Users;
+use SolidWorx\Platform\PlatformBundle\Controller\Tenant\Members\ShowMembers;
 use Symfony\Component\Routing\Loader\Configurator\RoutingConfigurator;
 
 return static function (RoutingConfigurator $routingConfigurator): void {
@@ -35,25 +33,14 @@ return static function (RoutingConfigurator $routingConfigurator): void {
         ->add('_api_keys_index', '/profile/api')
         ->controller(ApiIndex::class);
 
+    // The platform's name for its members page, which this replaces: its invitation actions redirect here.
     $routingConfigurator
-        ->add('_users_list', '/users')
+        ->add(ShowMembers::ROUTE_NAME, '/users')
         ->controller(Users::class);
 
     $routingConfigurator
         ->add('_user_invite', '/users/invite')
         ->controller(InviteUser::class);
-
-    $routingConfigurator
-        ->add('_user_resend_invite', '/users/invite/{id}/resend')
-        ->controller(ResendUserInvite::class);
-
-    $routingConfigurator
-        ->add('_user_delete_invite', '/users/invite/{id}/delete')
-        ->controller(DeleteUserInvite::class);
-
-    $routingConfigurator
-        ->add('_user_accept_invite', '/invite/accept/{id}')
-        ->controller(AcceptInvitation::class);
 
     $routingConfigurator
         ->add('_register', '/register')

@@ -1,0 +1,40 @@
+{#
+ # This file is part of SolidInvoice package.
+ #
+ # (c) Pierre du Plessis <open-source@solidworx.co>
+ #
+ # This source file is subject to the MIT license that is bundled
+ # with this source code in the file LICENSE.
+ #}
+
+{# The platform's invitation page (route solidworx_platform_invitation_accept), with the terms on the sign-up. #}
+
+{% extends '@Ui/Tenant/invitation.html.twig' %}
+
+{% block content %}
+    {% if state != 'sign_up' %}
+        {{ parent() }}
+    {% else %}
+        {% form_theme form '@SolidWorxPlatform/Form/theme.html.twig' %}
+
+        <twig:Ui:AuthCard title="{{ 'security.invitation.title'|trans({'%company%': invitation.tenant.name}) }}">
+            <p class="text-center">{{ 'security.invitation.intro'|trans({'%email%': invitation.email}) }}</p>
+
+            {{ form_start(form) }}
+                {{ form_errors(form) }}
+                {{ form_row(form.firstName) }}
+                {{ form_row(form.lastName) }}
+                {{ form_row(form.password.first) }}
+                {{ form_row(form.password.second) }}
+                {{ form_row(form.acceptTerms) }}
+
+                <div class="form-footer">
+                    <button type="submit" class="btn btn-primary w-100">
+                        {{ ux_icon('tabler:user-plus', {class: 'icon'}) }}
+                        {{ 'security.invitation.submit'|trans }}
+                    </button>
+                </div>
+            {{ form_end(form) }}
+        </twig:Ui:AuthCard>
+    {% endif %}
+{% endblock %}

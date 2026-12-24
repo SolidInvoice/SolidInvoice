@@ -11,9 +11,8 @@
 
 {% block content %}
 <div class="form-page">
-    {{ form_start(form) }}
-
-    {{ form_errors(form) }}
+    <form method="post" action="{{ path('solidworx_platform_tenant_invitation_invite') }}">
+    <input type="hidden" name="_token" value="{{ csrf_token(constant('SolidWorx\\Platform\\PlatformBundle\\Controller\\Tenant\\Members\\ManageMember::CSRF_TOKEN_ID')) }}">
 
     <div class="form-page-container form-page-container--narrow">
         {# Page Header #}
@@ -45,14 +44,9 @@
                 <div class="section-content">
                     <div class="form-grid">
                         <div class="form-field form-field-wide">
-                            {{ form_row(form.email, {
-                                label: 'users.invite.email.label'|trans,
-                                help: 'users.invite.email.help'|trans,
-                                attr: {
-                                    placeholder: 'example@company.com',
-                                    autocomplete: 'email'
-                                }
-                            }) }}
+                            <label class="form-label required" for="invite-email">{{ 'users.invite.email.label'|trans }}</label>
+                            <input type="email" id="invite-email" name="email" class="form-control" required maxlength="255" placeholder="{{ 'users.invite.email.placeholder'|trans }}" autocomplete="off" aria-describedby="invite-email-help">
+                            <small id="invite-email-help" class="form-hint">{{ 'users.invite.email.help'|trans }}</small>
                         </div>
                     </div>
                 </div>
@@ -64,12 +58,10 @@
             </twig:Ui:Alert>
         </div>
 
-        {{ form_rest(form) }}
-
         {# Sticky Footer with Actions #}
         <div class="form-page-actions">
             <div class="form-page-actions-inner">
-                <a href="{{ path('_users_list') }}" class="btn btn-ghost">
+                <a href="{{ path('solidworx_platform_tenant_members') }}" class="btn btn-ghost">
                     {{ ux_icon('tabler:arrow-left', {width: 18, height: 18, class: 'swp-icon-directional'}) }}
                     {{ 'action.cancel'|trans }}
                 </a>
@@ -81,6 +73,6 @@
         </div>
     </div>
 
-    {{ form_end(form) }}
+    </form>
 </div>
 {% endblock %}

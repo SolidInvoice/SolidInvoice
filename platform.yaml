@@ -4,6 +4,11 @@ platform:
     version: !php/const SolidInvoice\CoreBundle\SolidInvoiceCoreBundle::VERSION
 
     security:
+        # Decided unanimously so MemberPermissionVoter's refusal counts.
+        access_decision:
+            strategies:
+                TENANT_MEMBERS_MANAGE: unanimous
+                TENANT_OWNERSHIP_TRANSFER: unanimous
         reset_password:
             enabled: true
         two_factor:
@@ -35,6 +40,12 @@ platform:
         default_route: _dashboard
         onboarding:
             form_type: SolidInvoice\CoreBundle\Form\Type\CompanyType
+        # No roles in the app yet: everyone who is invited is a member. The platform requires "owner" (whoever
+        # creates the company) and lets the role listed second invite people, so every member can.
+        roles: [owner, member]
+        invitations:
+            email:
+                template: '@SolidInvoiceUser/Email/invitation.html.twig'
     kms:
         enabled: true
         key_id: !php/const SolidInvoice\CoreBundle\SolidInvoiceCoreBundle::APP_NAME
@@ -187,3 +198,4 @@ ui:
         tenant:
             select: '@SolidInvoiceCore/Company/select.html.twig'
             onboarding: '@SolidInvoiceCore/Company/onboarding.html.twig'
+            invitation: '@SolidInvoiceUser/Security/invitation.html.twig'

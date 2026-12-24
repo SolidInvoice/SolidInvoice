@@ -500,9 +500,15 @@ Remember `db-tests.yml`: your migration runs on MySQL 5.7 through 9, MariaDB 10.
 
 The company is the SolidWorx Platform tenant (`platform.yaml` → `platform.multi_tenancy`).
 `Company` extends the platform's `Model\Tenant`, and `CompanyUser` (table `user_company`) is
-its membership. The platform's names are mapped onto the existing columns, so there are no
-`platform_*` tables: the relation is `company_id` (`tenant_column`), the tenant's domain is
+its membership. The platform's names are mapped onto the existing columns: the relation is `company_id` (`tenant_column`), the tenant's domain is
 `custom_domain`, its creation time `created`.
+
+Invitations are the platform's too (`InvitationManager`, table `platform_tenant_invitation`).
+`Invitation` is not `TenantAwareInterface`, so the filter does not scope it: always pass the
+company. There are no roles in the app yet: everyone joins as `member` and may invite, and
+`MemberPermissionVoter` refuses the platform's routes for managing members. On SaaS,
+`MemberSeatsFeatureGate` maps the platform's `members` feature to `team_seats`, and
+`SeatLimitListener` checks every new membership against it.
 
 - Entities opt in with `implements TenantAwareInterface` + `use CompanyAware`. The trait is
   the platform's `TenantAwareTrait` (a `tenant` relation) with `getCompany()`/`setCompany()`

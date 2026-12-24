@@ -11,7 +11,7 @@
 {% import "@SolidInvoiceCore/Layout/Email/components.html.twig" as email %}
 
 {%- block title -%}
-    {{ 'invitation.title'|trans({'%company%': invitation.company.name}, 'email') }}
+    {{ 'invitation.title'|trans({'%company%': invitation.tenant.name}, 'email') }}
 {%- endblock -%}
 
 {%- block content -%}
@@ -19,7 +19,7 @@
         <row>
             <columns>
                 <p style="color: #1e293b; font-size: 16px; line-height: 1.5; margin: 0 0 16px 0; Margin: 0 0 16px 0;">
-                    {{ 'invitation.message'|trans({'%company%': invitation.company.name}, 'email') }}
+                    {{ 'invitation.message'|trans({'%company%': invitation.tenant.name}, 'email') }}
                 </p>
                 <p style="color: #1e293b; font-size: 16px; line-height: 1.5; margin: 0; Margin: 0;">
                     {{ 'invitation.instructions'|trans({}, 'email') }}
@@ -31,19 +31,18 @@
     {{ email.spacer('md') }}
 
     {# Invitation details #}
-    {{ email.info_row('invitation.company'|trans({}, 'email'), invitation.company.name, true) }}
+    {{ email.info_row('invitation.company'|trans({}, 'email'), invitation.tenant.name, true) }}
     {{ email.spacer('xs') }}
     {{ email.info_row('invitation.email'|trans({}, 'email'), invitation.email) }}
 
     {{ email.spacer('lg') }}
 
     {# Accept invitation button #}
-    {{ email.button('invitation.accept'|trans([], 'email'), url('_user_accept_invite', {'id': invitation.id}), 'primary', 'large') }}
+    {{ email.button('invitation.accept'|trans([], 'email'), acceptUrl, 'primary', 'large') }}
 
     {{ email.spacer('md') }}
 
     {# Alternative link #}
-    {% set invitationUrl = url('_user_accept_invite', {'id': invitation.id}) %}
     {% apply inky_to_html %}
         <row>
             <columns>
@@ -51,7 +50,7 @@
                     {{ 'invitation.alternative'|trans({}, 'email') }}
                 </p>
                 <p style="color: #206bc4; font-size: 14px; margin: 8px 0 0 0; Margin: 8px 0 0 0; text-align: center; word-break: break-all;">
-                    <a href="{{ invitationUrl }}" rel="external" target="_blank" style="color: #206bc4; text-decoration: none;">{{ invitationUrl }}</a>
+                    <a href="{{ acceptUrl }}" rel="external" target="_blank" style="color: #206bc4; text-decoration: none;">{{ acceptUrl }}</a>
                 </p>
             </columns>
         </row>
