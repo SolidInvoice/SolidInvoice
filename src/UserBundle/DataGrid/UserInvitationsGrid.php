@@ -44,8 +44,10 @@ final class UserInvitationsGrid extends Grid
             StringColumn::new('email')
                 ->label('label.email_address'),
             RelativeDateColumn::new('created')
+                ->inUserTimezone()
                 ->label('users.grid.invitation.invited'),
             RelativeDateColumn::new('expiresAt')
+                ->inUserTimezone()
                 ->label('users.grid.invitation.expires'),
             StatusColumn::new('status')
                 ->label('label.status')

@@ -718,7 +718,10 @@ All design values are defined as CSS custom properties with the `--tblr-` prefix
 `platform.yaml` sets `platform.doctrine.types.enable_utc_date: true` — Platform installs
 UTC date types. **Store UTC, convert at the edge.**
 
-- Timezone is a per-user setting: `UserSettingType::Timezone`.
+- Timezone, language and 12/24-hour clock are per-user, set at `/profile/preferences`
+  (`platform.preferences`). Show a moment in time with `|user_datetime`, or with
+  `->inUserTimezone()` on a grid's date column. Never convert a calendar date (invoice, due and
+  payment dates): it is stored as midnight UTC, so converting it can move it by a day.
 - `SearchQueryParser` parses user date input explicitly in
   `new DateTimeZone('UTC')`.
 - CI pins `date.timezone=Africa/Johannesburg` in `unit-tests.yml`, `db-tests.yml` and

@@ -29,6 +29,8 @@ class DateTimeColumn extends Column
 
     private string $format = 'Y-m-d H:i:s';
 
+    private bool $userTimezone = false;
+
     public function format(string $format): self
     {
         $this->format = $format;
@@ -38,5 +40,20 @@ class DateTimeColumn extends Column
     public function getFormat(): string
     {
         return $this->format;
+    }
+
+    /**
+     * Show the value in the signed-in user's timezone. Only for moments in time ("created"): a
+     * calendar date ("due") is stored as midnight UTC, and converting it can move it by a day.
+     */
+    public function inUserTimezone(): static
+    {
+        $this->userTimezone = true;
+        return $this;
+    }
+
+    public function isInUserTimezone(): bool
+    {
+        return $this->userTimezone;
     }
 }

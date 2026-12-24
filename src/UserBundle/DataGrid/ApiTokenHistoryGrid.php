@@ -55,6 +55,7 @@ final class ApiTokenHistoryGrid extends Grid
     {
         return [
             DateTimeColumn::new('created')
+                ->inUserTimezone()
                 ->label(new TranslatableMessage('profile.api.history.list.date'))
                 ->format('d M Y H:i')
                 ->sortable(true)

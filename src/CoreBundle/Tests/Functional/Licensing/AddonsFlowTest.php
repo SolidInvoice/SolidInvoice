@@ -154,7 +154,7 @@ final class AddonsFlowTest extends WebTestCase
 
         $crawler = $this->client->request(Request::METHOD_GET, '/add-ons');
         self::assertResponseIsSuccessful();
-        self::assertSelectorTextContains('.card', '$40.00 / year');
+        self::assertSelectorTextContains('.page-body .card', '$40.00 / year');
         $this->client->submit($crawler->filter('form[action="/add-ons/remove_branding/buy"]')->form());
 
         self::assertResponseRedirects(self::CHECKOUT_URL);
@@ -173,8 +173,8 @@ final class AddonsFlowTest extends WebTestCase
 
         $this->client->followRedirect();
         self::assertResponseIsSuccessful();
-        self::assertSelectorTextContains('.card .badge', 'Active');
-        self::assertSelectorTextContains('.card code', self::PREFIX);
+        self::assertSelectorTextContains('.page-body .card .badge', 'Active');
+        self::assertSelectorTextContains('.page-body .card code', self::PREFIX);
         self::assertSelectorTextContains('body', 'Your add-on is now active.');
         $this->assertNoKeyLeaked();
 
@@ -228,7 +228,7 @@ final class AddonsFlowTest extends WebTestCase
         self::assertTrue($this->brandingRemovable());
 
         $this->client->request(Request::METHOD_GET, '/add-ons');
-        self::assertSelectorTextContains('.card .badge', 'Active');
+        self::assertSelectorTextContains('.page-body .card .badge', 'Active');
         $this->assertNoKeyLeaked();
     }
 

@@ -19,6 +19,9 @@ use PHPUnit\Framework\TestCase;
 use SolidInvoice\DataGridBundle\GridBuilder\Column\RelativeDateColumn;
 use SolidInvoice\DataGridBundle\GridBuilder\Column\StringColumn;
 use SolidInvoice\DataGridBundle\GridBuilder\Formatter\RelativeDateFormatter;
+use SolidWorx\Platform\PlatformBundle\Localization\UserClock;
+use Symfony\Component\Clock\MockClock;
+use Symfony\Component\Security\Core\Authentication\Token\Storage\TokenStorage;
 
 #[CoversClass(RelativeDateFormatter::class)]
 final class RelativeDateFormatterTest extends TestCase
@@ -27,7 +30,7 @@ final class RelativeDateFormatterTest extends TestCase
 
     protected function setUp(): void
     {
-        $this->formatter = new RelativeDateFormatter();
+        $this->formatter = new RelativeDateFormatter(new UserClock(new TokenStorage(), new MockClock(), 'America/New_York'));
         // Set a fixed "now" time for consistent testing
         CarbonImmutable::setTestNow(CarbonImmutable::create(2026, 1, 2, 12, 0, 0));
     }
@@ -76,6 +79,14 @@ final class RelativeDateFormatterTest extends TestCase
         self::assertStringNotContainsString('class="datagrid-relative-date"', (string) $result);
         // Should show absolute date format (Jan 2, 2026 - 10 days = Dec 23, 2025)
         self::assertStringContainsString('Dec 2025', (string) $result);
+    }
+
+    public function testOnlyAColumnInTheUserTimezoneIsConverted(): void
+    {
+        $date = CarbonImmutable::parse('2025-12-01 00:00:00', 'UTC');
+
+        self::assertStringContainsString('>30 Nov 2025<', (string) $this->formatter->format(RelativeDateColumn::new('created')->inUserTimezone(), $date));
+        self::assertStringContainsString('>01 Dec 2025<', (string) $this->formatter->format(RelativeDateColumn::new('due'), $date));
     }
 
     public function testFormatUsesCustomThreshold(): void

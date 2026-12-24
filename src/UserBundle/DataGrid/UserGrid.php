@@ -44,8 +44,10 @@ final class UserGrid extends Grid
                 ->label('profile.show.mobile')
                 ->formatValue(fn ($value) => $value ?: '—'),
             RelativeDateColumn::new('created')
+                ->inUserTimezone()
                 ->label('users.grid.joined'),
             RelativeDateColumn::new('lastLogin')
+                ->inUserTimezone()
                 ->label('profile.show.last_login')
                 ->formatValue(static fn ($value) => $value ?: new TranslatableMessage('users.grid.never_logged_in')),
             StatusColumn::new('enabled')

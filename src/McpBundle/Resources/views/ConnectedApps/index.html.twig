@@ -49,7 +49,7 @@
                                     <div class="text-muted small">
                                         {% if app.last_used %}
                                             {{ 'mcp.connected_apps.last_used'|trans({}) }}:
-                                            {{ app.last_used|date('Y-m-d H:i') }}
+                                            {{ app.last_used|user_datetime }}
                                         {% else %}
                                             {{ 'mcp.connected_apps.never_used'|trans({}) }}
                                         {% endif %}

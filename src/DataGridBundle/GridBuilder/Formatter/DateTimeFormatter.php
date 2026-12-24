@@ -19,6 +19,7 @@ use DateTimeInterface;
 use Locale;
 use SolidInvoice\DataGridBundle\GridBuilder\Column\Column;
 use SolidInvoice\DataGridBundle\GridBuilder\Column\DateTimeColumn;
+use SolidWorx\Platform\PlatformBundle\Localization\UserClock;
 use Symfony\Component\Translation\TranslatableMessage;
 
 /**
@@ -26,6 +27,11 @@ use Symfony\Component\Translation\TranslatableMessage;
  */
 class DateTimeFormatter implements FormatterInterface
 {
+    public function __construct(
+        private readonly UserClock $clock,
+    ) {
+    }
+
     public function format(Column $column, mixed $value): string | TranslatableMessage
     {
         if (null === $value) {
@@ -38,6 +44,12 @@ class DateTimeFormatter implements FormatterInterface
             $value = new DateTime($value);
         }
 
-        return CarbonImmutable::instance($value)->locale(Locale::getDefault())->translatedFormat($column->getFormat());
+        $value = CarbonImmutable::instance($value);
+
+        if ($column->isInUserTimezone()) {
+            $value = $value->setTimezone($this->clock->timezone());
+        }
+
+        return $value->locale(Locale::getDefault())->translatedFormat($column->getFormat());
     }
 }

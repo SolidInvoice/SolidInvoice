@@ -51,7 +51,7 @@
             </li>
             </ul>
 
-    <form name="settings" method="post" data-controller="solidworx--platform--loading" data-action="live#action:prevent" data-model="norender|*" data-live-action-param="prevent|files|save" enctype="multipart/form-data">
+    <form name="settings" method="post" data-controller="solidworx--platform--loading" data-action="live#action:prevent" data-solidworx--platform--loading-text-value="Loading..." data-model="norender|*" data-live-action-param="prevent|files|save" enctype="multipart/form-data">
 
         <div class="card settings-content-card">
         <div class="card-body">
@@ -348,7 +348,7 @@
                 </div>
                 <div class="col-md-6">
                                     <div class="mb-3">    
-            <label class="control-label form-label" for="settings_company_contact_details_address_country">Country</label><select id="settings_company_contact_details_address_country" name="settings[company][contact_details][address][country]" data-controller="solidworx--platform--country-select symfony--ux-autocomplete--autocomplete" data-symfony--ux-autocomplete--autocomplete-max-results-value="10" data-symfony--ux-autocomplete--autocomplete-loading-more-text-value="Loading more results..." data-symfony--ux-autocomplete--autocomplete-no-results-found-text-value="No results found" data-symfony--ux-autocomplete--autocomplete-no-more-results-text-value="No more results" data-symfony--ux-autocomplete--autocomplete-create-option-text-value="Add %placeholder%..." data-symfony--ux-autocomplete--autocomplete-preload-value="focus" class="form-select"><option value="">Select Country</option>
+            <label class="control-label form-label" for="settings_company_contact_details_address_country">Country</label><select id="settings_company_contact_details_address_country" name="settings[company][contact_details][address][country]" data-controller="solidworx--platform--country-select" data-solidworx--platform--country-select-no-results-value="No results found" class="form-select"><option value="">Select Country</option>
 <option value="AF">Afghanistan</option>
 <option value="AX">Åland Islands</option>
 <option value="AL">Albania</option>
@@ -638,7 +638,7 @@
         Add the tax identifiers (VAT, GST, TIN, ABN, etc.) for your own business — these will appear on the invoices and quotes you issue.
     </p>
 
-    <form name="company_tax_identifiers" method="post" data-controller="solidworx--platform--loading" data-action="live#action:prevent" data-model="on(change)|*" data-live-action-param="save">
+    <form name="company_tax_identifiers" method="post" data-controller="solidworx--platform--loading" data-action="live#action:prevent" data-solidworx--platform--loading-text-value="Loading..." data-model="on(change)|*" data-live-action-param="save">
 
     <div class="tax-identifiers-list mb-3">
                     <p class="text-muted small mb-2">

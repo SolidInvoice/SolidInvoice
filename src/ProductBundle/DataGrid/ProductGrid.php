@@ -77,6 +77,7 @@ final class ProductGrid extends Grid
                 ->formatValue(static fn (?Tax $value): string => $value?->getName() ?? '—')
                 ->filter(EntityFilter::new(Tax::class, 'tax', 'name')->multiple()),
             DateTimeColumn::new('created')
+                ->inUserTimezone()
                 ->label('label.created')
                 ->format('d F Y'),
         ];

@@ -22,5 +22,17 @@ return App::config([
                 ],
             ],
         ],
+        'orm' => [
+            'entity_managers' => [
+                'default' => [
+                    // Doctrine's default cache cannot be warmed with debug off: Gedmo loads entity
+                    // metadata while KeyManagementBundle looks for encrypted columns. Prod has a pool too.
+                    'metadata_cache_driver' => [
+                        'type' => 'pool',
+                        'pool' => 'cache.system',
+                    ],
+                ],
+            ],
+        ],
     ],
 ]);
