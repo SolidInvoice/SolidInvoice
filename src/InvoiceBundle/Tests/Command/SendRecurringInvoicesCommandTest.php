@@ -16,6 +16,7 @@ namespace SolidInvoice\InvoiceBundle\Tests\Command;
 use Carbon\CarbonImmutable;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
+use RuntimeException;
 use SolidInvoice\ClientBundle\Test\Factory\ClientFactory;
 use SolidInvoice\CoreBundle\Test\Factory\CompanyFactory;
 use SolidInvoice\CoreBundle\Test\Traits\ConsoleTesterTrait;
@@ -35,6 +36,7 @@ use Symfony\Component\Clock\Test\ClockSensitiveTrait;
 use Symfony\Component\Console\Command\LazyCommand;
 use Symfony\Component\Console\Input\ArrayInput;
 use Symfony\Component\Console\Tester\Constraint\CommandIsSuccessful;
+use Symfony\Component\Messenger\MessageBusInterface;
 use function array_map;
 use function rewind;
 use function str_replace;
@@ -164,9 +166,49 @@ final class SendRecurringInvoicesCommandTest extends KernelTestCase
         yield 'starts after its month and ends after one occurrence' => ['2026-03-15', 1];
     }
 
-    private function runTestCommand(): string
+    public function testLastInvoiceIsTriedAgainOnTheSameDay(): void
+    {
+        $recurringInvoice = $this->inCompany($this->company, fn () => RecurringInvoiceFactory::createOne([
+            'status' => RecurringInvoiceStatus::Active,
+            'company' => $this->company,
+            'client' => ClientFactory::createOne(['company' => $this->company]),
+            'dateStart' => CarbonImmutable::parse('2027-01-15'),
+            'recurringOptions' => new RecurringOptions()
+                ->setType(ScheduleRecurringType::YEARLY)
+                ->setDays([1])
+                ->setEndType(ScheduleEndType::AFTER)
+                ->setEndOccurrence(1),
+        ]));
+
+        $failingBus = $this->createStub(MessageBusInterface::class);
+        $failingBus->method('dispatch')->willThrowException(new RuntimeException('Unable to create the invoice'));
+
+        try {
+            foreach (['09:00' => $failingBus, '10:00' => null, '11:00' => null] as $time => $bus) {
+                $now = CarbonImmutable::parse('2027-01-15 ' . $time);
+                self::mockTime($now);
+                CarbonImmutable::setTestNow($now);
+
+                $this->runTestCommand($bus);
+                self::assertThat($this->statusCode, new CommandIsSuccessful());
+            }
+        } finally {
+            CarbonImmutable::setTestNow();
+        }
+
+        $this->inCompany($this->company, static function () use ($recurringInvoice): void {
+            self::assertCount(1, InvoiceFactory::all());
+            self::assertSame(RecurringInvoiceStatus::Complete, RecurringInvoiceFactory::find($recurringInvoice->getId())->getStatus());
+        });
+    }
+
+    private function runTestCommand(?MessageBusInterface $bus = null): string
     {
         $application = new Application(self::bootKernel());
+
+        if ($bus instanceof MessageBusInterface) {
+            self::getContainer()->set('messenger.bus.default', $bus);
+        }
 
         /** @var LazyCommand $lazyCommand */
         $lazyCommand = $application->find('solidinvoice:recurring:send-invoices');
