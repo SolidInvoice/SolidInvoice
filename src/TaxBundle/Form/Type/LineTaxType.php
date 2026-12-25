@@ -94,6 +94,25 @@ final class LineTaxType extends AbstractType
         ]);
     }
 
+    /**
+     * `delete_empty` predicate for line-tax collections. A row that already carries a
+     * snapshot is kept even when its Tax has since been deleted.
+     */
+    public static function isEmptyEntry(mixed $data): bool
+    {
+        if (! $data instanceof LineTax) {
+            return $data === null;
+        }
+
+        if ($data->getTax() instanceof Tax) {
+            return false;
+        }
+
+        $nameSnapshot = $data->getNameSnapshot();
+
+        return $nameSnapshot === null || $nameSnapshot === '';
+    }
+
     #[Override]
     public function getBlockPrefix(): string
     {

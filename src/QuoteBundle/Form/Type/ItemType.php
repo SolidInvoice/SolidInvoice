@@ -106,6 +106,7 @@ class ItemType extends AbstractType
                     'entry_type' => LineTaxType::class,
                     'allow_add' => true,
                     'allow_delete' => true,
+                    'delete_empty' => LineTaxType::isEmptyEntry(...),
                     'required' => false,
                     'by_reference' => false,
                     'label' => false,
