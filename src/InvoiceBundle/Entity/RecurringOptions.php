@@ -14,7 +14,6 @@ declare(strict_types=1);
 namespace SolidInvoice\InvoiceBundle\Entity;
 
 use ApiPlatform\Metadata\ApiProperty;
-use Carbon\WeekDay;
 use DateTimeImmutable;
 use DateTimeInterface;
 use Doctrine\DBAL\Types\Types;
@@ -28,7 +27,6 @@ use Symfony\Component\Serializer\Attribute as Serialize;
 use Symfony\Component\Uid\Ulid;
 use Symfony\Component\Validator\Constraints as Assert;
 use Symfony\Component\Validator\Context\ExecutionContextInterface;
-use function array_map;
 
 #[ORM\Entity(repositoryClass: RecurringOptionsRepository::class)]
 #[ORM\Table(name: RecurringOptions::TABLE_NAME)]
@@ -49,6 +47,8 @@ class RecurringOptions
     private ScheduleRecurringType $type;
 
     /**
+     * Weekly: weekdays, 0 (Monday) to 6 (Sunday). Monthly: days of the month, 1 to 31. Yearly: months, 1 to 12.
+     *
      * @var list<int>
      */
     #[ORM\Column(type: Types::JSON)]
@@ -105,7 +105,7 @@ class RecurringOptions
     }
 
     /**
-     * @return list<WeekDay|int>
+     * @return list<int>
      */
     public function getDays(): array
     {
@@ -113,21 +113,11 @@ class RecurringOptions
     }
 
     /**
-     * @param list<int|WeekDay> $days
+     * @param list<int> $days
      */
     public function setDays(array $days): static
     {
-        if ($this->type->isDaily()) {
-            $this->days = [];
-        } else {
-            $this->days = array_map(static function (int | WeekDay $day) {
-                if ($day instanceof WeekDay) {
-                    return $day->value;
-                }
-
-                return $day;
-            }, $days);
-        }
+        $this->days = $this->type->isDaily() ? [] : $days;
 
         return $this;
     }

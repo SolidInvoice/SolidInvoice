@@ -20,13 +20,16 @@ use PHPUnit\Framework\TestCase;
 use Psr\Clock\ClockInterface;
 use SolidInvoice\CronBundle\Enum\ScheduleEndType;
 use SolidInvoice\CronBundle\Enum\ScheduleRecurringType;
+use SolidInvoice\CronBundle\Form\Type\RecurringScheduleType;
 use SolidInvoice\InvoiceBundle\Entity\RecurringInvoice;
 use SolidInvoice\InvoiceBundle\Entity\RecurringOptions;
 use SolidInvoice\InvoiceBundle\Recurring\RecurringSchedule;
 use Symfony\Component\Clock\MockClock;
+use Symfony\Component\Form\Forms;
 use Symfony\Component\Translation\IdentityTranslator;
 use Symfony\Component\Translation\Loader\YamlFileLoader;
 use Symfony\Component\Translation\Translator;
+use Symfony\Contracts\Translation\TranslatorInterface;
 use function iterator_to_array;
 
 final class RecurringScheduleTest extends TestCase
@@ -69,13 +72,48 @@ final class RecurringScheduleTest extends TestCase
         self::assertSame($expected, new RecurringSchedule('en', new MockClock('2024-01-01'), $translator)->getFrequency($options));
     }
 
+    #[DataProvider('getWeekDays')]
+    public function testWeeklyScheduleRunsOnTheDayTickedInTheForm(string $day, string $expectedDate): void
+    {
+        $options = new RecurringOptions();
+        $options->setType(ScheduleRecurringType::WEEKLY);
+        $options->setEndType(ScheduleEndType::NEVER);
+
+        $choices = Forms::createFormFactory()
+            ->create(RecurringScheduleType::class, $options)
+            ->get('days')
+            ->getConfig()
+            ->getOption('choices');
+        $options->setDays([$choices['invoice.recurring.days.' . $day]]);
+
+        // 2024-01-01 is a Monday
+        $schedule = new RecurringSchedule('en', new MockClock('2024-01-01'), new IdentityTranslator());
+
+        self::assertSame($expectedDate, $schedule->getNextRunDate($options)?->format('Y-m-d'));
+
+        $translator = $this->createStub(TranslatorInterface::class);
+        $translator->method('trans')->willReturnCallback(static fn (string $id, array $parameters = []): string => $parameters['%days%'] ?? $id);
+
+        self::assertSame('invoice.recurring.days.' . $day, new RecurringSchedule('en', new MockClock('2024-01-01'), $translator)->getFrequency($options));
+    }
+
+    /**
+     * @return iterable<string, array{string, string}>
+     */
+    public static function getWeekDays(): iterable
+    {
+        foreach (['monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday'] as $i => $day) {
+            yield $day => [$day, '2024-01-0' . ($i + 1)];
+        }
+    }
+
     /**
      * @return iterable<array{ScheduleRecurringType, list<int>, string}>
      */
     public static function getFrequencyProvider(): iterable
     {
         yield 'daily' => [ScheduleRecurringType::DAILY, [], 'Every day'];
-        yield 'weekly' => [ScheduleRecurringType::WEEKLY, [1, 3, 5], 'Every Monday, Wednesday and Friday'];
+        yield 'weekly' => [ScheduleRecurringType::WEEKLY, [0, 2, 4], 'Every Monday, Wednesday and Friday'];
         yield 'monthly' => [ScheduleRecurringType::MONTHLY, [1, 15], 'Every 1st and 15th of the month'];
         yield 'yearly' => [ScheduleRecurringType::YEARLY, [1], 'Every January'];
         yield 'weekly without days' => [ScheduleRecurringType::WEEKLY, [], ''];
@@ -179,11 +217,11 @@ final class RecurringScheduleTest extends TestCase
                 $recurringOptions->setEndType(ScheduleEndType::AFTER);
                 $recurringOptions->setType(ScheduleRecurringType::WEEKLY);
                 $recurringOptions->setEndOccurrence(10);
-                $recurringOptions->setDays([1, 3, 5]);
+                $recurringOptions->setDays([0, 2, 4]);
 
                 return $recurringOptions;
             })(),
-            'expected' => '2024-01-23',
+            'expected' => '2024-01-22',
         ];
         yield 'weekly schedule running on specific days, ending on a specific date' => [
             'options' => (static function () {
@@ -436,7 +474,7 @@ final class RecurringScheduleTest extends TestCase
 
                 $recurringOptions->setEndType(ScheduleEndType::AFTER);
                 $recurringOptions->setType(ScheduleRecurringType::WEEKLY);
-                $recurringOptions->setDays([1]);
+                $recurringOptions->setDays([0]);
                 $recurringOptions->setEndOccurrence(10);
 
                 return $recurringOptions;
@@ -464,7 +502,7 @@ final class RecurringScheduleTest extends TestCase
 
                 $recurringOptions->setEndType(ScheduleEndType::AFTER);
                 $recurringOptions->setType(ScheduleRecurringType::WEEKLY);
-                $recurringOptions->setDays([4]);
+                $recurringOptions->setDays([3]);
                 $recurringOptions->setEndOccurrence(5);
 
                 return $recurringOptions;
@@ -488,7 +526,7 @@ final class RecurringScheduleTest extends TestCase
                 $recurringOptions->setEndType(ScheduleEndType::AFTER);
                 $recurringOptions->setType(ScheduleRecurringType::WEEKLY);
                 $recurringOptions->setEndOccurrence(10);
-                $recurringOptions->setDays([1, 3, 5]);
+                $recurringOptions->setDays([0, 2, 4]);
 
                 return $recurringOptions;
             })(),
@@ -515,7 +553,7 @@ final class RecurringScheduleTest extends TestCase
 
                 $recurringOptions->setEndType(ScheduleEndType::ON);
                 $recurringOptions->setType(ScheduleRecurringType::WEEKLY);
-                $recurringOptions->setDays([1, 3, 5]);
+                $recurringOptions->setDays([0, 2, 4]);
                 $recurringOptions->setEndDate(CarbonImmutable::parse('2024-01-15'));
 
                 return $recurringOptions;
