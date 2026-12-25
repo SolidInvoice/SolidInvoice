@@ -110,8 +110,6 @@ tax:
 user:
     email:
         throwaway: 'Disposable or temporary email addresses are not allowed. Please use a permanent email address.'
-    invitation:
-        exists: 'There is already an existing invitation for this email address'
     password:
         compromised: 'This password has been leaked in a data breach, please use a different password.'
         min_length: 'Your password should be at least {{ limit }} characters'

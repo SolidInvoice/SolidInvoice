@@ -23,7 +23,6 @@ use SolidInvoice\InvoiceBundle\Enum\InvoiceStatus;
 use SolidInvoice\InvoiceBundle\Enum\RecurringInvoiceStatus;
 use SolidInvoice\PaymentBundle\Enum\PaymentStatus;
 use SolidInvoice\QuoteBundle\Enum\QuoteStatus;
-use SolidInvoice\UserBundle\Enum\InvitationStatus;
 
 /**
  * The mapping is the deliverable of this change, so it is asserted case by case rather
@@ -88,10 +87,6 @@ final class StatusVariantTest extends TestCase
         yield 'client active' => [ClientStatus::Active, StatusVariant::Info];
         yield 'client inactive' => [ClientStatus::Inactive, StatusVariant::Neutral];
         yield 'client archived' => [ClientStatus::Archived, StatusVariant::Neutral];
-
-        // Invitation
-        yield 'invitation pending' => [InvitationStatus::Pending, StatusVariant::Warning];
-        yield 'invitation expired' => [InvitationStatus::Expired, StatusVariant::Danger];
     }
 
     /**
@@ -121,7 +116,6 @@ final class StatusVariantTest extends TestCase
         yield 'quote' => [QuoteStatus::class];
         yield 'payment' => [PaymentStatus::class];
         yield 'client' => [ClientStatus::class];
-        yield 'invitation' => [InvitationStatus::class];
     }
 
     public function testTheVariantValueIsTheChipModifier(): void
