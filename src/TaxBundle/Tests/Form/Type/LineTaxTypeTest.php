@@ -36,7 +36,7 @@ final class LineTaxTypeTest extends TestCase
         $tax->setName('VAT');
         $tax->setRate(15.0);
 
-        self::assertFalse(LineTaxType::isEmptyEntry((new LineTax())->setTax($tax)));
+        self::assertFalse(LineTaxType::isEmptyEntry(new LineTax()->setTax($tax)));
     }
 
     public function testLineTaxWithSnapshotButDeletedTaxIsNotEmpty(): void
