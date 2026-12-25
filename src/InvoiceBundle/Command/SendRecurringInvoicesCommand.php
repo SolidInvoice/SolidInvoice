@@ -83,6 +83,8 @@ final class SendRecurringInvoicesCommand extends Command
                         if ($endDate instanceof CarbonInterface && ($endDate->isToday() || $endDate->isPast())) {
                             $recurringInvoice->setStatus(RecurringInvoiceStatus::Complete);
                             $entityManager->persist($recurringInvoice);
+                            // Now, because the next company cannot save its invoice while this change is pending
+                            $entityManager->flush();
                         }
                     } catch (Throwable $e) {
                         $this->logger->error(
