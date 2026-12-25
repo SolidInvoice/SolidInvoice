@@ -48,6 +48,7 @@ Changelog
 * A yearly recurring invoice is now created once in each chosen month, on the day of its start date. Before, a new invoice was created every day of that month
 * A yearly recurring invoice that ends after a number of occurrences now creates all of them. Before, one that started after its chosen month was marked complete without creating any
 * A recurring invoice that ends on a date no longer shows a next run date after that date
+* When a recurring invoice ends, the next recurring invoice of another company is no longer left in the status "New" without being sent
 
 
 3.1.3 / Unreleased

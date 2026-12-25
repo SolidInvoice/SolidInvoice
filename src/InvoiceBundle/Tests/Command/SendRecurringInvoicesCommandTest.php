@@ -26,6 +26,7 @@ use SolidInvoice\InstallBundle\Test\EnsureApplicationInstalled;
 use SolidInvoice\InvoiceBundle\Command\SendRecurringInvoicesCommand;
 use SolidInvoice\InvoiceBundle\Entity\Invoice;
 use SolidInvoice\InvoiceBundle\Entity\RecurringOptions;
+use SolidInvoice\InvoiceBundle\Enum\InvoiceStatus;
 use SolidInvoice\InvoiceBundle\Enum\RecurringInvoiceStatus;
 use SolidInvoice\InvoiceBundle\Test\Factory\InvoiceFactory;
 use SolidInvoice\InvoiceBundle\Test\Factory\RecurringInvoiceFactory;
@@ -200,6 +201,55 @@ final class SendRecurringInvoicesCommandTest extends KernelTestCase
             self::assertCount(1, InvoiceFactory::all());
             self::assertSame(RecurringInvoiceStatus::Complete, RecurringInvoiceFactory::find($recurringInvoice->getId())->getStatus());
         });
+    }
+
+    /**
+     * @param list<int> $months
+     */
+    #[DataProvider('getEndingScheduleProvider')]
+    public function testScheduleThatEndsDoesNotStopTheNextCompany(array $months, int $expectedInvoices): void
+    {
+        $nextCompany = CompanyFactory::createOne();
+        $schedules = [
+            [$this->company, new RecurringOptions()->setType(ScheduleRecurringType::YEARLY)->setDays($months)->setEndType(ScheduleEndType::ON)->setEndDate(CarbonImmutable::parse('2027-01-15'))],
+            [$nextCompany, new RecurringOptions()->setType(ScheduleRecurringType::YEARLY)->setDays([1])->setEndType(ScheduleEndType::NEVER)],
+        ];
+
+        foreach ($schedules as [$company, $recurringOptions]) {
+            $this->inCompany($company, static fn () => RecurringInvoiceFactory::createOne([
+                'status' => RecurringInvoiceStatus::Active,
+                'company' => $company,
+                'client' => ClientFactory::createOne(['company' => $company]),
+                'dateStart' => CarbonImmutable::parse('2026-01-15'),
+                'recurringOptions' => $recurringOptions,
+            ]));
+        }
+
+        $now = CarbonImmutable::parse('2027-01-15 09:00');
+        self::mockTime($now);
+        CarbonImmutable::setTestNow($now);
+
+        try {
+            $this->runTestCommand();
+        } finally {
+            CarbonImmutable::setTestNow();
+        }
+
+        $invoices = $this->inCompany($this->company, static fn () => InvoiceFactory::all());
+        self::assertCount($expectedInvoices, $invoices);
+
+        $nextInvoices = $this->inCompany($nextCompany, static fn () => InvoiceFactory::all());
+        self::assertCount(1, $nextInvoices);
+        self::assertSame(InvoiceStatus::Pending, $nextInvoices[0]->getStatus());
+    }
+
+    /**
+     * @return iterable<array{list<int>, int}>
+     */
+    public static function getEndingScheduleProvider(): iterable
+    {
+        yield 'last invoice is due' => [[1], 1];
+        yield 'no invoice is due' => [[7], 0];
     }
 
     private function runTestCommand(?MessageBusInterface $bus = null): string
