@@ -15,6 +15,7 @@ namespace SolidInvoice\InvoiceBundle\Tests\Command;
 
 use Carbon\CarbonImmutable;
 use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\DataProvider;
 use SolidInvoice\ClientBundle\Test\Factory\ClientFactory;
 use SolidInvoice\CoreBundle\Test\Factory\CompanyFactory;
 use SolidInvoice\CoreBundle\Test\Traits\ConsoleTesterTrait;
@@ -119,17 +120,19 @@ final class SendRecurringInvoicesCommandTest extends KernelTestCase
         self::assertThat($this->statusCode, new CommandIsSuccessful());
     }
 
-    public function testYearlyInvoiceIsCreatedOnceInItsMonth(): void
+    #[DataProvider('getYearlyScheduleProvider')]
+    public function testYearlyInvoiceIsCreatedOnceInItsMonth(string $dateStart, ?int $endOccurrence): void
     {
         $this->inCompany($this->company, fn () => RecurringInvoiceFactory::createOne([
             'status' => RecurringInvoiceStatus::Active,
             'company' => $this->company,
             'client' => ClientFactory::createOne(['company' => $this->company]),
-            'dateStart' => CarbonImmutable::parse('2026-01-15'),
+            'dateStart' => CarbonImmutable::parse($dateStart),
             'recurringOptions' => new RecurringOptions()
                 ->setType(ScheduleRecurringType::YEARLY)
                 ->setDays([1])
-                ->setEndType(ScheduleEndType::NEVER),
+                ->setEndType($endOccurrence === null ? ScheduleEndType::NEVER : ScheduleEndType::AFTER)
+                ->setEndOccurrence($endOccurrence),
         ]));
 
         try {
@@ -150,6 +153,15 @@ final class SendRecurringInvoicesCommandTest extends KernelTestCase
         ));
 
         self::assertSame(['2027-01-15'], $invoiceDates);
+    }
+
+    /**
+     * @return iterable<array{string, int | null}>
+     */
+    public static function getYearlyScheduleProvider(): iterable
+    {
+        yield 'never ends' => ['2026-01-15', null];
+        yield 'starts after its month and ends after one occurrence' => ['2026-03-15', 1];
     }
 
     private function runTestCommand(): string
