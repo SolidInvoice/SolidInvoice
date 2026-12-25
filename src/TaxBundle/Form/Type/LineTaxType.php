@@ -27,6 +27,7 @@ use Symfony\Component\OptionsResolver\OptionsResolver;
 
 /**
  * @extends AbstractType<LineTax>
+ * @see \SolidInvoice\TaxBundle\Tests\Form\Type\LineTaxTypeTest
  */
 final class LineTaxType extends AbstractType
 {
@@ -92,6 +93,25 @@ final class LineTaxType extends AbstractType
         $resolver->setDefaults([
             'data_class' => LineTax::class,
         ]);
+    }
+
+    /**
+     * `delete_empty` predicate for line-tax collections. A row that already carries a
+     * snapshot is kept even when its Tax has since been deleted.
+     */
+    public static function isEmptyEntry(mixed $data): bool
+    {
+        if (! $data instanceof LineTax) {
+            return $data === null;
+        }
+
+        if ($data->getTax() instanceof Tax) {
+            return false;
+        }
+
+        $nameSnapshot = $data->getNameSnapshot();
+
+        return $nameSnapshot === null || $nameSnapshot === '';
     }
 
     #[Override]

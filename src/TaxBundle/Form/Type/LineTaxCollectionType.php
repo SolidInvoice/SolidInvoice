@@ -35,6 +35,7 @@ final class LineTaxCollectionType extends AbstractType
             'entry_type' => LineTaxType::class,
             'allow_add' => true,
             'allow_delete' => true,
+            'delete_empty' => LineTaxType::isEmptyEntry(...),
             'by_reference' => false,
             'prototype' => true,
             'attr' => [
