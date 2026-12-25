@@ -90,6 +90,7 @@ class InvoiceType extends AbstractType
                 $field->add(
                     ClientAutocompleteType::class,
                     [
+                        'label' => 'label.client',
                         'placeholder' => 'invoice.client.choose',
                     ]
                 );
@@ -202,7 +203,7 @@ class InvoiceType extends AbstractType
         $builder->add('invoiceId', null, ['data' => $data, 'empty_data' => '', 'attr' => ['maxlength' => 255]]);
 
         $builder->add('terms', null, ['label' => 'invoice.terms']);
-        $builder->add('notes', null, ['help' => 'billing.notes_help']);
+        $builder->add('notes', null, ['label' => 'invoice.notes', 'help' => 'billing.notes_help']);
         $builder->add('total', HiddenMoneyType::class, ['currency' => $options['currency']]);
         $builder->add('baseTotal', HiddenMoneyType::class, ['currency' => $options['currency']]);
         $builder->add('tax', HiddenMoneyType::class, ['currency' => $options['currency']]);

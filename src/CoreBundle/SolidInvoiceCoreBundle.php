@@ -13,6 +13,8 @@ declare(strict_types=1);
 
 namespace SolidInvoice\CoreBundle;
 
+use Locale;
+use Override;
 use SolidInvoice\CoreBundle\DependencyInjection\Compiler\SubscriberResolverPass;
 use SolidInvoice\CoreBundle\Search\ResultFormatterInterface;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
@@ -25,6 +27,16 @@ final class SolidInvoiceCoreBundle extends Bundle
     public const string APP_NAME = 'SolidInvoice';
 
     public const string NAMESPACE = __NAMESPACE__;
+
+    /**
+     * Requests set PHP's locale from the request; console commands and queue workers have none, and
+     * would write English dates into a German reminder email.
+     */
+    #[Override]
+    public function boot(): void
+    {
+        Locale::setDefault((string) $this->container?->getParameter('kernel.default_locale'));
+    }
 
     public function build(ContainerBuilder $container): void
     {

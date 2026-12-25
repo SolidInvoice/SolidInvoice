@@ -13,10 +13,9 @@ declare(strict_types=1);
 
 namespace SolidInvoice\SaasBundle\Onboarding\Step;
 
-use Carbon\CarbonImmutable;
-use Locale;
 use Override;
 use SolidInvoice\ClientBundle\Repository\ClientRepository;
+use SolidInvoice\CoreBundle\Util\LocalizedDate;
 use SolidInvoice\InvoiceBundle\Enum\InvoiceStatus;
 use SolidInvoice\InvoiceBundle\Repository\InvoiceRepository;
 use SolidInvoice\SaasBundle\Onboarding\OnboardingAudience;
@@ -84,9 +83,10 @@ final class TrialAboutToEndStep extends AbstractOnboardingEmailStep
 
         return [
             '%days%' => $daysRemaining,
-            '%count%' => $daysRemaining,
+            // Many languages word "tomorrow" as {1}|]1,Inf[, which has no text for 0.
+            '%count%' => max(1, $daysRemaining),
             '%plan%' => $context->plan->getName(),
-            '%date%' => CarbonImmutable::instance($context->trialEnd)->locale(Locale::getDefault())->translatedFormat('F j'),
+            '%date%' => LocalizedDate::format($context->trialEnd, 'MMMMd'),
         ];
     }
 

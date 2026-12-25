@@ -13,12 +13,11 @@ declare(strict_types=1);
 
 namespace SolidInvoice\SaasBundle\Action;
 
-use Carbon\CarbonImmutable;
 use Doctrine\DBAL\Exception\UniqueConstraintViolationException;
 use Doctrine\ORM\EntityManagerInterface;
-use Locale;
 use SolidInvoice\CoreBundle\Telemetry\Telemetry;
 use SolidInvoice\CoreBundle\Telemetry\TelemetryEvent;
+use SolidInvoice\CoreBundle\Util\LocalizedDate;
 use SolidInvoice\SaasBundle\Analytics\DataLayerQueue;
 use SolidInvoice\SaasBundle\Service\SubscriptionService;
 use SolidInvoice\SaasBundle\Trial\TrialCta;
@@ -143,7 +142,7 @@ final class StartTrialAction extends AbstractController
 
         $this->addFlash('success', $this->translator->trans(
             $movingUp ? 'saas.flash.trial_upgraded' : 'saas.flash.trial_started',
-            ['%plan%' => $plan->getName(), '%date%' => CarbonImmutable::instance($subscription->getEndDate())->locale(Locale::getDefault())->translatedFormat('F j')],
+            ['%plan%' => $plan->getName(), '%date%' => LocalizedDate::format($subscription->getEndDate(), 'MMMMd')],
         ));
 
         return $return !== null ? new RedirectResponse($return) : $this->redirectToRoute('_dashboard');

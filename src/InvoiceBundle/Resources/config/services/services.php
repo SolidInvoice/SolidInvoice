@@ -13,7 +13,6 @@ declare(strict_types=1);
 
 use SolidInvoice\InvoiceBundle\SolidInvoiceInvoiceBundle;
 use Symfony\Component\DependencyInjection\Loader\Configurator\ContainerConfigurator;
-use function Symfony\Component\DependencyInjection\Loader\Configurator\env;
 use function Symfony\Component\DependencyInjection\Loader\Configurator\service;
 
 return static function (ContainerConfigurator $containerConfigurator): void {
@@ -26,7 +25,6 @@ return static function (ContainerConfigurator $containerConfigurator): void {
         ->private()
         ->bind('$invoiceStateMachine', service('state_machine.invoice'))
         ->bind('$recurringInvoiceStateMachine', service('state_machine.recurring_invoice'))
-        ->bind('$locale', env('SOLIDINVOICE_LOCALE'))
     ;
 
     $services

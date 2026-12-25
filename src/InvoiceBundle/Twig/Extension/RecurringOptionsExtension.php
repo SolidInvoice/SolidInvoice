@@ -13,7 +13,9 @@ declare(strict_types=1);
 
 namespace SolidInvoice\InvoiceBundle\Twig\Extension;
 
+use DateTimeInterface;
 use Override;
+use SolidInvoice\CoreBundle\Util\LocalizedDate;
 use SolidInvoice\CronBundle\Enum\ScheduleRecurringType;
 use SolidInvoice\InvoiceBundle\Entity\RecurringOptions;
 use SolidInvoice\InvoiceBundle\Recurring\RecurringSchedule;
@@ -68,10 +70,12 @@ final class RecurringOptionsExtension extends AbstractExtension
             return $frequency;
         }
 
+        $start = $recurringOptions->getRecurringInvoice()->getDateStart();
+        $end = $this->schedule->getEndDate($recurringOptions);
         $parameters = [
             'frequency' => $frequency,
-            'start' => $recurringOptions->getRecurringInvoice()->getDateStart()?->format($format),
-            'end' => $this->schedule->getEndDate($recurringOptions)?->format($format),
+            'start' => $start instanceof DateTimeInterface ? LocalizedDate::formatPhp($start, $format) : null,
+            'end' => $end instanceof DateTimeInterface ? LocalizedDate::formatPhp($end, $format) : null,
             'count' => $recurringOptions->getEndOccurrence(),
         ];
 

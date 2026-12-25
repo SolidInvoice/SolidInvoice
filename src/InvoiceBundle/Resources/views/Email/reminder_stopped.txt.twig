@@ -7,7 +7,7 @@
  # with this source code in the file LICENSE.
  #}
 
-{{ 'invoice.reminder_stopped.heading'|trans({}, 'email')|upper }}
+{{ 'invoice.reminder_stopped.heading'|trans({}, 'email')|upper_text }}
 
 {% if days_overdue is defined and days_overdue is not null %}{{ 'invoice.reminder_email.stopped_days_overdue'|trans({'invoice': invoice.invoiceId, 'days': days_overdue}, 'messages') }}{% else %}{{ 'invoice.reminder_stopped.message'|trans({'%invoice%': invoice.invoiceId}, 'email') }}{% endif %}
 

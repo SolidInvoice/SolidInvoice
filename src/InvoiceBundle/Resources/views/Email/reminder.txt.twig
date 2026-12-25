@@ -7,23 +7,23 @@
  # with this source code in the file LICENSE.
  #}
 {%- if reminder_type == 'pre_due' -%}
-{{ 'invoice.reminder.title.pre_due'|trans({}, 'email')|upper }}
+{{ 'invoice.reminder.title.pre_due'|trans({}, 'email')|upper_text }}
 
 {{ 'invoice.reminder_email.pre_due'|trans({'invoice': invoice.invoiceId, 'days': days_until_due ?? 0}, 'messages') }}
 {%- elseif reminder_type == 'overdue_1' -%}
-{{ 'invoice.reminder.heading.overdue_1'|trans({}, 'email')|upper }}
+{{ 'invoice.reminder.heading.overdue_1'|trans({}, 'email')|upper_text }}
 
 {{ 'invoice.reminder.message.overdue_1'|trans({'%invoice%': invoice.invoiceId}, 'email') }}
 {%- elseif reminder_type == 'overdue_7' -%}
-{{ 'invoice.reminder.heading.overdue_7'|trans({}, 'email')|upper }}
+{{ 'invoice.reminder.heading.overdue_7'|trans({}, 'email')|upper_text }}
 
 {{ 'invoice.reminder_email.overdue_7'|trans({'invoice': invoice.invoiceId, 'days': 7}, 'messages') }}
 {%- elseif reminder_type == 'overdue_14' -%}
-{{ 'invoice.reminder.heading.overdue_14'|trans({}, 'email')|upper }}
+{{ 'invoice.reminder.heading.overdue_14'|trans({}, 'email')|upper_text }}
 
 {{ 'invoice.reminder_email.overdue_14'|trans({'invoice': invoice.invoiceId, 'days': 14}, 'messages') }}
 {%- else -%}
-{{ 'invoice.reminder.title.default'|trans({}, 'email')|upper }}
+{{ 'invoice.reminder.title.default'|trans({}, 'email')|upper_text }}
 
 {{ 'invoice.reminder.message.default'|trans({'%invoice%': invoice.invoiceId}, 'email') }}
 {%- endif -%}

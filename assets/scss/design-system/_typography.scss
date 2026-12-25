@@ -239,3 +239,11 @@
     -webkit-box-orient: vertical;
     overflow: hidden;
 }
+
+// The letters of these scripts are joined into words, which letter-spacing tears apart.
+
+:lang(ar),
+:lang(bn),
+:lang(hi) {
+    letter-spacing: 0 !important;
+}

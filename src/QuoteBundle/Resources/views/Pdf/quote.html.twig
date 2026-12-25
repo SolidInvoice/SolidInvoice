@@ -10,7 +10,7 @@
 
 {% set currency = quote.currency %}
 
-<html>
+<html {{ html_language() }}>
 <head>
     <meta charset="UTF-8" />
     <style type="text/css">
@@ -25,13 +25,13 @@
         }
     </style>
 </head>
-<body>
+<body {{ html_language() }}>
 
 {# ============================================================================
    STATUS WATERMARK
 ============================================================================ #}
 {% if setting('quote/watermark') %}
-    <watermarktext content="{{ ('status.' ~ quote.status.value)|trans|upper }}" alpha="0.08"/>
+    <watermarktext content="{{ ('status.' ~ quote.status.value)|trans|upper_text }}" alpha="0.08"/>
 {% endif %}
 
 {# ============================================================================
@@ -41,7 +41,7 @@
     <table width="100%" style="font-size: 8pt; color: #64748b;">
         <tr>
             <td style="border-top: 1px solid #e2e8f0; padding-top: 8px;">{% if not feature_enabled('custom_branding') %}<a href="https://solidinvoice.co/invoiced-with-solidinvoice?utm_source=pdf&amp;utm_medium=product&amp;utm_campaign=g02-powered-by&amp;utm_content={{ toggle('saas_enabled') ? 'cloud' : 'self-hosted' }}" style="color: #64748b; text-decoration: none;">{{ 'layout.powered_by'|trans }} {{ constant('SolidInvoice\\CoreBundle\\SolidInvoiceCoreBundle::APP_NAME') }}</a>{% endif %}</td>
-            <td style="border-top: 1px solid #e2e8f0; padding-top: 8px; text-align: right;">{{ 'pdf.page'|trans }} {PAGENO} {{ 'pdf.of'|trans }} {nb}</td>
+            <td style="border-top: 1px solid #e2e8f0; padding-top: 8px; text-align: right;">{{ 'pdf.page'|trans({'%page%': '{PAGENO}', '%total%': '{nb}'}) }}</td>
         </tr>
     </table>
 </htmlpagefooter>
@@ -78,7 +78,7 @@
 
                 {% set phoneNumber = setting('system/company/contact_details/phone_number') %}
                 {% if phoneNumber is not empty %}
-                    <div>{{ phoneNumber }}</div>
+                    <div><span dir="ltr">{{ phoneNumber }}</span></div>
                 {% endif %}
 
                 {% set companyAddress = setting('system/company/contact_details/address', null, true) %}

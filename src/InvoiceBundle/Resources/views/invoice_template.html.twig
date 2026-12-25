@@ -42,7 +42,7 @@
                             {% set phoneNumber = setting('system/company/contact_details/phone_number') %}
                             {% if phoneNumber is not empty %}
                                 <p>
-                                    {{ icon('phone') }} {{ phoneNumber }}
+                                    {{ icon('phone') }} <span dir="ltr">{{ phoneNumber }}</span>
                                 </p>
                             {% endif %}
 

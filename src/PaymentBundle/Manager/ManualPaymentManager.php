@@ -359,7 +359,7 @@ final class ManualPaymentManager
             throw $this->conflict(PaymentConflict::InvoiceNotIssued, 'payment.record.error.invoice_not_issued');
         }
 
-        throw $this->conflict(PaymentConflict::InvoiceNotPayable, 'payment.record.error.invoice_not_payable', ['%status%' => $status->value]);
+        throw $this->conflict(PaymentConflict::InvoiceNotPayable, 'payment.record.error.invoice_not_payable', ['%status%' => $this->translator->trans($status->getLabel())]);
     }
 
     /**

@@ -17,7 +17,7 @@
 
             <div class="p-4 mb-4 rounded" style="background: #f8fafc; border-left: 4px solid #2e963a;">
                 <div class="text-muted small text-uppercase mb-1" style="letter-spacing: 2px;">{{ 'invoice.template.studio.project_label'|trans }}</div>
-                <div class="display-6 fw-bold text-dark mb-0">{{ invoice.client }} {{ 'invoice.template.studio.engagement'|trans }}</div>
+                <div class="display-6 fw-bold text-dark mb-0">{{ 'invoice.template.studio.engagement'|trans({'%client%': invoice.client}) }}</div>
             </div>
 
             <div class="row mb-4">

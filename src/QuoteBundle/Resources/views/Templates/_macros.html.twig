@@ -58,7 +58,7 @@
 
             {% set companyPhone = setting('system/company/contact_details/phone_number') %}
             {% if companyPhone is not empty %}
-                <div>{{ companyPhone }}</div>
+                <div><span dir="ltr">{{ companyPhone }}</span></div>
             {% endif %}
 
             {% set companyAddress = setting('system/company/contact_details/address', null, true) %}

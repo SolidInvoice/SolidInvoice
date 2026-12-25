@@ -189,7 +189,7 @@
         {# Quote Document (Main Area) #}
         <div class="doc-view-document">
             {% if documentTemplate|default(null) is not empty %}
-                {% include documentTemplate %}
+                {% apply mirror_for_rtl %}{% include documentTemplate %}{% endapply %}
             {% else %}
             <div class="doc-card">
                 {# Document Header - From/To #}
@@ -217,7 +217,7 @@
                         {% if phoneNumber is not empty %}
                             <div class="doc-party-detail">
                                 {{ ux_icon('tabler:phone', {width: 14, height: 14}) }}
-                                <span class="detail-value">{{ phoneNumber }}</span>
+                                <span class="detail-value"><span dir="ltr">{{ phoneNumber }}</span></span>
                             </div>
                         {% endif %}
 

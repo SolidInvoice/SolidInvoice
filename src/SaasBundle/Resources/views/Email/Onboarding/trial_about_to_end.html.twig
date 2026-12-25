@@ -9,7 +9,7 @@
 {% extends '@SolidInvoiceSaas/Email/Onboarding/_layout.html.twig' %}
 
 {% set date = trial_end|format_date('long') %}
-{% set params = {'%days%': days_remaining, '%count%': days_remaining, '%plan%': plan.name, '%date%': date} %}
+{% set params = {'%days%': days_remaining, '%count%': max(1, days_remaining), '%plan%': plan.name, '%date%': date} %}
 
 {% block title %}{{ (will_charge ? 'onboarding.trial_about_to_end.charged.subject' : 'onboarding.trial_about_to_end.subject')|trans(params, 'email') }}{% endblock %}
 

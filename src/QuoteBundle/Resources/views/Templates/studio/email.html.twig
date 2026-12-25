@@ -11,7 +11,7 @@
                                 {{ 'invoice.template.studio.project_label'|trans }}
                             </p>
                             <p style="color: #0f172a; font-size: 22px; font-weight: 700; line-height: 1.2; margin: 0; Margin: 0;">
-                                {{ quote.client }} {{ 'invoice.template.studio.engagement'|trans }}
+                                {{ 'invoice.template.studio.engagement'|trans({'%client%': quote.client}) }}
                             </p>
                         </td>
                     </tr>

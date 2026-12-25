@@ -63,6 +63,7 @@ class RecurringInvoiceType extends AbstractType
             'client',
             null,
             [
+                'label' => 'label.client',
                 'attr' => [
                     'class' => 'client-select',
                 ],
@@ -100,6 +101,7 @@ class RecurringInvoiceType extends AbstractType
             'invoiceTaxes',
             LiveCollectionType::class,
             [
+                'button_add_options' => ['label' => 'invoice.invoice_taxes.add'],
                 'entry_type' => InvoiceTaxType::class,
                 'allow_add' => true,
                 'allow_delete' => true,
@@ -120,7 +122,7 @@ class RecurringInvoiceType extends AbstractType
             'empty_data' => PaymentTerms::Custom->value,
             'help' => 'invoice.payment_terms.recurring_help',
         ]);
-        $builder->add('notes', null, ['help' => 'billing.notes_help']);
+        $builder->add('notes', null, ['label' => 'invoice.notes', 'help' => 'billing.notes_help']);
         $builder->add('total', HiddenMoneyType::class, ['currency' => $options['currency']]);
         $builder->add('baseTotal', HiddenMoneyType::class, ['currency' => $options['currency']]);
         $builder->add('tax', HiddenMoneyType::class, ['currency' => $options['currency']]);

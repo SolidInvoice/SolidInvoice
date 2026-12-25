@@ -93,3 +93,18 @@
 .money--total .money-currency {
     font-size: var(--tblr-money-currency-scale);
 }
+
+// ============================================================================
+// RIGHT-TO-LEFT PAGES
+// ============================================================================
+
+// Keeps the minus sign in front of the amount. Not `direction: ltr`: the build mirrors that.
+
+.money-amount,
+.col-money,
+.totals-value,
+.summary-value-amount,
+.summary-value-balance,
+.ext-doc-totals-value {
+    unicode-bidi: plaintext;
+}
