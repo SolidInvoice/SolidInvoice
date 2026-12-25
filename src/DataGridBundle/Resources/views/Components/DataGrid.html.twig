@@ -356,7 +356,7 @@
                                             aria-label="{{ 'datagrid.expand_row'|trans }}"
                                         >
                                             <span {{ stimulus_target('datagrid-row-expand', 'expandIcon') }}>
-                                                {{ ux_icon('tabler:chevron-right', {width: 16, height: 16}) }}
+                                                {{ ux_icon('tabler:chevron-right', {width: 16, height: 16, class: 'swp-icon-directional'}) }}
                                             </span>
                                         </button>
                                     </td>
@@ -513,8 +513,9 @@
 
                 <div class="datagrid-pagination">
                     {{ pagerfanta(paginator, 'twitter_bootstrap5', {
-                        'prev_message': ux_icon('tabler:chevron-left', {width: 16, height: 16}),
-                        'next_message': ux_icon('tabler:chevron-right', {width: 16, height: 16})
+                        'active_suffix': '<span class="visually-hidden">' ~ 'datagrid.current_page'|trans ~ '</span>',
+                        'prev_message': ux_icon('tabler:chevron-left', {width: 16, height: 16, class: 'swp-icon-directional'}),
+                        'next_message': ux_icon('tabler:chevron-right', {width: 16, height: 16, class: 'swp-icon-directional'})
                     }) }}
                 </div>
             </div>
@@ -527,7 +528,7 @@
             <div class="datagrid-bulk-bar-inner">
                 <div class="datagrid-bulk-count">
                     <span class="count">{{ selectedItems|length }}</span>
-                    {{ 'datagrid.selected'|trans }}
+                    {{ 'datagrid.selected'|trans({'%count%': selectedItems|length}) }}
                 </div>
 
                 <div class="datagrid-bulk-divider"></div>

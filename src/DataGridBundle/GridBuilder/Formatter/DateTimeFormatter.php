@@ -16,7 +16,7 @@ namespace SolidInvoice\DataGridBundle\GridBuilder\Formatter;
 use Carbon\CarbonImmutable;
 use DateTime;
 use DateTimeInterface;
-use Locale;
+use SolidInvoice\CoreBundle\Util\LocalizedDate;
 use SolidInvoice\DataGridBundle\GridBuilder\Column\Column;
 use SolidInvoice\DataGridBundle\GridBuilder\Column\DateTimeColumn;
 use SolidWorx\Platform\PlatformBundle\Localization\UserClock;
@@ -50,6 +50,6 @@ class DateTimeFormatter implements FormatterInterface
             $value = $value->setTimezone($this->clock->timezone());
         }
 
-        return $value->locale(Locale::getDefault())->translatedFormat($column->getFormat());
+        return LocalizedDate::formatPhp($value, $column->getFormat());
     }
 }

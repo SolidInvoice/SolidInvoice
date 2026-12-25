@@ -35,7 +35,6 @@ use function array_sum;
 readonly class RecurringSchedule
 {
     public function __construct(
-        private string $locale,
         private ClockInterface $clock,
         private TranslatorInterface $translator,
     ) {
@@ -157,7 +156,10 @@ readonly class RecurringSchedule
             return '';
         }
 
-        $formatter = new NumberFormatter($this->locale, NumberFormatter::ORDINAL);
+        $locale = $this->translator->getLocale();
+        // These languages write a day of the month as a plain number: 毎月1日, not 毎月第1日.
+        $plainNumbers = in_array(explode('_', $locale)[0], ['bn', 'hi', 'id', 'ja', 'ko', 'ru', 'uk', 'vi', 'zh'], true);
+        $formatter = new NumberFormatter($locale, $plainNumbers ? NumberFormatter::DECIMAL : NumberFormatter::ORDINAL);
         $join = fn (array $items): string => Arr::join(
             $items,
             $this->translator->trans('invoice.recurring.frequency_summary.list_separator'),

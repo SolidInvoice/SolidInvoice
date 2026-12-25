@@ -15,7 +15,6 @@ namespace SolidInvoice\CronBundle\Enum;
 
 use Symfony\Contracts\Translation\TranslatableInterface;
 use Symfony\Contracts\Translation\TranslatorInterface;
-use function ucfirst;
 
 enum ScheduleRecurringType: string implements TranslatableInterface
 {
@@ -26,7 +25,12 @@ enum ScheduleRecurringType: string implements TranslatableInterface
 
     public function trans(TranslatorInterface $translator, ?string $locale = null): string
     {
-        return $translator->trans(ucfirst($this->value), [], null, $locale);
+        return $translator->trans(match ($this) {
+            self::DAILY => 'invoice.recurring.type.daily',
+            self::WEEKLY => 'invoice.recurring.type.weekly',
+            self::MONTHLY => 'invoice.recurring.type.monthly',
+            self::YEARLY => 'invoice.recurring.type.yearly',
+        }, [], null, $locale);
     }
 
     public function isDaily(): bool

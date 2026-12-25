@@ -87,13 +87,13 @@
                                     </div>
                                     <div class="detail-item">
                                         <span class="detail-label">{{ 'payment.create.invoice_date'|trans }}</span>
-                                        <span class="detail-value">{{ invoice.invoiceDate|format_date(pattern: 'dd MMM y') }}</span>
+                                        <span class="detail-value">{{ invoice.invoiceDate|format_date('medium') }}</span>
                                     </div>
                                     {% if invoice.due is not empty %}
                                         <div class="detail-item">
                                             <span class="detail-label">{{ 'billing.due_date'|trans }}</span>
                                             <span class="detail-value{% if invoice.due < date() %} text-danger{% endif %}">
-                                                {{ invoice.due|format_date(pattern: 'dd MMM y') }}
+                                                {{ invoice.due|format_date('medium') }}
                                             </span>
                                         </div>
                                     {% endif %}
@@ -344,7 +344,7 @@
                         {# Form Actions #}
                         <div class="payment-form-footer">
                             <a href="javascript:history.go(-1)" class="btn btn-ghost">
-                                {{ ux_icon('tabler:arrow-left', {width: 18, height: 18}) }}
+                                {{ ux_icon('tabler:arrow-left', {width: 18, height: 18, class: 'swp-icon-directional'}) }}
                                 {{ 'action.cancel'|trans }}
                             </a>
                             <button type="submit" class="btn btn-primary btn-pay">

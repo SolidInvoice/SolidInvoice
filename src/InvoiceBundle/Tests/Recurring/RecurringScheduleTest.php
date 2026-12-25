@@ -34,7 +34,7 @@ final class RecurringScheduleTest extends TestCase
     #[DataProvider('getEndDateDataProvider')]
     public function testGetEndDate(RecurringOptions $options, ?string $expected): void
     {
-        $scheduleFormatter = new RecurringSchedule('en', $this->createStub(ClockInterface::class), new IdentityTranslator());
+        $scheduleFormatter = new RecurringSchedule($this->createStub(ClockInterface::class), new IdentityTranslator());
 
         self::assertEquals($expected, $scheduleFormatter->getEndDate($options)?->format('Y-m-d'));
     }
@@ -45,7 +45,7 @@ final class RecurringScheduleTest extends TestCase
     #[DataProvider('getOccurrencesProvider')]
     public function testGetOccurrences(RecurringOptions $options, array $expected): void
     {
-        $scheduleFormatter = new RecurringSchedule('en', new MockClock('2024-01-01'), new IdentityTranslator());
+        $scheduleFormatter = new RecurringSchedule(new MockClock('2024-01-01'), new IdentityTranslator());
 
         $occurrences = array_map(static fn (DateTimeInterface $date) => $date->format('Y-m-d'), iterator_to_array($scheduleFormatter->getOccurrences($options)));
 
@@ -66,7 +66,20 @@ final class RecurringScheduleTest extends TestCase
         $options->setType($type);
         $options->setDays($days);
 
-        self::assertSame($expected, new RecurringSchedule('en', new MockClock('2024-01-01'), $translator)->getFrequency($options));
+        self::assertSame($expected, new RecurringSchedule(new MockClock('2024-01-01'), $translator)->getFrequency($options));
+    }
+
+    public function testDaysOfTheMonthArePlainNumbersInJapanese(): void
+    {
+        $translator = new Translator('ja');
+        $translator->addLoader('yaml', new YamlFileLoader());
+        $translator->addResource('yaml', __DIR__ . '/../../../../translations/messages.ja.yml', 'ja');
+
+        $options = new RecurringOptions();
+        $options->setType(ScheduleRecurringType::MONTHLY);
+        $options->setDays([1, 15]);
+
+        self::assertSame('毎月1、15日', new RecurringSchedule(new MockClock('2024-01-01'), $translator)->getFrequency($options));
     }
 
     /**

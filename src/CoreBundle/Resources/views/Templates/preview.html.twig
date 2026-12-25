@@ -11,7 +11,7 @@
  # openable in a new tab for a full-size preview.
  #}
 <!DOCTYPE html>
-<html lang="en">
+<html {{ html_language() }}>
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -28,7 +28,7 @@
 </head>
 <body>
     <div class="container-xl">
-        {% include documentTemplate %}
+        {% apply mirror_for_rtl %}{% include documentTemplate %}{% endapply %}
     </div>
 </body>
 </html>

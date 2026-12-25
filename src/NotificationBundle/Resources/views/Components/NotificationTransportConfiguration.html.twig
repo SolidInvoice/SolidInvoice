@@ -100,7 +100,7 @@
                 </div>
                 <div class="delete-confirmation-body">
                     <p class="mb-0">
-                        {{ 'notification.integration.delete_confirm'|trans }} <strong>{{ transportSetting.name }}</strong>?
+                        {{ 'notification.integration.delete_confirm'|trans({'%name%': '<strong>' ~ transportSetting.name|e ~ '</strong>'})|raw }}
                         {{ 'notification.integration.delete_warning'|trans }}
                     </p>
                 </div>

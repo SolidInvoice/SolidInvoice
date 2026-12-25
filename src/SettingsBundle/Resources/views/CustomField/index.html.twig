@@ -89,7 +89,7 @@
                                                 <span class="status-chip status-chip--neutral ms-1">{{ 'custom_field.badge.internal'|trans }}</span>
                                             {% endif %}
                                         {% endif %}
-                                        <div class="text-muted small">{{ row.count }} {{ 'custom_field.values'|trans }}</div>
+                                        <div class="text-muted small">{{ 'custom_field.values'|trans({'%count%': row.count}) }}</div>
                                     </div>
                                     <div class="d-flex gap-1">
                                         <a href="{{ path('_settings_custom_fields_edit', {id: row.field.id}) }}"

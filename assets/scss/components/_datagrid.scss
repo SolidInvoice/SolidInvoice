@@ -621,6 +621,8 @@
 // ============================================================================
 
 .datagrid-table-wrapper {
+    // Positioned so that the visually hidden labels inside scroll with the table instead of widening the page.
+    position: relative;
     overflow-x: auto;
 }
 

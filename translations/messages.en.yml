@@ -307,7 +307,6 @@ custom_field:
         text: Text
         textarea: 'Long text'
         url: URL
-    values: values
     visibility:
         client_visible: 'Visible to client'
         internal: 'Internal only'
@@ -321,20 +320,20 @@ dashboard:
         title: 'Quick Actions'
         view_payments: Payments
     activity:
-        generated_from_recurring: 'generated automatically'
+        generated_from_recurring: '%invoice% generated automatically'
         label:
             invoice: Invoice
             payment: Payment
             quote: Quote
             recurring: Recurring
         no_activity: 'No recent activity'
-        payment_for_invoice: 'received for'
-        sent_to_client: 'sent to client'
+        payment_for_invoice: 'received for %invoice%'
+        sent_to_client: '%invoice% sent to client'
         title: 'Recent Activity'
         view_all: 'View All'
-        was_accepted: 'was accepted'
-        was_created: 'was created'
-        was_declined: 'was declined'
+        was_accepted: '%quote% was accepted'
+        was_created: '%invoice% was created'
+        was_declined: '%quote% was declined'
     attention:
         draft_invoices: 'Draft Invoices'
         draft_label: Draft
@@ -439,6 +438,7 @@ datagrid:
         single: 'Are you sure you want to perform this action?'
     currency:
         system_default: 'System Default (%currency%)'
+    current_page: '(current page)'
     empty:
         client:
             description: 'Add the people and companies you bill. Once a client exists, you can send them an invoice or quote in seconds.'
@@ -499,7 +499,6 @@ datagrid:
         placeholder: Search...
     select_all: 'Select all'
     select_row: 'Select row'
-    selected: selected
 email_verification:
     banner:
         message: 'Some features (sending invoices, activating recurring invoices) are disabled until you verify your email address. Check your inbox for the verification link.'
@@ -1001,9 +1000,7 @@ invoice:
         label: 'Payment terms'
         recurring_help: 'Each invoice this creates is due according to these terms, counted from the day it is issued.'
     pdf:
-        due_in_days: 'Due in %days% days'
         due_today: 'DUE TODAY'
-        overdue_by: 'OVERDUE BY %days% DAYS'
         payment_description: 'Click the button or visit the URL below to pay securely online.'
         payment_title: 'Pay This Invoice Online'
         payment_url_label: 'Payment URL'
@@ -1068,8 +1065,12 @@ invoice:
         start_date: 'Start Date'
         total_generated: 'Total Generated'
         type:
+            daily: Daily
             label: 'Recurring Type'
+            monthly: Monthly
             placeholder: 'Select a recurring type'
+            weekly: Weekly
+            yearly: Yearly
         upcoming: 'Upcoming Occurrences'
         variables:
             day: 'The day of the invoice (e.g. "15")'
@@ -1096,7 +1097,6 @@ invoice:
     stats:
         active_recurring: 'Active Recurring'
         outstanding_balance: Outstanding
-        overdue: overdue
         pending_invoices: Pending
         status_breakdown: 'Status Breakdown'
         status_format: '%active% active, %draft% draft, %paused% paused'
@@ -1139,7 +1139,7 @@ invoice:
         studio:
             client: Client
             deliverable: Deliverable
-            engagement: engagement
+            engagement: '%client% engagement'
             project_label: Project
             studio: Studio
     terms: 'Terms & Conditions'
@@ -1290,7 +1290,7 @@ notification:
         add: 'Add %type% Integration'
         configure_credentials: 'Configure notification integration credentials'
         delete: 'Delete integration'
-        delete_confirm: 'Are you sure you want to delete'
+        delete_confirm: 'Are you sure you want to delete %name%?'
         delete_title: 'Delete Integration'
         delete_undone: 'This action cannot be undone'
         delete_warning: 'This will remove the notification integration and cannot be reversed.'
@@ -1691,7 +1691,7 @@ payment:
             amount_too_precise: 'The amount has more decimal places than %currency% allows.'
             currency_mismatch: 'The payment currency %currency% does not match the invoice currency %invoice_currency%.'
             invoice_not_issued: 'The invoice has not been issued yet, so it cannot take a payment.'
-            invoice_not_payable: 'An invoice that is %status% cannot take a payment.'
+            invoice_not_payable: 'An invoice with the status "%status%" cannot take a payment.'
             method_unavailable: 'The payment method "%method%" does not exist, is disabled, or is an online gateway.'
             no_client: 'The invoice has no client.'
             no_method: 'No enabled offline payment method is configured.'
@@ -1704,10 +1704,10 @@ payment:
     settings:
         delete_aria: 'Delete payment method'
         delete_modal:
-            confirm_prefix: 'Are you sure you want to delete'
-            confirm_suffix: 'This will remove the payment method and cannot be reversed.'
+            confirm: 'Are you sure you want to delete %name%?'
             subtitle: 'This action cannot be undone'
             title: 'Delete Payment Method'
+            warning: 'This will remove the payment method and cannot be reversed.'
         save: 'Save Payment Method'
         save_aria: 'Save payment method'
     stats:
@@ -1737,8 +1737,7 @@ payment_terms:
     net_90: 'Net 90'
 pdf:
     additional_information: 'Additional information'
-    of: of
-    page: Page
+    page: 'Page %page% of %total%'
 product:
     add: 'Add Product'
     details: 'Product Details'
@@ -1947,7 +1946,6 @@ quote:
         prepared_for: 'Prepared For'
         title: QUOTE
         total: 'Quote Total'
-        valid_for_days: 'Valid for %days% days'
         valid_until: 'Valid Until'
     save:
         draft: 'Save as Draft'
@@ -2180,7 +2178,6 @@ saas:
         promo_code: 'Promo code'
         promo_heading: "Don't go just yet — here's %percent%% off"
         promo_message: 'Activate your subscription now and use code <strong>%code%</strong> at checkout to get <strong>%percent%% off your first 3 months</strong>. Keep your invoices flowing without missing a beat.'
-        subtitle: 'Your %days%-day trial ended on %date%. Activate your subscription at %price%/month to continue using SolidInvoice.'
         title: 'Your trial has ended'
     trial_start:
         after: 'When it ends you go back to %plan% and keep everything.'
@@ -2314,7 +2311,6 @@ security:
         security_notice: 'This is an additional security step to protect your account'
         settings:
             backup:
-                available: 'codes available'
                 description: 'Use these codes when you lose access to your authentication device'
                 download: Download
                 download_text: 'Download as Text File'
@@ -2555,6 +2551,7 @@ status:
     cancelled: Cancelled
     captured: Captured
     complete: Complete
+    completed: Completed
     credit: Credit
     declined: Declined
     disabled: Disabled
@@ -2568,6 +2565,7 @@ status:
     paid: Paid
     paused: Paused
     pending: Pending
+    processing: Processing
     refunded: Refunded
     suspended: Suspended
     unknown: Unknown

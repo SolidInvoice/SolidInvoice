@@ -11,7 +11,7 @@
  # `body` and (optionally) `extra_styles` and `body_attrs`.
  #}
 <!DOCTYPE html>
-<html>
+<html {{ html_language() }}>
 <head>
     <meta charset="UTF-8" />
     <style type="text/css">
@@ -28,10 +28,10 @@
         {% block extra_styles %}{% endblock %}
     </style>
 </head>
-<body{% block body_attrs %}{% endblock %}>
+<body {{ html_language() }}{% block body_attrs %}{% endblock %}>
 
 {% if setting('quote/watermark') %}
-    <watermarktext content="{{ ('status.' ~ quote.status.value)|trans|upper }}" alpha="0.08"/>
+    <watermarktext content="{{ ('status.' ~ quote.status.value)|trans|upper_text }}" alpha="0.08"/>
 {% endif %}
 
 {# "Powered by" is hidden only when the `custom_branding` feature is on (licence on self-hosted, plan on SaaS). #}
@@ -40,7 +40,7 @@
     <table width="100%" style="font-size: 8pt; color: #64748b;">
         <tr>
             <td style="border-top: 1px solid #e2e8f0; padding-top: 8px;">{% if not branding_hidden %}<a href="https://solidinvoice.co/invoiced-with-solidinvoice?utm_source=pdf&amp;utm_medium=product&amp;utm_campaign=g02-powered-by&amp;utm_content={{ toggle('saas_enabled') ? 'cloud' : 'self-hosted' }}" style="color: #64748b; text-decoration: none;">{{ 'layout.powered_by'|trans }} {{ constant('SolidInvoice\\CoreBundle\\SolidInvoiceCoreBundle::APP_NAME') }}</a>{% endif %}</td>
-            <td style="border-top: 1px solid #e2e8f0; padding-top: 8px; text-align: right;">{{ 'pdf.page'|trans }} {PAGENO} {{ 'pdf.of'|trans }} {nb}</td>
+            <td style="border-top: 1px solid #e2e8f0; padding-top: 8px; text-align: right;">{{ 'pdf.page'|trans({'%page%': '{PAGENO}', '%total%': '{nb}'}) }}</td>
         </tr>
     </table>
 </htmlpagefooter>

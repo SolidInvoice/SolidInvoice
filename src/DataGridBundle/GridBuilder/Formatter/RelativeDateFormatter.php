@@ -18,6 +18,7 @@ use Carbon\CarbonInterface;
 use DateTimeInterface;
 use Exception;
 use Locale;
+use SolidInvoice\CoreBundle\Util\LocalizedDate;
 use SolidInvoice\DataGridBundle\GridBuilder\Column\Column;
 use SolidInvoice\DataGridBundle\GridBuilder\Column\RelativeDateColumn;
 use SolidWorx\Platform\PlatformBundle\Localization\UserClock;
@@ -71,7 +72,7 @@ final readonly class RelativeDateFormatter implements FormatterInterface
         $now = CarbonImmutable::now();
         $diff = $value->diff($now);
 
-        $absoluteDate = $value->translatedFormat($column->getAbsoluteFormat());
+        $absoluteDate = LocalizedDate::formatPhp($value, $column->getAbsoluteFormat());
         $isoDate = $value->format(DateTimeInterface::ATOM);
 
         // If beyond threshold, show absolute date
