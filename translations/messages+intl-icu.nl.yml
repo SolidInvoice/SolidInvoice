@@ -1,0 +1,64 @@
+client:
+    stats:
+        paid_count: '{count, plural, one {# betaald} other {# betaald}}'
+        pending_count: '{count, plural, one {# openstaand} other {# openstaand}}'
+company:
+    create:
+        trial_duration: '{years, plural, =0 {} one {# jaar } other {# jaar }}{months, plural, =0 {} one {# maand } other {# maanden }}{days, plural, =0 {} one {# dag} other {# dagen}}'
+custom_field:
+    delete_confirm: '{count, plural, =0 {{label} verwijderen?} one {{label} verwijderen? # record heeft een waarde voor dit veld. Deze waarde wordt definitief verwijderd.} other {{label} verwijderen? # records hebben een waarde voor dit veld. Deze waarden worden definitief verwijderd.}}'
+    form:
+        type:
+            locked: '{count, plural, one {Dit veld heeft # waarde, dus het type kan niet worden gewijzigd. Verwijder het veld en maak het opnieuw om een ander type te kiezen.} other {Dit veld heeft # waarden, dus het type kan niet worden gewijzigd. Verwijder het veld en maak het opnieuw om een ander type te kiezen.}}'
+    values: '{count, plural, one {# waarde} other {# waarden}}'
+dashboard:
+    charts:
+        revenue_subtitle: '{count, plural, one {Afgelopen maand} other {Afgelopen # maanden}}'
+    checklist:
+        tasks_remaining: '{count, plural, one {Nog # stap te gaan, wanneer het je uitkomt} other {Nog # stappen te gaan, wanneer het je uitkomt}}'
+    hero:
+        currency_breakdown: '{count, plural, one {in 1 valuta} other {apart weergegeven, één regel per valuta}}'
+datagrid:
+    selected: '{count, plural, one {geselecteerd} other {geselecteerd}}'
+feature:
+    trial_start: '{count, plural, one {{plan} # dag gratis proberen} other {{plan} # dagen gratis proberen}}'
+invoice:
+    pdf:
+        due_in_days: '{days, plural, one {Vervalt over # dag} other {Vervalt over # dagen}}'
+        overdue_by: '{days, plural, one {# DAG TE LAAT} other {# DAGEN TE LAAT}}'
+    recurring:
+        schedule_summary:
+            after: '{frequency} vanaf {start} tot en met {end} ({count, plural, one {# keer} other {# keer}})'
+            never: '{frequency} vanaf {start}'
+            'on': '{frequency} vanaf {start} tot en met {end}'
+        view_all: '{count, plural, one {# factuur bekijken} other {Alle # facturen bekijken}}'
+    reminder_email:
+        overdue_14: '{days, plural, one {Factuur {invoice} is # dag na de vervaldatum nog niet betaald.} other {Factuur {invoice} is # dagen na de vervaldatum nog niet betaald.}} Dit is onze laatste automatische herinnering. Betaal het openstaande bedrag direct om te voorkomen dat onze dienstverlening wordt onderbroken. Neem contact met ons op als je een betalingsregeling wilt bespreken.'
+        overdue_7: '{days, plural, one {De vervaldatum van factuur {invoice} is # dag geleden verstreken.} other {De vervaldatum van factuur {invoice} is # dagen geleden verstreken.}} We verzoeken je de factuur zo snel mogelijk te betalen. Is er een reden waarom betalen niet lukt? Neem dan contact met ons op, zodat we samen een oplossing kunnen vinden.'
+        pre_due: '{days, plural, one {Dit is een vriendelijke herinnering dat factuur {invoice} over # dag vervalt.} other {Dit is een vriendelijke herinnering dat factuur {invoice} over # dagen vervalt.}} We laten het alvast weten, zodat er voldoende tijd is om de betaling te regelen.'
+        stopped_days_overdue: '{days, plural, one {De laatste automatische betalingsherinnering is verstuurd voor factuur {invoice}, die nu # dag te laat is.} other {De laatste automatische betalingsherinnering is verstuurd voor factuur {invoice}, die nu # dagen te laat is.}} Alle geplande herinneringen zijn verstuurd. We raden je aan zelf contact op te nemen met de klant over deze openstaande betaling.'
+    stats:
+        overdue: '{count, plural, one {# te laat} other {# te laat}}'
+notifications:
+    integrations_count: '{count, plural, one {Je hebt # integratie ingesteld} other {Je hebt # integraties ingesteld}}'
+quote:
+    pdf:
+        valid_for_days: '{days, plural, one {Nog # dag geldig} other {Nog # dagen geldig}}'
+saas:
+    overview:
+        trial_days_left: '{count, plural, one {Nog # dag in je proefperiode} other {Nog # dagen in je proefperiode}}'
+    plan:
+        start_trial: '{count, plural, one {Proefperiode van # dag starten} other {Proefperiode van # dagen starten}}'
+    trial_expired:
+        subtitle: 'Je proefperiode van {days} dagen is op {date} geëindigd. Activeer je abonnement voor {price}/maand om SolidInvoice te blijven gebruiken.'
+    welcome:
+        cta_trial: '{count, plural, one {Mijn gratis proefperiode van # dag starten} other {Mijn gratis proefperiode van # dagen starten}}'
+        plan_free_for: '{count, plural, one {# dag gratis} other {# dagen gratis}}'
+        subtitle: '{count, plural, one {Voeg je kaart toe en gebruik SolidInvoice een hele dag gratis, met alles wat erin zit. We schrijven niets af tot je proefperiode eindigt en tot dat moment kun je altijd opzeggen.} other {Voeg je kaart toe en gebruik SolidInvoice # dagen gratis, met alles wat erin zit. We schrijven niets af tot je proefperiode eindigt en tot dat moment kun je altijd opzeggen.}}'
+security:
+    two_factor:
+        settings:
+            backup:
+                available: '{count, plural, one {# code beschikbaar} other {# codes beschikbaar}}'
+tax:
+    choice_label: '{name} ({rate}{compound, select, yes {, samengesteld} other {}}){category, select, Exempt { [vrijgesteld]} OutOfScope { [buiten toepassingsgebied]} ZeroRated { [nultarief]} ReverseCharge { [verlegd]} other {}}'

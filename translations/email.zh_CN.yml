@@ -1,0 +1,362 @@
+client:
+    create:
+        contacts:
+            heading: 联系人
+            name: 姓名
+        details:
+            email: 邮箱
+            name: 客户名称
+            website: 网站
+        heading: 已创建新客户。
+        message: 已添加一位新客户。
+        subject: 已创建新客户
+        view_client: 查看客户
+email:
+    confirmation:
+        alternative: 如果上方按钮无法使用，请将此链接复制并粘贴到浏览器中：
+        button: 确认邮箱地址
+        message: 请点击下方按钮，确认您的邮箱地址。这有助于保障您的账号安全。
+        security: 如果您没有注册过账号，请忽略此邮件。
+        title: 请确认您的邮箱地址
+export:
+    ready:
+        subject: 您的数据导出已完成
+invitation:
+    accept: 接受邀请
+    alternative: 如果上方按钮无法使用，请将此链接复制并粘贴到浏览器中：
+    company: 公司
+    email: 您的邮箱
+    info: 如果您没有预期收到此邀请，请忽略这封邮件。
+    instructions: 点击下方按钮，设置密码并加入团队。
+    message: '您被邀请加入 SolidInvoice 上的 %company%。'
+    reminder:
+        expires: 到期时间
+        info: 如果您不想加入，请忽略此邮件，邀请会自动过期。
+        instructions: 请在邀请过期前点击下方按钮接受。
+        message: '您加入 SolidInvoice 上 %company% 的邀请即将过期。'
+        title: '您加入 %company% 的邀请即将过期'
+    title: '邀请您加入 %company%'
+invoice:
+    amount_payable: 应付金额
+    balance: 未付金额
+    created: 创建日期
+    discount: 折扣
+    due: 到期日
+    info: '您收到一份来自 %company% 的账单，创建日期为 %created%'
+    line_tax: 项目税费
+    manual_reminder:
+        closing: 感谢您的惠顾，烦请尽快处理此账单。
+        heading: 账单付款提醒
+        message: '温馨提醒：账单 %invoice% 尚待付款。请核对以下账单详情，并尽快安排付款。'
+        subject: '付款提醒：账单 %id%'
+        title: 付款提醒
+    notification_overdue:
+        alert: 账单已标记为逾期
+        client: 客户
+        due_date: 到期日
+        heading: 账单逾期通知
+        invoice_number: 账单编号
+        message: 一份账单已过到期日但未付清，系统已自动将其标记为逾期。
+        outstanding_balance: 未付金额
+        status: 状态
+        view_invoice: 查看账单详情
+    number: 账单编号
+    overdue:
+        invoice_number: 账单编号
+    pay_now: 立即付款
+    payment_method: '付款（%method%）'
+    recurring_created:
+        heading: 定期账单已生成
+        message: 系统已根据定期账单自动创建一份账单。
+        subject: '已根据定期账单创建账单 %id%'
+        view_invoice: 查看账单
+    reminder:
+        amount_due: 应付金额
+        closing:
+            overdue: 请您立即处理，谢谢。
+            pre_due: 感谢您的惠顾，敬请按时付款。
+        contact: 如果您对此账单有任何疑问，请随时与我们联系。
+        details: 账单详情
+        heading:
+            overdue_1: 付款提醒
+            overdue_14: 紧急：请立即处理
+            overdue_7: 付款已逾期
+            pre_due: 温馨提醒
+        invoice_date: 账单日期
+        message:
+            default: '特此提醒您处理账单 %invoice%。'
+            overdue_1: '账单 %invoice% 已于昨天到期。如果您已付款，请忽略此提醒；如尚未付款，请尽快结清此账单，谢谢。'
+        subject:
+            default: '账单付款提醒：%id%'
+            overdue_1: '付款提醒：账单 %id%'
+            overdue_14: '紧急：账单 %id% - 请立即处理'
+            overdue_7: '付款已逾期：账单 %id%'
+            pre_due: '付款即将到期：账单 %id%'
+        title:
+            default: 账单提醒
+            overdue_1: 付款提醒
+            overdue_14: 紧急：请付款
+            overdue_7: 付款已逾期
+            pre_due: 付款即将到期
+        view_and_pay: 查看账单并付款
+    reminder_stopped:
+        actions:
+            contact: 通过电话或邮件直接联系客户
+            heading: 建议采取的措施
+            history: 查看客户的付款记录和账户状态
+            payment_plan: 如有需要，考虑制定分期付款计划
+            services: 评估是否继续提供服务
+        days_overdue: 逾期天数
+        footer: 这是一封自动通知。除非手动发送，否则系统不会再就此账单向客户发送提醒邮件。
+        heading: '最后一次提醒已发送 - 需要人工跟进'
+        message: '账单 %invoice% 的最后一次自动付款提醒已发送。所有计划的提醒均已完成。建议人工跟进，以处理这笔未付款项。'
+        outstanding_amount: 未付金额
+        subject: '账单 %id% 的最后一次提醒已发送 - 需要人工跟进'
+        title: 需要人工跟进
+    schema:
+        view: 查看账单
+    status:
+        subject: 账单状态变更
+    status_change:
+        client: 客户
+        heading: 账单状态已变更
+        id: 账单
+        message: 一份账单的状态已更新。
+        new_status: 新状态
+        view_invoice: 查看账单
+    subtotal: 小计
+    tax: 税费
+    terms: 条款和条件
+    test_copy:
+        button: 确认我的邮箱
+        message: '这是 %client% 将收到的账单 %id%，附有 PDF 文件。确认您的邮箱地址后，即可将其发送给客户。'
+        only_you: '此测试副本仅发送给您，%client% 没有收到任何内容。'
+        subject: '测试副本：账单 %id%'
+        title: '账单 %id% 的测试副本'
+    title: '账单 %id%'
+    total: 总计
+    view:
+        online: '在线查看：%url%'
+    withholding: 预扣税
+layout:
+    powered_by: 技术支持：
+    powered_by_cta: 免费发送您自己的账单
+notification:
+    preferences: 通知偏好设置
+    sent_for: '您收到的是 %company% 的通知。'
+onboarding:
+    coupon:
+        desc: '前三个月立减 %percent%%。请在 %date%试用结束前结账，并输入此优惠码。'
+        heading: 您的优惠码
+    feedback:
+        cta: 提供反馈
+        eyebrow: 小调查
+        heading: 'SolidInvoice 用得怎么样？'
+        lede: '您已经使用 SolidInvoice 一段时间了。哪些地方好用，哪些地方不顺手，还缺少什么？我们很想听听您的想法。'
+        note: '大约需要 5 分钟。所有问题均可选答，且问卷为匿名填写。'
+        ps: 您随时可以点击用户菜单中的“提供反馈”打开问卷。
+        subject: 'SolidInvoice 用得怎么样？'
+    footer:
+        reason: '您收到此邮件，是因为您注册了 SolidInvoice。'
+        tagline: 面向自由职业者和小型企业的账单工具。
+    send_first_invoice:
+        cta: 创建第一份账单
+        eyebrow: 您的第一份账单
+        heading: 创建第一份账单，大约只需两分钟。
+        included_body: 账单明细、税费、折扣、定期生成和到期日，一应俱全。添加付款方式后，客户还会看到“立即付款”按钮。
+        included_heading: 每份账单均已包含，无需额外配置
+        lede: '选择客户，添加项目，点击“发送”。还没有客户？直接在账单表单中添加即可。排版、发送和跟踪都由 SolidInvoice 完成。'
+        mock:
+            billed_to: 付款方
+            client_email: hello@northbeam.co
+            client_name: 'Northbeam Design Studio'
+            col_amount: 金额
+            col_desc: 描述
+            col_qty: 数量
+            col_rate: 单价
+            due: 到期日
+            due_date: '2026年5月8日'
+            due_terms: '14 天内付款'
+            item1: '品牌形象 · 前期调研'
+            item2: '徽标设计与修改'
+            label: 账单
+            status_sent: 已发送
+            total_due: 应付总额
+        ps: 在您点击“发送”之前，草稿始终是草稿。只有发送后，客户才能看到账单。
+        subject: '创建第一份账单只需 2 分钟'
+    signature:
+        greeting: 祝您使用愉快！
+        team: '— SolidInvoice 团队'
+    trial_about_to_end:
+        charged:
+            body: '您的工作区将照常使用，不会中断。如需更改套餐或取消，请在 %date%之前操作，这样就不会扣款。'
+            cta: 查看您的套餐
+            eyebrow: '提醒 · 即将扣款'
+            heading: '我们将于 %date%从您的银行卡扣款。'
+            lede: '[0,1]您的 %plan% 试用将于明天结束，我们将于 %date%从您添加的银行卡扣款。|]1,Inf[您的 %plan% 试用将于 %days% 天后结束，我们将于 %date%从您添加的银行卡扣款。'
+            subject: '我们将于 %date%从您的银行卡扣款'
+        cta:
+            upgrade: '继续使用 %plan%'
+        days_label: 剩余天数
+        eyebrow: '提醒 · 试用即将结束'
+        fine_print: 对收费或后续安排有疑问？直接回复此邮件即可，每一封我们都会阅读。
+        heading: '[0,1]您的试用将于明天结束。|]1,Inf[您的试用将于 %days% 天后结束。'
+        keep:
+            1: 您的客户、账单和付款记录，全部原样保留
+            2: '最多 3 个活跃客户，账单数量不限'
+            3: 在线付款，客户仍可使用银行卡支付
+        keep_heading: '转为 Free 后仍可使用'
+        lede: '您的账号将于 %date%转为 Free 套餐。不会删除任何内容，您可以继续发送账单。'
+        paid:
+            1: '超过 3 个活跃客户'
+            2: 按任意周期生成定期账单
+            3: 逾期账单自动提醒
+            4: 邀请团队成员一起使用
+            5: '使用自己的品牌，不显示 SolidInvoice 页脚'
+        paid_heading: '%plan% 额外提供'
+        subject: '[0,1]您的试用将于明天结束，以下内容会为您保留|]1,Inf[您的试用将于 %days% 天后结束，以下内容会为您保留'
+        trial_ends: '试用结束日期：<b style="color: #475569;">%date%</b>'
+        usage:
+            clients: 已添加客户
+            collected: 已付款账单
+            invoices: 已发送账单
+        usage_heading: 您的工作区概况
+    turn_invoices_into_payments:
+        callout:
+            sub: 付款越方便，客户付得越快。
+            title: 与仅支持银行转账的账单相比，支持在线付款的账单收款速度明显更快
+        cta: 连接付款方式
+        eyebrow: 账单已发送
+        heading: 第一份账单已发出，接下来让客户用银行卡在线付款吧。
+        how:
+            1: '前往“设置”→“付款方式”，连接 Stripe 或 PayPal（只需 30 秒）。'
+            2: 您发送的每份账单都会自动带有“立即付款”按钮。
+            3: '客户付款后，您会立即收到通知，账单状态变为<b style="color: #2e963a;">已付款</b>。'
+        how_heading: 运作方式
+        lede: '只需连接一次 Stripe 或 PayPal，您发送的每份账单都会带有“立即付款”按钮。客户用任何设备几秒钟即可付款，付款成功后您会立即收到通知。'
+        method:
+            bank: 银行转账
+            cards: 银行卡
+            eu_bank: 欧盟银行
+            wallet: 电子钱包
+        ps: 'SolidInvoice 不会在支付服务商的费用之外额外收费，您只需支付 Stripe 或 PayPal 收取的费用。'
+        subject: 账单已发送，接下来让客户用银行卡在线付款吧
+    upgrade_offer:
+        cta: '领取 %percent%% 优惠'
+        eyebrow: 送您一份礼物
+        fine_print: 随时可取消，无隐藏费用。
+        heading: '试用结束前，订阅 %plan% 立减 %percent%%。'
+        lede: '您的试用将于 %date%结束，之后账号将转为 Free 套餐。如果您想保留全部功能，可以使用这个优惠码，价格更实惠。'
+        per: /月
+        ps: '如果 Free 已能满足您的需要，则无需任何操作。您的客户和账单都会原样保留。'
+        subject: '试用结束前送您一份礼物：%plan% 立减 %percent%%'
+    verify:
+        body: '我们已向 %email% 发送确认链接。在您点击链接之前，可以创建账单草稿，但无法发送。'
+        cta: 确认我的邮箱
+        eyebrow: 只差一步
+        title: 确认您的邮箱，开始发送账单
+        why: '所有新账号都需要先确认邮箱地址，才能向客户发送账单。这可以防止有人利用 SolidInvoice 发送虚假账单，而您只需点击一下。'
+        wrong_address: '邮箱地址有误？请在个人资料中更改，然后点击 SolidInvoice 横幅中的重新发送链接。'
+    verify_email_final_reminder:
+        heading: 只需点击一下，您的账单就能发出。
+        lede: '已经过去几天了，%email% 仍未确认，因此您创建的内容还无法发送给客户。'
+        subject: 确认邮箱后才能发送账单
+    verify_email_reminder:
+        heading: 确认您的邮箱，发送第一份账单。
+        lede: '您的账号已准备就绪。向客户发送第一份账单前，只差最后一步：确认 %email%。'
+        subject: 确认您的邮箱，即可发送账单
+    welcome:
+        closing: 不妨从创建第一份账单开始，只需几分钟。
+        cta: 创建第一份账单
+        eyebrow: 您的账号已准备就绪
+        feature:
+            dashboard:
+                desc: 仪表盘会显示哪些款项未付、哪些已逾期、哪些已付清。
+                title: 查看谁还没付款
+            invoices:
+                desc: 创建账单时即可添加客户。明细、税费和到期日，一应俱全。
+                title: 发送第一份账单
+            payments:
+                desc: '连接 Stripe 或 PayPal 后，客户可以直接在账单中用银行卡付款。'
+                title: 在线收款
+            quotes:
+                desc: 先发送报价单，客户接受后即可转为账单。
+                title: 先报价，再收款
+        heading: '%name%，欢迎您的加入。'
+        intro: 大多数用户会从这里开始：
+        lede: 您的账号已设置完毕，可以使用了。
+        ps: 有疑问？直接回复此邮件即可，会有真人为您解答。
+        subject: '您的 SolidInvoice 账号已准备就绪'
+payment:
+    description: 收到一笔新付款
+    details:
+        amount: 金额
+        client: 客户
+        date: 日期
+        invoice: 账单
+        method: 付款方式
+        status: 状态
+    notification:
+        message: 已收到一笔付款。
+        subject: 已收到一笔付款
+    receipt:
+        amount_paid: 已付金额
+        balance: 剩余未付金额
+        info: '感谢您的付款。%company% 已收到您为账单 #%invoice% 支付的 %amount%。'
+        number: 收据编号
+        reference: 参考号
+        subject: '付款收据 %number%'
+        title: '收据 %number%'
+    view_invoice: 查看账单
+quote:
+    amount_payable: 应付金额
+    created: 创建日期
+    discount: 折扣
+    expires: 有效期至
+    info: '您收到一份来自 %company% 的报价单，创建日期为 %created%'
+    number: 报价单编号
+    schema:
+        view: 查看报价单
+    status:
+        subject: 报价单状态变更
+    status_change:
+        client: 客户
+        heading: 报价单状态已变更
+        id: 报价单
+        message: 一份报价单的状态已更新。
+        new_status: 新状态
+        view_quote: 查看报价单
+    subtotal: 小计
+    tax: 税费
+    terms: 条款和条件
+    title: '报价单 %id%'
+    total: 总计
+    view: 查看报价单
+    withholding: 预扣税
+reset_password:
+    alternative: 如果上方按钮无法使用，请将此链接复制并粘贴到浏览器中：
+    button_text: 重置密码
+    expires: '此链接的有效期为 %resetTimestamp%。'
+    message_html: "我们收到了重置用户 <strong>%username%</strong> 密码的请求。\n\n如果您没有申请重置密码，请忽略此邮件。\n\n如需重置密码，请点击下方链接\n"
+    security: 如果您没有申请重置密码，请忽略此邮件。您的密码不会更改。
+    subject: '重置 %username% 的密码'
+trial_downgraded:
+    closing: '对 Free 包含的功能有疑问？回复此邮件，我们会为您解答。'
+    cta: 比较付费套餐
+    greeting: 您好！
+    heading: '您现在使用的是 Free 套餐'
+    intro: '您的 SolidInvoice 试用已结束，账号已转为 Free 套餐。您的客户、账单和付款记录都还在，今天就可以继续发送账单。'
+    keep:
+        clients: '最多 3 个活跃客户'
+        heading: 'Free 包含'
+        invoices: 账单数量不限
+        payments: 在线付款，客户可直接通过账单付款
+    lost:
+        branding: '移除账单上的“技术支持：SolidInvoice”页脚'
+        clients: '超过 3 个活跃客户'
+        heading: 需要付费套餐
+        recurring: 定期账单
+        reminders: 自动付款提醒
+        seats: 邀请团队成员
+    subject: '您的试用已结束，现已转为 Free 套餐'
+    upsell: 升级大约只需一分钟，您已创建的所有内容都会保留。

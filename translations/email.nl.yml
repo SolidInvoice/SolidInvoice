@@ -1,0 +1,362 @@
+client:
+    create:
+        contacts:
+            heading: Contactpersonen
+            name: Naam
+        details:
+            email: E-mail
+            name: Klantnaam
+            website: Website
+        heading: 'Er is een nieuwe klant toegevoegd.'
+        message: 'Er is een nieuwe klant toegevoegd.'
+        subject: 'Er is een nieuwe klant toegevoegd'
+        view_client: 'Klant bekijken'
+email:
+    confirmation:
+        alternative: 'Werkt de knop hierboven niet? Kopieer dan deze link en plak hem in je browser:'
+        button: 'E-mailadres bevestigen'
+        message: 'Klik op de knop hieronder om je e-mailadres te bevestigen. Zo houden we je account veilig.'
+        security: 'Heb je geen account aangemaakt? Dan kun je deze e-mail negeren.'
+        title: 'Bevestig je e-mailadres'
+export:
+    ready:
+        subject: 'Je gegevensexport staat klaar'
+invitation:
+    accept: 'Uitnodiging accepteren'
+    alternative: 'Werkt de knop hierboven niet? Kopieer dan deze link en plak hem in je browser:'
+    company: Bedrijf
+    email: 'Je e-mailadres'
+    info: 'Verwachtte je deze uitnodiging niet? Dan kun je deze e-mail negeren.'
+    instructions: 'Klik op de knop hieronder om je wachtwoord in te stellen en lid te worden van het team.'
+    message: 'Je bent uitgenodigd om lid te worden van %company% op SolidInvoice.'
+    reminder:
+        expires: Verloopt
+        info: 'Wil je geen lid meer worden? Dan kun je deze e-mail negeren. De uitnodiging verloopt vanzelf.'
+        instructions: 'Klik op de knop hieronder om je uitnodiging te accepteren voordat die verloopt.'
+        message: 'Je uitnodiging om lid te worden van %company% op SolidInvoice verloopt binnenkort.'
+        title: 'Je uitnodiging voor %company% verloopt bijna'
+    title: 'Uitnodiging voor %company%'
+invoice:
+    amount_payable: 'Te betalen bedrag'
+    balance: 'Nog te betalen'
+    created: Aangemaakt
+    discount: Korting
+    due: Vervaldatum
+    info: 'Hierbij ontvang je een factuur van %company%, opgesteld op %created%'
+    line_tax: 'Btw op regels'
+    manual_reminder:
+        closing: 'Bedankt voor het vertrouwen. We stellen een spoedige betaling van deze factuur op prijs.'
+        heading: 'Betalingsherinnering voor factuur'
+        message: 'Dit is een vriendelijke herinnering aan factuur %invoice%. We verzoeken je de onderstaande factuurgegevens te controleren en de factuur zo snel mogelijk te betalen.'
+        subject: 'Betalingsherinnering: factuur %id%'
+        title: Betalingsherinnering
+    notification_overdue:
+        alert: 'Factuur staat op te laat'
+        client: Klant
+        due_date: Vervaldatum
+        heading: 'Melding: factuur te laat'
+        invoice_number: Factuurnummer
+        message: 'Een factuur heeft automatisch de status ‘Te laat’ gekregen, omdat de vervaldatum is verstreken en de factuur nog niet volledig is betaald.'
+        outstanding_balance: 'Openstaand saldo'
+        status: Status
+        view_invoice: 'Factuurgegevens bekijken'
+    number: Factuurnr.
+    overdue:
+        invoice_number: Factuurnummer
+    pay_now: 'Nu betalen'
+    payment_method: 'Betaling (%method%)'
+    recurring_created:
+        heading: 'Er is een nieuwe terugkerende factuur aangemaakt'
+        message: 'Er is automatisch een factuur aangemaakt op basis van een terugkerende factuur.'
+        subject: 'Factuur %id% is aangemaakt op basis van een terugkerende factuur'
+        view_invoice: 'Factuur bekijken'
+    reminder:
+        amount_due: 'Te betalen'
+        closing:
+            overdue: 'We stellen een directe reactie zeer op prijs.'
+            pre_due: 'Bedankt voor het vertrouwen. We stellen tijdige betaling op prijs.'
+        contact: 'Heb je vragen of opmerkingen over deze factuur? Neem dan gerust contact met ons op.'
+        details: Factuurgegevens
+        heading:
+            overdue_1: Betalingsherinnering
+            overdue_14: 'Dringend: directe actie vereist'
+            overdue_7: 'Betaling te laat'
+            pre_due: 'Vriendelijke herinnering'
+        invoice_date: Factuurdatum
+        message:
+            default: 'Dit is een herinnering aan factuur %invoice%.'
+            overdue_1: 'De vervaldatum van factuur %invoice% is gisteren verstreken. Is de betaling al onderweg? Dan kun je deze herinnering als niet verzonden beschouwen. Zo niet, dan stellen we het op prijs als je de factuur zo snel mogelijk betaalt.'
+        subject:
+            default: 'Betalingsherinnering voor factuur %id%'
+            overdue_1: 'Betalingsherinnering: factuur %id%'
+            overdue_14: 'DRINGEND: factuur %id% - directe actie vereist'
+            overdue_7: 'Betaling te laat: factuur %id%'
+            pre_due: 'Factuur %id% vervalt binnenkort'
+        title:
+            default: Factuurherinnering
+            overdue_1: Betalingsherinnering
+            overdue_14: 'Dringend: betaling vereist'
+            overdue_7: 'Betaling te laat'
+            pre_due: 'Factuur vervalt binnenkort'
+        view_and_pay: 'Factuur bekijken en betalen'
+    reminder_stopped:
+        actions:
+            contact: 'Neem rechtstreeks contact op met de klant, telefonisch of per e-mail'
+            heading: 'Wat je nu kunt doen'
+            history: 'Bekijk de betalingsgeschiedenis en de accountstatus van de klant'
+            payment_plan: 'Overweeg zo nodig een betalingsregeling'
+            services: 'Beoordeel of je je diensten aan deze klant wilt voortzetten'
+        days_overdue: 'Dagen te laat'
+        footer: 'Dit is een automatische melding. De klant krijgt voor deze factuur geen herinneringen meer per e-mail, tenzij je die zelf verstuurt.'
+        heading: 'Laatste herinnering verstuurd: volg de factuur zelf op'
+        message: 'De laatste automatische betalingsherinnering voor factuur %invoice% is verstuurd. Alle geplande herinneringen zijn nu verstuurd. We raden je aan zelf contact op te nemen met de klant over deze openstaande betaling.'
+        outstanding_amount: 'Openstaand bedrag'
+        subject: 'Laatste herinnering verstuurd voor factuur %id%: volg de factuur zelf op'
+        title: 'Factuur zelf opvolgen'
+    schema:
+        view: 'Factuur bekijken'
+    status:
+        subject: 'Factuurstatus gewijzigd'
+    status_change:
+        client: Klant
+        heading: 'De status van een factuur is gewijzigd'
+        id: Factuur
+        message: 'De status van een factuur is bijgewerkt.'
+        new_status: 'Nieuwe status'
+        view_invoice: 'Factuur bekijken'
+    subtotal: Subtotaal
+    tax: Btw
+    terms: 'Algemene voorwaarden'
+    test_copy:
+        button: 'Mijn e-mailadres bevestigen'
+        message: 'Hier is factuur %id% zoals %client% die krijgt, met de pdf als bijlage. Bevestig je e-mailadres, dan kun je de factuur versturen.'
+        only_you: 'Alleen jij hebt dit testexemplaar ontvangen. Naar %client% is niets verstuurd.'
+        subject: 'Testexemplaar: factuur %id%'
+        title: 'Testexemplaar van factuur %id%'
+    title: 'Factuur %id%'
+    total: Totaal
+    view:
+        online: 'Bekijk online op %url%'
+    withholding: Inhouding
+layout:
+    powered_by: 'Powered by'
+    powered_by_cta: 'Verstuur gratis je eigen facturen'
+notification:
+    preferences: Meldingsvoorkeuren
+    sent_for: 'Je ontvangt deze melding voor %company%.'
+onboarding:
+    coupon:
+        desc: '%percent%% korting op je eerste drie maanden. Vul deze code bij het afrekenen in vóór %date%, wanneer je proefperiode eindigt.'
+        heading: 'Je kortingscode'
+    feedback:
+        cta: 'Feedback geven'
+        eyebrow: 'Korte vraag'
+        heading: 'Hoe bevalt SolidInvoice?'
+        lede: 'Je gebruikt SolidInvoice nu een tijdje. We horen graag wat goed werkt, wat je in de weg zit en wat je mist.'
+        note: 'Het kost ongeveer 5 minuten. Alle vragen zijn optioneel en het formulier is anoniem.'
+        ps: 'je vindt het formulier altijd onder ‘Feedback geven’ in je gebruikersmenu.'
+        subject: 'Hoe bevalt SolidInvoice?'
+    footer:
+        reason: 'Je ontvangt deze e-mail omdat je je hebt aangemeld voor SolidInvoice.'
+        tagline: 'Factureren voor freelancers en kleine bedrijven.'
+    send_first_invoice:
+        cta: 'Maak je eerste factuur'
+        eyebrow: 'Je eerste factuur'
+        heading: 'Je eerste factuur kost je ongeveer twee minuten.'
+        included_body: 'Factuurregels, btw, kortingen, herhalingsschema’s en vervaldatums: het zit er allemaal in. Voeg een betaalmethode toe en je klant krijgt ook een knop ‘Nu betalen’.'
+        included_heading: 'Standaard op elke factuur, je hoeft niets extra in te stellen'
+        lede: 'Kies je klant, voeg een regel toe en klik op Versturen. Nog geen klant? Voeg die gewoon toe in het factuurformulier. SolidInvoice regelt de opmaak, de verzending en het volgen van de betaling.'
+        mock:
+            billed_to: 'Factuur aan'
+            client_email: hello@northbeam.co
+            client_name: 'Northbeam Design Studio'
+            col_amount: Bedrag
+            col_desc: Omschrijving
+            col_qty: Aantal
+            col_rate: Tarief
+            due: Vervaldatum
+            due_date: '8 mei 2026'
+            due_terms: 'Binnen 14 dagen'
+            item1: 'Merkidentiteit · verkenning'
+            item2: 'Logo-ontwerp en aanpassingen'
+            label: Factuur
+            status_sent: Verstuurd
+            total_due: 'Totaal te betalen'
+        ps: 'een concept blijft een concept totdat je op Versturen klikt. Je klant ziet de factuur pas als die is verstuurd.'
+        subject: 'Je eerste factuur kost je 2 minuten'
+    signature:
+        greeting: 'Tot snel in SolidInvoice,'
+        team: '— Het team van SolidInvoice'
+    trial_about_to_end:
+        charged:
+            body: 'Je werkruimte blijft zonder onderbreking werken. Wil je een ander abonnement of wil je opzeggen? Doe dat vóór %date%, dan betaal je niets.'
+            cta: 'Je abonnement bekijken'
+            eyebrow: 'Even ter info · Aankomende afschrijving'
+            heading: 'Op %date% schrijven we af van je kaart.'
+            lede: 'Je proefperiode van %plan% eindigt morgen. Op %date% schrijven we het bedrag af van de kaart die je hebt toegevoegd.|Je proefperiode van %plan% eindigt over %days% dagen. Op %date% schrijven we het bedrag af van de kaart die je hebt toegevoegd.'
+            subject: 'Op %date% schrijven we af van je kaart'
+        cta:
+            upgrade: 'Bij %plan% blijven'
+        days_label: 'Resterende dagen'
+        eyebrow: 'Even ter info · Proefperiode eindigt'
+        fine_print: 'Vragen over de betaling of over wat er gaat gebeuren? Beantwoord deze e-mail. We lezen elk bericht.'
+        heading: 'Je proefperiode eindigt morgen.|Je proefperiode eindigt over %days% dagen.'
+        keep:
+            1: 'Je klanten, facturen en betalingsgeschiedenis, precies zoals ze zijn'
+            2: 'Onbeperkt facturen voor maximaal 3 actieve klanten'
+            3: 'Online betalingen, zodat je klanten met hun kaart kunnen blijven betalen'
+        keep_heading: 'Wat je met Free houdt'
+        lede: 'Op %date% gaat je account over naar het Free-abonnement. Er wordt niets verwijderd en je kunt blijven factureren.'
+        paid:
+            1: 'Meer dan 3 actieve klanten'
+            2: 'Terugkerende facturen volgens elk schema'
+            3: 'Automatische herinneringen voor achterstallige facturen'
+            4: 'Teamleden in één account'
+            5: 'Je eigen huisstijl, zonder SolidInvoice-voettekst'
+        paid_heading: 'Wat %plan% toevoegt'
+        subject: 'Je proefperiode eindigt morgen. Dit houd je|Je proefperiode eindigt over %days% dagen. Dit houd je'
+        trial_ends: 'Proefperiode eindigt <b style="color: #475569;">%date%</b>'
+        usage:
+            clients: 'Klanten toegevoegd'
+            collected: 'Facturen betaald'
+            invoices: 'Facturen verstuurd'
+        usage_heading: 'Je werkruimte tot nu toe'
+    turn_invoices_into_payments:
+        callout:
+            sub: 'Als betalen makkelijk is, betalen klanten. Maak het dus makkelijk.'
+            title: 'Facturen met een online betaaloptie worden aanzienlijk sneller betaald dan facturen die alleen per bankoverschrijving te betalen zijn'
+        cta: 'Betaalmethode koppelen'
+        eyebrow: 'Factuur verstuurd'
+        heading: 'Je eerste factuur is de deur uit. Laat klanten nu met hun kaart betalen.'
+        how:
+            1: 'Ga naar Instellingen → Betaalmethoden en koppel Stripe of PayPal (30 seconden).'
+            2: 'Elke factuur die je verstuurt, krijgt automatisch een knop ‘Nu betalen’.'
+            3: 'Je klant betaalt en jij krijgt direct bericht. De status van de factuur verandert in <b style="color: #2e963a;">Betaald</b>.'
+        how_heading: 'Zo werkt het'
+        lede: 'Koppel Stripe of PayPal één keer en elke factuur die je verstuurt, krijgt een knop ‘Nu betalen’. Je klant betaalt binnen een paar tellen, op elk apparaat, en jij krijgt bericht zodra de betaling gelukt is.'
+        method:
+            bank: Bank
+            cards: Kaarten
+            eu_bank: EU-bank
+            wallet: Wallet
+        ps: 'SolidInvoice rekent niets extra boven op de kosten van je betaalprovider. Je betaalt alleen wat Stripe of PayPal in rekening brengt.'
+        subject: 'Factuur verstuurd. Laat klanten nu met hun kaart betalen'
+    upgrade_offer:
+        cta: 'Mijn %percent%% korting gebruiken'
+        eyebrow: 'Een cadeautje voor jou'
+        fine_print: 'Altijd opzegbaar. Geen onverwachte kosten.'
+        heading: '%percent%% korting op %plan%, voordat je proefperiode eindigt.'
+        lede: 'Je proefperiode eindigt op %date%. Daarna gaat je account over naar het Free-abonnement. Wil je alles houden? Met deze code is dat goedkoper.'
+        per: '/ maand'
+        ps: 'is Free genoeg voor je, dan hoef je niets te doen. Je klanten en facturen blijven gewoon staan.'
+        subject: 'Een cadeautje voordat je proefperiode eindigt: %percent%% korting op %plan%'
+    verify:
+        body: 'We hebben een bevestigingslink gestuurd naar %email%. Totdat je erop klikt, kun je facturen als concept maken, maar niet versturen.'
+        cta: 'Mijn e-mailadres bevestigen'
+        eyebrow: 'Nog één stap'
+        title: 'Bevestig je e-mailadres om facturen te versturen'
+        why: 'We vragen bij elk nieuw account om het e-mailadres te bevestigen voordat er facturen naar klanten gaan. Zo voorkomen we dat SolidInvoice wordt gebruikt om valse facturen te versturen. Het kost je één klik.'
+        wrong_address: 'Verkeerd adres? Wijzig het in je profiel en gebruik daarna de link in de banner in SolidInvoice om de e-mail opnieuw te versturen.'
+    verify_email_final_reminder:
+        heading: 'Je facturen wachten nog op één klik.'
+        lede: 'Een paar dagen geleden heb je je aangemeld, maar %email% is nog niet bevestigd. Daardoor kun je nog niets naar klanten versturen.'
+        subject: 'Je facturen kunnen pas weg als je je e-mailadres bevestigt'
+    verify_email_reminder:
+        heading: 'Bevestig je e-mailadres om je eerste factuur te versturen.'
+        lede: 'Je account is klaar. Nog één stap voordat je eerste factuur naar een klant kan: bevestig %email%.'
+        subject: 'Bevestig je e-mailadres om facturen te versturen'
+    welcome:
+        closing: 'Begin het liefst met je eerste factuur. Dat kost maar een paar minuten.'
+        cta: 'Maak je eerste factuur'
+        eyebrow: 'Je account is klaar'
+        feature:
+            dashboard:
+                desc: 'Op je dashboard zie je wat openstaat, wat te laat is en wat is betaald.'
+                title: 'Zie wie je nog moet betalen'
+            invoices:
+                desc: 'Voeg je klant onderweg toe. Factuurregels, btw en een vervaldatum zitten er allemaal in.'
+                title: 'Verstuur je eerste factuur'
+            payments:
+                desc: 'Koppel Stripe of PayPal en je klanten kunnen direct vanaf de factuur met hun kaart betalen.'
+                title: 'Ontvang online betalingen'
+            quotes:
+                desc: 'Stuur eerst een offerte. Accepteert je klant die, dan wordt het een factuur.'
+                title: 'Eerst een offerte, dan de factuur'
+        heading: 'Fijn dat je er bent, %name%.'
+        intro: 'Hier beginnen de meeste mensen:'
+        lede: 'Je account is ingesteld en klaar voor gebruik.'
+        ps: 'vragen? Beantwoord gewoon deze e-mail. Je krijgt antwoord van een echt mens.'
+        subject: 'Je SolidInvoice-account is klaar'
+payment:
+    description: 'Er is een nieuwe betaling gedaan'
+    details:
+        amount: Bedrag
+        client: Klant
+        date: Datum
+        invoice: Factuur
+        method: Betaalmethode
+        status: Status
+    notification:
+        message: 'Er is een betaling ontvangen.'
+        subject: 'Er is een betaling ontvangen'
+    receipt:
+        amount_paid: 'Betaald bedrag'
+        balance: 'Resterend saldo'
+        info: 'Bedankt voor de betaling. %company% heeft %amount% ontvangen voor factuur #%invoice%.'
+        number: Betaalbewijsnr.
+        reference: Referentie
+        subject: 'Betaalbewijs %number%'
+        title: 'Betaalbewijs %number%'
+    view_invoice: 'Factuur bekijken'
+quote:
+    amount_payable: 'Te betalen bedrag'
+    created: Aangemaakt
+    discount: Korting
+    expires: 'Geldig tot'
+    info: 'Hierbij ontvang je een offerte van %company%, opgesteld op %created%'
+    number: Offertenr.
+    schema:
+        view: 'Offerte bekijken'
+    status:
+        subject: 'Offertestatus gewijzigd'
+    status_change:
+        client: Klant
+        heading: 'De status van een offerte is gewijzigd'
+        id: Offerte
+        message: 'De status van een offerte is bijgewerkt.'
+        new_status: 'Nieuwe status'
+        view_quote: 'Offerte bekijken'
+    subtotal: Subtotaal
+    tax: Btw
+    terms: 'Algemene voorwaarden'
+    title: 'Offerte %id%'
+    total: Totaal
+    view: 'Offerte bekijken'
+    withholding: Inhouding
+reset_password:
+    alternative: 'Werkt de knop hierboven niet? Kopieer dan deze link en plak hem in je browser:'
+    button_text: 'Wachtwoord resetten'
+    expires: 'Deze link verloopt over %resetTimestamp%.'
+    message_html: "Er is een verzoek gedaan om het wachtwoord van gebruiker <strong>%username%</strong> te resetten.\n\nHeb je dit niet aangevraagd? Dan kun je dit bericht negeren.\n\nKlik op de onderstaande link om je wachtwoord te resetten\n"
+    security: 'Heb je dit niet aangevraagd? Dan kun je deze e-mail negeren. Je wachtwoord verandert niet.'
+    subject: 'Reset je wachtwoord voor %username%'
+trial_downgraded:
+    closing: 'Vragen over wat er in Free zit? Beantwoord deze e-mail en we helpen je.'
+    cta: 'Betaalde abonnementen vergelijken'
+    greeting: 'Hallo,'
+    heading: 'Je hebt nu het Free-abonnement'
+    intro: 'Je proefperiode van SolidInvoice is afgelopen. Daarom hebben we je account overgezet naar het Free-abonnement. Je klanten, facturen en betalingsgeschiedenis staan er allemaal nog en je kunt gewoon facturen blijven versturen.'
+    keep:
+        clients: 'Maximaal 3 actieve klanten'
+        heading: 'Inbegrepen bij Free'
+        invoices: 'Onbeperkt facturen'
+        payments: 'Online betalingen, zodat klanten direct vanaf de factuur kunnen betalen'
+    lost:
+        branding: 'De voettekst ‘Powered by SolidInvoice’ van je facturen verwijderen'
+        clients: 'Meer dan 3 actieve klanten'
+        heading: 'Hiervoor heb je een betaald abonnement nodig'
+        recurring: 'Terugkerende facturen'
+        reminders: 'Automatische betalingsherinneringen'
+        seats: 'Teamleden uitnodigen'
+    subject: 'Je proefperiode is afgelopen en je hebt nu het Free-abonnement'
+    upsell: 'Upgraden duurt ongeveer een minuut en alles wat je al hebt gemaakt, blijft behouden.'

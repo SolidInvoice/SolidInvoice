@@ -1,0 +1,125 @@
+client:
+    constraint:
+        contacts:
+            min: 'Dodaj do tego klienta co najmniej jeden kontakt'
+        plan_limit: 'Osiągnięto limit klientów w Twoim obecnym planie.'
+        unique_name: 'Klient o nazwie „{{ value }}” już istnieje.'
+core:
+    company:
+        name:
+            max_length: 'Nazwa firmy jest za długa. Maksymalna liczba znaków: {{ limit }}.'
+            min_length: 'Nazwa firmy jest za krótka. Minimalna liczba znaków: {{ limit }}.'
+            no_url: 'Nazwa firmy nie może zawierać adresu strony internetowej.'
+            not_blank: 'Wpisz nazwę firmy.'
+            too_many_digits: 'Nazwa firmy nie może zawierać więcej niż 5 cyfr.'
+    constraint:
+        application_url_host: 'Ta domena jest zarezerwowana dla domyślnego adresu URL aplikacji.'
+    custom_field:
+        field_key: 'Klucz pola musi zaczynać się od małej litery i zawierać tylko małe litery, cyfry i znaki podkreślenia.'
+        options_required: 'Pole wyboru z listy musi mieć co najmniej jedną opcję.'
+        similar_label: 'Dla wybranego obiektu istnieje już pole niestandardowe o podobnej etykiecie.'
+        unique_label: 'Dla wybranego obiektu istnieje już pole niestandardowe o tej etykiecie.'
+        visibility_not_supported: 'Widoczność dotyczy tylko pól niestandardowych faktur i ofert.'
+        visibility_required: 'W polach niestandardowych faktur i ofert trzeba określić widoczność.'
+    image_upload:
+        invalid_image: 'Przesłany plik nie jest prawidłowym obrazem.'
+        invalid_mime_type: 'Prześlij obraz w formacie JPEG, PNG, GIF lub WebP.'
+document:
+    mark_sent:
+        channel_email: 'Aby wysłać dokument e-mailem, użyj endpointu send.'
+    send:
+        no_recipients: 'Nie ma do kogo wysłać dokumentu. Dodaj kontakt z adresem e-mail.'
+        unknown_contact: 'Ten kontakt nie należy do klienta, dla którego jest ten dokument.'
+install:
+    database:
+        driver:
+            not_blank: 'Wybierz sterownik bazy danych.'
+    requirements:
+        not_met: 'Twój system nie spełnia minimalnych wymagań SolidInvoice. Usuń problemy wymienione poniżej.'
+    user_account:
+        email:
+            not_blank: 'Wpisz adres e-mail'
+        first_name:
+            not_blank: 'Wpisz imię'
+        last_name:
+            not_blank: 'Wpisz nazwisko'
+        locale:
+            not_blank: 'Wybierz język'
+        password:
+            not_blank: 'Wpisz bezpieczne hasło'
+invoice:
+    invoice_id:
+        unique: 'Ten numer faktury jest już używany.'
+    lines:
+        min: 'Dodaj do faktury co najmniej 1 pozycję'
+    plan_limit: 'Osiągnięto miesięczny limit faktur w Twoim obecnym planie.'
+    users:
+        min: 'Wybierz odbiorców faktury. Jeśli klient nie ma jeszcze kontaktów, dodaj kontakt z adresem e-mail.'
+notification:
+    constraint:
+        transport_setting:
+            unique_name: 'Ta nazwa jest już używana'
+payment:
+    amount:
+        greater_than_zero: 'Ta wartość musi być większa niż {{ compared_value }}.'
+product:
+    price:
+        negative: 'Cena nie może być ujemna.'
+        too_large: 'Cena jest za duża. Może mieć najwyżej 13 cyfr przed przecinkiem.'
+        too_many_decimals: 'Cena może mieć najwyżej 6 miejsc po przecinku.'
+    quantity:
+        not_positive: 'Ilość musi być większa od zera.'
+        too_large: 'Ilość jest za duża. Może mieć najwyżej 14 cyfr przed przecinkiem.'
+quote:
+    lines:
+        min: 'Dodaj do oferty co najmniej 1 pozycję'
+    quote_id:
+        unique: 'Ten numer oferty jest już używany.'
+    users:
+        min: 'Wybierz odbiorców oferty. Jeśli klient nie ma jeszcze kontaktów, dodaj kontakt z adresem e-mail.'
+    validity:
+        date_required: 'Wybierz datę, do której oferta jest ważna.'
+recurring_invoice:
+    end_date:
+        future: 'Data zakończenia musi przypadać w przyszłości'
+    lines:
+        min: 'Dodaj do faktury co najmniej 1 pozycję'
+    schedule:
+        days:
+            monthly_required: 'Przy powtarzaniu co miesiąc wybierz co najmniej jeden dzień'
+            weekly_required: 'Przy powtarzaniu co tydzień wybierz co najmniej jeden dzień'
+            yearly_required: 'Przy powtarzaniu co rok wybierz co najmniej jeden miesiąc'
+        end_date:
+            required: 'Podaj datę zakończenia'
+        end_occurrence:
+            required: 'Podaj liczbę faktur'
+        end_type:
+            required: 'Wybierz sposób zakończenia cyklu'
+        type:
+            required: 'Wybierz częstotliwość'
+    users:
+        min: 'Wybierz co najmniej 1 osobę, do której trafi faktura'
+tax:
+    constraint:
+        exactly_one_document: 'W InvoiceTax trzeba ustawić dokładnie jeden dokument: fakturę, ofertę lub fakturę cykliczną.'
+        exactly_one_line: 'W LineTax trzeba ustawić dokładnie jedno z pól: invoiceLine lub quoteLine.'
+        incompatible:
+            flat_rate_compound: 'Podatek w stałej kwocie nie może być kumulowany.'
+            inclusive_compound: 'Podatek nie może być jednocześnie wliczony w cenę i kumulowany.'
+        same_company_as_client: 'Klient z tym identyfikatorem podatkowym musi należeć do tej samej firmy.'
+user:
+    email:
+        throwaway: 'Jednorazowe i tymczasowe adresy e-mail są niedozwolone. Podaj stały adres.'
+    invitation:
+        exists: 'Na ten adres e-mail wysłano już zaproszenie'
+    password:
+        compromised: 'To hasło wyciekło w wyniku naruszenia danych. Użyj innego hasła.'
+        min_length: 'Hasło jest za krótkie. Minimalna liczba znaków: {{ limit }}'
+        min_length_long: 'Hasło jest za krótkie. Minimalna liczba znaków: {{ limit }}'
+        mismatch: 'Hasła nie są takie same.'
+        not_blank: 'Wpisz hasło'
+        weak: 'Hasło jest za słabe. Użyj silniejszego, łącząc litery, cyfry i symbole.'
+    register:
+        accept_terms: 'Aby się zarejestrować, zaakceptuj regulamin'
+    turnstile:
+        failed: 'Weryfikacja captcha się nie powiodła. Spróbuj ponownie.'

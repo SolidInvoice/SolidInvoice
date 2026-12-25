@@ -1,0 +1,125 @@
+client:
+    constraint:
+        contacts:
+            min: 'Bu müşteriye en az bir ilgili kişi eklemelisiniz'
+        plan_limit: 'Mevcut planınızda izin verilen en fazla müşteri sayısına ulaştınız.'
+        unique_name: '"{{ value }}" adında bir müşteri zaten var.'
+core:
+    company:
+        name:
+            max_length: 'Şirket adı en fazla {{ limit }} karakter olabilir.'
+            min_length: 'Şirket adı en az {{ limit }} karakter olmalıdır.'
+            no_url: 'Şirket adı bir web sitesi adresi içeremez.'
+            not_blank: 'Lütfen bir şirket adı girin.'
+            too_many_digits: 'Şirket adı 5’ten fazla rakam içeremez.'
+    constraint:
+        application_url_host: 'Bu alan adı varsayılan uygulama URL’sine ayrılmıştır.'
+    custom_field:
+        field_key: 'Alan anahtarı küçük harfle başlamalı ve yalnızca küçük harf, rakam ve alt çizgi içermelidir.'
+        options_required: 'Seçim alanları için en az bir seçenek gerekir.'
+        similar_label: 'Seçilen yer için benzer etikete sahip bir özel alan zaten var.'
+        unique_label: 'Seçilen yer için bu etikete sahip bir özel alan zaten var.'
+        visibility_not_supported: 'Görünürlük yalnızca fatura ve teklif özel alanları için geçerlidir.'
+        visibility_required: 'Fatura ve teklif özel alanları için görünürlük seçilmelidir.'
+    image_upload:
+        invalid_image: 'Yüklenen dosya geçerli bir görsel değil.'
+        invalid_mime_type: 'Yüklenen dosya JPEG, PNG, GIF veya WebP biçiminde bir görsel olmalıdır.'
+document:
+    mark_sent:
+        channel_email: 'Bir belgeyi e-postayla göndermek için send uç noktasını kullanın.'
+    send:
+        no_recipients: 'Bu belgenin gönderileceği kimse yok. E-posta adresi olan bir ilgili kişi ekleyin.'
+        unknown_contact: 'Bu kişi, belgenin ait olduğu müşterinin ilgili kişileri arasında yok.'
+install:
+    database:
+        driver:
+            not_blank: 'Lütfen bir veritabanı sürücüsü seçin.'
+    requirements:
+        not_met: 'Sisteminiz, SolidInvoice’i çalıştırmak için gereken en düşük gereksinimleri karşılamıyor. Lütfen aşağıda listelenen sorunları giderin.'
+    user_account:
+        email:
+            not_blank: 'Lütfen bir e-posta adresi girin'
+        first_name:
+            not_blank: 'Lütfen adınızı girin'
+        last_name:
+            not_blank: 'Lütfen soyadınızı girin'
+        locale:
+            not_blank: 'Lütfen bir dil seçin'
+        password:
+            not_blank: 'Güvenli bir şifre girmelisiniz'
+invoice:
+    invoice_id:
+        unique: 'Bu fatura numarası zaten kullanılıyor.'
+    lines:
+        min: 'Faturaya en az 1 kalem eklemelisiniz'
+    plan_limit: 'Mevcut planınızda bu ay için izin verilen en fazla fatura sayısına ulaştınız.'
+    users:
+        min: 'Bu faturanın kime gönderileceğini seçin. Müşterinin henüz ilgili kişisi yoksa e-posta adresi olan birini ekleyin.'
+notification:
+    constraint:
+        transport_setting:
+            unique_name: 'Bu ad zaten kullanılıyor'
+payment:
+    amount:
+        greater_than_zero: 'Bu değer şundan büyük olmalıdır: {{ compared_value }}.'
+product:
+    price:
+        negative: 'Fiyat negatif olamaz.'
+        too_large: 'Fiyat çok büyük. Ondalık ayırıcıdan önce en fazla 13 basamak olabilir.'
+        too_many_decimals: 'Fiyatta en fazla 6 ondalık basamak olabilir.'
+    quantity:
+        not_positive: 'Miktar sıfırdan büyük olmalıdır.'
+        too_large: 'Miktar çok büyük. Ondalık ayırıcıdan önce en fazla 14 basamak olabilir.'
+quote:
+    lines:
+        min: 'Teklife en az 1 kalem eklemelisiniz'
+    quote_id:
+        unique: 'Bu teklif numarası zaten kullanılıyor.'
+    users:
+        min: 'Bu teklifin kime gönderileceğini seçin. Müşterinin henüz ilgili kişisi yoksa e-posta adresi olan birini ekleyin.'
+    validity:
+        date_required: 'Bu teklifin hangi tarihe kadar geçerli olduğunu seçin.'
+recurring_invoice:
+    end_date:
+        future: 'Bitiş tarihi gelecekte olmalıdır'
+    lines:
+        min: 'Faturaya en az 1 kalem eklemelisiniz'
+    schedule:
+        days:
+            monthly_required: 'Aylık tekrar için en az bir gün seçmelisiniz'
+            weekly_required: 'Haftalık tekrar için en az bir gün seçmelisiniz'
+            yearly_required: 'Yıllık tekrar için en az bir ay seçmelisiniz'
+        end_date:
+            required: 'Bir bitiş tarihi belirtmelisiniz'
+        end_occurrence:
+            required: 'Tekrar sayısını belirtmelisiniz'
+        end_type:
+            required: 'Tekrarın nasıl biteceğini seçmelisiniz'
+        type:
+            required: 'Bir tekrar türü seçmelisiniz'
+    users:
+        min: 'Faturaya eklemek için en az 1 kişi seçmelisiniz'
+tax:
+    constraint:
+        exactly_one_document: 'Bir InvoiceTax kaydında fatura, teklif veya tekrarlayan faturadan yalnızca biri tanımlanmalıdır.'
+        exactly_one_line: 'Bir LineTax kaydında invoiceLine veya quoteLine alanlarından yalnızca biri tanımlanmalıdır.'
+        incompatible:
+            flat_rate_compound: 'Sabit tutarlı bir vergi bileşik olamaz.'
+            inclusive_compound: 'Bir vergi hem dahil hem bileşik olamaz.'
+        same_company_as_client: 'Vergi numarasının ait olduğu müşteri aynı şirkette kayıtlı olmalıdır.'
+user:
+    email:
+        throwaway: 'Tek kullanımlık veya geçici e-posta adresleri kullanılamaz. Lütfen kalıcı bir e-posta adresi kullanın.'
+    invitation:
+        exists: 'Bu e-posta adresi için zaten bir davet var'
+    password:
+        compromised: 'Bu şifre bir veri ihlalinde sızdırılmış, lütfen başka bir şifre kullanın.'
+        min_length: 'Şifreniz en az {{ limit }} karakter olmalıdır'
+        min_length_long: 'Şifreniz en az {{ limit }} karakter uzunluğunda olmalıdır'
+        mismatch: 'Şifreler eşleşmiyor.'
+        not_blank: 'Lütfen bir şifre girin'
+        weak: 'Şifreniz çok zayıf. Lütfen harf, rakam ve sembollerden oluşan daha güçlü bir şifre kullanın.'
+    register:
+        accept_terms: 'Kaydolmak için hüküm ve koşulları kabul etmelisiniz'
+    turnstile:
+        failed: 'Captcha doğrulaması başarısız oldu. Lütfen tekrar deneyin.'

@@ -1,0 +1,125 @@
+client:
+    constraint:
+        contacts:
+            min: 'Tambahkan minimal satu kontak untuk klien ini'
+        plan_limit: 'Jumlah klien Anda sudah mencapai batas maksimal di paket saat ini.'
+        unique_name: 'Klien dengan nama "{{ value }}" sudah ada.'
+core:
+    company:
+        name:
+            max_length: 'Nama perusahaan maksimal {{ limit }} karakter.'
+            min_length: 'Nama perusahaan minimal {{ limit }} karakter.'
+            no_url: 'Nama perusahaan tidak boleh berisi alamat situs web.'
+            not_blank: 'Masukkan nama perusahaan.'
+            too_many_digits: 'Nama perusahaan tidak boleh berisi lebih dari 5 angka.'
+    constraint:
+        application_url_host: 'Domain ini sudah dipakai untuk URL default aplikasi.'
+    custom_field:
+        field_key: 'Kunci kolom harus diawali huruf kecil dan hanya boleh berisi huruf kecil, angka, dan garis bawah.'
+        options_required: 'Kolom pilihan memerlukan minimal satu opsi.'
+        similar_label: 'Kolom khusus dengan label serupa sudah ada untuk target yang dipilih.'
+        unique_label: 'Kolom khusus dengan label ini sudah ada untuk target yang dipilih.'
+        visibility_not_supported: 'Visibilitas hanya berlaku untuk kolom khusus invoice dan penawaran.'
+        visibility_required: 'Visibilitas wajib diisi untuk kolom khusus invoice dan penawaran.'
+    image_upload:
+        invalid_image: 'File yang diupload bukan gambar yang valid.'
+        invalid_mime_type: 'File yang diupload harus berupa gambar JPEG, PNG, GIF, atau WebP.'
+document:
+    mark_sent:
+        channel_email: 'Gunakan endpoint send untuk mengirim dokumen lewat email.'
+    send:
+        no_recipients: 'Tidak ada penerima untuk dokumen ini. Tambahkan kontak yang memiliki alamat email.'
+        unknown_contact: 'Ini bukan kontak dari klien yang dituju dokumen ini.'
+install:
+    database:
+        driver:
+            not_blank: 'Pilih driver database.'
+    requirements:
+        not_met: 'Sistem Anda belum memenuhi persyaratan minimum untuk menjalankan SolidInvoice. Perbaiki masalah di bawah ini.'
+    user_account:
+        email:
+            not_blank: 'Masukkan email'
+        first_name:
+            not_blank: 'Masukkan nama depan'
+        last_name:
+            not_blank: 'Masukkan nama belakang'
+        locale:
+            not_blank: 'Pilih bahasa'
+        password:
+            not_blank: 'Masukkan kata sandi yang aman'
+invoice:
+    invoice_id:
+        unique: 'Nomor invoice ini sudah digunakan.'
+    lines:
+        min: 'Tambahkan minimal 1 item ke invoice'
+    plan_limit: 'Jumlah invoice Anda bulan ini sudah mencapai batas maksimal di paket saat ini.'
+    users:
+        min: 'Pilih penerima invoice ini. Jika klien belum memiliki kontak, tambahkan kontak dengan alamat email.'
+notification:
+    constraint:
+        transport_setting:
+            unique_name: 'Nama ini sudah digunakan'
+payment:
+    amount:
+        greater_than_zero: 'Nilai ini harus lebih dari {{ compared_value }}.'
+product:
+    price:
+        negative: 'Harga tidak boleh negatif.'
+        too_large: 'Harga terlalu besar. Maksimal 13 digit di depan tanda desimal.'
+        too_many_decimals: 'Harga maksimal memiliki 6 angka desimal.'
+    quantity:
+        not_positive: 'Kuantitas harus lebih dari nol.'
+        too_large: 'Kuantitas terlalu besar. Maksimal 14 digit di depan tanda desimal.'
+quote:
+    lines:
+        min: 'Tambahkan minimal 1 item ke penawaran'
+    quote_id:
+        unique: 'Nomor penawaran ini sudah digunakan.'
+    users:
+        min: 'Pilih penerima penawaran ini. Jika klien belum memiliki kontak, tambahkan kontak dengan alamat email.'
+    validity:
+        date_required: 'Pilih tanggal berakhirnya penawaran ini.'
+recurring_invoice:
+    end_date:
+        future: 'Tanggal berakhir harus di masa mendatang'
+    lines:
+        min: 'Tambahkan minimal 1 item ke invoice'
+    schedule:
+        days:
+            monthly_required: 'Pilih minimal satu tanggal untuk pengulangan bulanan'
+            weekly_required: 'Pilih minimal satu hari untuk pengulangan mingguan'
+            yearly_required: 'Pilih minimal satu bulan untuk pengulangan tahunan'
+        end_date:
+            required: 'Tentukan tanggal berakhir'
+        end_occurrence:
+            required: 'Tentukan jumlah pengulangan'
+        end_type:
+            required: 'Pilih cara pengulangan berakhir'
+        type:
+            required: 'Pilih jenis pengulangan'
+    users:
+        min: 'Pilih minimal 1 penerima untuk invoice ini'
+tax:
+    constraint:
+        exactly_one_document: 'InvoiceTax harus memiliki tepat satu dari invoice, quote, atau recurring invoice.'
+        exactly_one_line: 'LineTax harus memiliki tepat satu dari invoiceLine atau quoteLine.'
+        incompatible:
+            flat_rate_compound: 'Pajak dengan nominal tetap tidak bisa bersifat majemuk.'
+            inclusive_compound: 'Pajak tidak bisa bersifat inklusif sekaligus majemuk.'
+        same_company_as_client: 'Klien pemilik nomor identitas pajak harus berasal dari perusahaan yang sama.'
+user:
+    email:
+        throwaway: 'Alamat email sekali pakai atau sementara tidak diizinkan. Gunakan alamat email permanen.'
+    invitation:
+        exists: 'Alamat email ini sudah memiliki undangan'
+    password:
+        compromised: 'Kata sandi ini pernah bocor dalam kebocoran data. Gunakan kata sandi lain.'
+        min_length: 'Kata sandi minimal {{ limit }} karakter'
+        min_length_long: 'Panjang kata sandi minimal {{ limit }} karakter'
+        mismatch: 'Kata sandi tidak cocok.'
+        not_blank: 'Masukkan kata sandi'
+        weak: 'Kata sandi Anda terlalu lemah. Gunakan kata sandi yang lebih kuat dengan gabungan huruf, angka, dan simbol.'
+    register:
+        accept_terms: 'Anda harus menyetujui syarat dan ketentuan untuk mendaftar'
+    turnstile:
+        failed: 'Verifikasi captcha gagal. Silakan coba lagi.'

@@ -1,0 +1,64 @@
+client:
+    stats:
+        paid_count: '{count, plural, one {# ödendi} other {# ödendi}}'
+        pending_count: '{count, plural, one {# beklemede} other {# beklemede}}'
+company:
+    create:
+        trial_duration: '{years, plural, =0 {} one {# yıl } other {# yıl }}{months, plural, =0 {} one {# ay } other {# ay }}{days, plural, =0 {} one {# gün} other {# gün}}'
+custom_field:
+    delete_confirm: '{count, plural, =0 {“{label}” alanı silinsin mi?} one {“{label}” alanı silinsin mi? Bu alan # kayıtta dolu. Bu değer kalıcı olarak silinecek.} other {“{label}” alanı silinsin mi? Bu alan # kayıtta dolu. Bu değerler kalıcı olarak silinecek.}}'
+    form:
+        type:
+            locked: '{count, plural, one {Bu alanda # değer var, bu yüzden türü değiştirilemez. Türü değiştirmek için alanı silip yeniden oluşturun.} other {Bu alanda # değer var, bu yüzden türü değiştirilemez. Türü değiştirmek için alanı silip yeniden oluşturun.}}'
+    values: '{count, plural, one {# değer} other {# değer}}'
+dashboard:
+    charts:
+        revenue_subtitle: '{count, plural, one {Son 1 ay} other {Son # ay}}'
+    checklist:
+        tasks_remaining: '{count, plural, one {# adım kaldı, vaktiniz olduğunda tamamlayın} other {# adım kaldı, vaktiniz olduğunda tamamlayın}}'
+    hero:
+        currency_breakdown: '{count, plural, one {1 para biriminde} other {ayrı ayrı gösteriliyor, her satırda bir para birimi}}'
+datagrid:
+    selected: '{count, plural, one {seçildi} other {seçildi}}'
+feature:
+    trial_start: '{count, plural, one {{plan} planını # gün ücretsiz deneyin} other {{plan} planını # gün ücretsiz deneyin}}'
+invoice:
+    pdf:
+        due_in_days: '{days, plural, one {Son ödemeye # gün var} other {Son ödemeye # gün var}}'
+        overdue_by: '{days, plural, one {VADESİ # GÜN GEÇTİ} other {VADESİ # GÜN GEÇTİ}}'
+    recurring:
+        schedule_summary:
+            after: '{frequency}, {start} – {end} arasında ({count, plural, one {# tekrar} other {# tekrar}})'
+            never: '{frequency}, {start} tarihinden itibaren'
+            'on': '{frequency}, {start} – {end} arasında'
+        view_all: '{count, plural, one {# faturayı görüntüle} other {# faturanın tümünü görüntüle}}'
+    reminder_email:
+        overdue_14: '{days, plural, one {{invoice} numaralı faturanın vadesi # gün önce geçti ve fatura hâlâ ödenmedi.} other {{invoice} numaralı faturanın vadesi # gün önce geçti ve fatura hâlâ ödenmedi.}} Bu, son otomatik hatırlatmamızdır. Hizmetin kesintiye uğramaması için ödemenin hemen yapılması gerekmektedir. Ödeme planını görüşmek isterseniz lütfen bizimle iletişime geçin.'
+        overdue_7: '{days, plural, one {{invoice} numaralı faturanın vadesi # gün önce geçti.} other {{invoice} numaralı faturanın vadesi # gün önce geçti.}} Ödemeyi en kısa sürede yapmanızı rica ederiz. Ödemeyi engelleyen bir sorun varsa çözmenize yardımcı olabilmemiz için lütfen bizimle iletişime geçin.'
+        pre_due: '{days, plural, one {{invoice} numaralı faturanın son ödeme tarihine # gün kaldığını hatırlatmak isteriz.} other {{invoice} numaralı faturanın son ödeme tarihine # gün kaldığını hatırlatmak isteriz.}} Ödemenizi rahatça planlayabilmeniz için size önceden haber veriyoruz.'
+        stopped_days_overdue: '{days, plural, one {Vadesi # gün önce geçen {invoice} numaralı fatura için son otomatik ödeme hatırlatması gönderildi.} other {Vadesi # gün önce geçen {invoice} numaralı fatura için son otomatik ödeme hatırlatması gönderildi.}} Planlanan tüm hatırlatmalar tamamlandı. Bekleyen bu ödeme için müşteriyle doğrudan iletişime geçmenizi öneririz.'
+    stats:
+        overdue: '{count, plural, one {# vadesi geçmiş} other {# vadesi geçmiş}}'
+notifications:
+    integrations_count: '{count, plural, one {Yapılandırılmış # entegrasyonunuz var} other {Yapılandırılmış # entegrasyonunuz var}}'
+quote:
+    pdf:
+        valid_for_days: '{days, plural, one {# gün geçerli} other {# gün geçerli}}'
+saas:
+    overview:
+        trial_days_left: '{count, plural, one {Deneme sürenizin bitmesine # gün kaldı} other {Deneme sürenizin bitmesine # gün kaldı}}'
+    plan:
+        start_trial: '{count, plural, one {# günlük denemeyi başlat} other {# günlük denemeyi başlat}}'
+    trial_expired:
+        subtitle: '{days} günlük denemeniz {date} tarihinde bitti. SolidInvoice kullanmaya devam etmek için aboneliğinizi {price}/ay karşılığında etkinleştirin.'
+    welcome:
+        cta_trial: '{count, plural, one {# günlük ücretsiz denememi başlat} other {# günlük ücretsiz denememi başlat}}'
+        plan_free_for: '{count, plural, one {# gün ücretsiz} other {# gün ücretsiz}}'
+        subtitle: '{count, plural, one {Kartınızı ekleyin, SolidInvoice’in tüm özelliklerini bir gün boyunca ücretsiz kullanın. Deneme süreniz bitene kadar ücret almayız; o zamana kadar istediğiniz an iptal edebilirsiniz.} other {Kartınızı ekleyin, SolidInvoice’in tüm özelliklerini # gün boyunca ücretsiz kullanın. Deneme süreniz bitene kadar ücret almayız; o zamana kadar istediğiniz an iptal edebilirsiniz.}}'
+security:
+    two_factor:
+        settings:
+            backup:
+                available: '{count, plural, one {# kod kullanılabilir} other {# kod kullanılabilir}}'
+tax:
+    choice_label: '{name} ({rate}{compound, select, yes {, bileşik} other {}}){category, select, Exempt { [istisna]} OutOfScope { [kapsam dışı]} ZeroRated { [sıfır oranlı]} ReverseCharge { [ters vergilendirme]} other {}}'

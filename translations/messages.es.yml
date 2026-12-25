@@ -1,0 +1,2672 @@
+action:
+    activate: Activar
+    archive: Archivar
+    back: 'Volver'
+    cancel: Cancelar
+    change: Cambiar
+    close: Cerrar
+    confirm: Confirmar
+    create: Crear
+    delete: Eliminar
+    edit: Editar
+    reactivate: Reactivar
+    save: Guardar
+    view: Ver
+affiliate:
+    card:
+        text: 'Gane hasta %earnings% al año por cada cliente que recomiende.'
+        title: 'Recomendar y ganar'
+    footer_link: 'Recomendar y ganar'
+    page:
+        details:
+            commission:
+                text: 'Usted gana el %commission% de cada pago que un cliente recomendado haga a SolidInvoice Cloud, no solo del primero. Son hasta %earnings% al año por cliente con el plan Business. Quienes se registran pero nunca pagan no cuentan.'
+                title: 'Cuánto gana'
+            payout:
+                text: 'Lemon Squeezy gestiona el programa por nosotros: registra sus recomendaciones, muestra sus ganancias en su panel de afiliados y le paga las comisiones.'
+                title: 'Cómo cobra'
+            terms:
+                link: 'Leer las condiciones del programa de afiliados'
+            title: 'Cómo funciona el programa'
+            who:
+                text: 'Cualquier persona, tanto si usa SolidInvoice Cloud como si aloja SolidInvoice en su propio servidor.'
+                title: 'Quién puede participar'
+    pitch:
+        cta: 'Unirse al programa de afiliados'
+        lead: 'Recomiende SolidInvoice Cloud a nuevos clientes y gane el %commission% de cada pago que hagan, mes tras mes. También puede participar si aloja SolidInvoice en su propio servidor.'
+        steps:
+            earn: 'Gane el %commission% de cada pago que hagan'
+            join: 'Únase al programa de afiliados'
+            share: 'Comparta su enlace de recomendación'
+        title: 'Gane hasta %earnings% al año por cada cliente que recomiende'
+    prompt:
+        not_now: 'Ahora no'
+billing:
+    discount: Descuento
+    due_date: 'Fecha de vencimiento'
+    notes_help: 'El cliente no verá las notas'
+    subtotal: Subtotal
+    tax: Impuestos
+    total: Total
+    withholding: 'Retenciones y ajustes'
+change_password:
+    form:
+        confirm_password: 'Confirmar nueva contraseña'
+        current_password: 'Contraseña actual'
+        new_password: 'Nueva contraseña'
+    requirements:
+        breach: 'Evite contraseñas que hayan aparecido en filtraciones de datos'
+        length: 'Al menos 8 caracteres'
+        mix: 'Combine letras, números y símbolos para mayor seguridad'
+        title: 'Requisitos de la contraseña'
+    section:
+        description: 'Introduzca su contraseña actual y elija una nueva'
+        title: 'Actualice su contraseña'
+    subtitle: 'Actualice su contraseña para mantener segura su cuenta'
+client:
+    address:
+        add: 'Añadir dirección'
+        city: Ciudad
+        country:
+            label: País
+            select: 'Seleccione un país'
+        delete: 'Eliminar dirección'
+        delete_confirm: '¿Seguro que desea eliminar esta dirección?'
+        delete_confirm_inline: '¿Seguro que desea eliminar la dirección?'
+        edit: 'Editar dirección'
+        empty_hint: 'Todavía no hay direcciones. Haga clic en el botón de abajo para añadir una.'
+        info: 'Datos de la dirección'
+        label: Dirección
+        state: Provincia o estado
+        street1: 'Dirección (línea 1)'
+        street2: 'Dirección (línea 2)'
+        view_map: 'Ver mapa'
+        zip: Código postal
+    addresses:
+        empty:
+            description: 'Añada una dirección de facturación o de envío para este cliente.'
+            title: 'Todavía no hay direcciones'
+    contact:
+        add: 'Añadir contacto'
+        delete: 'Eliminar contacto'
+        delete_confirm: '¿Seguro que desea eliminar este contacto?'
+        delete_confirm_inline: '¿Seguro que desea eliminar el contacto?'
+        details:
+            email: Correo electrónico
+        edit: 'Editar contacto'
+        email:
+            label: Correo electrónico
+        empty_hint: 'Haga clic en el botón de abajo para añadir el primer contacto'
+        first_name:
+            label: 'Nombre'
+            placeholder: María
+        info: 'Datos del contacto'
+        label: Contacto
+        last_name:
+            label: 'Apellidos'
+            placeholder: García
+    contacts:
+        empty:
+            description: 'Añada contactos para enviar facturas y presupuestos a este cliente.'
+            title: 'Todavía no hay contactos'
+        info:
+            list: 'Seleccione los contactos que recibirán el documento (%type%)'
+    create:
+        success: 'El cliente se ha guardado.'
+    custom_fields: 'Campos personalizados'
+    delete:
+        confirm:
+            message: 'Se eliminarán de forma permanente este cliente y todos sus datos, incluidos facturas, presupuestos y pagos. Esta acción no se puede deshacer.'
+            title: '¿Eliminar %name%?'
+    delete_invalid_csrf: 'Token CSRF no válido'
+    delete_success: 'El cliente se ha eliminado'
+    form:
+        address_description: 'Añada las direcciones de facturación o de envío de este cliente'
+        contact_description: 'Añada al menos una persona de contacto para este cliente'
+        currency:
+            empty_value: 'Predeterminada del sistema'
+        currency_code:
+            label: 'Código de moneda'
+        feature_gated:
+            generic: 'Esta función requiere un plan superior. Mejore su plan para desbloquearla.'
+            upgrade: 'Mejorar plan'
+            with_plan: 'Esta función está disponible en el plan %plan%. Mejore su plan para desbloquearla.'
+        info_description: 'Información básica sobre la empresa de su cliente'
+        name:
+            label: Nombre
+            placeholder: 'Acme S. A.'
+        payment_terms:
+            help: 'Determina la fecha de vencimiento de las nuevas facturas de este cliente.'
+            label: 'Condiciones de pago'
+            placeholder: 'Predeterminadas de la empresa (%terms%)'
+        subtitle: 'Añada un cliente nuevo para empezar a crear facturas y presupuestos'
+        tax_identifiers_description: 'Los números de identificación fiscal del cliente (NIF, RFC, CUIT, IVA, etc.). Aparecen en las facturas y los presupuestos que emita a este cliente.'
+        title:
+            add: 'Añadir cliente'
+            edit: 'Editar cliente: %client%'
+        website:
+            label: Sitio web
+    grid:
+        create: 'Crear cliente'
+        currency: Moneda
+        outstanding_balance: 'Saldo pendiente'
+        total_balance: 'Saldo total'
+        website: Sitio web
+    heading:
+        addresses: Direcciones
+        contacts: Contactos
+    info: 'Datos del cliente'
+    invoices:
+        empty:
+            description: 'Cree una factura cuando quiera cobrar a este cliente.'
+            title: 'Todavía no hay facturas'
+    menu:
+        add: 'Añadir cliente'
+        create:
+            invoice: 'Crear factura'
+            quote: 'Crear presupuesto'
+        list: 'Lista de clientes'
+        main: Clientes
+    modal:
+        add_contact: 'Añadir contacto'
+        add_credit: 'Añadir saldo a favor'
+        credit:
+            amount: Importe
+            tip: '<strong>Consejo:</strong> Para restar un importe, escriba «-» delante, p. ej., <code>%amount%</code>'
+    name: 'Nombre del cliente'
+    quotes:
+        empty:
+            description: 'Cree un presupuesto para proponer precios a este cliente.'
+            title: 'Todavía no hay presupuestos'
+    save: 'Guardar cliente'
+    stats:
+        active_clients: 'Clientes activos'
+        archived_clients: 'Clientes archivados'
+        credit: 'Saldo a favor'
+        income: 'Ingresos totales'
+        invoices: Facturas
+        outstanding: Pendiente
+        outstanding_balance: 'Saldo pendiente'
+        quotes: Presupuestos
+        tooltip:
+            total_outstanding: 'Número total de facturas pendientes de este cliente'
+            total_paid: 'Número total de facturas pagadas de este cliente'
+        total_contacts: 'Total de contactos'
+    tabs:
+        active: Activos
+        archived: Archivados
+    tax_identifiers:
+        add: 'Añadir identificación fiscal'
+        info: 'Identificaciones fiscales'
+    view:
+        actions:
+            add_contact: 'Añadir contacto'
+            add_credit: 'Añadir saldo a favor'
+            create_invoice: 'Crear factura'
+            create_quote: 'Crear presupuesto'
+        more_actions: 'Más acciones'
+        tabs:
+            info: Información
+            invoices: Facturas
+            payments: Pagos
+            quotes: Presupuestos
+            receipts: Recibos
+company:
+    country:
+        help: 'El país donde tiene su sede la empresa.'
+        label: País
+        placeholder: 'Seleccione un país'
+    create:
+        back: Atrás
+        cancel_anytime: 'Cancele cuando quiera'
+        checkout_after_create: 'Después de crear esta empresa, elegirá un plan y pasará al pago.'
+        create_button: 'Crear empresa'
+        currency_help: 'Todas las facturas y los pagos usarán esta moneda'
+        free_title: 'Gratis para siempre. Sin tarjeta de crédito.'
+        name_help: 'Aparecerá en sus facturas y presupuestos'
+        name_placeholder: 'p. ej., Acme S. A.'
+        need_help: '¿Necesita ayuda?'
+        payment_after_create: 'Para crear esta empresa será necesario realizar un pago.'
+        payment_required_title: 'Pago necesario'
+        self_hosted_text: 'Cree todas las empresas que quiera sin pagar más. Sus datos, bajo su control.'
+        self_hosted_title: 'La libertad de su propio servidor'
+        subtitle: 'Configure su espacio de trabajo y empiece a gestionar su negocio en unos minutos'
+        then: Después
+        then_per_month: 'Después, %price%/mes'
+        title: 'Cree su empresa'
+        trial_text: 'Acceso completo durante %duration%, totalmente gratis. No se necesita tarjeta de crédito.'
+        trial_text_paid: 'Acceso completo durante %duration%. Para empezar le pediremos sus datos de pago; si cancela antes de que termine la prueba, no se le cobrará nada.'
+        trial_title: 'Empiece su prueba gratuita'
+        trial_title_paid: 'Empiece su período de prueba'
+        trial_used: 'Ya ha utilizado su prueba gratuita.'
+        view_docs: 'Ver documentación'
+    select:
+        click_to_access: 'Haga clic para acceder'
+        create_button: 'Crear empresa'
+        create_new: 'Crear nueva empresa'
+        create_new_help: 'Configure otro espacio de trabajo para gestionar un negocio distinto'
+        subtitle: 'Seleccione una empresa para continuar'
+        welcome_back: 'Hola de nuevo, %name%'
+contact:
+    email: Correo electrónico
+custom_field:
+    add: 'Añadir campo'
+    badge:
+        client_visible: Visible para el cliente
+        internal: Interno
+    empty: 'Todavía no hay campos personalizados. Haga clic en «Añadir campo» para crear uno.'
+    flash:
+        created: 'El campo personalizado se ha creado.'
+        deleted: 'El campo personalizado se ha eliminado.'
+        invalid_csrf: 'Token CSRF no válido. Inténtelo de nuevo.'
+        updated: 'El campo personalizado se ha actualizado.'
+    form:
+        default_value:
+            help: 'Opcional: rellena los registros nuevos. Déjelo en blanco si no quiere un valor predeterminado.'
+            label: 'Valor predeterminado'
+            placeholder: 'Sin valor predeterminado'
+        field_label:
+            label: Etiqueta
+        option:
+            add: 'Añadir opción'
+            delete: 'Eliminar opción'
+            hint: '(para campos de selección única y múltiple)'
+            placeholder: 'Etiqueta de la opción'
+        target:
+            help: 'Elija dónde debe aparecer este campo.'
+            label: 'Se aplica a'
+        type:
+            label: Tipo
+        visibility:
+            help: 'Los campos internos solo aparecen en las vistas de administración. Los campos visibles para el cliente también aparecen en el PDF y en la vista en línea.'
+            label: Visibilidad
+    page:
+        edit_title: 'Editar campo personalizado'
+        new_title: 'Nuevo campo personalizado'
+    reorder:
+        handle: 'Arrastrar para reordenar'
+        hint: 'Arrastre el control situado a la izquierda de cada fila para reordenar los campos.'
+    tab:
+        client: 'Campos de cliente'
+        contact: 'Campos de contacto'
+        invoice: 'Campos de factura'
+        quote: 'Campos de presupuesto'
+    target:
+        client: Cliente
+        contact: Contacto
+        invoice: Factura
+        quote: Presupuesto
+    title: 'Campos personalizados'
+    type:
+        checkbox: Casilla de verificación
+        date: Fecha
+        email: Correo electrónico
+        multi_select: Selección múltiple
+        number: Número
+        select: Selección única
+        text: Texto
+        textarea: 'Texto largo'
+        url: URL
+    visibility:
+        client_visible: 'Visible para el cliente'
+        internal: 'Solo interno'
+custom_fields:
+    label: 'Campos personalizados'
+dashboard:
+    actions:
+        add_client: 'Añadir cliente'
+        create_invoice: 'Nueva factura'
+        create_quote: 'Nuevo presupuesto'
+        title: 'Acciones rápidas'
+        view_payments: Pagos
+    activity:
+        generated_from_recurring: '%invoice% generada automáticamente'
+        label:
+            invoice: Factura
+            payment: Pago
+            quote: Presupuesto
+            recurring: Factura recurrente
+        no_activity: 'No hay actividad reciente'
+        payment_for_invoice: 'de la factura %invoice% recibido'
+        sent_to_client: '%invoice% enviada al cliente'
+        title: 'Actividad reciente'
+        view_all: 'Ver toda'
+        was_accepted: '%quote% aceptado'
+        was_created: '%invoice% creada'
+        was_declined: '%quote% rechazado'
+    attention:
+        draft_invoices: 'Facturas en borrador'
+        draft_label: Borrador
+        expiring_quotes: 'Presupuestos a punto de caducar'
+        no_items: '¡Todo al día! No hay nada que requiera su atención.'
+        overdue_invoices: 'Facturas vencidas'
+        pending_quotes: 'Presupuestos pendientes'
+        showing: '%shown% de %total%'
+        title: 'Requiere su atención'
+        upcoming_recurring: 'Próximas facturas recurrentes'
+        valid_until: 'Hasta el %date%'
+        view_all: 'Ver todo'
+    charts:
+        distribution_title: 'Estado de las facturas'
+        invoices: Facturas
+        no_data: 'Todavía no hay datos de ingresos'
+        no_data_hint: 'Los pagos aparecerán aquí cuando los reciba'
+        no_invoices: 'Todavía no hay facturas'
+        revenue_title: 'Evolución de los ingresos'
+    checklist:
+        activate_subscription:
+            description: 'Elija un plan para mantener activa su cuenta'
+            name: 'Active su suscripción'
+        add_product:
+            description: 'Añada un producto o servicio que pueda reutilizar en facturas y presupuestos'
+            name: 'Añada un producto'
+        add_tax_rate:
+            description: 'Configure los impuestos de sus facturas'
+            name: 'Añada un impuesto'
+        banner_description: 'Con estos pasos configura los datos de su empresa, el logotipo, los impuestos y los métodos de pago. Puede omitir cualquiera y volver más tarde.'
+        banner_title: 'Algunas cosas por configurar'
+        complete: Completar
+        completed: Completado
+        configure_payment_gateway:
+            description: 'Acepte pagos en línea de sus clientes'
+            name: 'Configure una pasarela de pago'
+        create_client:
+            description: 'Añada un cliente para empezar a facturar'
+            name: 'Cree su primer cliente'
+        create_company:
+            description: 'Los datos de su empresa están guardados'
+            name: 'Cree su empresa'
+        customize_settings:
+            description: 'Configure los datos y las preferencias de su empresa'
+            name: 'Personalice la configuración de la empresa'
+        dismiss: 'Ocultar lista'
+        dismiss_confirm: 'La lista se ocultará de forma permanente y no volverá a aparecer. Las páginas correspondientes seguirán en la configuración por si las necesita más adelante.'
+        dismiss_confirm_title: '¿Ocultar la lista de primeros pasos?'
+        dismissed_message: 'La lista de primeros pasos se ha ocultado.'
+        items_title: 'Tareas de configuración'
+        percent_complete: '%percentage% por ciento completado'
+        remaining: Restantes
+        send_invoice:
+            description: 'Cree una factura y envíela a un cliente'
+            name: 'Envíe su primera factura'
+        status:
+            completed: Completado
+            not_started: 'Sin empezar'
+        subtitle: '%completed% de %total% tareas completadas'
+        success_message: 'Ya está todo configurado. Sus datos están guardados; a partir de ahora, solo queda facturar.'
+        success_title: 'Todo listo'
+        title: 'Primeros pasos con SolidInvoice'
+        upload_logo:
+            description: 'Añada su logotipo a facturas y presupuestos'
+            name: 'Suba el logotipo de la empresa'
+        view_checklist: 'Ver lista de primeros pasos'
+        view_progress: 'Ver progreso de los primeros pasos'
+    create:
+        client: Cliente
+        invoice: Factura
+        quote: Presupuesto
+    distribution:
+        status:
+            cancelled: Anuladas
+            draft: Borradores
+            overdue: Vencidas
+            paid: Pagadas
+            pending: Pendientes
+    error:
+        body: 'No hemos podido cargar estos datos, por lo que las cifras que se muestran están incompletas. Sus facturas y pagos están a salvo. Inténtelo de nuevo en un momento; si el problema continúa, encontrará los detalles en los registros del servidor.'
+        retry: 'Volver a intentarlo'
+        title: 'No se ha podido cargar'
+    hero:
+        outstanding: Pendiente de cobro
+        overdue: Vencido
+        this_month: 'Este mes'
+        total_revenue: 'Ingresos totales'
+    title: Panel de control
+datagrid:
+    actions: Acciones
+    all: Todos
+    apply: Aplicar
+    bulk_actions: 'Acciones en bloque'
+    clear: Borrar
+    clear_selection: 'Borrar selección'
+    columns:
+        label: Columnas
+        reset: 'Restablecer valores predeterminados'
+        toggle: 'Mostrar u ocultar columnas'
+    confirm:
+        batch: '¿Seguro que desea realizar esta acción en los elementos seleccionados?'
+        single: '¿Seguro que desea realizar esta acción?'
+    currency:
+        system_default: 'Predeterminada del sistema (%currency%)'
+    current_page: '(página actual)'
+    empty:
+        client:
+            description: 'Añada las personas y empresas a las que factura. Cuando tenga un cliente, podrá enviarle una factura o un presupuesto en segundos.'
+            title: 'Todavía no hay clientes'
+        invoice:
+            description: 'Cree su primera factura y envíela en menos de un minuto. Si activa los pagos en línea, sus clientes podrán pagarle directamente desde ella.'
+            title: 'Todavía no hay facturas'
+        payment:
+            create: 'Crear una factura'
+            description: 'Los pagos aparecen aquí cuando un cliente paga una factura. Envíe una para empezar a cobrar.'
+            title: 'Todavía no hay pagos'
+        product:
+            description: 'Guarde una sola vez lo que vende y añádalo a facturas y presupuestos con un clic.'
+            title: 'Todavía no hay productos'
+        quote:
+            description: 'Envíe un presupuesto cuidado para conseguir el trabajo. Cuando el cliente lo acepte, se convierte en factura con un clic.'
+            title: 'Todavía no hay presupuestos'
+    expand: Desplegar
+    expand_row: 'Desplegar fila'
+    export:
+        format:
+            csv:
+                hint: Ideal para hojas de cálculo
+                label: CSV
+            json:
+                hint: Para procesar con software
+                label: JSON
+            xml:
+                hint: 'Marcado estructurado'
+                label: XML
+        label: Exportar
+        subtitle: 'Elija un formato para descargar los resultados filtrados.'
+    filter:
+        choose: 'Elija un valor'
+        date_range:
+            end: 'Fecha de fin'
+            from: 'Desde: %date%'
+            start: 'Fecha de inicio'
+            to: 'Hasta: %date%'
+        remove: 'Haga clic para quitar'
+    filters: Filtros
+    flash:
+        not_found: 'No se ha encontrado la acción.'
+        not_implemented: 'La acción no está implementada.'
+        select_one: 'Seleccione al menos un elemento.'
+        success: Acción completada
+    footer:
+        showing: 'Mostrando %start%-%end% de %total% resultados'
+    items_per_page: 'Elementos por página'
+    more_actions: 'Más acciones'
+    no_results:
+        empty: 'Empiece por crear el primer elemento.'
+        filtered: 'Pruebe a cambiar la búsqueda o los filtros para encontrar lo que busca.'
+        label: 'No se encontraron resultados'
+    per_page: Mostrar
+    search:
+        label: Buscar
+        placeholder: Buscar…
+    select_all: 'Seleccionar todo'
+    select_row: 'Seleccionar fila'
+email_verification:
+    banner:
+        message: 'Algunas funciones (enviar facturas, activar facturas recurrentes) no estarán disponibles hasta que verifique su dirección de correo electrónico. Busque en su bandeja de entrada el enlace de verificación.'
+        title: 'Verifique su correo electrónico'
+    blocked:
+        activate_recurring_invoice: 'Verifique su dirección de correo electrónico antes de activar esta factura recurrente.'
+    flash:
+        send_invoice: 'Verifique su dirección de correo electrónico antes de enviar facturas. Busque en su bandeja de entrada el enlace de verificación.'
+        send_quote: 'Verifique su dirección de correo electrónico antes de enviar presupuestos. Busque en su bandeja de entrada el enlace de verificación.'
+        send_receipt: 'Verifique su dirección de correo electrónico antes de enviar recibos. Busque en su bandeja de entrada el enlace de verificación.'
+        send_reminder: 'Verifique su dirección de correo electrónico antes de enviar recordatorios de pago. Busque en su bandeja de entrada el enlace de verificación.'
+    tooltip:
+        send_invoice: 'Verifique su dirección de correo electrónico antes de enviar esta factura.'
+exception:
+    403:
+        text: 'No tiene permiso para ver esta página.'
+        title: 'Acceso denegado'
+    404:
+        text: 'No hemos encontrado la página que buscaba.'
+        title: 'Página no encontrada'
+    500:
+        text: 'Ha habido un problema por nuestra parte. Inténtelo de nuevo en un momento.'
+        title: 'Error interno del servidor'
+    action:
+        dashboard: 'Ir al panel de control'
+        sign_in: 'Iniciar sesión'
+    generic:
+        text: 'Se ha producido un error inesperado. Inténtelo de nuevo.'
+        title: 'Algo ha salido mal'
+export:
+    actions: Acciones
+    completed: Finalizada
+    download: Descargar
+    email:
+        archive_size: 'Tamaño del archivo'
+        archive_size_value: '%size% MB'
+        auth_note: 'Para usar este enlace de descarga debe iniciar sesión con la cuenta que solicitó la exportación.'
+        details: Detalles
+        download_export: 'Descargar exportación'
+        download_link: 'Descargue su exportación'
+        ready: 'Su exportación de datos está lista'
+        ready_body: 'La exportación completa que solicitó ha finalizado. El archivo comprimido contiene un archivo por cada tipo de dato y un manifiesto que describe el contenido.'
+        ready_heading: 'Exportación lista para descargar'
+        requested: Solicitada
+    empty: 'Todavía no ha solicitado ninguna exportación.'
+    failed_generic: 'La exportación ha fallado. Inténtelo de nuevo o póngase en contacto con el equipo de soporte si el problema persiste.'
+    format: Formato
+    history_title: 'Historial de exportaciones'
+    request_button: 'Solicitar exportación'
+    request_help: 'Las exportaciones se procesan en segundo plano. Cuando el archivo esté listo, recibirá un correo con un enlace de descarga.'
+    request_title: 'Solicitar una nueva exportación'
+    requested: Solicitada
+    size: Tamaño
+    title: 'Exportación de datos'
+feature:
+    automated_reminders:
+        bullets:
+            1: 'Frecuencia de recordatorios configurable'
+            2: 'Texto del correo personalizado en cada etapa'
+            3: 'Se detienen automáticamente al recibir el pago'
+        description: 'Deje de reclamar facturas a mano. SolidInvoice avisa a sus clientes con la frecuencia que usted elija hasta que paguen.'
+        headline: 'Recordatorios de pago automáticos'
+    available_on_plan: 'Disponible en el plan %plan% y superiores.'
+    contact_admin: 'Póngase en contacto con su administrador para activar esta función.'
+    custom_branding:
+        bullets:
+            1: 'Su logotipo en presupuestos, facturas y correos'
+            2: 'Oculte «Con la tecnología de SolidInvoice»'
+            3: 'Portal del cliente con su marca'
+        description: 'Sustituya la marca de SolidInvoice en el portal del cliente, los PDF y los correos para que todo lleve su imagen.'
+        headline: 'Ponga su propia marca'
+    custom_domain:
+        bullets:
+            1: 'Apunte un CNAME desde cualquier dominio suyo'
+            2: 'Certificados TLS automáticos'
+            3: 'Portal y enlaces de los correos con su marca'
+        description: 'Ofrezca el portal del cliente desde billing.yourcompany.com en lugar de un subdominio de SolidInvoice: un detalle que los clientes notan.'
+        headline: 'Use su propio dominio'
+    custom_fields:
+        bullets:
+            1: 'Campos personalizados en clientes, contactos, facturas y presupuestos'
+            2: 'Solo internos o visibles para el cliente en los PDF'
+            3: 'Se copian solos en las facturas recurrentes y al convertir presupuestos en facturas'
+        description: 'Añada sus propios campos a clientes, contactos, facturas y presupuestos: códigos de proyecto, números de pedido o cualquier dato propio de su forma de facturar.'
+        headline: 'Registre los datos que le importan'
+    custom_templates:
+        bullets:
+            1: 'Una galería de plantillas de diseño cada vez mayor'
+            2: 'Una sola elección para facturas y presupuestos'
+            3: 'El mismo aspecto en PDF, correo y web'
+        description: 'Elija una plantilla de diseño profesional para sus facturas y presupuestos. Se aplica en todo lo que ven sus clientes: PDF, correos y portal del cliente.'
+        headline: 'Destaque con plantillas de diseño'
+    invoices_per_month:
+        bullets:
+            1: 'Más facturas al mes (o sin límite)'
+            2: 'Sin restricciones a fin de mes'
+            3: 'Las facturas recurrentes siguen emitiéndose'
+        description: 'Siga facturando sin interrupciones. Los planes superiores amplían el límite mensual para que su flujo de caja no tenga que esperar.'
+        headline: 'Ha alcanzado el límite mensual de facturas'
+    mcp_access:
+        bullets:
+            1: 'Servidor nativo de Model Context Protocol'
+            2: 'Acceso de agentes con permisos limitados, al estilo de OAuth'
+            3: 'Compatible con Claude, Cursor, Cline y otros'
+        description: 'Dé a Claude, Cursor o cualquier agente compatible con MCP acceso seguro a sus datos de SolidInvoice para que prepare presupuestos, facturas e informes en su nombre.'
+        headline: 'Deje que los agentes de IA trabajen por usted'
+    multi_currency:
+        bullets:
+            1: 'Moneda propia para cada cliente'
+            2: 'Cálculos exactos, sin errores de redondeo por coma flotante'
+            3: 'Informes convertidos a su moneda principal'
+        description: 'Presupueste y facture a cada cliente en la moneda que espera, con importes correctos de principio a fin.'
+        headline: 'Facture a sus clientes en su moneda'
+    online_payments:
+        bullets:
+            1: 'Stripe, PayPal y otras pasarelas de Payum'
+            2: 'Use sus propias claves de pago'
+            3: 'Marca las facturas como pagadas al recibir el dinero'
+        description: 'Añada un botón «Pagar ahora» a cada factura con sus propias claves de Stripe o PayPal. La relación con el proveedor de pago sigue siendo suya.'
+        headline: 'Cobre en línea'
+    products:
+        bullets:
+            1: 'Guarde una sola vez nombres, descripciones y precios'
+            2: 'Añádalos a facturas y presupuestos con un clic'
+            3: 'Edite un producto sin modificar los documentos anteriores'
+        description: 'Guarde lo que vende y añádalo a facturas y presupuestos con un clic, en lugar de escribir siempre las mismas líneas.'
+        headline: 'Facture más rápido con productos guardados'
+    quotes:
+        bullets:
+            1: 'Presupuestos en PDF con su marca'
+            2: 'Conversión en factura con un clic'
+            3: 'Sepa cuáles se han enviado, visto y aceptado'
+        description: 'Consiga más trabajo con presupuestos cuidados y con su marca, que se convierten en facturas en cuanto se aceptan.'
+        headline: 'Envíe presupuestos profesionales'
+    recurring_invoices:
+        bullets:
+            1: 'Programación diaria, semanal, mensual o personalizada'
+            2: 'Envío automático el mismo día en que se generan'
+            3: 'Pause, reanude o finalice cuando quiera'
+        description: 'Configúrelo una vez y cobre todos los meses. La facturación recurrente se ocupa de cuotas mensuales, suscripciones y cualquier trabajo que se repita.'
+        headline: 'Facturas recurrentes en piloto automático'
+    rest_api_access:
+        bullets:
+            1: 'API REST completa (JSON-LD, HAL, JSON, XML)'
+            2: 'Tokens de API que puede revocar'
+            3: 'Integraciones: Zapier, n8n o su propio código'
+        description: 'Conecte SolidInvoice con sus herramientas: sincronice clientes, envíe facturas y automatice la facturación desde cualquier lugar.'
+        headline: 'Acceso programático mediante la API REST'
+    team_seats:
+        bullets:
+            1: 'Varias plazas con acceso según el rol'
+            2: 'Historial compartido de clientes y facturas'
+            3: 'Registro de actividad por usuario'
+        description: 'Incorpore a su equipo a SolidInvoice para que presupuestar, facturar y hacer el seguimiento no dependa de una sola persona.'
+        headline: 'Invite a su equipo'
+    total_clients:
+        bullets:
+            1: 'Más clientes (o sin límite)'
+            2: 'La misma forma de trabajar, sin migraciones'
+            3: 'Cambie a un plan superior o inferior cuando quiera'
+        description: 'Gestione más clientes sin repartirlos entre varias cuentas. Mejore su plan para seguir sumando clientes a medida que crece.'
+        headline: 'Ha alcanzado el límite de clientes'
+    trial_move_up: 'Añadir %plan% a su prueba'
+    trial_start_short: 'Probar %plan% gratis'
+    upgrade_required: 'Esta función requiere un plan superior'
+    upgrade_to: 'Pasar a %plan%'
+    view_all_plans: 'Ver todos los planes'
+flash:
+    company_deleted: 'La empresa se ha eliminado.'
+    template_already_unlocked: 'Esta plantilla ya está desbloqueada.'
+forgot_password:
+    check_email:
+        content: "Le hemos enviado un correo con un enlace. Haga clic en él para restablecer su contraseña.\n\nSi no lo recibe, revise la carpeta de spam o inténtelo de nuevo.\n"
+        expiry: 'Este enlace es válido durante %tokenLifetime%'
+        heading: 'Revise su correo electrónico'
+        title: 'Correo enviado'
+    request:
+        back_to_login: 'Volver al inicio de sesión'
+        description: '¿Ha olvidado su contraseña? Introduzca su correo electrónico para restablecerla.'
+        heading: '¿Ha olvidado su contraseña?'
+        submit: 'Restablecer contraseña'
+        title: '¿Ha olvidado su contraseña?'
+        username: 'Dirección de correo electrónico'
+    reset:
+        heading: 'Restablezca su contraseña'
+        title: 'Restablecer contraseña'
+form:
+    address: Dirección
+    placeholder:
+        address_line: 'Piso, puerta, oficina, etc.'
+        choose: Elegir…
+        choose_currency: 'Elija una moneda'
+        city: Ciudad
+        postal_code: 'Código postal'
+        state_province: Provincia o estado
+        street: 'Calle Mayor, 123'
+        vat_example: 'p. ej., ESB12345678'
+    validate: Validar
+    validate_vat: 'Validar número de IVA (solo países de la UE)'
+installation:
+    already_installed: 'La aplicación ya está instalada'
+    database:
+        choose:
+            message: 'Si no sabe qué base de datos usar, recomendamos %sqlite% en la mayoría de los casos. No necesita configuración adicional y funciona perfectamente para pequeñas y medianas empresas.'
+            title: 'Elija la conexión a la base de datos'
+        driver: Controlador
+        drivers:
+            sqlite: 'Base de datos integrada (SQLite)'
+        host: Servidor
+        name: 'Nombre de la base de datos'
+        password: Contraseña
+        port: Puerto
+        recommended: Recomendado
+        select_driver: 'Seleccione el controlador de la base de datos'
+        type: 'Tipo de base de datos'
+        user: Usuario
+    finish_page:
+        add_clients:
+            description: 'Empiece por añadir sus clientes y sus datos de contacto'
+            title: 'Añadir clientes'
+        all_set: 'Todo listo. ¿Empezamos a gestionar sus facturas?'
+        configure_settings:
+            description: 'Personalice los datos y las preferencias de su empresa'
+            title: 'Configurar la aplicación'
+        create_invoice:
+            description: 'Genere su primera factura profesional en segundos'
+            title: 'Crear una factura'
+        launch: 'Abrir SolidInvoice'
+        subtitle: '¡Felicidades! SolidInvoice se ha instalado y configurado correctamente.'
+        summary:
+            admin: 'Su cuenta de administrador está lista para usarse'
+            database: 'La base de datos se ha creado y configurado'
+            migrations: 'Se han aplicado todas las migraciones necesarias'
+            secret: 'La aplicación está protegida con una clave secreta única'
+            title: 'Resumen de la instalación'
+        title: '¡Instalación completada!'
+        whats_next: '¿Y ahora qué?'
+    flow:
+        database_config: 'Base de datos'
+        finish: Fin
+        install: Instalación
+        review: Revisión
+        start: Inicio
+        system_requirements: 'Requisitos del sistema'
+        user_account: 'Cuenta de usuario'
+    label: Instalación
+    process:
+        step:
+            admin_user: 'Creando el usuario administrador'
+            build_id: 'Generando el ID de compilación'
+            createdb: 'Creando la base de datos'
+            migrations: 'Creando el esquema de la base de datos'
+            secret: 'Generando la clave secreta'
+        title:
+            busy: Instalando…
+            complete: 'Instalación completada'
+    process_page:
+        connection_lost: 'Se ha perdido la conexión o el paso no ha podido completarse'
+        error: 'Error: %message%'
+        hide_logs: 'Ocultar registros'
+        retry: Reintentar
+        view_logs: 'Ver registros'
+    progress_complete: '%progress% % completado'
+    progress_log:
+        admin_user_created: 'Usuario administrador creado'
+        admin_user_exists: 'El usuario administrador ya existe; se omite su creación'
+        build_id_generated: 'ID de compilación generado: %build_id%'
+        database_created: 'Base de datos «%database%» creada'
+        schema_up_to_date: 'El esquema de la base de datos ya está actualizado.'
+    requirements:
+        all_met: 'Se cumplen todos los requisitos del sistema'
+        all_met_message: 'Puede continuar con la instalación.'
+        mandatory: Obligatorio
+        message: 'Compruebe que su sistema cumple los requisitos mínimos antes de continuar.'
+        not_met: 'No se cumplen algunos requisitos'
+        optional: Recomendado
+    requirements_check:
+        gd:
+            help: 'Instale la extensión GD de PHP'
+            test: 'La extensión GD es necesaria para generar facturas y presupuestos en PDF'
+        mbstring:
+            help: 'Instale la extensión mbstring de PHP'
+            test: 'La extensión mbstring es necesaria para generar facturas y presupuestos en PDF'
+        openssl:
+            help: 'Instale y active la extensión <strong>Openssl</strong>.'
+            test: 'openssl debe estar cargado'
+        php_version:
+            help: 'Está usando la versión «<strong>%installed%</strong>» de PHP, pero SolidInvoice necesita como mínimo PHP «<strong>%required%</strong>» para funcionar. Antes de usar SolidInvoice, actualice PHP, a ser posible a la última versión.'
+            test: 'La versión de PHP debe ser como mínimo %required% (instalada: %installed%)'
+        writable_dir:
+            help: 'Dé permiso de escritura en el directorio «%dir%» al usuario del servidor web.'
+            test: 'Se debe poder escribir en el directorio «%dir%»'
+    requirements_page:
+        cache_directory: 'Directorio de caché'
+        config_directory: 'Directorio de configuración'
+        current_user: 'Usuario actual'
+        edit_config_hint: 'Edite este archivo para cambiar la configuración de PHP'
+        log_directory: 'Directorio de registros'
+        max_execution_time: 'Tiempo máximo de ejecución'
+        memory_limit: 'Límite de memoria'
+        operating_system: 'Sistema operativo'
+        php_config_file: 'Archivo de configuración de PHP'
+        php_version: 'Versión de PHP'
+        recommended: Recomendado
+        required: Obligatorio
+        status:
+            failed: No cumple
+            passed: Correcto
+            warning: Advertencia
+        system_information: 'Información del sistema'
+        upload_max_size: 'Tamaño máximo de subida'
+        web_server: 'Servidor web'
+    review:
+        admin_account: 'Cuenta de administrador'
+        disabled: Desactivado
+        enabled: Activado
+        language: Idioma
+        message: 'Revise los datos siguientes. Cuando continúe, la instalación comenzará con esta configuración.'
+        telemetry: 'Estadísticas de uso'
+        title: 'Revise la configuración de la instalación'
+    start:
+        begin: 'Comenzar la instalación'
+        feature:
+            clients:
+                description: 'Tenga a mano sus clientes, los contactos y el historial de comunicaciones'
+                title: 'Gestión de clientes'
+            insights:
+                description: 'Siga los pagos y los gastos, y obtenga informes financieros detallados'
+                title: 'Información financiera'
+            invoicing:
+                description: 'Cree facturas y presupuestos atractivos y personalizados en segundos'
+                title: 'Facturación profesional'
+            payments:
+                description: 'Acepte pagos en línea con varias pasarelas de pago'
+                title: 'Pagos en línea'
+        intro: 'Está a punto de instalar una potente plataforma de facturación de código abierto que le ayudará a gestionar con facilidad las finanzas de su negocio.'
+        ready: '¿Empezamos?'
+        screenshot_placeholder: '[Espacio para captura de pantalla: vista previa del panel de control]'
+        setup:
+            line1: 'Este asistente le guiará durante la instalación.'
+            line2: 'En unos minutos tendrá configurada la base de datos, creada su cuenta y SolidInvoice listo para usar.'
+            title: 'Instalación rápida y sencilla'
+        tagline: 'Su solución completa de facturación y cobros'
+        thank_you: '¡Gracias por elegir SolidInvoice!'
+        welcome: 'Le damos la bienvenida a'
+    step:
+        database_configuration: 'Configuración de la base de datos'
+    telemetry:
+        details_toggle: '¿Qué datos recopilamos?'
+        never_sent:
+            heading: 'Lo que nunca enviamos:'
+            items:
+                1: 'Facturas, presupuestos, clientes, importes de pagos ni ningún otro dato de su negocio'
+                2: 'Nombres, direcciones de correo electrónico, direcciones IP ni ningún otro dato que permita identificar a una persona'
+        sent:
+            heading: 'Lo que enviamos (de forma anónima y agregada):'
+            items:
+                1: 'Un ID de instalación aleatorio (no vinculado a usted ni a sus datos)'
+                2: 'La versión de SolidInvoice y el tipo de instalación (manual, Docker, etc.)'
+                3: 'La versión de PHP, el sistema operativo y su versión'
+                4: 'El tipo y la versión de la base de datos, y el idioma configurado'
+                5: 'Eventos anónimos de uso (p. ej., «se ha creado una factura»), nunca su contenido'
+    title: 'Instalación de %app_name%'
+    user_account:
+        application_url: 'URL de la aplicación'
+        application_url_help: 'La URL en la que se accede a esta instalación de SolidInvoice. Incluya el protocolo (http:// o https://).'
+        email_address: 'Dirección de correo electrónico'
+        first_name: 'Nombre'
+        last_name: 'Apellidos'
+        locale: Idioma
+        locale_help: 'Por ahora, el único idioma disponible es «en». Para elegir otro, instale la extensión «intl»'
+        locale_label: Idioma y región
+        locale_placeholder: 'Seleccione un idioma'
+        name: Nombre
+        password: Contraseña
+        telemetry: 'Enviar estadísticas de uso anónimas'
+        telemetry_help: 'Ayúdenos a mejorar SolidInvoice compartiendo datos de uso anónimos. Nunca se recopila información personal ni de su negocio.'
+invoice:
+    action:
+        create: 'Crear factura'
+        create_recurring: 'Crear factura recurrente'
+        edit: 'Editar factura'
+        pay_now: 'Pagar ahora'
+        pdf: PDF
+        print: Imprimir
+    amount_payable: 'Importe a pagar'
+    balance: 'Saldo pendiente'
+    balance_due: 'Saldo pendiente'
+    client:
+        choose: 'Elija un cliente'
+        create: 'Añada uno ahora'
+        create_new: 'Datos del nuevo cliente'
+        empty: 'Todavía no ha creado ningún cliente.'
+        inline:
+            currency_note: 'Para este cliente se usará la moneda predeterminada del sistema.'
+    clone:
+        success: 'La factura se ha duplicado'
+    create:
+        new: 'Crear factura'
+        subtitle: 'Prepare facturas profesionales para sus clientes'
+        success: 'La factura se ha creado'
+        title: 'Crear factura'
+    custom_fields: 'Campos personalizados'
+    date: 'Fecha de la factura'
+    edit:
+        paid: 'No se puede editar una factura que ya está pagada'
+        success: 'La factura se ha actualizado'
+        title: 'Editar factura'
+    email:
+        send_failed: 'No se ha podido enviar el correo con la factura. Compruebe la configuración del correo electrónico en Configuración.'
+    external:
+        footer:
+            cta: 'Envíe gratis sus propias facturas'
+            description: 'Facturación para profesionales independientes y pequeñas empresas'
+            powered_by: 'Con la tecnología de'
+        tagline: 'Facturación profesional sin complicaciones'
+    from: De
+    grid:
+        balance: Saldo
+        invoice_number: 'N.º de factura'
+        next_run_date: 'Próxima emisión'
+        payable: A pagar
+    id:
+        cancel: 'Cancelar la edición del número de factura'
+        edit: 'Editar el número de factura'
+        save: 'Guardar el número de factura'
+    invoice_status:
+        overdue: Vencida
+    invoice_taxes:
+        add: 'Añadir impuesto a la factura'
+        heading:
+            direction: Efecto
+            note: Nota
+        informational: Informativo
+        remove: 'Quitar impuesto de la factura'
+        subtitle: 'Añada impuestos que se aplican al total de la factura, como retenciones o recargos fijos.'
+    item:
+        add: 'Añadir concepto'
+        description:
+            add: 'Añadir descripción'
+            label: 'Descripción del concepto'
+            placeholder: 'Describa el servicio o producto…'
+        heading:
+            name: Concepto
+            price: Precio
+            qty: Cant.
+        name:
+            label: 'Nombre del concepto'
+            placeholder: 'p. ej., Diseño de sitio web'
+        remove: 'Quitar concepto'
+        reorder: 'Reordenar concepto: arrástrelo o muévalo con las flechas arriba y abajo del teclado'
+        reordered: 'Concepto movido a la posición %position% de %total%'
+        tax:
+            add: '+ Añadir impuesto'
+            remove: 'Quitar impuesto'
+    items:
+        empty:
+            description: 'Añada el primer concepto para empezar'
+            title: 'Todavía no hay conceptos'
+        title: 'Conceptos'
+    label: 'N.º de factura'
+    line_tax: 'Impuestos por concepto'
+    list:
+        recurring_title: 'Facturas recurrentes'
+        title: Facturas
+    manual_reminder:
+        error:
+            invalid_csrf: 'Token CSRF no válido'
+            no_contacts: 'No se puede enviar el recordatorio: la factura no tiene contactos'
+            send_failed: 'No se ha podido enviar el recordatorio de pago'
+        success: 'El recordatorio de pago se ha enviado'
+    menu:
+        list: 'Lista de facturas'
+        main: Facturas
+        recurring:
+            create: 'Crear factura recurrente'
+            list: 'Lista de facturas recurrentes'
+            main: 'Facturas recurrentes'
+    modal:
+        send_paid:
+            confirm: 'Enviar factura'
+            heading: '¿Enviar la factura pagada?'
+            message: 'El correo de la factura %invoice_id% se volverá a enviar a los contactos que figuran a continuación.'
+            recipients: 'El correo se enviará a:'
+            title: 'Enviar factura pagada'
+        send_reminder:
+            confirm: 'Enviar recordatorio'
+            heading: '¿Enviar un recordatorio de pago?'
+            message: 'Se enviará un recordatorio de pago de la factura %invoice_id% por correo a los contactos que figuran a continuación.'
+            recipients: 'El correo se enviará a:'
+            title: 'Enviar recordatorio de pago'
+    notes: Notas
+    number_prefix: N.º
+    paid_date: 'Fecha de pago'
+    payment:
+        label: Pago
+    payment_terms:
+        due_help: 'Se calcula a partir de las condiciones de pago. Elija «Personalizadas» para indicar otra fecha.'
+        label: 'Condiciones de pago'
+        recurring_help: 'Cada factura que se genere vencerá según estas condiciones, contadas desde el día de su emisión.'
+    pdf:
+        due_today: 'VENCE HOY'
+        payment_description: 'Haga clic en el botón o visite la siguiente URL para pagar en línea de forma segura.'
+        payment_title: 'Pague esta factura en línea'
+        payment_url_label: 'URL de pago'
+        title: FACTURA
+    recurring:
+        activate_start: 'Activar e iniciar'
+        create:
+            subtitle: 'Configure la generación automática de facturas'
+            title: 'Crear factura recurrente'
+        date_start: 'Fecha de inicio'
+        day_of_month:
+            label: 'Día del mes'
+            placeholder: 'Seleccione un día'
+        days:
+            friday: viernes
+            monday: lunes
+            saturday: sábado
+            sunday: domingo
+            thursday: jueves
+            tuesday: martes
+            wednesday: miércoles
+        days_of_month: 'Días del mes'
+        edit:
+            title: 'Editar factura recurrente'
+        end_after_occurrences: 'Finalizar después de'
+        end_date: 'Fecha de fin'
+        end_occurrence_placeholder: 'Número de facturas'
+        end_type: 'Finalización'
+        end_type_option:
+            after: 'Después de x repeticiones'
+            never: Nunca
+            'on': 'En la siguiente fecha'
+        frequency: Frecuencia
+        frequency_summary:
+            daily: 'Todos los días'
+            list_last_separator: ' y '
+            list_separator: ', '
+            monthly: 'El %days% día de cada mes'
+            weekly: 'Cada %days%'
+            yearly: 'Cada año en %months%'
+        generated: 'Facturas generadas'
+        months:
+            april: abril
+            august: agosto
+            december: diciembre
+            february: febrero
+            january: enero
+            july: julio
+            june: junio
+            march: marzo
+            may: mayo
+            november: noviembre
+            october: octubre
+            september: septiembre
+        pause: Pausar
+        repeats_in_months: 'Se repite en los meses'
+        repeats_on: 'Se repite los días'
+        resume: Reanudar
+        schedule:
+            description: 'Configure cuándo se generan las facturas automáticamente'
+            title: 'Programación'
+        start_date: 'Fecha de inicio'
+        total_generated: 'Total generado'
+        type:
+            daily: Diaria
+            label: 'Tipo de repetición'
+            monthly: Mensual
+            placeholder: 'Seleccione un tipo de repetición'
+            weekly: Semanal
+            yearly: Anual
+        upcoming: 'Próximas emisiones'
+        variables:
+            day: 'El día de la factura (p. ej., «15»)'
+            day_name: 'El nombre del día (p. ej., «miércoles»)'
+            example_input: 'Suscripción de {month}'
+            example_label: Ejemplo
+            example_output: 'Suscripción de %month%'
+            help_button: 'Variables disponibles para las descripciones'
+            month: 'El nombre del mes (p. ej., «enero»)'
+            text: 'En las descripciones de los conceptos puede usar las siguientes variables, que se sustituyen al generar cada factura:'
+            year: 'El año (p. ej., «2026»)'
+    save:
+        draft: 'Guardar como borrador'
+        publish: Publicar
+        publish_only: 'Publicar sin enviar'
+        send: 'Enviar al cliente'
+        update: 'Guardar cambios'
+    send:
+        invalid_csrf: 'Token CSRF no válido'
+        no_recipients: 'Esta factura no tiene destinatarios. Edítela y elija un contacto que tenga dirección de correo electrónico.'
+        resend_link: 'solicite un nuevo enlace'
+        verify_hint: 'Confirme su dirección de correo electrónico para enviar facturas. ¿No encuentra el correo? Revise la carpeta de spam o'
+    send_to: 'Enviar factura a:'
+    stats:
+        active_recurring: 'Recurrentes activas'
+        outstanding_balance: Pendiente de cobro
+        pending_invoices: Pendientes
+        status_breakdown: 'Desglose por estado'
+        status_format: '%active% activas, %draft% en borrador, %paused% en pausa'
+        total_generated: 'Total generado'
+        total_income: 'Ingresos totales'
+        total_invoices: 'Total de facturas'
+        upcoming_7_days: 'Próximos 7 días'
+    subtotal: Subtotal
+    summary: 'Resumen de la factura'
+    tabs:
+        active: Activas
+        archived: Archivadas
+        label: 'Navegación por la lista de facturas'
+        recurring_active: Activas
+        recurring_archived: Archivadas
+        recurring_completed: Completadas
+    template:
+        compact:
+            label: FACTURA
+        default:
+            contact_email: 'Correo electrónico: %email%'
+            from: 'De:'
+            payment: 'Pago:'
+            to: 'Para:'
+        editorial:
+            heading: 'Estado de cuenta'
+            signoff: 'Con gratitud,'
+        friendly:
+            greeting: 'Hola, %name%:'
+            intro: 'Gracias de nuevo por su confianza. Aquí tiene la factura del trabajo realizado. Si algo no le cuadra, no dude en decírnoslo.'
+            signoff: 'Un cordial saludo y hasta pronto.'
+        modern:
+            label: Estado de cuenta
+        photographer:
+            client_label: Para
+            intro_title: 'Gracias por su colaboración'
+            signoff: 'Con ganas de nuestro próximo capítulo,'
+            studio_label: 'Del estudio de'
+            subtitle: 'Fotografía y narrativa visual'
+        studio:
+            client: Cliente
+            deliverable: Entregable
+            engagement: 'Proyecto para %client%'
+            project_label: Proyecto
+            studio: Estudio
+    terms: 'Términos y condiciones'
+    terms_notes:
+        title: 'Condiciones y notas'
+        toggle: 'Mostrar u ocultar la sección de condiciones y notas'
+    test_copy:
+        button: 'Enviarme una copia de prueba'
+        sent: 'Copia de prueba enviada. Ábrala en su bandeja de entrada y confirme su correo electrónico para empezar a enviar facturas.'
+        too_many: 'Ya ha usado todas las copias de prueba. Confirme su correo electrónico con el enlace que le enviamos para empezar a enviar facturas.'
+    title: 'Factura n.º %id%'
+    to: Para
+    total_due: 'Total a pagar'
+    totals:
+        title: Resumen
+    transition:
+        action:
+            accept: 'La factura se ha aceptado'
+            archive: 'La factura se ha archivado'
+            cancel: 'La factura se ha anulado'
+            edit: 'La factura vuelve a ser un borrador'
+            new: 'La factura es ahora un borrador'
+            overdue: 'La factura ha vencido'
+            pay: 'La factura se ha pagado'
+            reopen: 'La factura se ha reabierto'
+            sent: 'La factura se ha enviado'
+        exception:
+            accept: 'No se puede aceptar la factura'
+            archive: 'No se puede archivar la factura'
+            cancel: 'No se puede anular la factura'
+            pay: 'No se puede pagar la factura'
+            reopen: 'No se puede reabrir la factura'
+            sent: 'No se puede enviar la factura'
+        recurring:
+            action:
+                activate: 'La factura recurrente está activa'
+                archive: 'La factura recurrente se ha archivado'
+                cancel: 'La factura recurrente se ha anulado'
+                complete: 'La factura recurrente ha completado su programación'
+                edit: 'La factura recurrente vuelve a ser un borrador'
+                new: 'La factura recurrente es ahora un borrador'
+                pause: 'La factura recurrente se ha pausado'
+                resume: 'La factura recurrente se ha reanudado'
+    view:
+        online: 'Vea esta factura en línea en: %url%'
+        payments: Pagos
+        related_quote: 'Presupuesto relacionado'
+        toolbar:
+            cancel: Anular
+            clone: Duplicar
+            copy_link: 'Copiar enlace para el cliente'
+            link_copied: 'Enlace copiado'
+            more_actions: 'Más acciones'
+            pay_now: 'Pagar ahora'
+            reopen: Reabrir
+            send: Enviar
+            send_reminder: 'Enviar recordatorio'
+            toggle_dropdown: 'Abrir o cerrar el menú'
+            view_quote: 'Ver presupuesto'
+    withholding: Retención
+label:
+    client: Cliente
+    created: Creación
+    description: Descripción
+    email_address: 'Dirección de correo electrónico'
+    invoice: Factura
+    loading: Cargando…
+    name: Nombre
+    'no': 'No'
+    optional: Opcional
+    options: Opciones
+    quote: Presupuesto
+    required: Obligatorio
+    search: Buscar
+    status: Estado
+    'yes': 'Sí'
+layout:
+    add_company: 'Añadir empresa'
+    api_keys: 'Claves de API'
+    aria:
+        logo: Tabler
+        open_create_menu: 'Abrir el menú de creación'
+        open_user_menu: 'Abrir el menú de usuario'
+    data_export: 'Exportación de datos'
+    documentation: 'Documentación'
+    feedback: 'Enviar comentarios'
+    powered_by: 'Con la tecnología de'
+    profile: Perfil
+    sponsor: 'Patrocinar'
+    unsplash_credit: 'Descargue gratis fotos en alta resolución de Julian Zett y úselas como quiera'
+licensing:
+    product:
+        remove_branding:
+            description: 'Quite la marca de SolidInvoice de sus facturas, presupuestos, correos y portal del cliente.'
+            label: 'Quitar la marca'
+        template:
+            description: 'Desbloquea una plantilla de diseño para una empresa, para siempre.'
+            label: 'Plantilla de factura'
+mcp:
+    connected_apps:
+        empty: 'Todavía no ha conectado ningún agente de IA.'
+        last_used: 'Último uso'
+        never_used: 'Sin usar'
+        revoke: Revocar
+        scopes: Permisos
+        title: 'Aplicaciones conectadas'
+    consent:
+        authorize: Autorizar
+        company: Empresa
+        heading: '%client% quiere acceder a su cuenta de SolidInvoice'
+        permissions: 'Permisos solicitados'
+        redirect: 'URL de retorno: %uri%'
+        remember: 'No volver a preguntar para esta aplicación y empresa'
+        revoke_hint: 'Puede revocar el acceso de esta aplicación en cualquier momento desde sus'
+        revoke_hint_link: 'aplicaciones conectadas'
+        scope:
+            read: 'Consultar sus facturas, presupuestos, clientes, pagos, impuestos, productos y estadísticas'
+            write: 'Crear y modificar facturas, presupuestos, clientes, pagos, impuestos y productos'
+        title: 'Autorizar aplicación'
+    error:
+        title: 'Error de autorización'
+    upgrade:
+        contact_admin: 'Pida a su administrador que mejore el plan y active el acceso MCP.'
+        description: 'Su plan actual no incluye el acceso MCP. Mejore su suscripción para autorizar agentes y herramientas de IA.'
+        title: 'El acceso MCP no está disponible'
+menu:
+    addons: Complementos
+    products: Productos
+    top:
+        api: 'Tokens de API'
+        custom_fields: 'Campos personalizados'
+        integrations: Integraciones
+        logout: Cerrar sesión
+        profile: Perfil
+        settings: Configuración
+        system: Sistema
+        tax: 'Impuestos'
+        users: Usuarios
+notification:
+    flash:
+        added: 'La integración se ha añadido'
+        deleted: 'La integración se ha eliminado'
+        no_delete_permission: 'No tiene permiso para eliminar esta integración'
+        not_exist: 'La integración no existe'
+        updated: 'La integración se ha actualizado'
+        validation_errors: 'Corrija los errores de validación'
+    integration:
+        add: 'Añadir integración: %type%'
+        configure_credentials: 'Configure las credenciales de la integración de notificaciones'
+        delete: 'Eliminar integración'
+        delete_confirm: '¿Seguro que desea eliminar %name%?'
+        delete_title: 'Eliminar integración'
+        delete_undone: 'Esta acción no se puede deshacer'
+        delete_warning: 'La integración de notificaciones se eliminará y no se podrá recuperar.'
+        save: 'Guardar integración'
+        save_button: 'Guardar integración'
+    marketplace:
+        all_providers: 'Todos los proveedores'
+        browse: 'Explorar integraciones'
+        clear_search: 'Borrar búsqueda'
+        close_esc: 'Cerrar (Esc)'
+        configure: Configurar
+        configured: Configurada
+        configured_title: 'Integraciones configuradas'
+        edit: 'Editar %name%'
+        empty_subtitle: 'Configure su primera integración para empezar a enviar notificaciones por SMS o chat.'
+        empty_title: 'No hay integraciones configuradas'
+        featured_providers: 'Proveedores destacados'
+        heading: 'Integraciones de notificaciones'
+        modal_title: 'Configurar integración de notificaciones'
+        no_results: 'Ninguna integración coincide con su búsqueda'
+        search_aria: 'Buscar integraciones de notificaciones'
+        search_placeholder: 'Buscar integraciones…'
+        subtitle: 'Envíe notificaciones por SMS o plataformas de chat'
+        title: Catálogo
+    provider:
+        amazon_sns: 'Envíe SMS y notificaciones push con Amazon SNS'
+        discord: 'Envíe mensajes a servidores de Discord'
+        fake_chat: 'Pruebe las notificaciones de chat durante el desarrollo'
+        fake_sms: 'Pruebe las notificaciones por SMS sin enviar mensajes reales'
+        generic: 'Envíe notificaciones por %type% con %name%'
+        google_chat: 'Envíe notificaciones a espacios de Google Chat'
+        mattermost: 'Comunicación de equipo en su propio servidor'
+        message_bird: 'Plataforma global de mensajería SMS'
+        microsoft_teams: 'Publique mensajes en canales de Microsoft Teams'
+        rocket_chat: 'Plataforma de chat de equipo de código abierto'
+        sinch: 'Comunicaciones en la nube para el envío de SMS'
+        slack: 'Envíe notificaciones a canales de Slack'
+        telegram: 'Envíe notificaciones mediante bots de Telegram'
+        twilio: 'Envíe notificaciones por SMS con Twilio'
+        type_chat: chat
+        vonage: 'Mensajería SMS fiable con Vonage (antes Nexmo)'
+    send_failed: 'No se ha podido enviar la notificación. Compruebe la configuración del correo electrónico en Configuración.'
+    type:
+        chat: Chat
+        sms: SMS
+        unknown: Desconocido
+notifications:
+    categories:
+        client: 'Notificaciones de clientes'
+        invoice: 'Notificaciones de facturas'
+        other: 'Otras notificaciones'
+        payment: 'Notificaciones de pagos'
+        quote: 'Notificaciones de presupuestos'
+    email_always_available: 'Las notificaciones por correo electrónico están siempre disponibles. Añada integraciones para recibirlas también por otros canales.'
+    email_channel: Correo electrónico
+    empty:
+        description: 'Los eventos de notificación aparecerán aquí cuando estén disponibles en el sistema'
+        title: 'No hay notificaciones disponibles'
+    events:
+        client_created:
+            description: 'Cuando se añade un cliente nuevo a su cuenta'
+            title: 'Cliente creado'
+        invoice_overdue:
+            description: 'Cuando una factura pendiente supera su fecha de vencimiento'
+            title: 'Factura vencida'
+        invoice_reminder:
+            description: 'Recordatorio que se envía a los clientes sobre facturas vencidas o a punto de vencer'
+            title: 'Recordatorio de pago de factura'
+        invoice_reminder_stopped:
+            description: 'Avisa al usuario cuando se ha enviado el último recordatorio automático de una factura vencida'
+            title: 'Factura que requiere seguimiento manual'
+        invoice_status_changed:
+            description: 'Cuando cambia el estado de una factura (borrador, enviada, pagada, etc.)'
+            title: 'Cambio de estado de una factura'
+        payment_received:
+            description: 'Cuando se recibe el pago de una factura'
+            title: 'Pago recibido'
+        quote_status_changed:
+            description: 'Cuando cambia el estado de un presupuesto (borrador, enviado, aceptado, etc.)'
+            title: 'Cambio de estado de un presupuesto'
+        recurring_invoice_created:
+            description: 'Cuando se crea automáticamente una factura a partir de una factura recurrente'
+            title: 'Factura recurrente creada'
+    flash:
+        saved: 'La notificación se ha guardado.'
+    manage_integrations: 'Administrar integraciones'
+    notification_channels: 'Canales de notificación'
+    save_preferences: 'Guardar preferencias'
+    subtitle: 'Elija qué eventos generan notificaciones y dónde las recibe'
+    title: 'Preferencias de notificaciones'
+onboarding:
+    company:
+        description: 'Añada el nombre y la moneda de su empresa. Después preparará y enviará su primera factura.'
+        fields:
+            currency:
+                help: 'La moneda que usará en facturas y presupuestos'
+                label: Moneda
+            heard_about:
+                choices:
+                    ai_assistant: 'ChatGPT / Claude / asistente de IA'
+                    colleague: 'Un colega o cliente'
+                    github: 'GitHub / instalación propia'
+                    google: 'Búsqueda en Google'
+                    invoice_received: 'Una factura que recibí'
+                    launch: 'Product Hunt / Hacker News'
+                    other: Otro
+                    review_site: 'Sitio de reseñas (G2, Capterra)'
+                label: '¿Cómo conoció SolidInvoice? (opcional)'
+                other_placeholder: '¿Dónde oyó hablar de nosotros?'
+                placeholder: 'Elija una opción'
+            name:
+                help: 'Así aparecerá su empresa en las facturas y los presupuestos'
+                label: 'Nombre de la empresa'
+                placeholder: 'Acme S. A.'
+        submit: 'Continuar con su primera factura'
+        title: '¿Quién envía la factura?'
+        welcome: 'Le damos la bienvenida a %app_name%'
+    flash:
+        first_invoice: 'Su empresa ya está configurada. Último paso: añada su cliente y envíe su primera factura.'
+    page_title: 'Primeros pasos - %app_name%'
+payment:
+    action:
+        pay: 'Pagar ahora'
+    amount:
+        help: 'Introduzca el importe que desea pagar'
+        label: 'Importe del pago'
+    balance_remaining: 'Saldo restante'
+    capture_online:
+        help: 'Si activa esta opción, se le redirigirá a la pasarela de pago para completar el pago'
+        label: 'Procesar el pago en línea'
+    create:
+        credit: 'Saldo a favor:'
+        exception:
+            amount_exceeds_balance: 'El importe supera el saldo pendiente'
+            invoice_cannot_be_paid: 'Esta factura no se puede pagar'
+            no_payment_methods: 'No hay métodos de pago disponibles en este momento'
+            not_enough_credit: 'El saldo a favor disponible no es suficiente'
+        invoice_date: 'Fecha de la factura'
+        payment_label: Pago
+        subtitle: 'Complete el pago de forma segura'
+        title: 'Pagar factura n.º %id%'
+    details: 'Detalles del pago'
+    flash:
+        status:
+            authorized: 'El pago se ha autorizado'
+            cancelled: 'El pago se ha anulado'
+            credit: 'Este pago se ha convertido en saldo a favor de la cuenta.'
+            expired: 'El pago ha caducado'
+            failed: 'El pago ha fallado'
+            new: 'Se ha creado un nuevo pago'
+            pending: 'El pago está pendiente'
+            refunded: 'El pago se ha reembolsado'
+            success: 'El pago se ha completado'
+            suspended: 'El pago se ha suspendido'
+            unconfirmed: 'Todavía no hemos podido confirmar este pago. Vuelva a comprobarlo en unos minutos o póngase en contacto con su proveedor de pagos.'
+            unknown: 'Se ha producido un error desconocido'
+    form:
+        help:
+            internal: 'Si selecciona esta opción, el método de pago solo estará disponible para uso interno. Los clientes no podrán elegirlo para pagar.'
+        label:
+            internal: 'Solo para uso interno'
+        payment_method:
+            placeholder: 'Elija un método de pago'
+    gateway:
+        _fallback:
+            tagline: 'Acepte pagos con esta pasarela.'
+        about:
+            title: 'Acerca de esta pasarela'
+        authorize_net_aim:
+            display_name: 'Authorize.Net (AIM)'
+            tagline: 'Integración antigua de Authorize.Net AIM.'
+        badge:
+            advanced: Avanzada
+            recommended: Recomendada
+        bank_transfer:
+            display_name: 'Transferencia bancaria'
+            overview: 'Registre los pagos que sus clientes hacen por transferencia bancaria. Incluya sus datos bancarios en las facturas para que sepan dónde pagar y marque la factura como pagada cuando reciba el dinero.'
+            tagline: 'Registre pagos hechos por transferencia bancaria directa.'
+        be2bill_direct:
+            display_name: 'Be2Bill Direct'
+            tagline: 'Integración directa antigua de Be2Bill.'
+        be2bill_offsite:
+            display_name: 'Be2Bill Offsite'
+            tagline: 'Integración antigua de Be2Bill con página de pago alojada.'
+        card_terminal:
+            display_name: 'Terminal de pago'
+            overview: 'Registre los pagos con tarjeta que cobra en persona con su propio terminal. SolidInvoice no hace el cargo en la tarjeta: usted marca la factura como pagada cuando el terminal aprueba el pago.'
+            tagline: 'Registre pagos con tarjeta cobrados en su propio terminal.'
+        cash:
+            display_name: Efectivo
+            overview: 'Registre el efectivo que recibe de sus clientes. No se cobra nada en línea: usted marca la factura como pagada cuando tiene el dinero.'
+            tagline: 'Registre pagos en efectivo recibidos en persona.'
+        cheque:
+            display_name: Cheque
+            overview: 'Registre los cheques que recibe de sus clientes. No se cobra nada en línea: usted marca la factura como pagada cuando el cheque se hace efectivo.'
+            tagline: 'Registre pagos hechos con cheque.'
+        compare:
+            title: '¿No sabe cuál elegir?'
+        custom:
+            display_name: 'Método personalizado'
+            overview: 'Configure un método de pago propio, por ejemplo, una billetera local o una pasarela que no aparezca en SolidInvoice. Los pagos se registran a mano.'
+            tagline: 'Cree su propio método de pago con registro manual.'
+        field:
+            enabled:
+                help: 'Active esta opción para que el método de pago esté disponible. Déjela desactivada mientras termina de configurarlo.'
+                label: Activado
+            name:
+                help: 'Un nombre para reconocer este método en SolidInvoice; solo lo ve usted, no sus clientes. Por ejemplo, «Stripe - cuenta principal».'
+                label: 'Nombre visible'
+                placeholder: 'p. ej., Stripe - cuenta principal'
+            paypal:
+                partner:
+                    help: 'Su partner de Payflow, normalmente «PayPal».'
+                    label: Partner
+                password:
+                    help: 'Se encuentra en la misma pantalla de credenciales de API de PayPal. Al editar, déjelo en blanco para conservar el valor guardado.'
+                    label: 'Contraseña de API'
+                signature:
+                    help: 'La cadena larga de firma que aparece junto a sus credenciales de API de PayPal.'
+                    label: 'Firma de API'
+                username:
+                    help: 'Se encuentra en su cuenta de PayPal, en Configuración de la cuenta > Acceso a API > Credenciales de API NVP/SOAP.'
+                    label: 'Nombre de usuario de API'
+                vendor:
+                    help: 'Su ID de inicio de sesión de comerciante (vendor) de Payflow.'
+                    label: 'Vendor / ID de comerciante'
+            sandbox:
+                help: 'Usa el entorno de pruebas de la pasarela con credenciales de prueba, sin mover dinero real. Desactive esta opción para aceptar pagos reales.'
+                label: 'Modo de prueba (sandbox)'
+            stripe:
+                publishable_key:
+                    help: 'Empieza por «pk_». Esta clave se puede compartir públicamente: solo identifica su cuenta de Stripe en el navegador.'
+                    label: 'Clave publicable'
+                secret_key:
+                    help: 'Empieza por «sk_». Manténgala en privado: autoriza cobros en su cuenta. No la comparta nunca.'
+                    label: 'Clave secreta'
+        klarna_checkout:
+            display_name: 'Klarna Checkout'
+            tagline: 'Integración antigua de Klarna Checkout.'
+        klarna_invoice:
+            display_name: 'Klarna Invoice'
+            tagline: 'Integración antigua de Klarna Invoice.'
+        marketplace:
+            subtitle: 'Elija cómo quiere aceptar los pagos de sus clientes o registre los que recibe fuera de línea.'
+        offline:
+            display_name: 'Pago fuera de línea'
+            overview: 'Use este método para registrar los pagos que recibe fuera de la aplicación: un cheque, una tarjeta cobrada en persona o cualquier otra forma de pago. No se cobra nada automáticamente; usted solo marca la factura como pagada.'
+            tagline: 'Registre un pago hecho fuera de SolidInvoice.'
+        payex:
+            display_name: PayEx
+            tagline: 'Integración antigua de PayEx.'
+        paypal:
+            comparison: 'PayPal Express Checkout (recomendado): funciona con una cuenta PayPal Business normal y es la mejor opción para casi todo el mundo. PayPal Pro (Payflow): los clientes no salen de su sitio, pero necesita una suscripción de pago a PayPal Payments Pro o Payflow. Elija Pro solo si PayPal se lo ha configurado expresamente.'
+            setup_label: 'Obtener sus credenciales de API de PayPal'
+        paypal_express_checkout:
+            display_name: 'PayPal Express Checkout'
+            overview: 'PayPal Express Checkout lleva a su cliente a PayPal para aprobar el pago y después lo devuelve a SolidInvoice. Puede pagar con su saldo de PayPal o con una tarjeta de crédito o débito; para pagar con tarjeta no se necesita cuenta de PayPal.'
+            tagline: 'Permita que sus clientes paguen con su cuenta de PayPal o con tarjeta.'
+        paypal_pro_checkout:
+            display_name: 'PayPal Pro (Payflow)'
+            overview: 'PayPal Pro (Payflow) procesa pagos con tarjeta sin enviar a los clientes a PayPal. Necesita una suscripción de pago a PayPal Payments Pro o Payflow. Si no la tiene, use PayPal Express Checkout.'
+            tagline: 'Cobre con tarjeta en su propio sitio (necesita una cuenta PayPal Pro).'
+        section:
+            credentials:
+                subtitle: 'Conecte su cuenta. Encontrará estas claves en el panel de control de su proveedor.'
+                title: Credenciales
+            details:
+                subtitle: 'Cómo se identifica este método de pago en SolidInvoice.'
+                title: Detalles
+            more:
+                subtitle: 'Otros proveedores e integraciones antiguas. Úselos solo si ya tiene una cuenta con ellos.'
+                title: 'Más pasarelas'
+            offline:
+                subtitle: 'Registre los pagos que recibe fuera de SolidInvoice, como efectivo o transferencias bancarias.'
+                title: 'Métodos manuales y fuera de línea'
+            online:
+                subtitle: 'Cobre con tarjeta automáticamente: su cliente paga en una página segura.'
+                title: 'Pasarelas de pago en línea'
+        setup:
+            default_label: 'Cómo obtener sus claves de API'
+        stripe:
+            comparison: 'Stripe Checkout (recomendado): Stripe aloja la página de pago. Es la opción más sencilla de configurar y la más segura, sin trabajo adicional de cumplimiento normativo para usted. Stripe.js: los campos de la tarjeta se integran directamente en SolidInvoice para un aspecto más uniforme, pero usted asume más responsabilidad en el cumplimiento de PCI. Si tiene dudas, elija Stripe Checkout.'
+            setup_label: 'Obtener sus claves de API de Stripe'
+        stripe_checkout:
+            display_name: 'Stripe Checkout'
+            overview: 'Stripe redirige a su cliente a una página de pago segura alojada por Stripe y lo devuelve aquí cuando ha pagado. Es la forma más rápida y segura de aceptar tarjetas, porque Stripe se ocupa de todos los datos sensibles de la tarjeta.'
+            tagline: 'Acepte tarjetas en una página de pago segura alojada por Stripe.'
+        stripe_js:
+            display_name: Stripe.js
+            overview: 'Stripe.js integra los campos de la tarjeta directamente en SolidInvoice en lugar de redirigir a Stripe. El pago resulta más fluido, pero usted asume más responsabilidad en el cumplimiento de PCI. A la mayoría de las empresas les conviene más Stripe Checkout.'
+            tagline: 'Integre los campos de la tarjeta directamente en SolidInvoice (avanzado).'
+    history:
+        title: 'Historial de pagos'
+    invoice_details: 'Detalles de la factura'
+    invoice_summary: 'Resumen de la factura'
+    line_items: 'Conceptos'
+    list:
+        grid:
+            amount: Importe
+            completed_date: 'Fecha de finalización'
+            invoice: Factura
+            invoice_number: 'N.º de factura'
+            message: Mensaje
+            method: 'Método de pago'
+        title: Pagos
+    marketplace:
+        action:
+            configure: Configurar
+        active:
+            title: 'Métodos de pago activos'
+        badge:
+            configured: Configurado
+            disabled: Desactivado
+            enabled: Activado
+            test_mode: 'Modo de prueba'
+        edit_aria: 'Editar %name%'
+        empty:
+            browse: 'Explorar pasarelas de pago'
+            no_gateways: 'Ninguna pasarela coincide con su búsqueda'
+            no_methods: 'No hay métodos de pago configurados'
+            no_methods_hint: 'Para empezar, seleccione una pasarela del catálogo de la izquierda.'
+        gateways:
+            title: 'Pasarelas de pago'
+        modal:
+            close_title: 'Cerrar (Esc)'
+            title: 'Configurar pasarela de pago'
+        search:
+            aria: 'Buscar pasarelas de pago'
+            clear: 'Borrar búsqueda'
+            placeholder: 'Buscar pasarelas…'
+        tab:
+            active: Activos
+            marketplace: Catálogo
+    menu:
+        main: Pagos
+        methods: 'Métodos de pago'
+        receipts: Recibos
+    method:
+        add: 'Añadir método de pago'
+        credit: Saldo a favor
+        delete_has_payments: 'No se puede eliminar el método de pago porque tiene pagos asociados'
+        deleted: 'El método de pago se ha eliminado'
+        invalid_gateway_name: 'El formato del nombre de la pasarela no es válido'
+        label: 'Método de pago'
+        not_found: 'El método de pago no existe'
+        offline: Fuera de línea
+        online: En línea
+        updated: 'El método de pago se ha actualizado.'
+        validation_errors: 'Corrija los errores de validación'
+    method_settings:
+        choice:
+            placeholder: 'Elija una opción'
+    methods:
+        available: 'Métodos de pago disponibles'
+        title: 'Métodos de pago'
+    notes:
+        help: 'Estas notas son solo para uso interno'
+        label: Notas
+        placeholder: 'Añada cualquier nota adicional sobre este pago…'
+    receipt:
+        action:
+            download: 'Descargar recibo'
+            send: 'Enviar recibo'
+            view: 'Ver recibo'
+        amount_paid: 'Importe pagado'
+        balance: 'Saldo restante'
+        confirm_send: '¿Enviar por correo el recibo de cada pago seleccionado a los contactos de su factura?'
+        description: 'Pago de la factura n.º %invoice%'
+        empty:
+            description: 'Hay un recibo disponible por cada pago recibido.'
+            title: 'Todavía no hay recibos'
+        flash:
+            no_contacts: 'La factura no tiene contactos a los que enviar el recibo.'
+            send_failed: 'No se ha podido enviar el recibo. Inténtelo de nuevo.'
+            sent: 'El recibo se ha enviado.'
+        form:
+            send:
+                help: 'Envía un recibo de este pago por correo a los contactos de la factura'
+                label: 'Enviar un recibo digital'
+        invoice_total: 'Total de la factura'
+        list:
+            title: Recibos
+        modal:
+            recipients: 'El recibo se enviará por correo, con una copia en PDF adjunta, a:'
+        never_sent: 'Sin enviar'
+        number: 'N.º de recibo'
+        payment_date: 'Fecha de pago'
+        pdf:
+            title: Recibo
+        received_from: 'Recibido de'
+        sent_at: 'Último envío del recibo'
+        thank_you: 'Gracias por su pago.'
+    record:
+        error:
+            amount_invalid: 'El importe debe ser un número decimal, como «150.00».'
+            amount_not_positive: 'El importe debe ser mayor que cero.'
+            amount_too_large: 'El importe es demasiado alto.'
+            amount_too_precise: 'El importe tiene más decimales de los que admite %currency%.'
+            currency_mismatch: 'La moneda del pago (%currency%) no coincide con la de la factura (%invoice_currency%).'
+            invoice_not_issued: 'La factura todavía no se ha emitido, por lo que no admite pagos.'
+            invoice_not_payable: 'Una factura con el estado «%status%» no admite pagos.'
+            method_unavailable: 'El método de pago «%method%» no existe, está desactivado o es una pasarela en línea.'
+            no_client: 'La factura no tiene cliente.'
+            no_method: 'No hay ningún método de pago fuera de línea activado.'
+            paid_at_future: 'La fecha de pago no puede ser futura.'
+            paid_at_too_old: 'La fecha de pago no puede ser más de un año anterior a la fecha de la factura.'
+    reference:
+        help: 'Número de referencia opcional de este pago'
+        label: Referencia
+        placeholder: 'p. ej., ID de transacción o número de cheque'
+    settings:
+        delete_aria: 'Eliminar método de pago'
+        delete_modal:
+            confirm: '¿Seguro que desea eliminar %name%?'
+            subtitle: 'Esta acción no se puede deshacer'
+            title: 'Eliminar método de pago'
+            warning: 'El método de pago se eliminará y no se podrá recuperar.'
+        save: 'Guardar método de pago'
+        save_aria: 'Guardar método de pago'
+    stats:
+        failed: Fallidos
+        pending: Pendientes
+        this_month: 'Este mes'
+        total_received: 'Total recibido'
+    view:
+        title: 'Pago de %amount%'
+    void:
+        error:
+            credit_spent: 'El cliente ya ha usado el saldo a favor que añadió este pago, por lo que no se puede anular.'
+            not_captured: 'Solo se pueden anular pagos completados.'
+            not_manual: 'Solo se pueden anular pagos registrados a mano. Los pagos en línea se reembolsan desde su pasarela.'
+            too_old: 'Un pago solo se puede anular en los %days% días siguientes a su realización.'
+payment_terms:
+    custom: Personalizadas
+    due_on_receipt: 'Al recibir la factura'
+    end_of_month: 'A fin de mes'
+    end_of_next_month: 'A fin del mes siguiente'
+    net_14: 'A 14 días'
+    net_15: 'A 15 días'
+    net_30: 'A 30 días'
+    net_45: 'A 45 días'
+    net_60: 'A 60 días'
+    net_7: 'A 7 días'
+    net_90: 'A 90 días'
+pdf:
+    additional_information: 'Información adicional'
+    page: 'Página %page% de %total%'
+product:
+    add: 'Añadir producto'
+    details: 'Detalles del producto'
+    edit: 'Editar producto'
+    flash:
+        saved: 'El producto se ha guardado'
+    form:
+        description: 'Indique el nombre, la descripción, el precio y el impuesto predeterminado de este producto'
+        no_tax: 'Sin impuesto'
+        price: Precio
+        quantity: Cantidad
+        subtitle: 'Guarde un producto para añadirlo a facturas y presupuestos con un clic'
+        tax: Impuesto
+    grid:
+        create: 'Añadir producto'
+        delete_confirm: '¿Seguro que desea eliminar los productos seleccionados? Las facturas y los presupuestos que ya los usan no se verán afectados.'
+        price: Precio
+        quantity: Cantidad
+        tax: Impuesto
+    picker:
+        manage: 'Administrar productos'
+        no_results: 'No se encontraron productos'
+        placeholder: '+ Añadir producto…'
+        upgrade: '+ Añadir producto'
+    title: Productos
+profile:
+    api:
+        create: 'Crear token'
+        doc_link: 'documentación de la API'
+        doc_notice: 'Para consultar cómo funciona la API, visite la %link%.'
+        flash:
+            created: 'El token de API se ha creado'
+            revoked: 'El token de API se ha revocado'
+        form:
+            description_placeholder: 'Descripción opcional de este token…'
+            title: 'Crear token de API'
+            title_created: 'Token de API creado'
+            title_new: 'Crear nuevo token de API'
+            token_confirmed: 'He copiado el token'
+            token_copied: Copiado
+            token_copy: Copiar
+            token_copy_warning: 'Copie este token ahora. Por motivos de seguridad, no se volverá a mostrar.'
+            token_important: Importante
+            token_name: 'Nombre del token'
+            token_usage: 'Use este token en el encabezado X-API-TOKEN de las solicitudes a la API.'
+            token_value: 'Valor del token'
+        grid:
+            last_used: 'Último uso'
+            usage_count: 'Número de usos'
+        history:
+            description: 'Solicitudes a la API realizadas con este token.'
+            list:
+                date: Fecha
+                endpoint: Endpoint
+                ip: 'Dirección IP'
+                method: Método
+                user_agent: 'Agente de usuario'
+            modal_title: 'Historial de solicitudes a la API: %name%'
+            status_code:
+                client_error: '4xx Error del cliente'
+                redirect: '3xx Redirección'
+                server_error: '5xx Error del servidor'
+                success: '2xx Correcto'
+        stats:
+            active_tokens: 'Tokens activos'
+            calls_month: 'Llamadas a la API este mes'
+            last_activity: 'Última actividad'
+            most_used: 'Token más usado'
+        title: 'Tokens de API'
+        tokens:
+            history: 'Ver historial'
+            revoke: Revocar
+            used:
+                never: Nunca
+    edit:
+        section:
+            personal:
+                description: 'Su nombre y sus datos de contacto'
+                title: 'Datos personales'
+        subtitle: 'Actualice su información personal y sus datos de contacto'
+        success: 'Su perfil se ha actualizado'
+        title: 'Actualizar perfil'
+    nav:
+        api_keys: 'Claves de API'
+        change_password: 'Cambiar contraseña'
+        connected_apps: 'Aplicaciones conectadas'
+        data_export: 'Exportación de datos'
+        notifications: Notificaciones
+        preferences: Preferencias
+        profile: Perfil
+        refer_and_earn: 'Recomendar y ganar'
+        two_factor: 'Autenticación de dos factores'
+    password_change:
+        success: 'Su contraseña se ha actualizado'
+    show:
+        email: Correo electrónico
+        first_name: 'Nombre'
+        last_login: 'Último inicio de sesión'
+        last_name: 'Apellidos'
+        mobile: Teléfono
+        personal:
+            description: 'Sus datos de contacto y la información de su cuenta'
+            title: 'Información personal'
+        security:
+            2fa_enabled: 'La autenticación de dos factores está activada'
+            description: 'Administre la configuración de seguridad de su cuenta'
+            enable: Activar
+            google:
+                badge: Vinculada
+                link: 'Vincule su cuenta con Google para iniciar sesión más fácilmente'
+                linked: 'Su cuenta está vinculada con Google'
+                sign_in: 'Iniciar sesión con Google'
+                title: 'Cuenta de Google'
+            manage: Administrar
+            password:
+                description: 'Cambie su contraseña para mantener segura su cuenta'
+                title: Contraseña
+            title: Seguridad
+        title: 'Perfil: %username%'
+        update_profile: 'Actualizar perfil'
+quote:
+    action:
+        create:
+            success: 'El presupuesto se ha creado'
+        edit:
+            success: 'El presupuesto se ha actualizado'
+        pdf: PDF
+        print: Imprimir
+    amount_payable: 'Importe a pagar'
+    client:
+        choose: 'Elija un cliente'
+        create: 'Añada uno ahora'
+        create_new: 'Datos del nuevo cliente'
+        empty: 'Todavía no ha creado ningún cliente.'
+        inline:
+            currency_note: 'Para este cliente se usará la moneda predeterminada del sistema.'
+    clone:
+        success: 'El presupuesto se ha duplicado'
+    create:
+        new: 'Crear presupuesto'
+        subtitle: 'Prepare presupuestos profesionales para sus clientes'
+        title: 'Crear presupuesto'
+    custom_fields:
+        title: 'Campos personalizados'
+    edit:
+        title: 'Editar presupuesto'
+    email:
+        send_failed: 'No se ha podido enviar el correo con el presupuesto. Compruebe la configuración del correo electrónico en Configuración.'
+    external:
+        footer:
+            cta: 'Envíe gratis sus propias facturas'
+            description: 'Facturación para profesionales independientes y pequeñas empresas'
+            powered_by: 'Con la tecnología de'
+        tagline: 'Facturación profesional sin complicaciones'
+    from: De
+    grid:
+        quote_number: 'N.º de presupuesto'
+    id:
+        cancel: 'Cancelar la edición del número de presupuesto'
+        edit: 'Editar el número de presupuesto'
+        save: 'Guardar el número de presupuesto'
+    invoice_taxes:
+        add: 'Añadir impuesto'
+        heading:
+            direction: Efecto
+            note: Nota
+        informational: Informativo
+        remove: 'Quitar impuesto'
+        subtitle: 'Añada impuestos que se aplican al total del documento, como retenciones o recargos fijos.'
+    item:
+        add: 'Añadir concepto'
+        description:
+            add: 'Añadir descripción'
+            label: 'Descripción del concepto'
+            placeholder: 'Describa el servicio o producto…'
+        heading:
+            name: Concepto
+            price: Precio
+            qty: Cant.
+        name:
+            label: 'Nombre del concepto'
+            placeholder: 'p. ej., Diseño de sitio web'
+        remove: 'Quitar concepto'
+        reorder: 'Reordenar concepto: arrástrelo o muévalo con las flechas arriba y abajo del teclado'
+        reordered: 'Concepto movido a la posición %position% de %total%'
+        tax:
+            add: '+ Añadir impuesto'
+            remove: 'Quitar impuesto'
+    items:
+        empty:
+            description: 'Añada el primer concepto para empezar'
+            title: 'Todavía no hay conceptos'
+        title: 'Conceptos'
+    label: 'N.º de presupuesto'
+    line_tax: 'Impuestos por concepto'
+    list:
+        title: Presupuestos
+    menu:
+        list: 'Lista de presupuestos'
+        main: Presupuestos
+    notes: Notas
+    pdf:
+        date: 'Fecha del presupuesto'
+        expired: CADUCADO
+        expires_today: 'CADUCA HOY'
+        prepared_for: 'Preparado para'
+        title: PRESUPUESTO
+        total: 'Total del presupuesto'
+        valid_until: 'Válido hasta'
+    save:
+        draft: 'Guardar como borrador'
+        publish: Publicar
+        send: 'Guardar y enviar'
+        update: Actualizar
+    send:
+        verify_hint: 'Confirme su dirección de correo electrónico para enviar presupuestos. ¿No encuentra el correo? Revise la carpeta de spam o'
+    send_to: 'Enviar presupuesto a:'
+    stats:
+        accepted_quotes: Aceptados
+        declined_quotes: Rechazados
+        pending_quotes: Pendientes
+        total_quotes: 'Total de presupuestos'
+    subtotal: Subtotal
+    summary: 'Resumen del presupuesto'
+    tabs:
+        active: Activos
+        archived: Archivados
+        label: 'Navegación por la lista de presupuestos'
+    template:
+        friendly:
+            greeting: 'Hola, %name%:'
+            intro: 'Gracias de nuevo por su interés en trabajar con nosotros. Aquí tiene el presupuesto del trabajo. Si algo no le cuadra, no dude en decírnoslo.'
+            signoff: 'Un cordial saludo y hasta pronto.'
+    terms: Condiciones
+    terms_notes:
+        title: 'Condiciones y notas'
+        toggle: 'Mostrar u ocultar la sección de condiciones y notas'
+    title: 'Presupuesto n.º %id%'
+    to: Para
+    totals:
+        title: Resumen
+    transition:
+        action:
+            accept: 'El presupuesto se ha aceptado y se ha creado una factura'
+            archive: 'El presupuesto se ha archivado'
+            cancel: 'El presupuesto se ha anulado'
+            decline: 'El presupuesto se ha rechazado'
+            expire: 'El presupuesto ha caducado'
+            new: 'El presupuesto es ahora un borrador'
+            publish: 'El presupuesto se ha publicado'
+            reopen: 'El presupuesto se ha reabierto'
+            send: 'El presupuesto se ha enviado'
+            sent: 'El presupuesto se ha enviado'
+        exception:
+            accept: 'No se puede aceptar el presupuesto'
+            archive: 'No se puede archivar el presupuesto'
+    valid_until: 'Válido hasta'
+    validity:
+        date_help: 'Se calcula a partir del período de validez. Elija «Otra fecha» para indicar una distinta.'
+        label: 'Validez'
+        period:
+            14_days: '14 días'
+            30_days: '30 días'
+            60_days: '60 días'
+            7_days: '7 días'
+            90_days: '90 días'
+            custom: 'Otra fecha'
+            none: 'Sin caducidad'
+    view:
+        related_invoice: 'Factura relacionada'
+        toolbar:
+            accept: Aceptar
+            cancel: Anular
+            clone: Duplicar
+            decline: Rechazar
+            more_actions: 'Más acciones'
+            publish_and_send: 'Publicar y enviar'
+            reopen: Reabrir
+            send: Enviar
+            toggle_dropdown: 'Abrir o cerrar el menú'
+            view_invoice: 'Ver factura'
+    withholding: Retención
+saas:
+    action:
+        back: Atrás
+        contact_support: 'Contactar con soporte'
+        contact_support_short: 'Contactar con soporte'
+    cancelled:
+        changed_mind: '¿Ha cambiado de opinión?'
+        data_safe: 'Nos encantaría tenerle de vuelta. Sus datos están a salvo y le estarán esperando cuando reactive la suscripción.'
+        feature_clients: 'Gestión de clientes y contactos'
+        feature_history: 'Acceso al historial de pagos y a los informes'
+        feature_invoices: 'Creación de facturas y presupuestos'
+        feature_payments: 'Cobro en línea a sus clientes'
+        feature_recurring: 'Facturas recurrentes y suscripciones'
+        features_heading: 'Funciones que necesitan una suscripción activa:'
+        reactivate: 'Reactivar suscripción'
+        subtitle: 'Su suscripción se ha cancelado. Puede volver cuando quiera por %price%/mes.'
+        title: 'Lamentamos que se vaya'
+    change:
+        description: 'Elija otro plan. El cambio a un plan superior es inmediato. El cambio al plan gratuito se aplica al final del período de facturación actual.'
+        heading: 'Cambie su plan'
+        title: 'Cambiar de plan'
+    company:
+        access_other: 'Tiene acceso a otras empresas.'
+        switch_to: 'Cambiar a %company%'
+    confirm:
+        feature: Función
+        free_notice: 'Su plan de pago seguirá funcionando hasta el final del período de facturación actual y después pasará automáticamente al plan gratuito.'
+        heading: 'Confirmar el cambio a %plan%'
+        paid_notice: 'Su plan cambiará a %plan% de inmediato. Nuestro proveedor de pagos procesará el cambio y aplicará la parte proporcional en su próxima factura.'
+        title: 'Confirmar el cambio a un plan inferior'
+        what_changes: 'Qué cambia'
+    feature:
+        approaching_limit: 'Se acerca al límite del plan'
+        available_on_plan: 'Esta función está disponible en el plan %plan%.'
+        remaining: 'Quedan %remaining% de %total%.'
+        upgrade_required: 'Se requiere un plan superior'
+        upgrade_to: 'Pasar a %plan%'
+    flash:
+        checkout_failed: 'No se ha podido iniciar el proceso de pago. Inténtelo de nuevo más tarde.'
+        downgrade_cancel_failed: 'No se ha podido cancelar el cambio programado: %error%'
+        downgrade_cancelled: 'El cambio de plan programado se ha cancelado.'
+        downgrade_scheduled: 'Su plan cambiará a uno inferior al final del período de facturación actual.'
+        free_plan_active: 'Su plan gratuito ya está activo.'
+        invalid_plan: 'El plan seleccionado no es válido.'
+        invalid_token: 'Token de seguridad no válido. Inténtelo de nuevo.'
+        no_plans_available: 'No hay planes de suscripción disponibles.'
+        no_subscription: 'No se ha encontrado ninguna suscripción.'
+        no_subscription_short: 'No se ha encontrado ninguna suscripción'
+        plan_changed: 'Su plan se ha cambiado.'
+        plan_update_failed: 'No se ha podido actualizar su plan: %error%'
+        plan_updated: 'Su plan se ha actualizado.'
+        subscription_activated: 'Su suscripción se ha activado.'
+        trial_ended_on_free: 'Su período de prueba ha terminado, por lo que su cuenta está ahora en el plan Free. Todo lo que ha creado sigue aquí.'
+        trial_started: '%plan% está activo hasta el %date%. No se necesita tarjeta.'
+        trial_upgraded: 'Su prueba ahora incluye %plan%. Sigue terminando el %date%.'
+    menu:
+        billing: Suscripción
+    overview:
+        cancel_change: 'Cancelar el cambio'
+        change_plan: 'Cambiar de plan'
+        choose_to_continue: 'Elija un plan para continuar.'
+        current_plan: 'Plan actual'
+        free: Gratis
+        manage_payment_method: 'Administrar método de pago'
+        next_renewal: 'Próxima renovación'
+        past_due_message: 'Actualice sus datos de pago para mantener activa la suscripción.'
+        past_due_title: 'Pago atrasado'
+        paused_message: 'Su suscripción está en pausa.'
+        pending_change_message: 'Pasará al plan %plan% el %date%.'
+        pending_change_title: 'Cambio de plan programado'
+        plan_features: 'Funciones del plan'
+        renewal: Renovación
+        renewal_none: —
+        started: Inicio
+        status:
+            active: Activa
+            cancelled: Cancelada
+            expired: Caducada
+            inactive: Inactiva
+            past_due: 'Pago atrasado'
+            paused: En pausa
+            pending: Pendiente
+            trial: Prueba
+            unpaid: Impagada
+        title: Suscripción
+        trial_ended: 'Su período de prueba ha terminado.'
+        trial_ends: 'Fin de la prueba'
+        trial_keep_features: 'Suscríbase para seguir usando todas las funciones cuando termine la prueba.'
+    paused:
+        feature_clients: 'Gestión de clientes y contactos'
+        feature_invoices: 'Facturas y presupuestos sin límite'
+        feature_payments: 'Procesamiento profesional de pagos'
+        feature_recurring: 'Facturas recurrentes y suscripciones'
+        feature_reports: 'Informes y análisis financieros'
+        features_heading: 'Reanude la suscripción para acceder a estas funciones:'
+        resume: 'Reanudar suscripción'
+        subtitle: 'No se le cobrará nada mientras la suscripción esté en pausa. Reanúdela cuando quiera por %price%/mes para recuperar el acceso a todas las funciones.'
+        title: 'Su suscripción está en pausa'
+        while_paused: 'Durante la pausa'
+        while_paused_message: 'Sus datos están a salvo y le estarán esperando. Durante este tiempo no se le cobrará nada, pero no podrá usar las funciones hasta que reanude la suscripción.'
+    pending:
+        activate: 'Empezar'
+        already_activated: '¿Ya la ha activado?'
+        just_completed_message: 'Si acaba de completar el pago, la suscripción puede tardar un momento en activarse. Actualice esta página o espere unos segundos.'
+        just_completed_title: '¿Acaba de completar el pago?'
+        need_help: '¿Necesita ayuda?'
+        secure_checkout: 'Pago seguro · Cancele cuando quiera · Sin cargos ocultos'
+        secure_checkout_paid_trial: 'Pago seguro · Cancele cuando quiera durante la prueba · Sin cargos ocultos'
+        subtitle: 'Elija un plan para acceder a la facturación, los pagos en línea y los informes, y siga adelante con su negocio. Puede cambiar o cancelar cuando quiera.'
+        subtitle_paid_trial: 'Elija un plan y añada sus datos de pago para empezar. Puede cancelar en cualquier momento.'
+        switch_company: 'Cambiar a otra empresa'
+        title: 'Acceda a todo SolidInvoice'
+        title_paid_trial: 'Elija su plan'
+    plan:
+        choose: 'Elegir plan'
+        continue_free: 'Continuar con Free'
+        current: 'Plan actual'
+        included: Incluido
+        just_getting_started: '¿Está empezando?'
+        no_credit_card: 'Sin tarjeta de crédito'
+        not_included: 'No incluido'
+        per_month: /mes
+        recommended: Recomendado
+        subscribe: Suscribirse
+        subscribe_to: 'Suscribirse a %plan%'
+        unlimited: Sin límite
+        your_current_plan: 'Su plan actual'
+    pricing:
+        subtitle: 'Elija el plan que se ajuste a sus necesidades. Podrá cambiarlo más adelante.'
+        title: 'Elija su plan'
+    recurring:
+        feature_blocked: 'Las facturas recurrentes no están disponibles en su plan actual.'
+        feature_blocked_upgrade: 'Las facturas recurrentes no están disponibles en su plan actual. Pase a %plan% para activar esta factura recurrente.'
+    trial_banner:
+        cancelled:
+            cta: 'Renovar suscripción'
+            message: 'Su suscripción se ha cancelado. Perderá el acceso el %date%.'
+            title: 'Suscripción cancelada'
+        coupon:
+            cta: 'Conservar %plan%'
+            message: 'Su prueba termina el %date%. Conserve %plan% y obtenga un %percent% % de descuento durante los 3 primeros meses con el código %code%.'
+            title: '%percent% % de descuento en %plan%'
+        ending:
+            cta: 'Conservar %plan%'
+            message: 'Conserve %plan% para seguir usando todo lo que ha estado probando.'
+            title: 'Su prueba de %plan% termina el %date%'
+    trial_expired:
+        activate: 'Activar suscripción'
+        activate_save: 'Activar y ahorrar un %percent% %'
+        feature_clients: 'Gestión de clientes y contactos'
+        feature_invoices: 'Facturas y presupuestos sin límite'
+        feature_payments: 'Procesamiento profesional de pagos'
+        feature_recurring: 'Facturas recurrentes y suscripciones'
+        feature_reports: 'Informes y análisis financieros'
+        features_heading: 'Siga disfrutando de estas funciones:'
+        promo_code: 'Código promocional'
+        promo_heading: 'No se vaya todavía: tiene un %percent% % de descuento'
+        promo_message: 'Active ahora su suscripción y use el código <strong>%code%</strong> al pagar para obtener un <strong>%percent% % de descuento durante los 3 primeros meses</strong>. Siga enviando facturas sin interrupciones.'
+        title: 'Su período de prueba ha terminado'
+    trial_start:
+        after: 'Cuando termine, volverá a %plan% y lo conservará todo.'
+        button: 'Empezar mi prueba de %plan%'
+        move_up:
+            body: 'Su prueba pasa a %plan% y sigue terminando el %date%. No se necesita tarjeta.'
+            button: 'Pasar mi prueba a %plan%'
+            heading: 'Añada %plan% a su prueba'
+        no_card: 'No se necesita tarjeta.'
+        title: 'Pruebe %plan%'
+    welcome:
+        cancel_anytime: 'Cancele cuando quiera'
+        cancel_anytime_detail: 'Si cambia de opinión antes de que termine la prueba, no pagará nada.'
+        cta_caption: 'No se le cobrará nada hasta que termine la prueba.'
+        cta_no_trial: 'Obtener acceso completo'
+        included_heading: 'Qué incluye'
+        just_completed_message: 'Si acaba de introducir sus datos de pago, la confirmación puede tardar unos segundos. Actualice la página o espere: se actualizará sola.'
+        just_completed_title: '¿Acaba de completar el pago?'
+        need_help: '¿Tiene alguna pregunta antes de empezar?'
+        no_charge: 'Hoy no paga nada'
+        no_charge_detail: 'Solo le cobraremos cuando termine la prueba gratuita.'
+        plan_label: 'Su plan'
+        plan_then: 'después, %price%/mes'
+        secure_checkout: 'Pago seguro'
+        secure_checkout_detail: 'Los datos de su tarjeta se cifran y los gestiona nuestro proveedor de pagos.'
+        subtitle_no_trial: 'Añada sus datos de pago para activar la suscripción y empezar a enviar facturas, controlar los pagos y cobrar, todo desde un mismo lugar.'
+        title: 'Le damos la bienvenida, %name%'
+        title_no_name: 'Le damos la bienvenida'
+        title_no_trial: 'Está a un paso del acceso completo'
+search:
+    at_least: 'como mínimo'
+    at_most: 'como máximo'
+    available_qualifiers: 'Calificadores disponibles'
+    between_range: 'dentro de un rango'
+    comparison_operators: 'Operadores de comparación'
+    description: Descripción
+    error: 'La búsqueda ha fallado. Inténtelo de nuevo.'
+    exact_match: 'coincidencia exacta'
+    example_overdue: 'Todos los registros vencidos de todas las secciones'
+    example_paid: 'Facturas pagadas con un importe superior a 500'
+    example_payments: 'Pagos ordenados de mayor a menor importe'
+    example_pending: 'Elementos pendientes vinculados a Acme Corp'
+    example_queries: 'Ejemplos de búsqueda'
+    example_quotes: 'Presupuestos creados después del 1 de enero de 2024'
+    filter_amount: 'Filtrar por importe'
+    filter_client: 'Filtrar por nombre del cliente'
+    filter_created: 'Filtrar por fecha de creación'
+    filter_status: 'Filtrar por estado del registro'
+    greater_than: 'mayor que'
+    groups:
+        clients: Clientes
+        contacts: Contactos
+        invoices: Facturas
+        payments: Pagos
+        quotes: Presupuestos
+        recurring_invoices: 'Facturas recurrentes'
+    guide: 'Guía de búsqueda'
+    guide_title: 'Guía de búsqueda'
+    intro: 'Escriba para buscar en todas las secciones. Use calificadores para acotar y filtrar los resultados. Puede combinar varios en una misma búsqueda.'
+    less_than: 'menor que'
+    limit_section: 'Limitar la búsqueda a una sección concreta'
+    no_results: 'No se encontraron resultados'
+    operators_apply_to: 'Se aplica a %amount% y %created%'
+    placeholder: Buscar…
+    qualifier: Calificador
+    qualifiers:
+        amount: Importe
+        client: Cliente
+        created: Creación
+        in: Sección
+        sort: Orden
+        status: Estado
+    remove_filter: Quitar
+    searching: Buscando…
+    sort_results: 'Ordenar los resultados'
+    supports_operators: 'Admite operadores de comparación y rangos (véase más abajo)'
+    values_syntax: 'Valores / Sintaxis'
+security:
+    login:
+        login: Iniciar sesión
+        login_with_google: 'Iniciar sesión con Google'
+        no_account: '¿Todavía no tiene una cuenta?'
+        or: o
+        register_now: 'Regístrese ahora'
+    register:
+        cta: 'Crear cuenta gratuita'
+        features:
+            clients:
+                description: 'Tenga toda la información de sus clientes organizada en un solo lugar'
+                title: 'Gestión de clientes'
+            invoices:
+                description: 'Cree facturas atractivas y personalizables en segundos'
+                title: 'Facturas profesionales'
+            payments:
+                description: 'Acepte pagos en línea y siga cada transacción'
+                title: 'Control de pagos'
+            subtitle: 'Únase a los miles de profesionales independientes y pequeñas empresas que gestionan sus finanzas con SolidInvoice'
+            tax:
+                description: 'Cálculo automático de impuestos e informes detallados'
+                title: 'Gestión de impuestos'
+            title: 'Empiece a facturar en minutos'
+        heading: 'Cree su cuenta gratuita'
+        links:
+            google: 'Registrarse con Google'
+            login: '¿Ya tiene una cuenta?'
+            signin: 'Iniciar sesión'
+        password: Contraseña
+        placeholders:
+            email: nombre@ejemplo.com
+            password: 'Cree una contraseña segura'
+        show_password: 'Mostrar contraseña'
+        subheading: 'Empiece hoy con SolidInvoice'
+        terms_agreement: 'Acepto los Términos y condiciones y la Política de privacidad'
+        terms_agreement_html: 'Acepto los <a href="https://solidinvoice.co/terms-of-service" target="_blank" class="link-primary" rel="external noreferrer noopener">Términos y condiciones</a> y la <a href="https://solidinvoice.co/privacy-policy" target="_blank" class="link-primary" rel="external noreferrer noopener">Política de privacidad</a>'
+        title: Registrarse
+        trust:
+            control: 'Sus datos, bajo su control'
+            encryption: 'Cifrado de nivel bancario'
+            opensource: 'Código abierto'
+    two_factor:
+        code_aria_label: 'Introduzca el código de verificación de 6 dígitos'
+        code_placeholder: '000000'
+        email:
+            check_inbox: 'Revise su bandeja de entrada y la carpeta de spam'
+            description: 'Le hemos enviado un código de verificación de 6 dígitos por correo electrónico'
+            expires: 'El código caduca en 10 minutos'
+            no_code: '¿No ha recibido el código?'
+            resend: 'Reenviar código'
+            title: 'Verificación por correo electrónico'
+        lost_authenticator: '¿No tiene acceso a su aplicación de autenticación? Use un %link_start%código de recuperación%link_end%.'
+        security_notice: 'Este es un paso de seguridad adicional para proteger su cuenta'
+        settings:
+            backup:
+                description: 'Use estos códigos si pierde el acceso a su dispositivo de autenticación'
+                download: Descargar
+                download_text: 'Descargar como archivo de texto'
+                important: 'Importante:'
+                regenerate: 'Generar códigos nuevos'
+                save_notice: 'Guarde estos códigos en un lugar seguro. Cada código se puede usar una sola vez.'
+                store_safely: 'Guárdelos en un lugar seguro: cada uno se puede usar una sola vez'
+                title: 'Códigos de recuperación'
+                view: 'Ver códigos'
+            disable: Desactivar
+            email:
+                codes_sent_to: 'Los códigos se enviarán a'
+                description: 'Reciba un código de verificación por correo electrónico al iniciar sesión'
+                title: 'Autenticación por correo electrónico'
+            enable: Activar
+            modal:
+                enter_code: 'Introduzca el código de 6 dígitos de su aplicación'
+                manual_entry: '¿No puede escanearlo? Introduzca la clave manualmente'
+                manual_instruction: 'Introduzca esta clave en su aplicación de autenticación:'
+                qr_alt: 'Código QR'
+                scan_instruction: 'Escanee este código QR con su aplicación de autenticación'
+                scan_qr: 'Escanear código QR'
+                setup_title: 'Configurar aplicación de autenticación'
+                verify_code: 'Verificar código'
+                verify_enable: 'Verificar y activar'
+            set_up: 'Configurar'
+            status:
+                disabled: Desactivado
+                enabled: Activado
+            totp:
+                configured: 'Su aplicación de autenticación está configurada y lista para usar'
+                description: 'Use Google Authenticator, Authy o una aplicación similar para la verificación'
+                not_configured: 'Configure una aplicación de autenticación para mayor seguridad'
+                title: 'Aplicación de autenticación'
+            trusted:
+                badge: 'De confianza'
+                description: 'En este dispositivo de confianza no se pide la verificación en dos pasos'
+                note: 'No se le pedirán códigos de verificación en este dispositivo'
+                revoke: 'Retirar confianza'
+                title: 'Dispositivo de confianza'
+        subtitle: 'Añada una capa adicional de seguridad a su cuenta'
+        title: 'Autenticación de dos factores'
+        totp:
+            description: 'Introduzca el código de verificación de su aplicación de autenticación'
+        trust_device: 'Confiar en este dispositivo durante 30 días'
+        try_another_method: 'Probar otro método de verificación'
+        use_email: 'Usar el correo electrónico'
+        use_totp: 'Usar la aplicación de autenticación'
+        verification_code: 'Código de verificación'
+        verify_continue: 'Verificar y continuar'
+settings:
+    address:
+        city: Ciudad
+        city_placeholder: Ciudad
+        country: País
+        state: 'Provincia o estado'
+        state_placeholder: 'Provincia o estado'
+        street1: 'Dirección (línea 1)'
+        street1_placeholder: 'Calle y número'
+        street2: 'Dirección (línea 2)'
+        street2_placeholder: 'Piso, puerta, oficina, etc. (opcional)'
+        zip: 'Código postal'
+        zip_placeholder: 'Código postal'
+    bcc_address:
+        help: 'Reciba una copia oculta de cada correo de este tipo que se envíe: %type%.'
+    description:
+        design:
+            template: 'Plantilla de diseño que se usa en todas las facturas y presupuestos que ven sus clientes: descargas en PDF, correos y portal del cliente.'
+        invoice:
+            bcc_address: 'Enviar una copia oculta de la factura a esta dirección'
+            email_subject: 'Para incluir el número de la factura en el asunto, escriba {id} donde quiera que aparezca'
+            id_generation:
+                id_prefix: 'Ejemplo: INV-'
+                id_suffix: 'Ejemplo: -INV'
+            payment_terms: 'Condiciones de pago predeterminadas de las nuevas facturas. Cada cliente puede tener las suyas.'
+            reminder:
+                enabled: 'Activar los recordatorios automáticos de pago de facturas'
+                pre_due_days: 'Días antes del vencimiento para enviar el recordatorio previo (0 para desactivarlo)'
+                pre_due_enabled: 'Enviar un recordatorio antes de que venza la factura'
+            watermark: 'Mostrar en la factura una marca de agua con el estado'
+        payment:
+            receipt:
+                auto_send: 'Enviar al cliente un recibo por correo cada vez que se reciba un pago'
+        quote:
+            bcc_address: 'Enviar una copia oculta del presupuesto a esta dirección'
+            email_subject: 'Para incluir el número del presupuesto en el asunto, escriba {id} donde quiera que aparezca'
+            id_generation:
+                id_prefix: 'Ejemplo: QUOT-'
+                id_suffix: 'Ejemplo: -QUOT'
+            watermark: 'Mostrar en el presupuesto una marca de agua con el estado'
+        system:
+            domain:
+                custom_domain: 'Dominio propio de esta empresa (déjelo en blanco para usar la URL predeterminada).'
+    email_subject:
+        help: 'Use {id} para incluir el número del documento. Ejemplo: «%type% n.º {id}»'
+        placeholder: '%type% n.º {id}'
+    logo:
+        help: 'Recomendado: imagen cuadrada de al menos 200x200 px, en formato PNG o JPG.'
+    mail_transport:
+        provider:
+            label: 'Proveedor de correo'
+            placeholder: 'Elija un proveedor de correo'
+    numbering:
+        description: 'Configure cómo se generan los números de este tipo de documento: %type%.'
+    numbering_strategy:
+        help: 'Elija cómo se generan los números de este tipo de documento: %type%.'
+    page:
+        company:
+            business_address: 'Dirección de la empresa'
+            business_details: 'Datos de la empresa'
+            contact_details: 'Datos de contacto'
+            contact_email: 'Correo electrónico de contacto'
+            contact_email_placeholder: contact@yourcompany.com
+            contact_help: 'Esta información aparecerá en sus facturas y presupuestos.'
+            currency: 'Moneda predeterminada'
+            currency_help: 'La moneda predeterminada de las nuevas facturas y presupuestos. Los que ya haya emitido conservan la moneda con la que se emitieron.'
+            logo: 'Logotipo de la empresa'
+            name: 'Nombre de la empresa'
+            name_placeholder: 'El nombre de su empresa'
+            phone: 'Número de teléfono'
+            phone_placeholder: '+1 (555) 123-4567'
+            profile: 'Perfil de la empresa'
+        danger:
+            delete: 'Eliminar empresa'
+            delete_help: 'Elimine de forma permanente su empresa y todos sus datos. Esta acción no se puede deshacer.'
+            modal:
+                company_name_aria: 'Nombre de la empresa que debe escribir'
+                confirm_prompt: 'Para confirmar la eliminación, escriba el nombre de la empresa exactamente como aparece a continuación:'
+                input_placeholder: 'Escriba el nombre de la empresa para confirmar'
+                title: 'Confirmar la eliminación de la empresa'
+                warning: ¡Atención!
+                warning_help: 'Se eliminarán de forma permanente su empresa y todos sus datos, incluidos facturas, presupuestos, clientes y pagos. Esta acción no se puede deshacer.'
+            title: 'Zona de peligro'
+        design:
+            template:
+                available: 'Sus plantillas'
+                default: Predeterminada
+                more: 'Más plantillas'
+                more_help: 'Cada plantilla es una compra única para esta empresa. Desbloquee una para usarla.'
+                preview_full: 'Abrir vista previa completa'
+                preview_title: 'Vista previa de la plantilla'
+                subtitle: 'Elija el diseño de todas las facturas y presupuestos que ven sus clientes: descargas en PDF, correos y portal del cliente.'
+                title: 'Plantilla de facturas y presupuestos'
+                unlock: Desbloquear
+                unlock_continue: 'Continuar al pago'
+                unlock_price: '%price%, pago único.'
+                unlock_scope: 'Desbloquea esta plantilla solo para %company%, incluidas las actualizaciones futuras. Las demás empresas necesitan su propia licencia.'
+                unlock_title: 'Desbloquear «%template%» para %company%'
+        display:
+            title: 'Opciones de visualización'
+            watermark: 'Mostrar marca de agua con el estado'
+        domain:
+            custom_domain: 'Dominio propio'
+            dns_footer: 'Cuando el CNAME esté configurado, su dominio apuntará automáticamente a SolidInvoice. No tendrá que hacer nada más.'
+            dns_help: 'Después de guardar, añada un registro CNAME en su proveedor de DNS para que el dominio apunte a SolidInvoice. Los cambios de DNS pueden tardar hasta 24 horas en propagarse.'
+            dns_name: 'Nombre / Host'
+            dns_title: 'Es necesario configurar el DNS'
+            dns_type: Tipo
+            dns_value: 'Valor / Destino'
+            subtitle: 'Use SolidInvoice desde su propio dominio (p. ej., invoices.yourcompany.com) en lugar de la URL predeterminada.'
+            title: Dominio
+        email:
+            bcc: 'Dirección para copia oculta (CCO)'
+            delivery:
+                subtitle: 'Elija y configure el servicio de envío de correo.'
+                title: 'Envío de correo'
+            notifications: 'Notificaciones por correo'
+            sender:
+                from_address: 'Dirección del remitente'
+                from_address_help: 'Las respuestas se enviarán a esta dirección.'
+                from_name: 'Nombre del remitente'
+                from_name_help: 'El nombre que aparece en el campo «De».'
+                from_name_placeholder: 'El nombre de su empresa'
+                subtitle: 'Configure cómo ven sus correos los destinatarios.'
+                title: 'Datos del remitente'
+            subject: 'Asunto del correo'
+        general:
+            title: 'Configuración general'
+        numbering:
+            example: 'Ejemplo:'
+            prefix: 'Prefijo'
+            prefix_help: 'Se añade delante del número. P. ej., «INV-» da como resultado INV-001'
+            strategy: 'Método de numeración'
+            suffix: 'Sufijo'
+            suffix_help: 'Se añade detrás del número. P. ej., «-2024» da como resultado 001-2024'
+            title: 'Numeración'
+        payment_terms:
+            help: 'Las nuevas facturas se crean con estas condiciones. Cada cliente puede tener las suyas. Si elige «Personalizadas», deberá indicar usted la fecha de vencimiento.'
+            label: 'Condiciones de pago predeterminadas'
+            title: 'Condiciones de pago'
+        receipt:
+            auto_send: 'Enviar los recibos automáticamente'
+            auto_send_help: 'Envía un recibo por correo, con una copia en PDF, a los contactos de la factura cada vez que se recibe un pago: en línea, registrado en la aplicación o mediante la API. Cuando registre usted un pago, podrá elegir otra opción.'
+            title: 'Recibos de pago'
+        reminder:
+            enable: 'Activar recordatorios automáticos'
+            enable_help: 'Si activa esta opción, los recordatorios de pago se enviarán automáticamente según el calendario que figura a continuación.'
+            how_help: 'Los recordatorios se envían cada día a las 9:00. Cada factura recibe como máximo 4 recordatorios automáticos (1 antes del vencimiento y 3 después). Tras el último, recibirá un aviso para que gestione la factura manualmente. Las facturas pagadas no reciben recordatorios.'
+            how_label: 'Cómo funciona:'
+            overdue:
+                subtitle: 'Los recordatorios automáticos se envían 1, 7 y 14 días después del vencimiento de la factura. Tras el último (14 días), se avisa a los usuarios internos para que hagan un seguimiento manual.'
+                title: 'Calendario de recordatorios de facturas vencidas'
+                tone_help: 'Los mensajes son cada vez más apremiantes: cordial tras 1 día, firme tras 7 días y urgente tras 14 días de retraso.'
+                tone_label: 'Tono progresivo:'
+            pre_due:
+                days: 'Días antes del vencimiento'
+                days_help: 'Cuántos días antes del vencimiento se envía el recordatorio (0 para enviarlo el mismo día).'
+                enable: 'Activar recordatorios antes del vencimiento'
+                subtitle: 'Envíe un recordatorio cordial antes de que venza la factura para que sus clientes paguen a tiempo.'
+                title: 'Recordatorio antes del vencimiento'
+            subtitle: 'Envíe automáticamente recordatorios de pago a los clientes con facturas pendientes, antes de la fecha de vencimiento y a intervalos después de ella.'
+            title: 'Recordatorios de pago'
+        save: 'Guardar configuración'
+        tab:
+            design: Diseño
+            email: Correo electrónico
+            invoice: Facturas
+            payment: Pagos
+            quote: Presupuestos
+            system: Empresa
+    save: Guardar
+    saved:
+        success: 'La configuración se ha guardado.'
+    upgrade:
+        activate: 'Activar suscripción'
+        activate_tooltip: 'Active su suscripción para desbloquear esta función'
+        label: 'Mejorar plan'
+        label_plan: 'Pasar a %plan%'
+        tooltip: 'Mejore su plan para desbloquear esta función'
+        tooltip_plan: 'Pase a %plan% para desbloquear esta función'
+    watermark:
+        help: 'Muestra una marca de agua (p. ej., PAGADO o BORRADOR) en este tipo de documento: %type%.'
+status:
+    accepted: Aceptado
+    active: Activo
+    archived: Archivado
+    authorized: Autorizado
+    cancelled: Anulado
+    captured: Cobrado
+    complete: Completado
+    completed: Completado
+    credit: Saldo a favor
+    declined: Rechazado
+    disabled: Desactivado
+    draft: Borrador
+    expired: Caducado
+    failed: Fallido
+    inactive: Inactivo
+    issued: Emitido
+    new: Nuevo
+    overdue: Vencido
+    paid: Pagado
+    paused: En pausa
+    pending: Pendiente
+    processing: En proceso
+    refunded: Reembolsado
+    suspended: Suspendido
+    unknown: Desconocido
+tax:
+    category:
+        exempt: Exento
+        out_of_scope: 'No sujeto'
+        reverse_charge: 'Inversión del sujeto pasivo'
+        standard: General
+        zero_rated: Gravado al 0 %
+    company_identifiers:
+        add: 'Añadir identificación fiscal'
+        description: 'Añada las identificaciones fiscales de su empresa (NIF, RFC, CUIT, IVA, etc.). Aparecerán en las facturas y los presupuestos que emita.'
+        empty: 'No hay identificaciones fiscales configuradas. Añada una para mostrarla en sus facturas.'
+        label: Tipo
+        other: Otra
+        primary: Principal
+        remove: 'Quitar identificación fiscal'
+        save: 'Guardar identificaciones fiscales'
+        title: 'Identificaciones fiscales de la empresa'
+        value: Número
+    default_rate:
+        gst: 'GST %rate% %'
+        vat: 'IVA %rate% %'
+    direction:
+        additive: Se suma
+        deductive: Se resta
+        informational: Informativo
+    exclusive: No incluido
+    flat_rate: 'Importe fijo'
+    grid:
+        category: Categoría
+        delete_confirm: "¿Seguro que desea eliminar los impuestos seleccionados?\n\nTenga en cuenta que, al eliminar un impuesto, se quita de todas las facturas y presupuestos que lo usan y cambian sus totales."
+        rate: Tasa
+        type: Tipo
+    inclusive: Incluido
+    invoice_tax:
+        note:
+            label: Nota
+            placeholder: 'Nota opcional (p. ej., mención de inversión del sujeto pasivo)'
+        tax:
+            placeholder: 'Seleccione un impuesto'
+    line_tax:
+        tax:
+            placeholder: 'Sin impuesto'
+    rates:
+        add: 'Añadir impuesto'
+        details: 'Detalles del impuesto'
+        edit: 'Editar impuesto'
+        explanation: "<b>Incluido</b>: el impuesto ya está incluido en el precio del concepto<br />\n<b>No incluido</b>: el impuesto se añade al precio del concepto<br />\n<b>Importe fijo</b>: se cobra una cantidad fija, sea cual sea el precio del concepto<br />\n"
+        flash:
+            saved: 'El impuesto se ha guardado'
+        form:
+            description: 'Configure los datos del impuesto y el método de cálculo'
+            subtitle: 'Configure los impuestos de facturas y presupuestos'
+        title: 'Impuestos'
+        type:
+            select: Seleccione
+users:
+    empty:
+        description: 'Empiece por invitar al primer miembro de su equipo.'
+        title: 'Todavía no hay usuarios'
+    grid:
+        invitation:
+            actions:
+                resend: 'Reenviar invitación'
+            batch_delete_confirm: '¿Seguro que desea eliminar las invitaciones seleccionadas?'
+            delete_confirm: '¿Seguro que desea eliminar esta invitación?'
+            expires: Caduca
+            invited: Fecha de invitación
+            invited_by: 'Invitación de'
+        joined: Fecha de alta
+        never_logged_in: Nunca
+    invitation:
+        accept:
+            success: 'La invitación se ha aceptado. Ya puede iniciar sesión.'
+        already_member: 'El usuario ya tiene acceso a la empresa.'
+        delete:
+            success: 'La invitación se ha eliminado.'
+        success: 'La invitación se ha enviado.'
+    invitations:
+        empty:
+            description: 'Se han aceptado todas las invitaciones o no hay ninguna pendiente.'
+            title: 'No hay invitaciones pendientes'
+    invite:
+        details:
+            description: 'Introduzca la dirección de correo electrónico de la persona a la que desea invitar'
+            title: 'Datos de la invitación'
+        email:
+            help: 'El usuario recibirá un correo de invitación con instrucciones para configurar su cuenta'
+            label: 'Dirección de correo electrónico'
+        info: 'El usuario recibirá un correo con un enlace para aceptar la invitación y configurar su cuenta. El enlace caduca a los 7 días.'
+        send: 'Enviar invitación'
+        subtitle: 'Invite a un nuevo usuario a unirse a su organización'
+        title: 'Invitar a un usuario'
+    invite_user: 'Invitar a un usuario'
+    stats:
+        active_users: 'Usuarios activos'
+        pending_invitations: 'Invitaciones pendientes'
+        recently_joined: 'Altas recientes (30 días)'
+    tabs:
+        active_users: 'Usuarios activos'
+        pending_invitations: 'Invitaciones pendientes'
+    title: Usuarios

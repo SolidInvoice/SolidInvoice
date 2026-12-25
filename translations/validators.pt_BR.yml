@@ -1,0 +1,125 @@
+client:
+    constraint:
+        contacts:
+            min: 'Adicione pelo menos um contato a este cliente'
+        plan_limit: 'Você atingiu o número máximo de clientes permitido no seu plano atual.'
+        unique_name: 'Já existe um cliente com o nome “{{ value }}”.'
+core:
+    company:
+        name:
+            max_length: 'O nome da empresa não pode ter mais de {{ limit }} caracteres.'
+            min_length: 'O nome da empresa deve ter pelo menos {{ limit }} caracteres.'
+            no_url: 'O nome da empresa não pode conter um endereço de site.'
+            not_blank: 'Insira o nome da empresa.'
+            too_many_digits: 'O nome da empresa não pode conter mais de 5 dígitos.'
+    constraint:
+        application_url_host: 'Este domínio está reservado para o URL padrão do aplicativo.'
+    custom_field:
+        field_key: 'A chave do campo deve começar com uma letra minúscula e conter apenas letras minúsculas, dígitos e sublinhados.'
+        options_required: 'Campos de seleção precisam de pelo menos uma opção.'
+        similar_label: 'Já existe um campo personalizado com um rótulo semelhante para o destino selecionado.'
+        unique_label: 'Já existe um campo personalizado com este rótulo para o destino selecionado.'
+        visibility_not_supported: 'A visibilidade só se aplica a campos personalizados de faturas e orçamentos.'
+        visibility_required: 'A visibilidade é obrigatória para campos personalizados de faturas e orçamentos.'
+    image_upload:
+        invalid_image: 'O arquivo enviado não é uma imagem válida.'
+        invalid_mime_type: 'O arquivo enviado deve ser uma imagem JPEG, PNG, GIF ou WebP.'
+document:
+    mark_sent:
+        channel_email: 'Use o endpoint de envio para enviar um documento por e-mail.'
+    send:
+        no_recipients: 'Não há ninguém para receber este documento. Adicione um contato com endereço de e-mail.'
+        unknown_contact: 'Este contato não pertence ao cliente deste documento.'
+install:
+    database:
+        driver:
+            not_blank: 'Selecione um driver de banco de dados.'
+    requirements:
+        not_met: 'Seu sistema não atende aos requisitos mínimos para executar o SolidInvoice. Corrija os problemas listados abaixo.'
+    user_account:
+        email:
+            not_blank: 'Insira um e-mail'
+        first_name:
+            not_blank: 'Insira um nome'
+        last_name:
+            not_blank: 'Insira um sobrenome'
+        locale:
+            not_blank: 'Selecione o idioma e a região'
+        password:
+            not_blank: 'Insira uma senha segura'
+invoice:
+    invoice_id:
+        unique: 'Este número de fatura já está em uso.'
+    lines:
+        min: 'Adicione pelo menos 1 item à fatura'
+    plan_limit: 'Você atingiu o número máximo de faturas permitido neste mês no seu plano atual.'
+    users:
+        min: 'Escolha quem receberá esta fatura. Se o cliente ainda não tem contatos, adicione um com endereço de e-mail.'
+notification:
+    constraint:
+        transport_setting:
+            unique_name: 'Este nome já está em uso'
+payment:
+    amount:
+        greater_than_zero: 'Este valor deve ser maior que {{ compared_value }}.'
+product:
+    price:
+        negative: 'O preço não pode ser negativo.'
+        too_large: 'O preço é alto demais. Ele pode ter no máximo 13 dígitos antes da vírgula decimal.'
+        too_many_decimals: 'O preço pode ter no máximo 6 casas decimais.'
+    quantity:
+        not_positive: 'A quantidade deve ser maior que zero.'
+        too_large: 'A quantidade é grande demais. Ela pode ter no máximo 14 dígitos antes da vírgula decimal.'
+quote:
+    lines:
+        min: 'Adicione pelo menos 1 item ao orçamento'
+    quote_id:
+        unique: 'Este número de orçamento já está em uso.'
+    users:
+        min: 'Escolha quem receberá este orçamento. Se o cliente ainda não tem contatos, adicione um com endereço de e-mail.'
+    validity:
+        date_required: 'Escolha até que data este orçamento é válido.'
+recurring_invoice:
+    end_date:
+        future: 'A data de término deve estar no futuro'
+    lines:
+        min: 'Adicione pelo menos 1 item à fatura'
+    schedule:
+        days:
+            monthly_required: 'Selecione pelo menos um dia para a recorrência mensal'
+            weekly_required: 'Selecione pelo menos um dia para a recorrência semanal'
+            yearly_required: 'Selecione pelo menos um mês para a recorrência anual'
+        end_date:
+            required: 'Informe uma data de término'
+        end_occurrence:
+            required: 'Informe o número de ocorrências'
+        end_type:
+            required: 'Selecione como a recorrência termina'
+        type:
+            required: 'Selecione um tipo de recorrência'
+    users:
+        min: 'Selecione pelo menos 1 contato para associar à fatura'
+tax:
+    constraint:
+        exactly_one_document: 'Um InvoiceTax deve ter exatamente um destes documentos definido: fatura, orçamento ou fatura recorrente.'
+        exactly_one_line: 'Um LineTax deve ter exatamente um destes campos definido: invoiceLine ou quoteLine.'
+        incompatible:
+            flat_rate_compound: 'Um imposto de valor fixo não pode ser composto.'
+            inclusive_compound: 'Um imposto não pode ser incluso e composto ao mesmo tempo.'
+        same_company_as_client: 'O cliente da identificação fiscal deve pertencer à mesma empresa.'
+user:
+    email:
+        throwaway: 'Não são permitidos endereços de e-mail descartáveis ou temporários. Use um endereço de e-mail permanente.'
+    invitation:
+        exists: 'Já existe um convite para este endereço de e-mail'
+    password:
+        compromised: 'Esta senha apareceu em um vazamento de dados. Use outra senha.'
+        min_length: 'Sua senha deve ter pelo menos {{ limit }} caracteres'
+        min_length_long: 'Sua senha deve ter pelo menos {{ limit }} caracteres'
+        mismatch: 'As senhas não coincidem.'
+        not_blank: 'Insira uma senha'
+        weak: 'Sua senha é fraca demais. Use uma senha mais forte, com letras, números e símbolos.'
+    register:
+        accept_terms: 'Para se cadastrar, você precisa aceitar os termos e condições'
+    turnstile:
+        failed: 'A verificação do captcha falhou. Tente novamente.'

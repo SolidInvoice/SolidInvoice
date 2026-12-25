@@ -1,0 +1,362 @@
+client:
+    create:
+        contacts:
+            heading: 'Người liên hệ'
+            name: Tên
+        details:
+            email: Email
+            name: 'Tên khách hàng'
+            website: Website
+        heading: 'Đã tạo khách hàng mới.'
+        message: 'Một khách hàng mới vừa được thêm.'
+        subject: 'Đã tạo khách hàng mới'
+        view_client: 'Xem khách hàng'
+email:
+    confirmation:
+        alternative: 'Nếu nút trên không hoạt động, hãy sao chép và dán liên kết này vào trình duyệt:'
+        button: 'Xác nhận địa chỉ email'
+        message: 'Vui lòng nhấp vào nút bên dưới để xác nhận địa chỉ email của bạn. Việc này giúp chúng tôi bảo vệ tài khoản của bạn.'
+        security: 'Nếu không tạo tài khoản, bạn có thể bỏ qua email này.'
+        title: 'Vui lòng xác nhận địa chỉ email của bạn'
+export:
+    ready:
+        subject: 'Dữ liệu bạn yêu cầu xuất đã sẵn sàng'
+invitation:
+    accept: 'Chấp nhận lời mời'
+    alternative: 'Nếu nút trên không hoạt động, hãy sao chép và dán liên kết này vào trình duyệt:'
+    company: 'Công ty'
+    email: 'Email của bạn'
+    info: 'Nếu bạn không mong đợi lời mời này, bạn có thể bỏ qua email này.'
+    instructions: 'Nhấp vào nút bên dưới để đặt mật khẩu và tham gia nhóm.'
+    message: 'Bạn được mời tham gia %company% trên SolidInvoice.'
+    reminder:
+        expires: 'Hết hạn'
+        info: 'Nếu không muốn tham gia nữa, bạn có thể bỏ qua email này. Lời mời sẽ tự động hết hạn.'
+        instructions: 'Nhấp vào nút bên dưới để chấp nhận lời mời trước khi hết hạn.'
+        message: 'Lời mời tham gia %company% trên SolidInvoice sắp hết hạn.'
+        title: 'Lời mời tham gia %company% sắp hết hạn'
+    title: 'Lời mời tham gia %company%'
+invoice:
+    amount_payable: 'Số tiền phải trả'
+    balance: 'Số tiền còn phải trả'
+    created: 'Ngày lập'
+    discount: 'Giảm giá'
+    due: 'Hạn thanh toán'
+    info: 'Quý khách nhận được hóa đơn từ %company%, lập ngày %created%'
+    line_tax: 'Thuế theo hạng mục'
+    manual_reminder:
+        closing: 'Cảm ơn quý khách đã tin tưởng hợp tác. Rất mong quý khách sớm xem xét hóa đơn này.'
+        heading: 'Nhắc thanh toán hóa đơn'
+        message: 'Chúng tôi xin nhắc quý khách về hóa đơn %invoice%. Kính mong quý khách xem lại chi tiết hóa đơn bên dưới và thu xếp thanh toán trong thời gian sớm nhất.'
+        subject: 'Nhắc thanh toán: Hóa đơn %id%'
+        title: 'Nhắc thanh toán'
+    notification_overdue:
+        alert: 'Hóa đơn được đánh dấu quá hạn'
+        client: 'Khách hàng'
+        due_date: 'Hạn thanh toán'
+        heading: 'Cảnh báo hóa đơn quá hạn'
+        invoice_number: 'Số hóa đơn'
+        message: 'Một hóa đơn đã được tự động đánh dấu quá hạn vì đã qua hạn thanh toán mà chưa được thanh toán đủ.'
+        outstanding_balance: 'Số tiền chưa thanh toán'
+        status: 'Trạng thái'
+        view_invoice: 'Xem chi tiết hóa đơn'
+    number: 'Số hóa đơn'
+    overdue:
+        invoice_number: 'Số hóa đơn'
+    pay_now: 'Thanh toán ngay'
+    payment_method: 'Thanh toán (%method%)'
+    recurring_created:
+        heading: 'Đã tạo hóa đơn mới từ hóa đơn định kỳ'
+        message: 'Một hóa đơn vừa được tạo tự động từ hóa đơn định kỳ.'
+        subject: 'Hóa đơn %id% đã được tạo từ hóa đơn định kỳ'
+        view_invoice: 'Xem hóa đơn'
+    reminder:
+        amount_due: 'Số tiền phải trả'
+        closing:
+            overdue: 'Rất mong quý khách xử lý ngay hóa đơn này.'
+            pre_due: 'Cảm ơn quý khách đã tin tưởng hợp tác. Rất mong quý khách thanh toán đúng hạn.'
+        contact: 'Nếu có bất kỳ thắc mắc nào về hóa đơn này, xin quý khách vui lòng liên hệ với chúng tôi.'
+        details: 'Chi tiết hóa đơn'
+        heading:
+            overdue_1: 'Nhắc thanh toán'
+            overdue_14: 'Khẩn: Cần xử lý ngay'
+            overdue_7: 'Thanh toán quá hạn'
+            pre_due: 'Thư nhắc thanh toán'
+        invoice_date: 'Ngày hóa đơn'
+        message:
+            default: 'Đây là lời nhắc về hóa đơn %invoice%.'
+            overdue_1: 'Hóa đơn %invoice% đã quá hạn từ hôm qua. Nếu quý khách đã thanh toán, xin vui lòng bỏ qua lời nhắc này. Nếu chưa, kính mong quý khách sớm thanh toán hóa đơn.'
+        subject:
+            default: 'Nhắc thanh toán hóa đơn: %id%'
+            overdue_1: 'Nhắc thanh toán: Hóa đơn %id%'
+            overdue_14: 'KHẨN: Hóa đơn %id% - Cần xử lý ngay'
+            overdue_7: 'Thanh toán quá hạn: Hóa đơn %id%'
+            pre_due: 'Sắp đến hạn thanh toán: Hóa đơn %id%'
+        title:
+            default: 'Nhắc thanh toán hóa đơn'
+            overdue_1: 'Nhắc thanh toán'
+            overdue_14: 'Khẩn: Cần thanh toán'
+            overdue_7: 'Thanh toán quá hạn'
+            pre_due: 'Sắp đến hạn thanh toán'
+        view_and_pay: 'Xem và thanh toán hóa đơn'
+    reminder_stopped:
+        actions:
+            contact: 'Liên hệ trực tiếp với khách hàng qua điện thoại hoặc email'
+            heading: 'Việc nên làm'
+            history: 'Xem lại lịch sử thanh toán và tình trạng tài khoản của khách hàng'
+            payment_plan: 'Cân nhắc cho khách hàng trả thành nhiều đợt nếu cần'
+            services: 'Đánh giá xem có nên tiếp tục cung cấp dịch vụ hay không'
+        days_overdue: 'Số ngày quá hạn'
+        footer: 'Đây là thông báo tự động. Khách hàng sẽ không nhận thêm email nhắc nào về hóa đơn này, trừ khi bạn tự gửi.'
+        heading: 'Đã gửi lời nhắc cuối cùng - Cần theo dõi thủ công'
+        message: 'Lời nhắc thanh toán tự động cuối cùng đã được gửi cho hóa đơn %invoice%. Tất cả lời nhắc theo lịch đã được gửi. Bạn nên trực tiếp liên hệ với khách hàng để giải quyết khoản chưa thanh toán này.'
+        outstanding_amount: 'Số tiền chưa thanh toán'
+        subject: 'Đã gửi lời nhắc cuối cùng cho hóa đơn %id% - Cần theo dõi thủ công'
+        title: 'Cần theo dõi thủ công'
+    schema:
+        view: 'Xem hóa đơn'
+    status:
+        subject: 'Trạng thái hóa đơn thay đổi'
+    status_change:
+        client: 'Khách hàng'
+        heading: 'Trạng thái của một hóa đơn đã thay đổi'
+        id: 'Hóa đơn'
+        message: 'Trạng thái của một hóa đơn vừa được cập nhật.'
+        new_status: 'Trạng thái mới'
+        view_invoice: 'Xem hóa đơn'
+    subtotal: 'Tạm tính'
+    tax: Thuế
+    terms: 'Điều khoản và điều kiện'
+    test_copy:
+        button: 'Xác nhận email của tôi'
+        message: 'Đây là hóa đơn %id% đúng như %client% sẽ nhận được, kèm tệp PDF. Hãy xác nhận địa chỉ email để có thể gửi hóa đơn cho khách hàng.'
+        only_you: 'Chỉ bạn nhận được bản thử này. Chưa có gì được gửi cho %client%.'
+        subject: 'Bản thử: hóa đơn %id%'
+        title: 'Bản thử của hóa đơn %id%'
+    title: 'Hóa đơn %id%'
+    total: 'Tổng cộng'
+    view:
+        online: 'Xem trực tuyến tại %url%'
+    withholding: 'Thuế khấu trừ'
+layout:
+    powered_by: 'Được cung cấp bởi'
+    powered_by_cta: 'Gửi hóa đơn của riêng bạn, miễn phí'
+notification:
+    preferences: 'Tùy chọn thông báo'
+    sent_for: 'Bạn nhận được thông báo này cho %company%.'
+onboarding:
+    coupon:
+        desc: 'Giảm %percent%% trong ba tháng đầu. Hãy nhập mã này khi thanh toán trước ngày %date%, là ngày kết thúc thời gian dùng thử.'
+        heading: 'Mã giảm giá của bạn'
+    feedback:
+        cta: 'Gửi góp ý'
+        eyebrow: 'Một câu hỏi nhỏ'
+        heading: 'Bạn thấy SolidInvoice thế nào?'
+        lede: 'Bạn đã dùng SolidInvoice được một thời gian. Chúng tôi rất muốn biết điều gì đang tốt, điều gì gây khó khăn và bạn còn thiếu gì.'
+        note: 'Chỉ mất khoảng 5 phút. Bạn có thể bỏ qua bất kỳ câu hỏi nào và biểu mẫu là ẩn danh.'
+        ps: 'bạn luôn có thể mở biểu mẫu này ở mục “Gửi góp ý” trong menu người dùng.'
+        subject: 'Bạn thấy SolidInvoice thế nào?'
+    footer:
+        reason: 'Bạn nhận được email này vì đã đăng ký SolidInvoice.'
+        tagline: 'Phần mềm hóa đơn cho người làm tự do và doanh nghiệp nhỏ.'
+    send_first_invoice:
+        cta: 'Tạo hóa đơn đầu tiên'
+        eyebrow: 'Hóa đơn đầu tiên của bạn'
+        heading: 'Hóa đơn đầu tiên chỉ mất khoảng hai phút.'
+        included_body: 'Hạng mục, thuế, giảm giá, lịch định kỳ và hạn thanh toán đều có sẵn. Khi bạn thêm phương thức thanh toán, khách hàng còn có cả nút “Thanh toán ngay”.'
+        included_heading: 'Có sẵn trên mọi hóa đơn, không cần cấu hình thêm'
+        lede: 'Chọn khách hàng, thêm hạng mục rồi nhấn “Gửi”. Chưa có khách hàng? Bạn có thể thêm ngay trong biểu mẫu hóa đơn. SolidInvoice lo việc trình bày, gửi đi và theo dõi.'
+        mock:
+            billed_to: 'Khách hàng'
+            client_email: hello@northbeam.co
+            client_name: 'Northbeam Design Studio'
+            col_amount: 'Thành tiền'
+            col_desc: 'Mô tả'
+            col_qty: SL
+            col_rate: 'Đơn giá'
+            due: 'Hạn thanh toán'
+            due_date: '8 tháng 5, 2026'
+            due_terms: 'Trong vòng 14 ngày'
+            item1: 'Nhận diện thương hiệu · nghiên cứu'
+            item2: 'Thiết kế và chỉnh sửa logo'
+            label: 'Hóa đơn'
+            status_sent: 'Đã gửi'
+            total_due: 'Tổng số tiền phải trả'
+        ps: 'bản nháp vẫn là bản nháp cho đến khi bạn nhấn “Gửi”. Khách hàng chỉ thấy hóa đơn sau khi bạn gửi.'
+        subject: 'Hóa đơn đầu tiên chỉ mất 2 phút'
+    signature:
+        greeting: 'Hẹn gặp bạn trong SolidInvoice,'
+        team: '— Đội ngũ SolidInvoice'
+    trial_about_to_end:
+        charged:
+            body: 'Không gian làm việc của bạn vẫn hoạt động liên tục. Nếu muốn đổi gói hoặc hủy, hãy thực hiện trước ngày %date% để không bị tính phí.'
+            cta: 'Xem lại gói của bạn'
+            eyebrow: 'Lưu ý · Sắp tính phí'
+            heading: 'Thẻ của bạn sẽ bị tính phí vào ngày %date%.'
+            lede: '{1}Thời gian dùng thử %plan% của bạn kết thúc vào ngày mai và thẻ bạn đã thêm sẽ bị tính phí vào ngày %date%.|]1,Inf[Thời gian dùng thử %plan% của bạn kết thúc sau %days% ngày nữa và thẻ bạn đã thêm sẽ bị tính phí vào ngày %date%.'
+            subject: 'Thẻ của bạn sẽ bị tính phí vào ngày %date%'
+        cta:
+            upgrade: 'Tiếp tục dùng %plan%'
+        days_label: 'Số ngày còn lại'
+        eyebrow: 'Lưu ý · Sắp hết thời gian dùng thử'
+        fine_print: 'Bạn có câu hỏi về việc tính phí hay những gì sắp diễn ra? Hãy trả lời email này, chúng tôi đọc tất cả.'
+        heading: '{1}Thời gian dùng thử của bạn kết thúc vào ngày mai.|]1,Inf[Thời gian dùng thử của bạn kết thúc sau %days% ngày nữa.'
+        keep:
+            1: 'Khách hàng, hóa đơn và lịch sử thanh toán của bạn, nguyên vẹn như hiện tại'
+            2: 'Hóa đơn không giới hạn cho tối đa 3 khách hàng đang hoạt động'
+            3: 'Thanh toán trực tuyến, để khách hàng vẫn có thể trả bằng thẻ'
+        keep_heading: 'Những gì bạn vẫn có với gói Free'
+        lede: 'Vào ngày %date%, tài khoản của bạn sẽ chuyển sang gói Free. Không có gì bị xóa và bạn vẫn có thể lập hóa đơn.'
+        paid:
+            1: 'Hơn 3 khách hàng đang hoạt động'
+            2: 'Hóa đơn định kỳ theo bất kỳ lịch nào'
+            3: 'Tự động nhắc hóa đơn quá hạn'
+            4: 'Nhiều thành viên dùng chung một tài khoản'
+            5: 'Thương hiệu của riêng bạn, không có chân trang SolidInvoice'
+        paid_heading: '%plan% có thêm những gì'
+        subject: '{1}Thời gian dùng thử kết thúc vào ngày mai. Đây là những gì bạn vẫn giữ được|]1,Inf[Thời gian dùng thử kết thúc sau %days% ngày nữa. Đây là những gì bạn vẫn giữ được'
+        trial_ends: 'Kết thúc dùng thử: <b style="color: #475569;">%date%</b>'
+        usage:
+            clients: 'Khách hàng đã thêm'
+            collected: 'Hóa đơn đã thanh toán'
+            invoices: 'Hóa đơn đã gửi'
+        usage_heading: 'Không gian làm việc của bạn cho đến nay'
+    turn_invoices_into_payments:
+        callout:
+            sub: 'Khi thanh toán dễ dàng, khách hàng sẽ trả tiền. Hãy giúp họ thanh toán thật dễ.'
+            title: 'Hóa đơn có tùy chọn thanh toán trực tuyến được thanh toán nhanh hơn đáng kể so với hóa đơn chỉ nhận chuyển khoản'
+        cta: 'Kết nối phương thức thanh toán'
+        eyebrow: 'Đã gửi hóa đơn'
+        heading: 'Hóa đơn đầu tiên đã được gửi. Giờ hãy để khách trả bằng thẻ.'
+        how:
+            1: 'Vào Cài đặt → Phương thức thanh toán rồi kết nối Stripe hoặc PayPal (30 giây).'
+            2: 'Mọi hóa đơn bạn gửi sẽ tự động có nút “Thanh toán ngay”.'
+            3: 'Khách hàng thanh toán. Bạn nhận được thông báo ngay. Trạng thái hóa đơn chuyển thành <b style="color: #2e963a;">Đã thanh toán</b>.'
+        how_heading: 'Cách hoạt động'
+        lede: 'Chỉ cần kết nối Stripe hoặc PayPal một lần, mọi hóa đơn bạn gửi sẽ có nút “Thanh toán ngay”. Khách hàng trả tiền trên bất kỳ thiết bị nào chỉ trong vài giây, và bạn được thông báo ngay khi giao dịch thành công.'
+        method:
+            bank: 'Ngân hàng'
+            cards: Thẻ
+            eu_bank: 'Ngân hàng EU'
+            wallet: 'Ví điện tử'
+        ps: 'SolidInvoice không thu thêm phí nào ngoài phí của nhà cung cấp dịch vụ thanh toán. Bạn chỉ trả phí của Stripe hoặc PayPal.'
+        subject: 'Đã gửi hóa đơn. Giờ hãy để khách trả bằng thẻ'
+    upgrade_offer:
+        cta: 'Nhận ưu đãi giảm %percent%%'
+        eyebrow: 'Quà tặng cho bạn'
+        fine_print: 'Hủy bất cứ lúc nào. Không có phí bất ngờ.'
+        heading: 'Giảm %percent%% cho gói %plan% trước khi hết thời gian dùng thử.'
+        lede: 'Thời gian dùng thử của bạn kết thúc vào ngày %date%, sau đó tài khoản sẽ chuyển sang gói Free. Nếu bạn muốn giữ lại mọi tính năng, đây là mã giúp bạn tiết kiệm hơn.'
+        per: '/ tháng'
+        ps: 'nếu gói Free đã đủ với bạn thì bạn không cần làm gì cả. Khách hàng và hóa đơn của bạn vẫn được giữ nguyên.'
+        subject: 'Quà tặng trước khi hết thời gian dùng thử: giảm %percent%% cho gói %plan%'
+    verify:
+        body: 'Chúng tôi đã gửi liên kết xác nhận đến %email%. Trước khi nhấp vào liên kết đó, bạn có thể soạn hóa đơn nhưng chưa thể gửi.'
+        cta: 'Xác nhận email của tôi'
+        eyebrow: 'Chỉ còn một bước'
+        title: 'Xác nhận email để bắt đầu gửi hóa đơn'
+        why: 'Chúng tôi đề nghị mọi tài khoản mới xác nhận địa chỉ trước khi gửi hóa đơn cho khách hàng. Việc này ngăn kẻ xấu dùng SolidInvoice để gửi hóa đơn giả, và bạn chỉ cần một cú nhấp.'
+        wrong_address: 'Sai địa chỉ? Hãy đổi trong hồ sơ của bạn, rồi dùng liên kết gửi lại trên biểu ngữ trong SolidInvoice.'
+    verify_email_final_reminder:
+        heading: 'Hóa đơn của bạn chỉ còn chờ một cú nhấp.'
+        lede: 'Đã vài ngày trôi qua mà %email% vẫn chưa được xác nhận, nên bạn chưa thể gửi cho khách hàng bất kỳ chứng từ nào.'
+        subject: 'Bạn chưa thể gửi hóa đơn cho đến khi xác nhận email'
+    verify_email_reminder:
+        heading: 'Xác nhận email để gửi hóa đơn đầu tiên.'
+        lede: 'Tài khoản của bạn đã sẵn sàng. Bước cuối cùng trước khi hóa đơn đầu tiên đến tay khách hàng là xác nhận %email%.'
+        subject: 'Xác nhận email để gửi hóa đơn'
+    welcome:
+        closing: 'Tốt nhất là hãy bắt đầu với hóa đơn đầu tiên. Chỉ mất vài phút.'
+        cta: 'Tạo hóa đơn đầu tiên'
+        eyebrow: 'Tài khoản của bạn đã sẵn sàng'
+        feature:
+            dashboard:
+                desc: 'Trang tổng quan cho biết khoản nào chưa thanh toán, khoản nào quá hạn và khoản nào đã được trả.'
+                title: 'Biết ai đang nợ bạn'
+            invoices:
+                desc: 'Thêm khách hàng ngay trong lúc lập hóa đơn. Hạng mục, thuế và hạn thanh toán đều có sẵn.'
+                title: 'Gửi hóa đơn đầu tiên'
+            payments:
+                desc: 'Kết nối Stripe hoặc PayPal để khách hàng trả bằng thẻ ngay trên hóa đơn.'
+                title: 'Nhận thanh toán trực tuyến'
+            quotes:
+                desc: 'Gửi báo giá trước. Khi khách hàng chấp nhận, báo giá sẽ trở thành hóa đơn.'
+                title: 'Báo giá trước, lập hóa đơn sau'
+        heading: 'Rất vui được đón bạn, %name%.'
+        intro: 'Hầu hết mọi người bắt đầu từ đây:'
+        lede: 'Tài khoản của bạn đã được thiết lập và sẵn sàng sử dụng.'
+        ps: 'bạn có câu hỏi? Chỉ cần trả lời email này. Sẽ có người thật trả lời bạn.'
+        subject: 'Tài khoản SolidInvoice của bạn đã sẵn sàng'
+payment:
+    description: 'Có một khoản thanh toán mới'
+    details:
+        amount: 'Số tiền'
+        client: 'Khách hàng'
+        date: Ngày
+        invoice: 'Hóa đơn'
+        method: 'Phương thức thanh toán'
+        status: 'Trạng thái'
+    notification:
+        message: 'Đã nhận được một khoản thanh toán.'
+        subject: 'Đã nhận được một khoản thanh toán'
+    receipt:
+        amount_paid: 'Số tiền đã thanh toán'
+        balance: 'Số tiền còn lại'
+        info: 'Cảm ơn quý khách đã thanh toán. %company% đã nhận %amount% cho hóa đơn #%invoice%.'
+        number: 'Số biên nhận'
+        reference: 'Tham chiếu'
+        subject: 'Biên nhận thanh toán %number%'
+        title: 'Biên nhận %number%'
+    view_invoice: 'Xem hóa đơn'
+quote:
+    amount_payable: 'Số tiền phải trả'
+    created: 'Ngày lập'
+    discount: 'Giảm giá'
+    expires: 'Có hiệu lực đến'
+    info: 'Quý khách nhận được báo giá từ %company%, lập ngày %created%'
+    number: 'Số báo giá'
+    schema:
+        view: 'Xem báo giá'
+    status:
+        subject: 'Trạng thái báo giá thay đổi'
+    status_change:
+        client: 'Khách hàng'
+        heading: 'Trạng thái của một báo giá đã thay đổi'
+        id: 'Báo giá'
+        message: 'Trạng thái của một báo giá vừa được cập nhật.'
+        new_status: 'Trạng thái mới'
+        view_quote: 'Xem báo giá'
+    subtotal: 'Tạm tính'
+    tax: Thuế
+    terms: 'Điều khoản và điều kiện'
+    title: 'Báo giá %id%'
+    total: 'Tổng cộng'
+    view: 'Xem báo giá'
+    withholding: 'Thuế khấu trừ'
+reset_password:
+    alternative: 'Nếu nút trên không hoạt động, hãy sao chép và dán liên kết này vào trình duyệt:'
+    button_text: 'Đặt lại mật khẩu'
+    expires: 'Liên kết này sẽ hết hạn sau %resetTimestamp%.'
+    message_html: "Chúng tôi đã nhận được yêu cầu đặt lại mật khẩu cho người dùng <strong>%username%</strong>.\n\nNếu không yêu cầu đặt lại mật khẩu, bạn có thể bỏ qua email này.\n\nĐể đặt lại mật khẩu, hãy nhấp vào liên kết bên dưới\n"
+    security: 'Nếu không yêu cầu đặt lại mật khẩu, bạn có thể bỏ qua email này. Mật khẩu của bạn sẽ không thay đổi.'
+    subject: 'Đặt lại mật khẩu cho %username%'
+trial_downgraded:
+    closing: 'Bạn muốn biết gói Free gồm những gì? Hãy trả lời email này, chúng tôi sẵn sàng hỗ trợ.'
+    cta: 'So sánh các gói trả phí'
+    greeting: 'Xin chào,'
+    heading: 'Bạn hiện dùng gói Free'
+    intro: 'Thời gian dùng thử SolidInvoice của bạn đã kết thúc nên chúng tôi đã chuyển tài khoản sang gói Free. Khách hàng, hóa đơn và lịch sử thanh toán của bạn vẫn còn nguyên, và bạn có thể tiếp tục gửi hóa đơn ngay hôm nay.'
+    keep:
+        clients: 'Tối đa 3 khách hàng đang hoạt động'
+        heading: 'Có trong gói Free'
+        invoices: 'Hóa đơn không giới hạn'
+        payments: 'Thanh toán trực tuyến, để khách hàng trả tiền ngay trên hóa đơn'
+    lost:
+        branding: 'Xóa chân trang “Được cung cấp bởi SolidInvoice” khỏi hóa đơn'
+        clients: 'Hơn 3 khách hàng đang hoạt động'
+        heading: 'Cần gói trả phí'
+        recurring: 'Hóa đơn định kỳ'
+        reminders: 'Tự động nhắc thanh toán'
+        seats: 'Mời thành viên vào nhóm'
+    subject: 'Thời gian dùng thử đã kết thúc và bạn hiện dùng gói Free'
+    upsell: 'Nâng cấp chỉ mất khoảng một phút, và mọi thứ bạn đã tạo vẫn được giữ nguyên.'

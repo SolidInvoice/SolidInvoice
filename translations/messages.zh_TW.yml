@@ -1,0 +1,2672 @@
+action:
+    activate: '啟用'
+    archive: '封存'
+    back: '返回'
+    cancel: '取消'
+    change: '變更'
+    close: '關閉'
+    confirm: '確認'
+    create: '建立'
+    delete: '刪除'
+    edit: '編輯'
+    reactivate: '重新啟用'
+    save: '儲存'
+    view: '查看'
+affiliate:
+    card:
+        text: '每推薦一位客戶，每年最多可賺 %earnings%。'
+        title: '推薦賺獎金'
+    footer_link: '推薦賺獎金'
+    page:
+        details:
+            commission:
+                text: '您推薦的客戶每次付款給 SolidInvoice Cloud，您都能獲得 %commission% 的佣金，不限於第一次付款。以 Business 方案計算，每位客戶每年最多可賺 %earnings%。只註冊但從未付費的客戶不列入計算。'
+                title: '您能賺多少'
+            payout:
+                text: '推薦計畫由 Lemon Squeezy 代為營運，包括追蹤推薦成果、在聯盟夥伴儀表板顯示收益，以及撥款給您。'
+                title: '如何領取佣金'
+            terms:
+                link: '閱讀推薦計畫條款'
+            title: '計畫運作方式'
+            who:
+                text: '任何人都可以參加，無論您使用 SolidInvoice Cloud，或是自行架設 SolidInvoice。'
+                title: '誰可以參加'
+    pitch:
+        cta: '加入推薦計畫'
+        lead: '推薦新客戶使用 SolidInvoice Cloud，他們每個月的每筆付款，您都能獲得 %commission%。自行架設的使用者也可以參加。'
+        steps:
+            earn: '每筆付款都能獲得 %commission%'
+            join: '加入推薦計畫'
+            share: '分享您的推薦連結'
+        title: '每推薦一位客戶，每年最多可賺 %earnings%'
+    prompt:
+        not_now: '暫時不要'
+billing:
+    discount: '折扣'
+    due_date: '付款期限'
+    notes_help: '客戶不會看到備註'
+    subtotal: '小計'
+    tax: '稅額'
+    total: '總計'
+    withholding: '扣繳與調整'
+change_password:
+    form:
+        confirm_password: '再次輸入新密碼'
+        current_password: '目前的密碼'
+        new_password: '新密碼'
+    requirements:
+        breach: '避免使用曾在資料外洩事件中曝光的密碼'
+        length: '至少 8 個字元'
+        mix: '混合使用英文字母、數字和符號，提高安全性'
+        title: '密碼要求'
+    section:
+        description: '輸入目前的密碼，然後設定新密碼'
+        title: '更新您的密碼'
+    subtitle: '更新密碼，保障帳號安全'
+client:
+    address:
+        add: '新增地址'
+        city: '城市'
+        country:
+            label: '國家/地區'
+            select: '選取國家/地區'
+        delete: '刪除地址'
+        delete_confirm: '確定要刪除此地址嗎？'
+        delete_confirm_inline: '確定要刪除此地址嗎？'
+        edit: '編輯地址'
+        empty_hint: '尚未新增地址，請點選下方按鈕新增。'
+        info: '地址資訊'
+        label: '地址'
+        state: '州/省'
+        street1: '地址第 1 行'
+        street2: '地址第 2 行'
+        view_map: '查看地圖'
+        zip: '郵遞區號'
+    addresses:
+        empty:
+            description: '為此客戶新增帳單地址或送貨地址。'
+            title: '尚無地址'
+    contact:
+        add: '新增聯絡人'
+        delete: '刪除聯絡人'
+        delete_confirm: '確定要刪除此聯絡人嗎？'
+        delete_confirm_inline: '確定要刪除此聯絡人嗎？'
+        details:
+            email: '電子郵件'
+        edit: '編輯聯絡人'
+        email:
+            label: '電子郵件'
+        empty_hint: '請點選下方按鈕，新增第一位聯絡人'
+        first_name:
+            label: '名字'
+            placeholder: '小明'
+        info: '聯絡人資訊'
+        label: '聯絡人'
+        last_name:
+            label: '姓氏'
+            placeholder: '王'
+    contacts:
+        empty:
+            description: '新增聯絡人，即可寄送請款單和報價單給此客戶。'
+            title: '尚無聯絡人'
+        info:
+            list: '選取要接收%type%的聯絡人'
+    create:
+        success: '客戶已儲存！'
+    custom_fields: '自訂欄位'
+    delete:
+        confirm:
+            message: '此客戶及所有相關資料（包括請款單、報價單和付款紀錄）都將永久刪除，而且無法復原。'
+            title: '要刪除 %name% 嗎？'
+    delete_invalid_csrf: 'CSRF 權杖無效'
+    delete_success: '客戶已刪除'
+    form:
+        address_description: '新增此客戶的帳單地址或送貨地址'
+        contact_description: '請至少為此客戶新增一位聯絡人'
+        currency:
+            empty_value: '系統預設值'
+        currency_code:
+            label: '幣別代碼'
+        feature_gated:
+            generic: '此功能需要更高階的方案，升級後即可使用。'
+            upgrade: '立即升級'
+            with_plan: '%plan% 方案提供此功能，升級後即可使用。'
+        info_description: '客戶公司的基本資料'
+        name:
+            label: '名稱'
+            placeholder: '範例股份有限公司'
+        payment_terms:
+            help: '用來計算此客戶新請款單的付款期限。'
+            label: '付款條件'
+            placeholder: '公司預設值（%terms%）'
+        subtitle: '新增客戶，開始建立請款單和報價單'
+        tax_identifiers_description: '客戶的稅務登記號碼（統一編號、VAT、GSTIN、TIN、ABN 等），會顯示在開給此客戶的請款單和報價單上。'
+        title:
+            add: '新增客戶'
+            edit: '編輯客戶 - %client%'
+        website:
+            label: '網站'
+    grid:
+        create: '建立客戶'
+        currency: '幣別'
+        outstanding_balance: '未付餘額'
+        total_balance: '總餘額'
+        website: '網站'
+    heading:
+        addresses: '地址'
+        contacts: '聯絡人'
+    info: '客戶資訊'
+    invoices:
+        empty:
+            description: '準備好向此客戶請款時，即可建立請款單。'
+            title: '尚無請款單'
+    menu:
+        add: '新增客戶'
+        create:
+            invoice: '建立請款單'
+            quote: '建立報價單'
+        list: '客戶清單'
+        main: '客戶'
+    modal:
+        add_contact: '新增聯絡人'
+        add_credit: '新增折抵金'
+        credit:
+            amount: '金額'
+            tip: '<strong>提示：</strong>若要扣除金額，請在金額前加上「-」，例如 <code>%amount%</code>'
+    name: '客戶名稱'
+    quotes:
+        empty:
+            description: '建立報價單，向此客戶提出報價。'
+            title: '尚無報價單'
+    save: '儲存客戶'
+    stats:
+        active_clients: '使用中的客戶'
+        archived_clients: '已封存的客戶'
+        credit: '折抵金餘額'
+        income: '總收入'
+        invoices: '請款單'
+        outstanding: '未付款'
+        outstanding_balance: '未付餘額'
+        quotes: '報價單'
+        tooltip:
+            total_outstanding: '此客戶未付款的請款單總數'
+            total_paid: '此客戶已付款的請款單總數'
+        total_contacts: '聯絡人總數'
+    tabs:
+        active: '使用中'
+        archived: '已封存'
+    tax_identifiers:
+        add: '新增稅號'
+        info: '統一編號與稅號'
+    view:
+        actions:
+            add_contact: '新增聯絡人'
+            add_credit: '新增折抵金'
+            create_invoice: '建立請款單'
+            create_quote: '建立報價單'
+        more_actions: '更多操作'
+        tabs:
+            info: '資訊'
+            invoices: '請款單'
+            payments: '付款'
+            quotes: '報價單'
+            receipts: '收據'
+company:
+    country:
+        help: '公司的所在地。'
+        label: '國家/地區'
+        placeholder: '選取國家/地區'
+    create:
+        back: '返回'
+        cancel_anytime: '隨時可取消'
+        checkout_after_create: '建立公司後，請選擇方案並前往結帳。'
+        create_button: '建立公司'
+        currency_help: '所有請款單和付款都會使用此幣別'
+        free_title: '永久免費，不需信用卡。'
+        name_help: '此名稱會顯示在請款單和報價單上'
+        name_placeholder: '例如：範例股份有限公司'
+        need_help: '需要協助嗎？'
+        payment_after_create: '建立此公司需要付費。'
+        payment_required_title: '需要付費'
+        self_hosted_text: '可建立的公司數量不限，也不需額外付費。您的資料由您掌控。'
+        self_hosted_title: '自行架設，自由運用'
+        subtitle: '設定工作區，幾分鐘內就能開始管理您的業務'
+        then: '之後'
+        then_per_month: '之後每月 %price%'
+        title: '建立您的公司'
+        trial_text: '完整功能免費使用 %duration%，不需信用卡。'
+        trial_text_paid: '完整功能可使用 %duration%。開始前需要填寫付款資料，只要在試用結束前取消，就不會收費。'
+        trial_title: '開始免費試用'
+        trial_title_paid: '開始試用'
+        trial_used: '您已使用過免費試用。'
+        view_docs: '查看說明文件'
+    select:
+        click_to_access: '點選即可進入'
+        create_button: '建立公司'
+        create_new: '建立新公司'
+        create_new_help: '設定另一個工作區，管理不同的業務'
+        subtitle: '選取公司以繼續'
+        welcome_back: '%name%，歡迎回來'
+contact:
+    email: '電子郵件'
+custom_field:
+    add: '新增欄位'
+    badge:
+        client_visible: '客戶可見'
+        internal: '僅限內部'
+    empty: '尚無自訂欄位，點選「新增欄位」即可建立。'
+    flash:
+        created: '自訂欄位已建立。'
+        deleted: '自訂欄位已刪除。'
+        invalid_csrf: 'CSRF 權杖無效，請再試一次。'
+        updated: '自訂欄位已更新。'
+    form:
+        default_value:
+            help: '選填。新增資料時會自動帶入；留空則沒有預設值。'
+            label: '預設值'
+            placeholder: '沒有預設值'
+        field_label:
+            label: '欄位名稱'
+        option:
+            add: '新增選項'
+            delete: '刪除選項'
+            hint: '（用於單選和複選欄位）'
+            placeholder: '選項名稱'
+        target:
+            help: '選擇此欄位要顯示在哪裡。'
+            label: '適用對象'
+        type:
+            label: '類型'
+        visibility:
+            help: '內部欄位只會顯示在管理頁面；客戶可見的欄位也會顯示在 PDF 和線上頁面。'
+            label: '顯示範圍'
+    page:
+        edit_title: '編輯自訂欄位'
+        new_title: '新增自訂欄位'
+    reorder:
+        handle: '拖曳以調整順序'
+        hint: '拖曳每一列左側的控點，即可調整欄位順序。'
+    tab:
+        client: '客戶欄位'
+        contact: '聯絡人欄位'
+        invoice: '請款單欄位'
+        quote: '報價單欄位'
+    target:
+        client: '客戶'
+        contact: '聯絡人'
+        invoice: '請款單'
+        quote: '報價單'
+    title: '自訂欄位'
+    type:
+        checkbox: '核取方塊'
+        date: '日期'
+        email: '電子郵件'
+        multi_select: '複選'
+        number: '數字'
+        select: '單選'
+        text: '文字'
+        textarea: '長文字'
+        url: '網址'
+    visibility:
+        client_visible: '客戶可見'
+        internal: '僅限內部'
+custom_fields:
+    label: '自訂欄位'
+dashboard:
+    actions:
+        add_client: '新增客戶'
+        create_invoice: '新增請款單'
+        create_quote: '新增報價單'
+        title: '快速操作'
+        view_payments: '付款'
+    activity:
+        generated_from_recurring: '已自動產生 %invoice%'
+        label:
+            invoice: '請款單'
+            payment: '付款'
+            quote: '報價單'
+            recurring: '定期'
+        no_activity: '最近沒有活動'
+        payment_for_invoice: '已收到 %invoice% 的款項'
+        sent_to_client: '%invoice% 已寄給客戶'
+        title: '最近活動'
+        view_all: '查看全部'
+        was_accepted: '%quote% 已被接受'
+        was_created: '%invoice% 已建立'
+        was_declined: '%quote% 已被拒絕'
+    attention:
+        draft_invoices: '請款單草稿'
+        draft_label: '草稿'
+        expiring_quotes: '即將到期的報價單'
+        no_items: '都處理完了！目前沒有待辦事項。'
+        overdue_invoices: '逾期的請款單'
+        pending_quotes: '待處理的報價單'
+        showing: '%shown% / %total%'
+        title: '待辦事項'
+        upcoming_recurring: '即將產生的定期請款單'
+        valid_until: '有效期限 %date%'
+        view_all: '查看全部'
+    charts:
+        distribution_title: '請款單狀態'
+        invoices: '請款單'
+        no_data: '尚無營收資料'
+        no_data_hint: '收到款項後會顯示在這裡'
+        no_invoices: '尚無請款單'
+        revenue_title: '營收趨勢'
+    checklist:
+        activate_subscription:
+            description: '選擇方案，讓帳號保持啟用'
+            name: '啟用訂閱'
+        add_product:
+            description: '新增可在請款單和報價單中重複使用的產品或服務'
+            name: '新增產品'
+        add_tax_rate:
+            description: '設定請款單使用的稅率'
+            name: '新增稅率'
+        banner_description: '依照這些步驟設定公司資料、標誌、稅率和付款方式。您可以略過任何步驟，之後再回來完成。'
+        banner_title: '還有幾項設定'
+        complete: '完成'
+        completed: '已完成'
+        configure_payment_gateway:
+            description: '接受客戶線上付款'
+            name: '設定金流服務'
+        create_client:
+            description: '新增客戶，開始請款'
+            name: '建立第一位客戶'
+        create_company:
+            description: '您的公司資料已儲存'
+            name: '建立公司'
+        customize_settings:
+            description: '設定公司資料和偏好'
+            name: '自訂公司設定'
+        dismiss: '隱藏清單'
+        dismiss_confirm: '清單將永久隱藏，不會再出現。日後如有需要，仍可在設定中找到這些頁面。'
+        dismiss_confirm_title: '要隱藏設定清單嗎？'
+        dismissed_message: '設定清單已隱藏。'
+        items_title: '設定步驟'
+        percent_complete: '已完成百分之 %percentage%'
+        remaining: '待完成'
+        send_invoice:
+            description: '建立請款單並寄給客戶'
+            name: '寄送第一張請款單'
+        status:
+            completed: '已完成'
+            not_started: '尚未開始'
+        subtitle: '已完成 %completed% / %total% 個步驟'
+        success_message: '全部設定完成，資料也已儲存，接下來只要專心請款就好。'
+        success_title: '一切就緒'
+        title: '開始使用 SolidInvoice'
+        upload_logo:
+            description: '在請款單和報價單上加入標誌'
+            name: '上傳公司標誌'
+        view_checklist: '查看設定清單'
+        view_progress: '查看設定進度'
+    create:
+        client: '客戶'
+        invoice: '請款單'
+        quote: '報價單'
+    distribution:
+        status:
+            cancelled: '已取消'
+            draft: '草稿'
+            overdue: '已逾期'
+            paid: '已付款'
+            pending: '待處理'
+    error:
+        body: '無法載入這些資料，因此這裡的數字並不完整。您的請款單和付款資料都安全無虞。請稍後再試；如果問題持續發生，可以在伺服器記錄中查看詳細資訊。'
+        retry: '再試一次'
+        title: '無法載入'
+    hero:
+        outstanding: '未收款項'
+        overdue: '已逾期'
+        this_month: '本月'
+        total_revenue: '總營收'
+    title: '儀表板'
+datagrid:
+    actions: '操作'
+    all: '全部'
+    apply: '套用'
+    bulk_actions: '批次操作'
+    clear: '清除'
+    clear_selection: '清除選取'
+    columns:
+        label: '欄位'
+        reset: '還原預設值'
+        toggle: '顯示/隱藏欄位'
+    confirm:
+        batch: '確定要對所選項目執行此操作嗎？'
+        single: '確定要執行此操作嗎？'
+    currency:
+        system_default: '系統預設值（%currency%）'
+    current_page: '（目前頁面）'
+    empty:
+        client:
+            description: '新增您要請款的個人或公司。建立客戶後，幾秒鐘就能寄出請款單或報價單。'
+            title: '尚無客戶'
+        invoice:
+            description: '不到一分鐘就能建立並寄出第一張請款單。開啟線上付款後，客戶可以直接從請款單付款。'
+            title: '尚無請款單'
+        payment:
+            create: '建立請款單'
+            description: '客戶付款後，付款紀錄就會顯示在這裡。寄出請款單，開始收款。'
+            title: '尚無付款紀錄'
+        product:
+            description: '銷售的項目只要儲存一次，之後點一下就能加入請款單和報價單。'
+            title: '尚無產品'
+        quote:
+            description: '寄送專業的報價單，爭取合作機會。客戶接受後，點一下就能轉成請款單。'
+            title: '尚無報價單'
+    expand: '展開'
+    expand_row: '展開列'
+    export:
+        format:
+            csv:
+                hint: '適合試算表使用'
+                label: CSV
+            json:
+                hint: '適合程式讀取'
+                label: JSON
+            xml:
+                hint: '結構化標記'
+                label: XML
+        label: '匯出'
+        subtitle: '選擇格式，下載篩選後的結果。'
+    filter:
+        choose: '選擇值'
+        date_range:
+            end: '結束日期'
+            from: '從 %date%'
+            start: '開始日期'
+            to: '至 %date%'
+        remove: '點選即可移除'
+    filters: '篩選條件'
+    flash:
+        not_found: '找不到此操作。'
+        not_implemented: '尚未支援此操作。'
+        select_one: '請至少選取一個項目。'
+        success: '成功'
+    footer:
+        showing: '顯示第 %start% - %end% 筆，共 %total% 筆'
+    items_per_page: '每頁筆數'
+    more_actions: '更多操作'
+    no_results:
+        empty: '建立第一個項目，開始使用。'
+        filtered: '請調整搜尋文字或篩選條件，再試一次。'
+        label: '找不到結果'
+    per_page: '每頁顯示'
+    search:
+        label: '搜尋'
+        placeholder: '搜尋…'
+    select_all: '全選'
+    select_row: '選取此列'
+email_verification:
+    banner:
+        message: '驗證電子郵件地址之前，部分功能（寄送請款單、啟用定期請款單）無法使用。請查看收件匣中的驗證連結。'
+        title: '驗證您的電子郵件'
+    blocked:
+        activate_recurring_invoice: '請先驗證您的電子郵件地址，再啟用此定期請款單。'
+    flash:
+        send_invoice: '請先驗證您的電子郵件地址，再寄送請款單。驗證連結已寄到您的收件匣。'
+        send_quote: '請先驗證您的電子郵件地址，再寄送報價單。驗證連結已寄到您的收件匣。'
+        send_receipt: '請先驗證您的電子郵件地址，再寄送收據。驗證連結已寄到您的收件匣。'
+        send_reminder: '請先驗證您的電子郵件地址，再寄送付款提醒。驗證連結已寄到您的收件匣。'
+    tooltip:
+        send_invoice: '請先驗證您的電子郵件地址，再寄送此請款單。'
+exception:
+    403:
+        text: '您沒有權限查看此頁面。'
+        title: '拒絕存取'
+    404:
+        text: '找不到您要的頁面。'
+        title: '找不到頁面'
+    500:
+        text: '系統發生問題，請稍後再試。'
+        title: '內部伺服器錯誤'
+    action:
+        dashboard: '前往儀表板'
+        sign_in: '登入'
+    generic:
+        text: '發生未預期的錯誤，請再試一次。'
+        title: '糟糕，發生錯誤'
+export:
+    actions: '操作'
+    completed: '完成時間'
+    download: '下載'
+    email:
+        archive_size: '壓縮檔大小'
+        archive_size_value: '%size% MB'
+        auth_note: '必須以提出匯出要求的使用者身分登入，才能使用此下載連結。'
+        details: '詳細資料'
+        download_export: '下載匯出檔'
+        download_link: '下載您的匯出檔'
+        ready: '您的資料匯出檔已準備就緒'
+        ready_body: '您要求的完整資料匯出已完成。壓縮檔中每種資料類型各有一個檔案，並附上說明內容的資訊清單。'
+        ready_heading: '匯出檔已可下載'
+        requested: '要求時間'
+    empty: '您尚未要求匯出任何資料。'
+    failed_generic: '匯出失敗，請再試一次。如果問題持續發生，請聯絡客服人員。'
+    format: '格式'
+    history_title: '匯出紀錄'
+    request_button: '要求匯出'
+    request_help: '匯出作業會在背景執行。壓縮檔準備好後，您會收到附有下載連結的郵件。'
+    request_title: '要求新的匯出'
+    requested: '要求時間'
+    size: '大小'
+    title: '資料匯出'
+feature:
+    automated_reminders:
+        bullets:
+            1: '可自訂提醒頻率'
+            2: '每個階段都能自訂郵件內容'
+            3: '收到付款後自動停止'
+        description: '不必再親自催款。SolidInvoice 會依您設定的時程提醒客戶，直到對方付款為止。'
+        headline: '自動付款提醒'
+    available_on_plan: '%plan% 以上的方案提供此功能。'
+    contact_admin: '請聯絡管理員啟用此功能。'
+    custom_branding:
+        bullets:
+            1: '在報價單、請款單和郵件中使用自己的標誌'
+            2: '隱藏「系統提供：SolidInvoice」'
+            3: '以自有品牌呈現客戶入口網站'
+        description: '將客戶入口網站、PDF 和郵件中的 SolidInvoice 品牌換成您自己的，讓客戶看到的每個畫面都是您的品牌。'
+        headline: '打造自有品牌'
+    custom_domain:
+        bullets:
+            1: '以 CNAME 連接您擁有的任何網域'
+            2: '自動設定 TLS 憑證'
+            3: '入口網站和郵件連結都使用自有網域'
+        description: '以 billing.yourcompany.com 提供客戶入口網站，不必使用 SolidInvoice 的子網域，讓客戶感受到您的用心。'
+        headline: '使用您自己的網域'
+    custom_fields:
+        bullets:
+            1: '為客戶、聯絡人、請款單和報價單新增自訂欄位'
+            2: '可設定僅限內部查看，或在 PDF 上向客戶顯示'
+            3: '產生定期請款單或將報價單轉為請款單時，自動帶入內容'
+        description: '為客戶、聯絡人、請款單和報價單新增自己的欄位，記錄專案代碼、採購單號碼，或任何您請款時需要的資訊。'
+        headline: '記錄您需要的資料'
+    custom_templates:
+        bullets:
+            1: '持續增加的設計師範本'
+            2: '選擇一次，請款單和報價單同時套用'
+            3: 'PDF、郵件和網頁風格一致'
+        description: '為請款單和報價單挑選專業設計的範本，客戶看到的 PDF、郵件和客戶入口網站都會一併套用。'
+        headline: '用設計師範本脫穎而出'
+    invoices_per_month:
+        bullets:
+            1: '提高每月請款單數量上限（或不限數量）'
+            2: '月底不受限制'
+            3: '定期請款單照常產生'
+        description: '請款不中斷。更高階的方案可提高每月上限，讓您的現金流不必等待。'
+        headline: '已達每月請款單上限'
+    mcp_access:
+        bullets:
+            1: '內建 Model Context Protocol 伺服器'
+            2: '以 OAuth 方式限定 AI 代理程式的存取範圍'
+            3: '支援 Claude、Cursor、Cline 等工具'
+        description: '讓 Claude、Cursor 或任何支援 MCP 的 AI 代理程式安全存取您的 SolidInvoice 資料，代您報價、請款和製作報表。'
+        headline: '讓 AI 代理程式為您工作'
+    multi_currency:
+        bullets:
+            1: '可為每位客戶指定幣別'
+            2: '金額計算精確，沒有浮點誤差'
+            3: '報表統一換算為您的基準幣別'
+        description: '以客戶習慣的幣別報價和請款，每個環節的金額都能正確處理。'
+        headline: '以客戶的幣別請款'
+    online_payments:
+        bullets:
+            1: '支援 Stripe、PayPal 和其他 Payum 金流服務'
+            2: '使用您自己的金流金鑰'
+            3: '款項入帳後，自動將請款單標示為已付款'
+        description: '使用您自己的 Stripe 或 PayPal 金鑰，在每張請款單加上「立即付款」按鈕，商家帳戶仍由您自己掌握。'
+        headline: '線上收款'
+    products:
+        bullets:
+            1: '名稱、說明和價格只要儲存一次'
+            2: '點一下就能加入請款單和報價單'
+            3: '編輯產品不會影響過去的單據'
+        description: '將銷售的項目儲存起來，點一下就能加入請款單和報價單，不必每次重新輸入相同內容。'
+        headline: '儲存產品，加快請款'
+    quotes:
+        bullets:
+            1: '使用自有品牌的 PDF 報價單'
+            2: '點一下就能轉成請款單'
+            3: '追蹤已寄送、已查看和已接受的狀態'
+        description: '以專業且具品牌風格的報價單爭取更多合作，客戶一接受就會轉成請款單。'
+        headline: '寄送專業的報價單'
+    recurring_invoices:
+        bullets:
+            1: '每日、每週、每月或自訂週期'
+            2: '產生當天自動寄出'
+            3: '隨時可暫停、繼續或結束'
+        description: '設定一次，每個月自動請款。無論是顧問合約、訂閱服務或任何重複性工作，都能輕鬆處理。'
+        headline: '定期請款單，全自動處理'
+    rest_api_access:
+        bullets:
+            1: '完整的 REST API（JSON-LD、HAL、JSON、XML）'
+            2: '可隨時撤銷的 API 權杖'
+            3: '可整合 Zapier、n8n 或您自己的程式碼'
+        description: '將 SolidInvoice 與您的系統串接，在任何地方同步客戶資料、建立請款單，讓請款自動化。'
+        headline: '透過 REST API 以程式存取'
+    team_seats:
+        bullets:
+            1: '多個席位，依角色設定存取權限'
+            2: '共用客戶和請款單紀錄'
+            3: '保留每位使用者的操作紀錄'
+        description: '邀請團隊成員使用 SolidInvoice，報價、請款和後續追蹤不必再由一個人包辦。'
+        headline: '邀請您的團隊'
+    total_clients:
+        bullets:
+            1: '提高客戶數量上限（或不限數量）'
+            2: '操作流程不變，不必移轉資料'
+            3: '隨時可升級或降級'
+        description: '不必切換多個帳號，就能管理更多客戶。升級方案，讓業務持續成長。'
+        headline: '已達客戶數量上限'
+    trial_move_up: '將 %plan% 加入試用'
+    trial_start_short: '免費試用 %plan%'
+    upgrade_required: '需要升級才能使用此功能'
+    upgrade_to: '升級至 %plan%'
+    view_all_plans: '查看所有方案'
+flash:
+    company_deleted: '公司已刪除。'
+    template_already_unlocked: '此範本已解鎖。'
+forgot_password:
+    check_email:
+        content: "郵件已寄出，請點選郵件中的連結重設密碼。\n\n如果沒有收到郵件，請查看垃圾郵件資料夾，或再試一次。\n"
+        expiry: '此連結的有效時間為 %tokenLifetime%'
+        heading: '請查看您的電子郵件'
+        title: '郵件已寄出'
+    request:
+        back_to_login: '返回登入頁面'
+        description: '忘記密碼了嗎？請輸入您的電子郵件地址以重設密碼。'
+        heading: '忘記密碼了嗎？'
+        submit: '重設密碼'
+        title: '忘記密碼了嗎？'
+        username: '電子郵件地址'
+    reset:
+        heading: '重設您的密碼'
+        title: '重設密碼'
+form:
+    address: '地址'
+    placeholder:
+        address_line: '樓層、室號等'
+        choose: '請選擇…'
+        choose_currency: '選擇幣別'
+        city: '城市'
+        postal_code: '郵遞區號'
+        state_province: '州/省'
+        street: '中正路 123 號'
+        vat_example: '例如：GB123456789'
+    validate: '驗證'
+    validate_vat: '驗證 VAT 編號（僅限歐盟國家）'
+installation:
+    already_installed: '應用程式已安裝'
+    database:
+        choose:
+            message: '如果不確定要使用哪種資料庫，建議大多數使用者選擇 %sqlite%。不需要額外安裝或設定，非常適合中小型企業。'
+            title: '選擇資料庫連線'
+        driver: '驅動程式'
+        drivers:
+            sqlite: '內嵌資料庫 (SQLite)'
+        host: '主機'
+        name: '資料庫名稱'
+        password: '密碼'
+        port: '連接埠'
+        recommended: '建議'
+        select_driver: '選取資料庫驅動程式'
+        type: '資料庫類型'
+        user: '使用者名稱'
+    finish_page:
+        add_clients:
+            description: '先新增您的客戶和聯絡資訊'
+            title: '新增客戶'
+        all_set: '一切就緒！準備好開始管理請款單了嗎？'
+        configure_settings:
+            description: '自訂公司資料和偏好'
+            title: '調整設定'
+        create_invoice:
+            description: '幾秒鐘就能產生第一張專業的請款單'
+            title: '建立請款單'
+        launch: '啟動 SolidInvoice'
+        subtitle: '恭喜！SolidInvoice 已安裝並設定完成。'
+        summary:
+            admin: '管理員帳號已可使用'
+            database: '資料庫已建立並設定完成'
+            migrations: '所有必要的資料庫移轉皆已套用'
+            secret: '應用程式已使用專屬金鑰保護'
+            title: '安裝摘要'
+        title: '安裝完成！'
+        whats_next: '接下來'
+    flow:
+        database_config: '資料庫設定'
+        finish: '完成'
+        install: '安裝'
+        review: '確認'
+        start: '開始'
+        system_requirements: '系統需求'
+        user_account: '使用者帳號'
+    label: '安裝'
+    process:
+        step:
+            admin_user: '正在建立管理員帳號'
+            build_id: '正在產生組建 ID'
+            createdb: '正在建立資料庫'
+            migrations: '正在建立資料庫結構'
+            secret: '正在產生金鑰'
+        title:
+            busy: '安裝中…'
+            complete: '安裝完成'
+    process_page:
+        connection_lost: '連線中斷，或有步驟無法完成'
+        error: '錯誤：%message%'
+        hide_logs: '隱藏記錄'
+        retry: '重試'
+        view_logs: '查看記錄'
+    progress_complete: '已完成 %progress%%'
+    progress_log:
+        admin_user_created: '已建立管理員帳號'
+        admin_user_exists: '管理員帳號已存在，略過建立步驟'
+        build_id_generated: '已產生組建 ID：%build_id%'
+        database_created: '已建立資料庫「%database%」'
+        schema_up_to_date: '資料庫結構已是最新版本。'
+    requirements:
+        all_met: '符合所有系統需求'
+        all_met_message: '您可以繼續安裝。'
+        mandatory: '必要'
+        message: '繼續之前，請確認您的系統符合最低需求。'
+        not_met: '有部分需求未達到'
+        optional: '建議'
+    requirements_check:
+        gd:
+            help: '請安裝 PHP GD 擴充功能'
+            test: '產生 PDF 請款單和報價單需要 GD 擴充功能'
+        mbstring:
+            help: '請安裝 PHP mbstring 擴充功能'
+            test: '產生 PDF 請款單和報價單需要 mbstring 擴充功能'
+        openssl:
+            help: '請安裝並啟用 <strong>Openssl</strong> 擴充功能。'
+            test: '必須載入 openssl'
+        php_version:
+            help: '目前執行的 PHP 版本為「<strong>%installed%</strong>」，但 SolidInvoice 至少需要 PHP「<strong>%required%</strong>」。使用 SolidInvoice 之前，請先升級 PHP，最好升級到最新版本。'
+            test: 'PHP 版本至少需要 %required%（目前安裝的是 %installed%）'
+        writable_dir:
+            help: '請將「%dir%」目錄設為網頁伺服器使用者可寫入。'
+            test: '「%dir%」目錄必須可寫入'
+    requirements_page:
+        cache_directory: '快取目錄'
+        config_directory: '設定目錄'
+        current_user: '目前使用者'
+        edit_config_hint: '編輯此檔案即可修改 PHP 設定'
+        log_directory: '記錄檔目錄'
+        max_execution_time: '最長執行時間'
+        memory_limit: '記憶體上限'
+        operating_system: '作業系統'
+        php_config_file: 'PHP 設定檔'
+        php_version: 'PHP 版本'
+        recommended: '建議'
+        required: '必要'
+        status:
+            failed: '未通過'
+            passed: '通過'
+            warning: '警告'
+        system_information: '系統資訊'
+        upload_max_size: '上傳大小上限'
+        web_server: '網頁伺服器'
+    review:
+        admin_account: '管理員帳號'
+        disabled: '已停用'
+        enabled: '已啟用'
+        language: '語言'
+        message: '請確認以下資訊。繼續後，系統會依照這些設定開始安裝。'
+        telemetry: '使用統計資料'
+        title: '確認安裝設定'
+    start:
+        begin: '開始安裝'
+        feature:
+            clients:
+                description: '掌握客戶、聯絡人和往來紀錄'
+                title: '客戶管理'
+            insights:
+                description: '追蹤付款和支出，取得詳細的財務報表'
+                title: '財務分析'
+            invoicing:
+                description: '幾秒鐘就能建立美觀的自訂請款單和報價單'
+                title: '專業請款'
+            payments:
+                description: '整合多家金流服務，接受線上付款'
+                title: '線上付款'
+        intro: '即將為您安裝功能強大的開放原始碼請款平台，協助您輕鬆管理公司財務。'
+        ready: '準備好開始了嗎？'
+        screenshot_placeholder: '[螢幕截圖預留位置 - 儀表板預覽]'
+        setup:
+            line1: '安裝精靈會引導您完成設定。'
+            line2: '只需要幾分鐘，就能設定資料庫和帳號，開始使用 SolidInvoice。'
+            title: '快速又簡單的設定'
+        tagline: '完整的請款與帳務解決方案'
+        thank_you: '感謝您選擇 SolidInvoice！'
+        welcome: '歡迎使用'
+    step:
+        database_configuration: '資料庫設定'
+    telemetry:
+        details_toggle: '我們會收集哪些資料？'
+        never_sent:
+            heading: '絕不傳送的資料：'
+            items:
+                1: '請款單、報價單、客戶、付款金額或任何業務資料'
+                2: '姓名、電子郵件地址、IP 位址或任何可識別個人身分的資訊'
+        sent:
+            heading: '會傳送的資料（匿名且經彙整）：'
+            items:
+                1: '隨機產生的安裝 ID（不會連結到您或您的資料）'
+                2: 'SolidInvoice 版本和安裝方式（手動、Docker 等）'
+                3: 'PHP 版本、作業系統及其版本'
+                4: '資料庫類型和版本，以及設定的語言'
+                5: '匿名的功能使用事件（例如「已建立一張請款單」），絕不包含實際內容'
+    title: '安裝 %app_name%'
+    user_account:
+        application_url: '應用程式網址'
+        application_url_help: '用來存取這套 SolidInvoice 的網址，請包含通訊協定（http:// 或 https://）。'
+        email_address: '電子郵件地址'
+        first_name: '名字'
+        last_name: '姓氏'
+        locale: '語言'
+        locale_help: '目前只支援「en」語言。若要選擇其他語言，請安裝 intl 擴充功能'
+        locale_label: '語言'
+        locale_placeholder: '請選取語言'
+        name: '姓名'
+        password: '密碼'
+        telemetry: '傳送匿名使用統計資料'
+        telemetry_help: '分享匿名使用資料，協助我們改善 SolidInvoice。我們絕不收集任何個人或業務資訊。'
+invoice:
+    action:
+        create: '建立請款單'
+        create_recurring: '建立定期請款單'
+        edit: '編輯請款單'
+        pay_now: '立即付款'
+        pdf: PDF
+        print: '列印'
+    amount_payable: '應付金額'
+    balance: '未付餘額'
+    balance_due: '應付餘額'
+    client:
+        choose: '選擇客戶'
+        create: '請立即新增'
+        create_new: '新客戶資料'
+        empty: '您尚未建立任何客戶。'
+        inline:
+            currency_note: '此客戶將使用系統預設幣別。'
+    clone:
+        success: '請款單已複製'
+    create:
+        new: '建立請款單'
+        subtitle: '為客戶製作專業的請款單'
+        success: '請款單已建立'
+        title: '建立請款單'
+    custom_fields: '自訂欄位'
+    date: '請款日期'
+    edit:
+        paid: '已付款的請款單無法編輯'
+        success: '請款單已更新'
+        title: '編輯請款單'
+    email:
+        send_failed: '無法寄出請款單郵件，請檢查「設定」中的電子郵件設定。'
+    external:
+        footer:
+            cta: '免費寄送您自己的請款單'
+            description: '專為自由工作者和小型企業打造的請款工具'
+            powered_by: '系統提供：'
+        tagline: '專業請款，輕鬆完成'
+    from: '請款方'
+    grid:
+        balance: '餘額'
+        invoice_number: '請款單號碼'
+        next_run_date: '下次產生日期'
+        payable: '應付金額'
+    id:
+        cancel: '取消編輯請款單號碼'
+        edit: '編輯請款單號碼'
+        save: '儲存請款單號碼'
+    invoice_status:
+        overdue: '已逾期'
+    invoice_taxes:
+        add: '新增請款單稅項'
+        heading:
+            direction: '計算方式'
+            note: '備註'
+        informational: '僅供參考'
+        remove: '移除請款單稅項'
+        subtitle: '新增套用於整張請款單的稅項，例如扣繳稅款 (TDS) 或固定附加費用。'
+    item:
+        add: '新增項目'
+        description:
+            add: '新增說明'
+            label: '項目說明'
+            placeholder: '描述服務或產品…'
+        heading:
+            name: '項目'
+            price: '單價'
+            qty: '數量'
+        name:
+            label: '項目名稱'
+            placeholder: '例如：網站設計'
+        remove: '移除項目'
+        reorder: '調整項目順序：拖曳項目，或使用向上鍵和向下鍵移動'
+        reordered: '項目已移至第 %position% 個位置，共 %total% 個'
+        tax:
+            add: '+ 新增稅項'
+            remove: '移除稅項'
+    items:
+        empty:
+            description: '新增第一個項目，開始製作'
+            title: '尚無項目'
+        title: '項目明細'
+    label: '請款單號碼'
+    line_tax: '項目稅額'
+    list:
+        recurring_title: '定期請款單'
+        title: '請款單'
+    manual_reminder:
+        error:
+            invalid_csrf: 'CSRF 權杖無效'
+            no_contacts: '無法寄送提醒：請款單沒有聯絡人'
+            send_failed: '無法寄出付款提醒'
+        success: '付款提醒已寄出'
+    menu:
+        list: '請款單清單'
+        main: '請款單'
+        recurring:
+            create: '建立定期請款單'
+            list: '定期請款單清單'
+            main: '定期請款單'
+    modal:
+        send_paid:
+            confirm: '寄送請款單'
+            heading: '要重新寄送已付款的請款單嗎？'
+            message: '系統會將請款單 %invoice_id% 的郵件重新寄給下列聯絡人。'
+            recipients: '郵件將寄給：'
+            title: '寄送已付款的請款單'
+        send_reminder:
+            confirm: '寄送提醒'
+            heading: '要寄送付款提醒嗎？'
+            message: '系統會將請款單 %invoice_id% 的付款提醒寄給下列聯絡人。'
+            recipients: '郵件將寄給：'
+            title: '寄送付款提醒'
+    notes: '備註'
+    number_prefix: 'No.'
+    paid_date: '付款日期'
+    payment:
+        label: '付款'
+    payment_terms:
+        due_help: '依付款條件計算。若要自行指定日期，請選擇「自訂」。'
+        label: '付款條件'
+        recurring_help: '每張產生的請款單都會依此條件計算付款期限，並從開立日起算。'
+    pdf:
+        due_today: '今天到期'
+        payment_description: '請點選按鈕或前往以下網址，安全地線上付款。'
+        payment_title: '線上支付此請款單'
+        payment_url_label: '付款網址'
+        title: '請款單'
+    recurring:
+        activate_start: '啟用並開始'
+        create:
+            subtitle: '設定自動產生請款單'
+            title: '建立定期請款單'
+        date_start: '開始日期'
+        day_of_month:
+            label: '每月日期'
+            placeholder: '選取日期'
+        days:
+            friday: '星期五'
+            monday: '星期一'
+            saturday: '星期六'
+            sunday: '星期日'
+            thursday: '星期四'
+            tuesday: '星期二'
+            wednesday: '星期三'
+        days_of_month: '每月日期'
+        edit:
+            title: '編輯定期請款單'
+        end_after_occurrences: '重複次數'
+        end_date: '結束日期'
+        end_occurrence_placeholder: '請款單張數'
+        end_type: '結束方式'
+        end_type_option:
+            after: '重複指定次數後'
+            never: '永不結束'
+            'on': '在指定日期'
+        frequency: '頻率'
+        frequency_summary:
+            daily: '每天'
+            list_last_separator: '、'
+            list_separator: '、'
+            monthly: '每月 %days% 日'
+            weekly: '每%days%'
+            yearly: '每年 %months%'
+        generated: '已產生的請款單'
+        months:
+            april: '4月'
+            august: '8月'
+            december: '12月'
+            february: '2月'
+            january: '1月'
+            july: '7月'
+            june: '6月'
+            march: '3月'
+            may: '5月'
+            november: '11月'
+            october: '10月'
+            september: '9月'
+        pause: '暫停'
+        repeats_in_months: '重複月份'
+        repeats_on: '重複日'
+        resume: '繼續'
+        schedule:
+            description: '設定自動產生請款單的時間'
+            title: '定期排程'
+        start_date: '開始日期'
+        total_generated: '累計產生張數'
+        type:
+            daily: '每天'
+            label: '重複週期'
+            monthly: '每月'
+            placeholder: '選取重複週期'
+            weekly: '每週'
+            yearly: '每年'
+        upcoming: '接下來的產生日期'
+        variables:
+            day: '請款單的日期（例如「15」）'
+            day_name: '星期名稱（例如「星期三」）'
+            example_input: '{month} 訂閱費'
+            example_label: '範例'
+            example_output: '%month% 訂閱費'
+            help_button: '說明中可使用的變數'
+            month: '月份名稱（例如「1月」）'
+            text: '項目說明中可以使用下列預留位置，產生請款單時會替換為實際內容：'
+            year: '年份（例如「2026」）'
+    save:
+        draft: '儲存為草稿'
+        publish: '發布'
+        publish_only: '發布但不寄送'
+        send: '寄給客戶'
+        update: '儲存變更'
+    send:
+        invalid_csrf: 'CSRF 權杖無效'
+        no_recipients: '這張請款單沒有可寄送的對象。請編輯請款單，選擇有電子郵件地址的聯絡人。'
+        resend_link: '重新寄送連結'
+        verify_hint: '請先確認您的電子郵件地址，才能寄送請款單。找不到郵件嗎？請查看垃圾郵件資料夾，或'
+    send_to: '請款單寄送對象：'
+    stats:
+        active_recurring: '使用中的定期請款單'
+        outstanding_balance: '未付款'
+        pending_invoices: '待處理'
+        status_breakdown: '狀態分布'
+        status_format: '使用中 %active%、草稿 %draft%、已暫停 %paused%'
+        total_generated: '累計產生張數'
+        total_income: '總收入'
+        total_invoices: '請款單總數'
+        upcoming_7_days: '未來 7 天內'
+    subtotal: '小計'
+    summary: '請款單摘要'
+    tabs:
+        active: '未封存'
+        archived: '已封存'
+        label: '請款單清單導覽'
+        recurring_active: '使用中'
+        recurring_archived: '已封存'
+        recurring_completed: '已完成'
+    template:
+        compact:
+            label: '請款單'
+        default:
+            contact_email: '電子郵件：%email%'
+            from: '請款方：'
+            payment: '付款：'
+            to: '請款對象：'
+        editorial:
+            heading: '請款明細'
+            signoff: '謹致謝忱，'
+        friendly:
+            greeting: '%name%，您好：'
+            intro: '再次感謝您與我們合作。附上本次工作的請款單，如有任何疑問，歡迎隨時與我們聯絡。'
+            signoff: '祝順心，期待再聯繫。'
+        modern:
+            label: '請款明細'
+        photographer:
+            client_label: '客戶'
+            intro_title: '感謝您的合作'
+            signoff: '期待下次合作，'
+            studio_label: '工作室'
+            subtitle: '攝影與影像敘事'
+        studio:
+            client: '客戶'
+            deliverable: '交付項目'
+            engagement: '%client% 合作案'
+            project_label: '專案'
+            studio: '工作室'
+    terms: '條款與條件'
+    terms_notes:
+        title: '條款與備註'
+        toggle: '顯示或隱藏條款與備註'
+    test_copy:
+        button: '寄一份測試郵件給我'
+        sent: '測試郵件已寄出。請在收件匣中開啟，並確認您的電子郵件，即可開始寄送請款單。'
+        too_many: '測試郵件的次數已用完。請點選我們寄給您的連結確認電子郵件，即可開始寄送請款單。'
+    title: '請款單 #%id%'
+    to: '請款對象'
+    total_due: '應付總額'
+    totals:
+        title: '摘要'
+    transition:
+        action:
+            accept: '請款單已接受'
+            archive: '請款單已封存'
+            cancel: '請款單已取消'
+            edit: '請款單已改回草稿'
+            new: '請款單已設為草稿'
+            overdue: '請款單已逾期'
+            pay: '請款單已付款'
+            reopen: '請款單已重新開啟'
+            sent: '請款單已寄出'
+        exception:
+            accept: '無法接受此請款單'
+            archive: '無法封存此請款單'
+            cancel: '無法取消此請款單'
+            pay: '無法支付此請款單'
+            reopen: '無法重新開啟此請款單'
+            sent: '無法寄出此請款單'
+        recurring:
+            action:
+                activate: '定期請款單已啟用'
+                archive: '定期請款單已封存'
+                cancel: '定期請款單已取消'
+                complete: '定期請款單的排程已全部完成'
+                edit: '定期請款單已改回草稿'
+                new: '定期請款單已設為草稿'
+                pause: '定期請款單已暫停'
+                resume: '定期請款單已恢復'
+    view:
+        online: '線上查看此請款單：%url%'
+        payments: '付款'
+        related_quote: '相關報價單'
+        toolbar:
+            cancel: '取消請款單'
+            clone: '複製'
+            copy_link: '複製客戶連結'
+            link_copied: '已複製連結'
+            more_actions: '更多操作'
+            pay_now: '立即付款'
+            reopen: '重新開啟'
+            send: '寄送'
+            send_reminder: '寄送提醒'
+            toggle_dropdown: '開啟或關閉選單'
+            view_quote: '查看報價單'
+    withholding: '扣繳稅款'
+label:
+    client: '客戶'
+    created: '建立日期'
+    description: '說明'
+    email_address: '電子郵件地址'
+    invoice: '請款單'
+    loading: '載入中…'
+    name: '名稱'
+    'no': '否'
+    optional: '選填'
+    options: '選項'
+    quote: '報價單'
+    required: '必填'
+    search: '搜尋'
+    status: '狀態'
+    'yes': '是'
+layout:
+    add_company: '新增公司'
+    api_keys: 'API 金鑰'
+    aria:
+        logo: Tabler
+        open_create_menu: '開啟建立選單'
+        open_user_menu: '開啟使用者選單'
+    data_export: '資料匯出'
+    documentation: '說明文件'
+    feedback: '分享意見'
+    powered_by: '系統提供：'
+    profile: '個人資料'
+    sponsor: '贊助'
+    unsplash_credit: '下載 Julian Zett 提供的高解析度相片，可免費自由使用'
+licensing:
+    product:
+        remove_branding:
+            description: '移除請款單、報價單、郵件和客戶入口網站中的 SolidInvoice 品牌標示。'
+            label: '移除品牌標示'
+        template:
+            description: '為一家公司永久解鎖一款設計範本。'
+            label: '請款單範本'
+mcp:
+    connected_apps:
+        empty: '您尚未連結任何 AI 代理程式。'
+        last_used: '上次使用'
+        never_used: '從未使用'
+        revoke: '撤銷授權'
+        scopes: '權限範圍'
+        title: '已連結的應用程式'
+    consent:
+        authorize: '授權'
+        company: '公司'
+        heading: '%client% 想要存取您的 SolidInvoice 帳號'
+        permissions: '要求的權限'
+        redirect: '回呼網址：%uri%'
+        remember: '對此應用程式和公司不再詢問'
+        revoke_hint: '您可以隨時撤銷此應用程式的授權，請前往'
+        revoke_hint_link: '已連結的應用程式'
+        scope:
+            read: '讀取您的請款單、報價單、客戶、付款、稅務、產品和分析資料'
+            write: '建立和修改請款單、報價單、客戶、付款、稅務和產品資料'
+        title: '授權應用程式'
+    error:
+        title: '授權錯誤'
+    upgrade:
+        contact_admin: '請聯絡管理員升級方案並啟用 MCP 存取權限。'
+        description: '您目前的方案不包含 MCP 存取權限。升級訂閱後，即可授權 AI 代理程式和工具。'
+        title: '無法使用 MCP'
+menu:
+    addons: '附加元件'
+    products: '產品'
+    top:
+        api: 'API 權杖'
+        custom_fields: '自訂欄位'
+        integrations: '整合'
+        logout: '登出'
+        profile: '個人資料'
+        settings: '設定'
+        system: '系統'
+        tax: '稅率'
+        users: '使用者'
+notification:
+    flash:
+        added: '整合已新增'
+        deleted: '整合已刪除'
+        no_delete_permission: '您沒有權限刪除此整合'
+        not_exist: '此整合不存在'
+        updated: '整合已更新'
+        validation_errors: '請修正驗證錯誤'
+    integration:
+        add: '新增%type%整合'
+        configure_credentials: '設定通知整合的憑證'
+        delete: '刪除整合'
+        delete_confirm: '確定要刪除 %name% 嗎？'
+        delete_title: '刪除整合'
+        delete_undone: '此操作無法復原'
+        delete_warning: '此通知整合將被移除，而且無法復原。'
+        save: '儲存整合'
+        save_button: '儲存整合'
+    marketplace:
+        all_providers: '所有服務'
+        browse: '瀏覽整合'
+        clear_search: '清除搜尋'
+        close_esc: '關閉 (Esc)'
+        configure: '設定'
+        configured: '已設定'
+        configured_title: '已設定的整合'
+        edit: '編輯 %name%'
+        empty_subtitle: '設定第一個通知整合，開始傳送簡訊或聊天通知。'
+        empty_title: '尚未設定整合'
+        featured_providers: '精選服務'
+        heading: '通知整合'
+        modal_title: '設定通知整合'
+        no_results: '找不到符合搜尋條件的整合'
+        search_aria: '搜尋通知整合'
+        search_placeholder: '搜尋整合…'
+        subtitle: '透過簡訊或聊天平台傳送通知'
+        title: '整合市集'
+    provider:
+        amazon_sns: '使用 Amazon SNS 傳送簡訊和推播通知'
+        discord: '傳送訊息到 Discord 伺服器'
+        fake_chat: '在開發環境中測試聊天通知'
+        fake_sms: '測試簡訊通知，不會傳送真正的訊息'
+        generic: '透過 %name% 傳送%type%通知'
+        google_chat: '傳送通知到 Google Chat 聊天室'
+        mattermost: '可自行架設的團隊通訊平台'
+        message_bird: '全球簡訊傳送平台'
+        microsoft_teams: '在 Microsoft Teams 頻道發布訊息'
+        rocket_chat: '開放原始碼的團隊聊天平台'
+        sinch: '傳送簡訊的雲端通訊服務'
+        slack: '傳送通知到 Slack 頻道'
+        telegram: '透過 Telegram 機器人傳送通知'
+        twilio: '使用 Twilio 傳送簡訊通知'
+        type_chat: '聊天'
+        vonage: '透過 Vonage（原 Nexmo）穩定傳送簡訊'
+    send_failed: '無法傳送通知，請檢查「設定」中的電子郵件設定。'
+    type:
+        chat: '聊天'
+        sms: '簡訊'
+        unknown: '不明'
+notifications:
+    categories:
+        client: '客戶通知'
+        invoice: '請款單通知'
+        other: '其他通知'
+        payment: '付款通知'
+        quote: '報價單通知'
+    email_always_available: '電子郵件通知隨時可用。新增整合後，還能透過其他管道接收通知。'
+    email_channel: '電子郵件'
+    empty:
+        description: '系統提供通知事件後，就會顯示在這裡'
+        title: '沒有可用的通知'
+    events:
+        client_created:
+            description: '您的帳號新增客戶時'
+            title: '客戶已建立'
+        invoice_overdue:
+            description: '請款單逾期時（已過付款期限但仍待處理）'
+            title: '請款單已逾期'
+        invoice_reminder:
+            description: '寄給客戶的提醒，通知請款單即將到期或已逾期'
+            title: '請款單付款提醒'
+        invoice_reminder_stopped:
+            description: '逾期請款單的最後一次自動提醒寄出後，通知使用者'
+            title: '請款單需要親自跟進'
+        invoice_status_changed:
+            description: '請款單狀態變更時（草稿、已寄出、已付款等）'
+            title: '請款單狀態已變更'
+        payment_received:
+            description: '收到請款單的付款時'
+            title: '已收到付款'
+        quote_status_changed:
+            description: '報價單狀態變更時（草稿、已寄出、已接受等）'
+            title: '報價單狀態已變更'
+        recurring_invoice_created:
+            description: '依定期請款單自動建立請款單時'
+            title: '定期請款單已產生請款單'
+    flash:
+        saved: '通知設定已儲存！'
+    manage_integrations: '管理整合'
+    notification_channels: '通知管道'
+    save_preferences: '儲存偏好設定'
+    subtitle: '選擇哪些事件要傳送通知，以及接收通知的管道'
+    title: '通知偏好設定'
+onboarding:
+    company:
+        description: '填寫公司名稱和幣別，接著就能建立並寄出第一張請款單。'
+        fields:
+            currency:
+                help: '請款單和報價單使用的幣別'
+                label: '幣別'
+            heard_about:
+                choices:
+                    ai_assistant: 'ChatGPT / Claude / AI 助理'
+                    colleague: '同事或客戶'
+                    github: 'GitHub / 自行架設'
+                    google: 'Google 搜尋'
+                    invoice_received: '我收到的請款單'
+                    launch: 'Product Hunt / Hacker News'
+                    other: '其他'
+                    review_site: '評論網站（G2、Capterra）'
+                label: '您是如何得知 SolidInvoice 的？（選填）'
+                other_placeholder: '您從哪裡得知我們？'
+                placeholder: '請選擇'
+            name:
+                help: '請款單和報價單上會顯示此公司名稱'
+                label: '公司名稱'
+                placeholder: '範例股份有限公司'
+        submit: '繼續建立第一張請款單'
+        title: '請款單由誰寄出？'
+        welcome: '歡迎使用 %app_name%！'
+    flash:
+        first_invoice: '公司設定完成。最後一步：新增客戶，並寄出第一張請款單。'
+    page_title: '開始使用 - %app_name%'
+payment:
+    action:
+        pay: '立即付款'
+    amount:
+        help: '請輸入您要支付的金額'
+        label: '付款金額'
+    balance_remaining: '剩餘未付金額'
+    capture_online:
+        help: '啟用後，系統會將您導向金流服務頁面完成付款'
+        label: '線上處理付款'
+    create:
+        credit: '折抵金：'
+        exception:
+            amount_exceeds_balance: '付款金額超過未付餘額'
+            invoice_cannot_be_paid: '無法支付此請款單'
+            no_payment_methods: '目前沒有可用的付款方式'
+            not_enough_credit: '可用的折抵金不足'
+        invoice_date: '請款日期'
+        payment_label: '付款'
+        subtitle: '安全地完成付款'
+        title: '支付請款單 #%id%'
+    details: '付款詳細資料'
+    flash:
+        status:
+            authorized: '付款已授權'
+            cancelled: '付款已取消'
+            credit: '此付款已轉為帳戶折抵金。'
+            expired: '付款已過期'
+            failed: '付款失敗'
+            new: '已建立新付款'
+            pending: '付款待處理'
+            refunded: '款項已退還'
+            success: '付款已完成'
+            suspended: '付款已中止'
+            unconfirmed: '目前無法確認此付款。請稍後再查看，或聯絡您的金流服務商。'
+            unknown: '發生不明錯誤'
+    form:
+        help:
+            internal: '選取此選項後，此付款方式僅供內部使用，客戶付款時無法選擇。'
+        label:
+            internal: '僅供內部使用'
+        payment_method:
+            placeholder: '選擇付款方式'
+    gateway:
+        _fallback:
+            tagline: '透過此金流服務收款。'
+        about:
+            title: '關於此金流服務'
+        authorize_net_aim:
+            display_name: 'Authorize.Net (AIM)'
+            tagline: '舊版 Authorize.Net AIM 整合。'
+        badge:
+            advanced: '進階'
+            recommended: '建議'
+        bank_transfer:
+            display_name: '銀行轉帳'
+            overview: '記錄客戶以銀行轉帳支付的款項。請在請款單上提供您的銀行帳戶資料，讓客戶知道要匯到哪裡，款項入帳後再將請款單標示為已付款。'
+            tagline: '記錄直接以銀行轉帳支付的款項。'
+        be2bill_direct:
+            display_name: 'Be2Bill Direct'
+            tagline: '舊版 Be2Bill 直接付款整合。'
+        be2bill_offsite:
+            display_name: 'Be2Bill Offsite'
+            tagline: '舊版 Be2Bill 託管付款頁整合。'
+        card_terminal:
+            display_name: '刷卡機'
+            overview: '記錄您當面以自己的刷卡機收取的款項。SolidInvoice 不會從卡片扣款，請在刷卡機核准交易後，將請款單標示為已付款。'
+            tagline: '記錄以您自己的刷卡機收取的款項。'
+        cash:
+            display_name: '現金'
+            overview: '記錄您向客戶收取的現金。系統不會在線上收費，請在收到現金後，將請款單標示為已付款。'
+            tagline: '記錄當面收取的現金。'
+        cheque:
+            display_name: '支票'
+            overview: '記錄您向客戶收取的支票。系統不會在線上收費，請在支票兌現後，將請款單標示為已付款。'
+            tagline: '記錄以支票支付的款項。'
+        compare:
+            title: '不確定該選哪一種？'
+        custom:
+            display_name: '自訂方式'
+            overview: '設定您自己的付款方式，例如當地的電子錢包，或 SolidInvoice 未列出的金流服務。付款需要手動記錄。'
+            tagline: '建立您自己的付款方式，並手動記錄款項。'
+        field:
+            enabled:
+                help: '開啟後即可使用此付款方式。設定完成前請保持關閉。'
+                label: '啟用'
+            name:
+                help: '方便您在 SolidInvoice 中辨識此付款方式的名稱，只有您看得到，客戶不會看到。例如「Stripe - 主要帳戶」。'
+                label: '顯示名稱'
+                placeholder: '例如：Stripe - 主要帳戶'
+            paypal:
+                partner:
+                    help: '您的 Payflow 合作夥伴，通常是「PayPal」。'
+                    label: '合作夥伴'
+                password:
+                    help: '同樣可在 PayPal API 憑證頁面找到。編輯時留空，即可保留已儲存的值。'
+                    label: 'API 密碼'
+                signature:
+                    help: 'PayPal API 憑證中列出的長串簽章。'
+                    label: 'API 簽章'
+                username:
+                    help: '請在 PayPal 帳戶的 Account Settings > API access > NVP/SOAP API credentials 中取得。'
+                    label: 'API 使用者名稱'
+                vendor:
+                    help: '您的 Payflow 商家登入 (vendor) ID。'
+                    label: 'Vendor / 商家登入 ID'
+            sandbox:
+                help: '以測試憑證使用金流服務的測試環境，不會有真正的金錢往來。關閉後即可接受正式付款。'
+                label: '測試（沙箱）模式'
+            stripe:
+                publishable_key:
+                    help: '以「pk_」開頭。此金鑰可以公開，只用來在瀏覽器中識別您的 Stripe 帳戶。'
+                    label: '可公開金鑰'
+                secret_key:
+                    help: '以「sk_」開頭。此金鑰可授權從您的帳戶收費，請妥善保密，切勿分享。'
+                    label: '私密金鑰'
+        klarna_checkout:
+            display_name: 'Klarna Checkout'
+            tagline: '舊版 Klarna Checkout 整合。'
+        klarna_invoice:
+            display_name: 'Klarna Invoice'
+            tagline: '舊版 Klarna Invoice 整合。'
+        marketplace:
+            subtitle: '選擇向客戶收款的方式，或記錄您在線下收到的款項。'
+        offline:
+            display_name: '線下付款'
+            overview: '用來記錄您在本系統以外收到的款項，例如支票、當面刷卡或其他方式。系統不會自動收費，您只需要將請款單標示為已付款。'
+            tagline: '記錄在 SolidInvoice 以外支付的款項。'
+        payex:
+            display_name: PayEx
+            tagline: '舊版 PayEx 整合。'
+        paypal:
+            comparison: 'PayPal Express Checkout（建議）：使用一般的 PayPal 商業帳戶即可，適合絕大多數使用者。PayPal Pro (Payflow)：客戶不會離開您的網站，但需要付費的 PayPal Payments Pro / Payflow 帳戶。只有在 PayPal 已特別為您開通時，才需要選擇 Pro。'
+            setup_label: '取得 PayPal API 憑證'
+        paypal_express_checkout:
+            display_name: 'PayPal Express Checkout'
+            overview: 'PayPal Express Checkout 會將客戶導向 PayPal 核准付款，再返回 SolidInvoice。客戶可以使用 PayPal 餘額、信用卡或簽帳金融卡付款，刷卡付款不需要 PayPal 帳戶。'
+            tagline: '讓客戶使用 PayPal 帳戶或卡片付款。'
+        paypal_pro_checkout:
+            display_name: 'PayPal Pro (Payflow)'
+            overview: 'PayPal Pro (Payflow) 可直接處理卡片付款，不必將客戶導向 PayPal。此方式需要付費的 PayPal Payments Pro 或 Payflow 帳戶；如果您沒有，請改用 PayPal Express Checkout。'
+            tagline: '在網站上直接接受卡片付款（需要 PayPal Pro 帳戶）。'
+        section:
+            credentials:
+                subtitle: '連結您的帳戶。這些金鑰可在服務商的管理後台找到。'
+                title: '憑證'
+            details:
+                subtitle: '此付款方式在 SolidInvoice 中的辨識方式。'
+                title: '詳細資料'
+            more:
+                subtitle: '其他及舊版的金流服務。只有在您已有帳戶時才需要使用。'
+                title: '更多金流服務'
+            offline:
+                subtitle: '記錄您在 SolidInvoice 以外收到的款項，例如現金或銀行轉帳。'
+                title: '線下與手動方式'
+            online:
+                subtitle: '自動從卡片扣款，客戶透過安全的結帳頁面付款。'
+                title: '線上金流服務'
+        setup:
+            default_label: '如何取得 API 金鑰'
+        stripe:
+            comparison: 'Stripe Checkout（建議）：由 Stripe 代管付款頁面，設定最簡單也最安全，您不需要額外處理法規遵循。Stripe.js：卡片欄位直接內嵌在 SolidInvoice 中，外觀更一致，但您需要承擔更多 PCI 法規遵循責任。如果不確定，請選擇 Stripe Checkout。'
+            setup_label: '取得 Stripe API 金鑰'
+        stripe_checkout:
+            display_name: 'Stripe Checkout'
+            overview: 'Stripe 會將客戶導向由 Stripe 代管的安全付款頁面，付款後再返回。所有敏感的卡片資料都由 Stripe 處理，是最快速也最安全的卡片收款方式。'
+            tagline: '在 Stripe 代管的安全付款頁面接受卡片付款。'
+        stripe_js:
+            display_name: Stripe.js
+            overview: 'Stripe.js 會將卡片輸入欄位直接內嵌在 SolidInvoice 中，不必導向 Stripe。結帳過程更流暢，但您需要承擔更多 PCI 法規遵循責任。大多數公司適合使用 Stripe Checkout。'
+            tagline: '將卡片欄位直接內嵌在 SolidInvoice 中（進階）。'
+    history:
+        title: '付款紀錄'
+    invoice_details: '請款單詳細資料'
+    invoice_summary: '請款單摘要'
+    line_items: '項目明細'
+    list:
+        grid:
+            amount: '金額'
+            completed_date: '完成日期'
+            invoice: '請款單'
+            invoice_number: '請款單號碼'
+            message: '訊息'
+            method: '付款方式'
+        title: '付款'
+    marketplace:
+        action:
+            configure: '設定'
+        active:
+            title: '使用中的付款方式'
+        badge:
+            configured: '已設定'
+            disabled: '已停用'
+            enabled: '已啟用'
+            test_mode: '測試模式'
+        edit_aria: '編輯 %name%'
+        empty:
+            browse: '瀏覽金流服務'
+            no_gateways: '找不到符合搜尋條件的金流服務'
+            no_methods: '尚未設定付款方式'
+            no_methods_hint: '請從左側的金流市集選取服務，開始設定。'
+        gateways:
+            title: '金流服務'
+        modal:
+            close_title: '關閉 (Esc)'
+            title: '設定金流服務'
+        search:
+            aria: '搜尋金流服務'
+            clear: '清除搜尋'
+            placeholder: '搜尋金流服務…'
+        tab:
+            active: '使用中'
+            marketplace: '金流市集'
+    menu:
+        main: '付款'
+        methods: '付款方式'
+        receipts: '收據'
+    method:
+        add: '新增付款方式'
+        credit: '折抵金'
+        delete_has_payments: '此付款方式已有相關的付款紀錄，因此無法刪除'
+        deleted: '付款方式已刪除'
+        invalid_gateway_name: '金流服務名稱格式無效'
+        label: '付款方式'
+        not_found: '此付款方式不存在'
+        offline: '線下'
+        online: '線上'
+        updated: '付款方式已更新！'
+        validation_errors: '請修正驗證錯誤'
+    method_settings:
+        choice:
+            placeholder: '請選擇'
+    methods:
+        available: '可用的付款方式'
+        title: '付款方式'
+    notes:
+        help: '這些備註僅供內部使用'
+        label: '備註'
+        placeholder: '新增此付款的其他備註…'
+    receipt:
+        action:
+            download: '下載收據'
+            send: '寄送收據'
+            view: '查看收據'
+        amount_paid: '付款金額'
+        balance: '剩餘未付金額'
+        confirm_send: '要將所選付款的收據，分別寄給各請款單上的聯絡人嗎？'
+        description: '請款單 #%invoice% 的付款'
+        empty:
+            description: '每筆已收到的付款都會有收據。'
+            title: '尚無收據'
+        flash:
+            no_contacts: '請款單沒有可接收收據的聯絡人。'
+            send_failed: '無法寄出收據，請再試一次。'
+            sent: '收據已寄出。'
+        form:
+            send:
+                help: '將此付款的收據以電子郵件寄給請款單上的聯絡人'
+                label: '寄送電子收據'
+        invoice_total: '請款單總額'
+        list:
+            title: '收據'
+        modal:
+            recipients: '收據將以電子郵件寄給下列對象，並附上 PDF 檔：'
+        never_sent: '尚未寄出'
+        number: '收據號碼'
+        payment_date: '付款日期'
+        pdf:
+            title: '收據'
+        received_from: '付款人'
+        sent_at: '收據上次寄出時間'
+        thank_you: '感謝您的付款。'
+    record:
+        error:
+            amount_invalid: '金額必須是十進位數字，例如「150.00」。'
+            amount_not_positive: '金額必須大於零。'
+            amount_too_large: '金額過大。'
+            amount_too_precise: '金額的小數位數超過 %currency% 允許的位數。'
+            currency_mismatch: '付款幣別 %currency% 與請款單幣別 %invoice_currency% 不符。'
+            invoice_not_issued: '此請款單尚未開立，因此無法收款。'
+            invoice_not_payable: '狀態為「%status%」的請款單無法收款。'
+            method_unavailable: '付款方式「%method%」不存在、已停用，或屬於線上金流服務。'
+            no_client: '此請款單沒有客戶。'
+            no_method: '尚未設定已啟用的線下付款方式。'
+            paid_at_future: '付款日期不能晚於今天。'
+            paid_at_too_old: '付款日期不能比請款日期早超過一年。'
+    reference:
+        help: '此付款的參考編號（選填）'
+        label: '參考編號'
+        placeholder: '例如：交易編號、支票號碼'
+    settings:
+        delete_aria: '刪除付款方式'
+        delete_modal:
+            confirm: '確定要刪除 %name% 嗎？'
+            subtitle: '此操作無法復原'
+            title: '刪除付款方式'
+            warning: '此付款方式將被移除，而且無法復原。'
+        save: '儲存付款方式'
+        save_aria: '儲存付款方式'
+    stats:
+        failed: '失敗'
+        pending: '待處理'
+        this_month: '本月'
+        total_received: '已收總額'
+    view:
+        title: '付款 %amount%'
+    void:
+        error:
+            credit_spent: '客戶已使用這筆付款產生的折抵金，因此無法作廢。'
+            not_captured: '只有已完成的付款可以作廢。'
+            not_manual: '只有手動記錄的付款可以作廢。線上付款請透過金流服務退款。'
+            too_old: '付款只能在付款後 %days% 天內作廢。'
+payment_terms:
+    custom: '自訂'
+    due_on_receipt: '收到後立即付款'
+    end_of_month: '當月底'
+    end_of_next_month: '次月底'
+    net_14: '14 天內付款'
+    net_15: '15 天內付款'
+    net_30: '30 天內付款'
+    net_45: '45 天內付款'
+    net_60: '60 天內付款'
+    net_7: '7 天內付款'
+    net_90: '90 天內付款'
+pdf:
+    additional_information: '其他資訊'
+    page: '第 %page% 頁，共 %total% 頁'
+product:
+    add: '新增產品'
+    details: '產品詳細資料'
+    edit: '編輯產品'
+    flash:
+        saved: '產品已儲存'
+    form:
+        description: '設定此產品的名稱、說明、價格和預設稅率'
+        no_tax: '無稅項'
+        price: '價格'
+        quantity: '數量'
+        subtitle: '儲存產品，點一下就能加入請款單和報價單'
+        tax: '稅項'
+    grid:
+        create: '新增產品'
+        delete_confirm: '確定要刪除所選的產品嗎？已使用這些產品的請款單和報價單不受影響。'
+        price: '價格'
+        quantity: '數量'
+        tax: '稅項'
+    picker:
+        manage: '管理產品'
+        no_results: '找不到產品'
+        placeholder: '+ 新增產品…'
+        upgrade: '+ 新增產品'
+    title: '產品'
+profile:
+    api:
+        create: '建立權杖'
+        doc_link: 'API 說明文件'
+        doc_notice: '若要查看 API 的使用方式，請前往 %link% 頁面。'
+        flash:
+            created: 'API 權杖已建立'
+            revoked: 'API 權杖已撤銷'
+        form:
+            description_placeholder: '此權杖的說明（選填）…'
+            title: '建立 API 權杖'
+            title_created: 'API 權杖已建立'
+            title_new: '建立新的 API 權杖'
+            token_confirmed: '我已複製權杖'
+            token_copied: '已複製！'
+            token_copy: '複製'
+            token_copy_warning: '請立即複製此權杖。基於安全考量，之後不會再次顯示。'
+            token_important: '重要！'
+            token_name: '權杖名稱'
+            token_usage: '傳送 API 要求時，請在 X-API-TOKEN 標頭中使用此權杖。'
+            token_value: '權杖內容'
+        grid:
+            last_used: '上次使用'
+            usage_count: '使用次數'
+        history:
+            description: '顯示使用此權杖傳送的 API 要求。'
+            list:
+                date: '日期'
+                endpoint: '端點'
+                ip: 'IP 位址'
+                method: '方法'
+                user_agent: '使用者代理程式'
+            modal_title: 'API 要求紀錄 - %name%'
+            status_code:
+                client_error: '4xx 用戶端錯誤'
+                redirect: '3xx 重新導向'
+                server_error: '5xx 伺服器錯誤'
+                success: '2xx 成功'
+        stats:
+            active_tokens: '使用中的權杖'
+            calls_month: '本月 API 呼叫次數'
+            last_activity: '最近活動'
+            most_used: '最常使用的權杖'
+        title: 'API 權杖'
+        tokens:
+            history: '查看紀錄'
+            revoke: '撤銷'
+            used:
+                never: '從未使用'
+    edit:
+        section:
+            personal:
+                description: '您的姓名和聯絡資訊'
+                title: '基本資料'
+        subtitle: '更新您的個人資訊和聯絡方式'
+        success: '個人資料已更新'
+        title: '更新個人資料'
+    nav:
+        api_keys: 'API 金鑰'
+        change_password: '變更密碼'
+        connected_apps: '已連結的應用程式'
+        data_export: '資料匯出'
+        notifications: '通知'
+        preferences: '偏好設定'
+        profile: '個人資料'
+        refer_and_earn: '推薦賺獎金'
+        two_factor: '兩步驟驗證'
+    password_change:
+        success: '密碼已更新'
+    show:
+        email: '電子郵件'
+        first_name: '名字'
+        last_login: '上次登入'
+        last_name: '姓氏'
+        mobile: '手機號碼'
+        personal:
+            description: '您的聯絡方式和帳號資訊'
+            title: '個人資訊'
+        security:
+            2fa_enabled: '兩步驟驗證已啟用'
+            description: '管理您的帳號安全性設定'
+            enable: '啟用'
+            google:
+                badge: '已連結'
+                link: '將帳號與 Google 連結，登入更方便'
+                linked: '您的帳號已與 Google 連結'
+                sign_in: '使用 Google 帳號登入'
+                title: 'Google 帳號'
+            manage: '管理'
+            password:
+                description: '變更密碼，保障帳號安全'
+                title: '密碼'
+            title: '安全性'
+        title: '個人資料 - %username%'
+        update_profile: '更新個人資料'
+quote:
+    action:
+        create:
+            success: '報價單已建立'
+        edit:
+            success: '報價單已更新'
+        pdf: PDF
+        print: '列印'
+    amount_payable: '應付金額'
+    client:
+        choose: '選擇客戶'
+        create: '請立即新增'
+        create_new: '新客戶資料'
+        empty: '您尚未建立任何客戶。'
+        inline:
+            currency_note: '此客戶將使用系統預設幣別。'
+    clone:
+        success: '報價單已複製'
+    create:
+        new: '建立報價單'
+        subtitle: '為客戶製作專業的報價單'
+        title: '建立報價單'
+    custom_fields:
+        title: '自訂欄位'
+    edit:
+        title: '編輯報價單'
+    email:
+        send_failed: '無法寄出報價單郵件，請檢查「設定」中的電子郵件設定。'
+    external:
+        footer:
+            cta: '免費寄送您自己的請款單'
+            description: '專為自由工作者和小型企業打造的請款工具'
+            powered_by: '系統提供：'
+        tagline: '專業請款，輕鬆完成'
+    from: '報價方'
+    grid:
+        quote_number: '報價單號碼'
+    id:
+        cancel: '取消編輯報價單號碼'
+        edit: '編輯報價單號碼'
+        save: '儲存報價單號碼'
+    invoice_taxes:
+        add: '新增稅項'
+        heading:
+            direction: '計算方式'
+            note: '備註'
+        informational: '僅供參考'
+        remove: '移除稅項'
+        subtitle: '新增套用於整張報價單的稅項，例如扣繳稅款或固定附加費用。'
+    item:
+        add: '新增項目'
+        description:
+            add: '新增說明'
+            label: '項目說明'
+            placeholder: '描述服務或產品…'
+        heading:
+            name: '項目'
+            price: '單價'
+            qty: '數量'
+        name:
+            label: '項目名稱'
+            placeholder: '例如：網站設計'
+        remove: '移除項目'
+        reorder: '調整項目順序：拖曳項目，或使用向上鍵和向下鍵移動'
+        reordered: '項目已移至第 %position% 個位置，共 %total% 個'
+        tax:
+            add: '+ 新增稅項'
+            remove: '移除稅項'
+    items:
+        empty:
+            description: '新增第一個項目，開始製作'
+            title: '尚無項目'
+        title: '項目明細'
+    label: '報價單號碼'
+    line_tax: '項目稅額'
+    list:
+        title: '報價單'
+    menu:
+        list: '報價單清單'
+        main: '報價單'
+    notes: '備註'
+    pdf:
+        date: '報價日期'
+        expired: '已過期'
+        expires_today: '今天到期'
+        prepared_for: '報價對象'
+        title: '報價單'
+        total: '報價總額'
+        valid_until: '有效期限'
+    save:
+        draft: '儲存為草稿'
+        publish: '發布'
+        send: '儲存並寄送'
+        update: '更新'
+    send:
+        verify_hint: '請先確認您的電子郵件地址，才能寄送報價單。找不到郵件嗎？請查看垃圾郵件資料夾，或'
+    send_to: '報價單寄送對象：'
+    stats:
+        accepted_quotes: '已接受'
+        declined_quotes: '已拒絕'
+        pending_quotes: '待處理'
+        total_quotes: '報價單總數'
+    subtotal: '小計'
+    summary: '報價單摘要'
+    tabs:
+        active: '未封存'
+        archived: '已封存'
+        label: '報價單清單導覽'
+    template:
+        friendly:
+            greeting: '%name%，您好：'
+            intro: '再次感謝您有意與我們合作。附上本次工作的報價單，如有任何疑問，歡迎隨時與我們聯絡。'
+            signoff: '祝順心，期待再聯繫。'
+    terms: '條款'
+    terms_notes:
+        title: '條款與備註'
+        toggle: '顯示或隱藏條款與備註'
+    title: '報價單 #%id%'
+    to: '報價對象'
+    totals:
+        title: '摘要'
+    transition:
+        action:
+            accept: '報價單已接受，並已建立請款單'
+            archive: '報價單已封存'
+            cancel: '報價單已取消'
+            decline: '報價單已拒絕'
+            expire: '報價單已過期'
+            new: '報價單已設為草稿'
+            publish: '報價單已發布'
+            reopen: '報價單已重新開啟'
+            send: '報價單已寄出'
+            sent: '報價單已寄出'
+        exception:
+            accept: '無法接受此報價單'
+            archive: '無法封存此報價單'
+    valid_until: '有效期限'
+    validity:
+        date_help: '依有效期間計算。若要自行指定，請選擇「自訂日期」。'
+        label: '有效期間'
+        period:
+            14_days: '14 天'
+            30_days: '30 天'
+            60_days: '60 天'
+            7_days: '7 天'
+            90_days: '90 天'
+            custom: '自訂日期'
+            none: '無期限'
+    view:
+        related_invoice: '相關請款單'
+        toolbar:
+            accept: '接受'
+            cancel: '取消報價單'
+            clone: '複製'
+            decline: '拒絕'
+            more_actions: '更多操作'
+            publish_and_send: '發布並寄送'
+            reopen: '重新開啟'
+            send: '寄送'
+            toggle_dropdown: '開啟或關閉選單'
+            view_invoice: '查看請款單'
+    withholding: '扣繳稅款'
+saas:
+    action:
+        back: '返回'
+        contact_support: '聯絡客服'
+        contact_support_short: '聯絡客服'
+    cancelled:
+        changed_mind: '改變心意了嗎？'
+        data_safe: '歡迎隨時回來！您的資料都安全保存著，重新啟用後即可繼續使用。'
+        feature_clients: '客戶和聯絡人管理'
+        feature_history: '查看付款紀錄和報表'
+        feature_invoices: '建立新的請款單和報價單'
+        feature_payments: '接受客戶線上付款'
+        feature_recurring: '定期請款單和訂閱收費'
+        features_heading: '重新啟用後才能使用的功能：'
+        reactivate: '重新啟用訂閱'
+        subtitle: '您的訂閱已取消。隨時歡迎您以每月 %price% 重新訂閱。'
+        title: '很遺憾您要離開了'
+    change:
+        description: '選擇其他方案。升級會立即生效，降級為免費方案則會在目前的計費週期結束時生效。'
+        heading: '變更您的方案'
+        title: '變更方案'
+    company:
+        access_other: '您可以存取其他公司。'
+        switch_to: '切換至 %company%'
+    confirm:
+        feature: '功能'
+        free_notice: '付費方案可繼續使用到目前的計費週期結束，之後會自動切換為免費方案。'
+        heading: '確認降級為 %plan%'
+        paid_notice: '您的方案會立即切換為 %plan%。變更由我們的金流服務商處理，按比例計算的差額會計入下一期帳單。'
+        title: '確認降級'
+        what_changes: '變更內容'
+    feature:
+        approaching_limit: '即將達到方案上限'
+        available_on_plan: '%plan% 方案提供此功能。'
+        remaining: '剩餘 %remaining%，共 %total%。'
+        upgrade_required: '需要升級'
+        upgrade_to: '升級至 %plan%'
+    flash:
+        checkout_failed: '無法開啟結帳頁面，請稍後再試。'
+        downgrade_cancel_failed: '無法取消排定的變更：%error%'
+        downgrade_cancelled: '已取消排定的方案變更。'
+        downgrade_scheduled: '您的方案會在目前的計費週期結束時降級。'
+        free_plan_active: '免費方案已啟用。'
+        invalid_plan: '所選的方案無效。'
+        invalid_token: '安全權杖無效，請再試一次。'
+        no_plans_available: '目前沒有可用的訂閱方案。'
+        no_subscription: '找不到訂閱。'
+        no_subscription_short: '找不到訂閱'
+        plan_changed: '方案已變更。'
+        plan_update_failed: '無法更新您的方案：%error%'
+        plan_updated: '方案已更新。'
+        subscription_activated: '訂閱已啟用。'
+        trial_ended_on_free: '您的試用已結束，帳號已轉為 Free 方案。您建立的所有內容都還在。'
+        trial_started: '%plan% 可使用至 %date%，不需信用卡。'
+        trial_upgraded: '您的試用現已包含 %plan%，結束日期仍為 %date%。'
+    menu:
+        billing: '訂閱'
+    overview:
+        cancel_change: '取消變更'
+        change_plan: '變更方案'
+        choose_to_continue: '請選擇方案以繼續使用。'
+        current_plan: '目前方案'
+        free: '免費'
+        manage_payment_method: '管理付款方式'
+        next_renewal: '下次續訂'
+        past_due_message: '請更新付款資料，以免訂閱中斷。'
+        past_due_title: '訂閱費用逾期未付'
+        paused_message: '您的訂閱目前已暫停。'
+        pending_change_message: '您將於 %date% 改用 %plan% 方案。'
+        pending_change_title: '已排定方案變更'
+        plan_features: '方案功能'
+        renewal: '續訂'
+        renewal_none: —
+        started: '開始日期'
+        status:
+            active: '使用中'
+            cancelled: '已取消'
+            expired: '已過期'
+            inactive: '未啟用'
+            past_due: '逾期未付'
+            paused: '已暫停'
+            pending: '待處理'
+            trial: '試用中'
+            unpaid: '未付款'
+        title: '訂閱'
+        trial_ended: '您的試用已結束。'
+        trial_ends: '試用結束日期'
+        trial_keep_features: '訂閱後，試用結束仍可繼續使用所有功能。'
+    paused:
+        feature_clients: '客戶和聯絡人管理'
+        feature_invoices: '不限數量的請款單和報價單'
+        feature_payments: '專業的付款處理'
+        feature_recurring: '定期請款單和訂閱收費'
+        feature_reports: '財務報表和分析'
+        features_heading: '恢復訂閱即可使用下列功能：'
+        resume: '恢復訂閱'
+        subtitle: '訂閱暫停期間不會收費。隨時可以每月 %price% 恢復訂閱，重新使用所有功能。'
+        title: '您的訂閱已暫停'
+        while_paused: '暫停期間'
+        while_paused_message: '您的資料都安全保存著。暫停期間不會收費，但恢復訂閱之前無法使用各項功能。'
+    pending:
+        activate: '開始使用'
+        already_activated: '已經啟用了嗎？'
+        just_completed_message: '如果您剛完成付款，訂閱可能需要一點時間才會啟用。您可以重新整理此頁面，或稍候幾秒鐘。'
+        just_completed_title: '剛完成結帳嗎？'
+        need_help: '需要協助嗎？'
+        secure_checkout: '安全結帳 · 隨時可取消 · 沒有隱藏費用'
+        secure_checkout_paid_trial: '安全結帳 · 試用期間隨時可取消 · 沒有隱藏費用'
+        subtitle: '選擇方案，即可使用請款、線上付款和報表功能，讓業務持續運作。隨時可以變更或取消。'
+        subtitle_paid_trial: '選擇方案並填寫付款資料，即可開始使用。隨時可以取消。'
+        switch_company: '切換至其他公司'
+        title: '使用 SolidInvoice 的完整功能'
+        title_paid_trial: '選擇您的方案'
+    plan:
+        choose: '選擇方案'
+        continue_free: '繼續使用 Free'
+        current: '目前方案'
+        included: '包含'
+        just_getting_started: '剛開始使用嗎？'
+        no_credit_card: '不需信用卡'
+        not_included: '不包含'
+        per_month: '/月'
+        recommended: '推薦'
+        subscribe: '訂閱'
+        subscribe_to: '訂閱 %plan%'
+        unlimited: '無限制'
+        your_current_plan: '您目前的方案'
+    pricing:
+        subtitle: '選擇符合您需求的方案，之後仍可變更。'
+        title: '選擇您的方案'
+    recurring:
+        feature_blocked: '您目前的方案不提供定期請款單。'
+        feature_blocked_upgrade: '您目前的方案不提供定期請款單。請升級至 %plan%，以啟用此定期請款單。'
+    trial_banner:
+        cancelled:
+            cta: '續訂'
+            message: '您的訂閱已取消，使用權限將於 %date% 終止。'
+            title: '訂閱已取消'
+        coupon:
+            cta: '保留 %plan%'
+            message: '您的試用將於 %date% 結束。使用優惠碼 %code% 繼續使用 %plan%，前 3 個月享 %percent%% 折扣。'
+            title: '%plan% 享 %percent%% 折扣'
+        ending:
+            cta: '保留 %plan%'
+            message: '保留 %plan%，繼續使用試用期間的所有功能。'
+            title: '您的 %plan% 試用將於 %date% 結束'
+    trial_expired:
+        activate: '啟用訂閱'
+        activate_save: '啟用並享 %percent%% 折扣'
+        feature_clients: '客戶和聯絡人管理'
+        feature_invoices: '不限數量的請款單和報價單'
+        feature_payments: '專業的付款處理'
+        feature_recurring: '定期請款單和訂閱收費'
+        feature_reports: '財務報表和分析'
+        features_heading: '繼續使用下列功能：'
+        promo_code: '優惠碼'
+        promo_heading: '先別急著離開，送您 %percent%% 折扣'
+        promo_message: '立即啟用訂閱，並在結帳時輸入優惠碼 <strong>%code%</strong>，<strong>前 3 個月享 %percent%% 折扣</strong>，讓請款工作不中斷。'
+        title: '您的試用已結束'
+    trial_start:
+        after: '試用結束後會回到 %plan%，所有資料都會保留。'
+        button: '開始試用 %plan%'
+        move_up:
+            body: '您的試用將改為 %plan%，結束日期仍為 %date%。不需信用卡。'
+            button: '將試用改為 %plan%'
+            heading: '將 %plan% 加入試用'
+        no_card: '不需信用卡。'
+        title: '試用 %plan%'
+    welcome:
+        cancel_anytime: '隨時可取消'
+        cancel_anytime_detail: '如果改變心意，只要在試用結束前取消，就不會收取任何費用。'
+        cta_caption: '試用結束前不會收費。'
+        cta_no_trial: '啟用完整功能'
+        included_heading: '包含內容'
+        just_completed_message: '如果您剛填寫付款資料，可能需要幾秒鐘確認。您可以重新整理頁面，或稍候片刻，頁面會自動更新。'
+        just_completed_title: '剛完成結帳嗎？'
+        need_help: '開始之前有疑問嗎？'
+        no_charge: '今天不收費'
+        no_charge_detail: '免費試用結束後才會開始收費。'
+        plan_label: '您的方案'
+        plan_then: '之後每月 %price%'
+        secure_checkout: '安全結帳'
+        secure_checkout_detail: '您的信用卡資料會經過加密，並由我們的金流服務商處理。'
+        subtitle_no_trial: '填寫付款資料並啟用訂閱，就能在同一個地方寄送請款單、追蹤付款並收取款項。'
+        title: '%name%，歡迎加入'
+        title_no_name: '歡迎加入'
+        title_no_trial: '再一個步驟，就能使用完整功能'
+search:
+    at_least: '大於或等於'
+    at_most: '小於或等於'
+    available_qualifiers: '可用的限定詞'
+    between_range: '介於範圍之間'
+    comparison_operators: '比較運算子'
+    description: '說明'
+    error: '搜尋失敗，請再試一次。'
+    exact_match: '完全相符'
+    example_overdue: '所有類別中的逾期紀錄'
+    example_paid: '金額超過 500 的已付款請款單'
+    example_payments: '依金額由高至低排序的付款紀錄'
+    example_pending: '與 Acme Corp 相關的待處理項目'
+    example_queries: '查詢範例'
+    example_quotes: '2024年1月1日之後建立的報價單'
+    filter_amount: '依金額篩選'
+    filter_client: '依客戶名稱篩選'
+    filter_created: '依建立日期篩選'
+    filter_status: '依狀態篩選'
+    greater_than: '大於'
+    groups:
+        clients: '客戶'
+        contacts: '聯絡人'
+        invoices: '請款單'
+        payments: '付款'
+        quotes: '報價單'
+        recurring_invoices: '定期請款單'
+    guide: '搜尋指南'
+    guide_title: '搜尋指南'
+    intro: '輸入文字即可搜尋所有類別。使用限定詞可以縮小範圍並篩選結果，也可以在同一次查詢中組合多個限定詞。'
+    less_than: '小於'
+    limit_section: '只搜尋特定類別'
+    no_results: '找不到結果'
+    operators_apply_to: '適用於 %amount% 和 %created%'
+    placeholder: '搜尋…'
+    qualifier: '限定詞'
+    qualifiers:
+        amount: '金額'
+        client: '客戶'
+        created: '建立日期'
+        in: '範圍'
+        sort: '排序'
+        status: '狀態'
+    remove_filter: '移除'
+    searching: '搜尋中…'
+    sort_results: '排序結果'
+    supports_operators: '支援比較運算子和範圍，請見下方說明'
+    values_syntax: '值 / 語法'
+security:
+    login:
+        login: '登入'
+        login_with_google: '使用 Google 帳號登入'
+        no_account: '還沒有帳號嗎？'
+        or: '或'
+        register_now: '立即註冊'
+    register:
+        cta: '建立免費帳號'
+        features:
+            clients:
+                description: '在同一個地方整理所有客戶資料'
+                title: '客戶管理'
+            invoices:
+                description: '幾秒鐘就能建立美觀且可自訂的請款單'
+                title: '專業請款單'
+            payments:
+                description: '接受線上付款，並追蹤每筆交易'
+                title: '付款追蹤'
+            subtitle: '加入數千位使用 SolidInvoice 管理財務的自由工作者和小型企業'
+            tax:
+                description: '自動計算稅額，並提供詳細報表'
+                title: '稅務管理'
+            title: '幾分鐘內就能開始請款'
+        heading: '建立免費帳號'
+        links:
+            google: '使用 Google 帳號註冊'
+            login: '已經有帳號了嗎？'
+            signin: '登入'
+        password: '密碼'
+        placeholders:
+            email: your@email.com
+            password: '設定高強度的密碼'
+        show_password: '顯示密碼'
+        subheading: '立即開始使用 SolidInvoice'
+        terms_agreement: '我同意服務條款和隱私權政策'
+        terms_agreement_html: '我同意<a href="https://solidinvoice.co/terms-of-service" target="_blank" class="link-primary" rel="external noreferrer noopener">服務條款</a>和<a href="https://solidinvoice.co/privacy-policy" target="_blank" class="link-primary" rel="external noreferrer noopener">隱私權政策</a>'
+        title: '註冊'
+        trust:
+            control: '您的資料由您掌控'
+            encryption: '銀行等級的加密'
+            opensource: '開放原始碼'
+    two_factor:
+        code_aria_label: '輸入 6 位數驗證碼'
+        code_placeholder: '000000'
+        email:
+            check_inbox: '請查看收件匣和垃圾郵件資料夾'
+            description: '我們已將 6 位數驗證碼寄到您的電子郵件地址'
+            expires: '驗證碼的有效時間為 10 分鐘'
+            no_code: '沒收到驗證碼嗎？'
+            resend: '重新寄送驗證碼'
+            title: '電子郵件驗證'
+        lost_authenticator: '無法使用驗證器應用程式嗎？請改用%link_start%備用碼%link_end%。'
+        security_notice: '這是保護您帳號的額外安全步驟'
+        settings:
+            backup:
+                description: '無法使用驗證裝置時，可使用這些備用碼'
+                download: '下載'
+                download_text: '下載為文字檔'
+                important: '重要：'
+                regenerate: '重新產生備用碼'
+                save_notice: '請將備用碼儲存在安全的地方。每組備用碼只能使用一次。'
+                store_safely: '請妥善保管，每組備用碼只能使用一次'
+                title: '備用碼'
+                view: '查看備用碼'
+            disable: '停用'
+            email:
+                codes_sent_to: '驗證碼將寄到'
+                description: '登入時透過電子郵件接收驗證碼'
+                title: '電子郵件驗證'
+            enable: '啟用'
+            modal:
+                enter_code: '輸入應用程式顯示的 6 位數驗證碼'
+                manual_entry: '無法掃描嗎？請手動輸入'
+                manual_instruction: '請在驗證器應用程式中輸入此代碼：'
+                qr_alt: 'QR Code'
+                scan_instruction: '使用驗證器應用程式掃描此 QR Code'
+                scan_qr: '掃描 QR Code'
+                setup_title: '設定驗證器應用程式'
+                verify_code: '確認驗證碼'
+                verify_enable: '驗證並啟用'
+            set_up: '設定'
+            status:
+                disabled: '已停用'
+                enabled: '已啟用'
+            totp:
+                configured: '驗證器應用程式已設定完成，可以使用'
+                description: '使用 Google Authenticator、Authy 或類似的應用程式進行驗證'
+                not_configured: '設定驗證器應用程式，提升安全性'
+                title: '驗證器應用程式'
+            trusted:
+                badge: '受信任的裝置'
+                description: '此裝置受到信任，不需要兩步驟驗證'
+                note: '在此裝置上登入時不需要輸入驗證碼'
+                revoke: '取消信任'
+                title: '受信任的裝置'
+        subtitle: '為您的帳號多加一道安全防護'
+        title: '兩步驟驗證'
+        totp:
+            description: '請輸入驗證器應用程式顯示的驗證碼'
+        trust_device: '信任此裝置 30 天'
+        try_another_method: '嘗試其他驗證方式'
+        use_email: '使用電子郵件'
+        use_totp: '使用驗證器應用程式'
+        verification_code: '驗證碼'
+        verify_continue: '驗證並繼續'
+settings:
+    address:
+        city: '城市'
+        city_placeholder: '城市'
+        country: '國家/地區'
+        state: '州/省'
+        state_placeholder: '州或省'
+        street1: '街道地址'
+        street1_placeholder: '街道地址第 1 行'
+        street2: '街道地址第 2 行'
+        street2_placeholder: '樓層、室號等（選填）'
+        zip: '郵遞區號'
+        zip_placeholder: '郵遞區號'
+    bcc_address:
+        help: '每次寄出%type%郵件時，都會收到一份密件副本。'
+    description:
+        design:
+            template: '請款單和報價單使用的設計範本，客戶看到的 PDF 檔、郵件和客戶入口網站都會套用。'
+        invoice:
+            bcc_address: '將請款單的密件副本寄到此地址'
+            email_subject: '若要在主旨中加入請款單號碼，請在想顯示的位置加上預留位置 {id}'
+            id_generation:
+                id_prefix: '例如：INV-'
+                id_suffix: '例如：-INV'
+            payment_terms: '新請款單的預設付款條件，可針對個別客戶另行設定。'
+            reminder:
+                enabled: '啟用請款單自動付款提醒'
+                pre_due_days: '在付款期限前幾天寄送到期前提醒（0 表示停用）'
+                pre_due_enabled: '在請款單到期前寄送提醒'
+            watermark: '在請款單上顯示狀態浮水印'
+        payment:
+            receipt:
+                auto_send: '收到付款時，以電子郵件寄送收據給客戶'
+        quote:
+            bcc_address: '將報價單的密件副本寄到此地址'
+            email_subject: '若要在主旨中加入報價單號碼，請在想顯示的位置加上預留位置 {id}'
+            id_generation:
+                id_prefix: '例如：QUOT-'
+                id_suffix: '例如：-QUOT'
+            watermark: '在報價單上顯示狀態浮水印'
+        system:
+            domain:
+                custom_domain: '此公司的自訂網域（留空則使用預設網址）。'
+    email_subject:
+        help: '使用 {id} 加入%type%號碼。例如：「新%type% - #{id}」'
+        placeholder: '新%type% - #{id}'
+    logo:
+        help: '建議使用正方形圖片，至少 200x200px，PNG 或 JPG 格式。'
+    mail_transport:
+        provider:
+            label: '郵件服務'
+            placeholder: '選擇郵件服務'
+    numbering:
+        description: '設定%type%號碼的產生方式。'
+    numbering_strategy:
+        help: '選擇%type%號碼的產生方式。'
+    page:
+        company:
+            business_address: '公司地址'
+            business_details: '公司資料'
+            contact_details: '聯絡資料'
+            contact_email: '聯絡電子郵件'
+            contact_email_placeholder: contact@yourcompany.com
+            contact_help: '這些資訊會顯示在請款單和報價單上。'
+            currency: '預設幣別'
+            currency_help: '新請款單和報價單使用的預設幣別。已開立的請款單和報價單會維持原本的幣別。'
+            logo: '公司標誌'
+            name: '公司名稱'
+            name_placeholder: '您的公司名稱'
+            phone: '電話號碼'
+            phone_placeholder: '02-1234-5678'
+            profile: '公司資訊'
+        danger:
+            delete: '刪除公司'
+            delete_help: '永久刪除您的公司和所有相關資料。此操作無法復原。'
+            modal:
+                company_name_aria: '需要輸入的公司名稱'
+                confirm_prompt: '若要確認刪除，請完整輸入下方顯示的公司名稱：'
+                input_placeholder: '輸入公司名稱以確認'
+                title: '確認刪除公司'
+                warning: '警告！'
+                warning_help: '此操作會永久刪除您的公司和所有相關資料，包括請款單、報價單、客戶和付款紀錄，而且無法復原。'
+            title: '危險區域'
+        design:
+            template:
+                available: '您的範本'
+                default: '預設'
+                more: '更多範本'
+                more_help: '每款範本只需為此公司購買一次，解鎖後即可使用。'
+                preview_full: '開啟完整預覽'
+                preview_title: '範本預覽'
+                subtitle: '選擇請款單和報價單的設計，客戶看到的 PDF 檔、郵件和客戶入口網站都會套用。'
+                title: '請款單和報價單範本'
+                unlock: '解鎖'
+                unlock_continue: '前往結帳'
+                unlock_price: '%price%，一次付清。'
+                unlock_scope: '僅為 %company% 解鎖此範本，並包含日後的更新。其他公司需要另外購買授權。'
+                unlock_title: '為 %company% 解鎖「%template%」'
+        display:
+            title: '顯示設定'
+            watermark: '顯示狀態浮水印'
+        domain:
+            custom_domain: '自訂網域'
+            dns_footer: 'CNAME 設定完成後，您的自訂網域就會自動指向 SolidInvoice，不需要其他操作。'
+            dns_help: '儲存後，請在 DNS 服務商新增 CNAME 記錄，將您的網域指向 SolidInvoice。DNS 變更最多可能需要 24 小時才會生效。'
+            dns_name: '名稱 / 主機'
+            dns_title: '需要設定 DNS'
+            dns_type: '類型'
+            dns_value: '值 / 目標'
+            subtitle: '使用您自己的網域（例如 invoices.yourcompany.com）存取 SolidInvoice，取代預設網址。'
+            title: '網域'
+        email:
+            bcc: '密件副本電子郵件地址'
+            delivery:
+                subtitle: '選擇並設定郵件寄送服務。'
+                title: '郵件寄送'
+            notifications: '電子郵件通知'
+            sender:
+                from_address: '寄件者電子郵件地址'
+                from_address_help: '收件者的回覆會寄到此地址。'
+                from_name: '寄件者名稱'
+                from_name_help: '顯示在「寄件者」欄位的名稱。'
+                from_name_placeholder: '您的公司名稱'
+                subtitle: '設定收件者看到的寄件資訊。'
+                title: '寄件者資訊'
+            subject: '郵件主旨'
+        general:
+            title: '一般設定'
+        numbering:
+            example: '範例：'
+            prefix: '號碼前置字元'
+            prefix_help: '加在號碼前面。例如「INV-」會產生 INV-001'
+            strategy: '編號方式'
+            suffix: '號碼後置字元'
+            suffix_help: '加在號碼後面。例如「-2024」會產生 001-2024'
+            title: '編號規則'
+        payment_terms:
+            help: '新請款單會套用此付款條件，也可以為個別客戶設定不同的條件。選擇「自訂」時，付款期限由您自行填寫。'
+            label: '預設付款條件'
+            title: '付款條件'
+        receipt:
+            auto_send: '自動寄送收據'
+            auto_send_help: '每次收到付款時，無論是線上付款、在系統中記錄或透過 API 新增，都會將收據連同 PDF 檔寄給請款單上的聯絡人。自行記錄付款時，仍可選擇不寄送。'
+            title: '付款收據'
+        reminder:
+            enable: '啟用自動提醒'
+            enable_help: '啟用後，系統會依照下方的時程自動寄送付款提醒。'
+            how_help: '提醒會在每天上午 9:00 寄出。每張請款單最多自動提醒 4 次（到期前 1 次，逾期後 3 次）。最後一次提醒寄出後，您會收到通知，請您親自處理該請款單。已付款的請款單不會寄送提醒。'
+            how_label: '運作方式：'
+            overdue:
+                subtitle: '系統會在請款單逾期後第 1、7 和 14 天自動寄送提醒。最後一次（第 14 天）提醒寄出後，系統會通知內部使用者親自跟進。'
+                title: '逾期提醒時程'
+                tone_help: '提醒的語氣會逐漸加強：逾期 1 天時委婉，7 天時堅定，14 天時緊急。'
+                tone_label: '語氣逐步加強：'
+            pre_due:
+                days: '付款期限前的天數'
+                days_help: '在請款單到期前幾天寄送提醒（0 表示到期當天寄送）。'
+                enable: '啟用到期前提醒'
+                subtitle: '在付款期限前寄送貼心提醒，協助客戶準時付款。'
+                title: '到期前提醒'
+            subtitle: '自動針對待處理的請款單，寄送付款提醒給客戶。系統會在付款期限前，以及逾期後的固定間隔寄送提醒。'
+            title: '付款提醒'
+        save: '儲存設定'
+        tab:
+            design: '設計'
+            email: '電子郵件'
+            invoice: '請款單'
+            payment: '付款'
+            quote: '報價單'
+            system: '公司'
+    save: '儲存'
+    saved:
+        success: '設定已儲存！'
+    upgrade:
+        activate: '啟用訂閱'
+        activate_tooltip: '啟用訂閱即可使用此功能'
+        label: '升級方案'
+        label_plan: '升級至 %plan%'
+        tooltip: '升級方案即可使用此功能'
+        tooltip_plan: '升級至 %plan% 即可使用此功能'
+    watermark:
+        help: '在%type%上顯示浮水印（例如「已付款」、「草稿」）。'
+status:
+    accepted: '已接受'
+    active: '使用中'
+    archived: '已封存'
+    authorized: '已授權'
+    cancelled: '已取消'
+    captured: '已收款'
+    complete: '已完成'
+    completed: '已完成'
+    credit: '折抵金'
+    declined: '已拒絕'
+    disabled: '已停用'
+    draft: '草稿'
+    expired: '已過期'
+    failed: '失敗'
+    inactive: '未啟用'
+    issued: '已開立'
+    new: '新建立'
+    overdue: '已逾期'
+    paid: '已付款'
+    paused: '已暫停'
+    pending: '待處理'
+    processing: '處理中'
+    refunded: '已退款'
+    suspended: '已中止'
+    unknown: '不明'
+tax:
+    category:
+        exempt: '免稅'
+        out_of_scope: '非課稅範圍'
+        reverse_charge: '逆向課稅'
+        standard: '應稅'
+        zero_rated: '零稅率'
+    company_identifiers:
+        add: '新增稅號'
+        description: '新增您公司的稅務識別號碼（統一編號、VAT、GST、TIN、ABN 等），會顯示在您開立的請款單和報價單上。'
+        empty: '尚未設定稅號。新增後即可顯示在請款單上。'
+        label: '類型'
+        other: '其他'
+        primary: '主要'
+        remove: '移除稅號'
+        save: '儲存稅號'
+        title: '公司統一編號與稅號'
+        value: '號碼'
+    default_rate:
+        gst: 'GST %rate%%'
+        vat: 'VAT %rate%%'
+    direction:
+        additive: '加項'
+        deductive: '減項'
+        informational: '僅供參考'
+    exclusive: '外加'
+    flat_rate: '定額'
+    grid:
+        category: '課稅別'
+        delete_confirm: "確定要刪除所選的稅率嗎？\n\n請注意，刪除稅率後，所有使用此稅率的請款單和報價單都會移除該稅率，總計金額也會受到影響。"
+        rate: '稅率'
+        type: '類型'
+    inclusive: '內含'
+    invoice_tax:
+        note:
+            label: '備註'
+            placeholder: '備註（選填，例如 VAT 逆向課稅說明）'
+        tax:
+            placeholder: '選取稅項'
+    line_tax:
+        tax:
+            placeholder: '無稅項'
+    rates:
+        add: '新增稅率'
+        details: '稅率詳細資料'
+        edit: '編輯稅率'
+        explanation: "<b>內含</b>：項目價格已包含稅金<br />\n<b>外加</b>：在項目價格之外另計稅金<br />\n<b>定額</b>：不論項目價格，一律收取固定金額<br />\n"
+        flash:
+            saved: '稅率已儲存'
+        form:
+            description: '設定稅率詳細資料和計算方式'
+            subtitle: '設定請款單和報價單使用的稅率'
+        title: '稅率'
+        type:
+            select: '請選擇'
+users:
+    empty:
+        description: '邀請第一位團隊成員，開始協作。'
+        title: '尚無使用者'
+    grid:
+        invitation:
+            actions:
+                resend: '重新寄送邀請'
+            batch_delete_confirm: '確定要刪除所選的邀請嗎？'
+            delete_confirm: '確定要刪除此邀請嗎？'
+            expires: '到期時間'
+            invited: '邀請時間'
+            invited_by: '邀請人'
+        joined: '加入時間'
+        never_logged_in: '從未登入'
+    invitation:
+        accept:
+            success: '您已接受邀請，現在可以登入。'
+        already_member: '此使用者已有該公司的存取權限。'
+        delete:
+            success: '邀請已刪除！'
+        success: '邀請已寄出！'
+    invitations:
+        empty:
+            description: '所有邀請都已接受，或目前沒有待處理的邀請。'
+            title: '沒有待處理的邀請'
+    invite:
+        details:
+            description: '輸入您要邀請對象的電子郵件地址'
+            title: '邀請詳細資料'
+        email:
+            help: '對方會收到邀請郵件，內含設定帳號的說明'
+            label: '電子郵件地址'
+        info: '受邀者會收到一封附有連結的郵件，可接受邀請並設定帳號。邀請連結的有效期限為 7 天。'
+        send: '寄送邀請'
+        subtitle: '邀請新使用者加入您的組織'
+        title: '邀請使用者'
+    invite_user: '邀請使用者'
+    stats:
+        active_users: '已啟用的使用者'
+        pending_invitations: '待處理的邀請'
+        recently_joined: '最近加入（30 天內）'
+    tabs:
+        active_users: '已啟用的使用者'
+        pending_invitations: '待處理的邀請'
+    title: '使用者'

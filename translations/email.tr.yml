@@ -1,0 +1,362 @@
+client:
+    create:
+        contacts:
+            heading: 'İlgili kişiler'
+            name: Ad
+        details:
+            email: E-posta
+            name: 'Müşteri adı'
+            website: 'Web sitesi'
+        heading: 'Yeni bir müşteri oluşturuldu.'
+        message: 'Yeni bir müşteri eklendi.'
+        subject: 'Yeni bir müşteri oluşturuldu'
+        view_client: 'Müşteriyi görüntüle'
+email:
+    confirmation:
+        alternative: 'Yukarıdaki düğme çalışmıyorsa bu bağlantıyı kopyalayıp tarayıcınıza yapıştırın:'
+        button: 'E-posta adresini doğrula'
+        message: 'Lütfen aşağıdaki düğmeye tıklayarak e-posta adresinizi doğrulayın. Bu, hesabınızı güvende tutmamıza yardımcı olur.'
+        security: 'Hesap oluşturmadıysanız bu e-postayı dikkate almayın.'
+        title: 'Lütfen e-posta adresinizi doğrulayın'
+export:
+    ready:
+        subject: 'Dışa aktarılan verileriniz hazır'
+invitation:
+    accept: 'Daveti kabul et'
+    alternative: 'Yukarıdaki düğme çalışmıyorsa bu bağlantıyı kopyalayıp tarayıcınıza yapıştırın:'
+    company: Şirket
+    email: 'E-posta adresiniz'
+    info: 'Bu daveti beklemiyorsanız bu e-postayı yok sayabilirsiniz.'
+    instructions: 'Şifrenizi belirlemek ve ekibe katılmak için aşağıdaki düğmeye tıklayın.'
+    message: 'SolidInvoice üzerinde %company% şirketine katılmaya davet edildiniz.'
+    reminder:
+        expires: 'Son geçerlilik'
+        info: 'Artık katılmak istemiyorsanız bu e-postayı yok sayabilirsiniz; davetin süresi kendiliğinden dolar.'
+        instructions: 'Süresi dolmadan daveti kabul etmek için aşağıdaki düğmeye tıklayın.'
+        message: 'SolidInvoice üzerinde %company% şirketine katılma davetinizin süresi yakında doluyor.'
+        title: '%company% şirketine katılma davetinizin süresi dolmak üzere'
+    title: '%company% şirketine katılma daveti'
+invoice:
+    amount_payable: 'Ödenecek tutar'
+    balance: 'Kalan tutar'
+    created: Oluşturulma
+    discount: İndirim
+    due: 'Son ödeme tarihi'
+    info: '%company% size %created% tarihli bir fatura gönderdi'
+    line_tax: 'Kalem vergileri'
+    manual_reminder:
+        closing: 'Bizi tercih ettiğiniz için teşekkür ederiz. Bu faturayla kısa sürede ilgilenmenizi rica ederiz.'
+        heading: 'Fatura ödeme hatırlatması'
+        message: '%invoice% numaralı faturayı size hatırlatmak isteriz. Aşağıdaki fatura bilgilerini inceleyip ödemeyi en kısa sürede yapmanızı rica ederiz.'
+        subject: 'Ödeme hatırlatması: Fatura %id%'
+        title: 'Ödeme hatırlatması'
+    notification_overdue:
+        alert: 'Faturanın vadesi geçti'
+        client: Müşteri
+        due_date: 'Son ödeme tarihi'
+        heading: 'Vadesi geçen fatura uyarısı'
+        invoice_number: 'Fatura numarası'
+        message: 'Son ödeme tarihi geçtiği ve tutarın tamamı ödenmediği için bir fatura otomatik olarak “Vadesi geçti” durumuna alındı.'
+        outstanding_balance: 'Kalan bakiye'
+        status: Durum
+        view_invoice: 'Fatura bilgilerini görüntüle'
+    number: 'Fatura no.'
+    overdue:
+        invoice_number: 'Fatura numarası'
+    pay_now: 'Şimdi öde'
+    payment_method: 'Ödeme (%method%)'
+    recurring_created:
+        heading: 'Yeni bir tekrarlayan fatura oluşturuldu'
+        message: 'Tekrarlayan bir faturadan otomatik olarak yeni bir fatura oluşturuldu.'
+        subject: '%id% numaralı fatura, tekrarlayan bir faturadan oluşturuldu'
+        view_invoice: 'Faturayı görüntüle'
+    reminder:
+        amount_due: 'Ödenecek tutar'
+        closing:
+            overdue: 'Bu konuyla hemen ilgilenmenizi rica ederiz.'
+            pre_due: 'Bizi tercih ettiğiniz için teşekkür ederiz. Zamanında yapacağınız ödeme için şimdiden teşekkürler.'
+        contact: 'Bu faturayla ilgili bir sorunuz varsa lütfen bizimle iletişime geçmekten çekinmeyin.'
+        details: 'Fatura bilgileri'
+        heading:
+            overdue_1: 'Ödeme hatırlatması'
+            overdue_14: 'Acil: Hemen işlem yapmanız gerekiyor'
+            overdue_7: 'Ödemeniz gecikti'
+            pre_due: 'Küçük bir hatırlatma'
+        invoice_date: 'Fatura tarihi'
+        message:
+            default: '%invoice% numaralı faturayı hatırlatmak isteriz.'
+            overdue_1: '%invoice% numaralı faturanın son ödeme tarihi dün geçti. Ödemeyi yaptıysanız lütfen bu hatırlatmayı dikkate almayın. Yapmadıysanız faturayı kısa sürede ödemenizi rica ederiz.'
+        subject:
+            default: 'Fatura ödeme hatırlatması: %id%'
+            overdue_1: 'Ödeme hatırlatması: Fatura %id%'
+            overdue_14: 'ACİL: Fatura %id% - Hemen işlem yapmanız gerekiyor'
+            overdue_7: 'Ödemeniz gecikti: Fatura %id%'
+            pre_due: 'Son ödeme tarihi yaklaşıyor: Fatura %id%'
+        title:
+            default: 'Fatura hatırlatması'
+            overdue_1: 'Ödeme hatırlatması'
+            overdue_14: 'Acil: Ödeme yapmanız gerekiyor'
+            overdue_7: 'Ödemeniz gecikti'
+            pre_due: 'Son ödeme tarihi yaklaşıyor'
+        view_and_pay: 'Faturayı görüntüle ve öde'
+    reminder_stopped:
+        actions:
+            contact: 'Müşteriyle doğrudan telefon veya e-postayla iletişime geçin'
+            heading: 'Önerilen adımlar'
+            history: 'Müşterinin ödeme geçmişini ve hesap durumunu inceleyin'
+            payment_plan: 'Gerekirse bir ödeme planı önerin'
+            services: 'Hizmet vermeye devam edip etmeyeceğinizi değerlendirin'
+        days_overdue: 'Geciken gün sayısı'
+        footer: 'Bu otomatik bir bildirimdir. Siz elle göndermedikçe müşteriye bu fatura için başka hatırlatma e-postası gönderilmez.'
+        heading: 'Son hatırlatma gönderildi - Elle takip gerekiyor'
+        message: '%invoice% numaralı fatura için son otomatik ödeme hatırlatması gönderildi. Planlanan tüm hatırlatmalar tamamlandı. Bekleyen bu ödeme için müşteriyle doğrudan iletişime geçmenizi öneririz.'
+        outstanding_amount: 'Kalan tutar'
+        subject: '%id% numaralı fatura için son hatırlatma gönderildi - Elle takip gerekiyor'
+        title: 'Elle takip gerekiyor'
+    schema:
+        view: 'Faturayı görüntüle'
+    status:
+        subject: 'Fatura durumu değişti'
+    status_change:
+        client: Müşteri
+        heading: 'Bir faturanın durumu değişti'
+        id: Fatura
+        message: 'Bir faturanın durumu güncellendi.'
+        new_status: 'Yeni durum'
+        view_invoice: 'Faturayı görüntüle'
+    subtotal: 'Ara toplam'
+    tax: Vergi
+    terms: 'Hüküm ve koşullar'
+    test_copy:
+        button: 'E-posta adresimi doğrula'
+        message: '%id% numaralı faturanın %client% tarafından görülecek hâli, PDF ekiyle birlikte aşağıda. E-posta adresinizi doğruladığınızda faturayı gönderebilirsiniz.'
+        only_you: 'Bu deneme kopyası yalnızca size gönderildi. %client% adına kayıtlı kişilere hiçbir şey gönderilmedi.'
+        subject: 'Deneme kopyası: fatura %id%'
+        title: '%id% numaralı faturanın deneme kopyası'
+    title: 'Fatura %id%'
+    total: Toplam
+    view:
+        online: 'Çevrimiçi görüntüleyin: %url%'
+    withholding: Tevkifat
+layout:
+    powered_by: 'Altyapı:'
+    powered_by_cta: 'Siz de ücretsiz fatura gönderin'
+notification:
+    preferences: 'Bildirim tercihleri'
+    sent_for: 'Bu bildirimi %company% için alıyorsunuz.'
+onboarding:
+    coupon:
+        desc: 'İlk üç ayınızda yüzde %percent% indirim. Bu kodu, deneme sürenizin biteceği %date% tarihinden önce ödeme sayfasında girin.'
+        heading: 'İndirim kodunuz'
+    feedback:
+        cta: 'Geri bildirim gönderin'
+        eyebrow: 'Kısa bir soru'
+        heading: 'SolidInvoice işinize yarıyor mu?'
+        lede: 'SolidInvoice’i bir süredir kullanıyorsunuz. Neleri beğendiğinizi, nelerin işinizi zorlaştırdığını ve nelerin eksik olduğunu duymak isteriz.'
+        note: 'Yaklaşık 5 dakika sürer. Tüm sorular isteğe bağlıdır ve form anonimdir.'
+        ps: 'Bu forma kullanıcı menünüzdeki “Geri bildirim gönder” bağlantısından her zaman ulaşabilirsiniz.'
+        subject: 'SolidInvoice işinize yarıyor mu?'
+    footer:
+        reason: 'Bu e-postayı SolidInvoice’e kaydolduğunuz için alıyorsunuz.'
+        tagline: 'Serbest çalışanlar ve küçük işletmeler için faturalama.'
+    send_first_invoice:
+        cta: 'İlk faturanızı oluşturun'
+        eyebrow: 'İlk faturanız'
+        heading: 'İlk faturanız yaklaşık iki dakikanızı alır.'
+        included_body: 'Kalemler, vergiler, indirimler, tekrar takvimleri ve son ödeme tarihleri hazır gelir. Bir ödeme yöntemi eklerseniz müşteriniz “Şimdi öde” düğmesini de görür.'
+        included_heading: 'Her faturada hazır, ek ayar gerekmez'
+        lede: 'Müşterinizi seçin, bir kalem ekleyin ve Gönder’e tıklayın. Henüz müşteriniz yok mu? Doğrudan fatura formunda ekleyin. Düzeni, gönderimi ve takibi SolidInvoice halleder.'
+        mock:
+            billed_to: Alıcı
+            client_email: hello@northbeam.co
+            client_name: 'Northbeam Tasarım Stüdyosu'
+            col_amount: Tutar
+            col_desc: Açıklama
+            col_qty: Miktar
+            col_rate: Fiyat
+            due: 'Son ödeme'
+            due_date: '8 Mayıs 2026'
+            due_terms: '14 gün vadeli'
+            item1: 'Marka kimliği · keşif'
+            item2: 'Logo tasarımı ve revizyonlar'
+            label: Fatura
+            status_sent: Gönderildi
+            total_due: 'Ödenecek toplam'
+        ps: 'Taslak, siz Gönder’e tıklayana kadar taslak kalır. Müşteriniz faturayı yalnızca gönderdikten sonra görür.'
+        subject: 'İlk faturanız 2 dakikanızı alır'
+    signature:
+        greeting: 'Görüşmek üzere,'
+        team: '— SolidInvoice ekibi'
+    trial_about_to_end:
+        charged:
+            body: 'Çalışma alanınız kesintisiz devam eder. Planınızı %date% tarihinden önce değiştirir veya iptal ederseniz ücret alınmaz.'
+            cta: 'Planınızı gözden geçirin'
+            eyebrow: 'Bilginize · Yaklaşan ödeme'
+            heading: 'Kartınızdan %date% tarihinde ödeme alınacak.'
+            lede: '{1}%plan% denemeniz yarın bitiyor ve eklediğiniz karttan %date% tarihinde ödeme alınacak.|]1,Inf[%plan% denemeniz %days% gün sonra bitiyor ve eklediğiniz karttan %date% tarihinde ödeme alınacak.'
+            subject: 'Kartınızdan %date% tarihinde ödeme alınacak'
+        cta:
+            upgrade: '%plan% planında kalın'
+        days_label: 'Kalan gün'
+        eyebrow: 'Bilginize · Deneme bitiyor'
+        fine_print: 'Faturalandırma veya bundan sonrasıyla ilgili sorularınız mı var? Bu e-postayı yanıtlayın, her birini okuyoruz.'
+        heading: '{1}Deneme süreniz yarın bitiyor.|]1,Inf[Deneme süreniz %days% gün sonra bitiyor.'
+        keep:
+            1: 'Müşterileriniz, faturalarınız ve ödeme geçmişiniz, olduğu gibi'
+            2: 'En fazla 3 etkin müşteri için sınırsız fatura'
+            3: 'Çevrimiçi ödemeler; müşterileriniz kartla ödemeye devam edebilir'
+        keep_heading: 'Free planında sizde kalanlar'
+        lede: 'Hesabınız %date% tarihinde Free planına geçecek. Hiçbir şey silinmez ve fatura kesmeye devam edebilirsiniz.'
+        paid:
+            1: '3’ten fazla etkin müşteri'
+            2: 'İstediğiniz takvimle tekrarlayan faturalar'
+            3: 'Vadesi geçen faturalar için otomatik hatırlatmalar'
+            4: 'Aynı hesapta ekip üyeleri'
+            5: 'SolidInvoice alt bilgisi olmadan kendi markanız'
+        paid_heading: '%plan% planının ekledikleri'
+        subject: '{1}Deneme süreniz yarın bitiyor. İşte sizde kalacaklar|]1,Inf[Deneme süreniz %days% gün sonra bitiyor. İşte sizde kalacaklar'
+        trial_ends: 'Deneme bitişi: <b style="color: #475569;">%date%</b>'
+        usage:
+            clients: 'Eklenen müşteri'
+            collected: 'Ödenen fatura'
+            invoices: 'Gönderilen fatura'
+        usage_heading: 'Çalışma alanınızda bugüne kadar'
+    turn_invoices_into_payments:
+        callout:
+            sub: 'Ödemek kolaysa müşteri öder. Siz de kolaylaştırın.'
+            title: 'Çevrimiçi ödenebilen faturalar, yalnızca banka havalesi kabul edilen faturalardan çok daha hızlı ödenir'
+        cta: 'Bir ödeme yöntemi bağlayın'
+        eyebrow: 'Fatura gönderildi'
+        heading: 'İlk faturanız yola çıktı. Şimdi kartla ödeme almaya başlayın.'
+        how:
+            1: 'Ayarlar → Ödeme yöntemleri sayfasına gidip Stripe veya PayPal hesabınızı bağlayın (30 saniye).'
+            2: 'Gönderdiğiniz her faturaya otomatik olarak “Şimdi öde” düğmesi eklenir.'
+            3: 'Müşteriniz öder, size anında haber verilir. Faturanın durumu <b style="color: #2e963a;">Ödendi</b> olur.'
+        how_heading: 'Nasıl çalışır?'
+        lede: 'Stripe veya PayPal hesabınızı bir kez bağlayın, gönderdiğiniz her faturada “Şimdi öde” düğmesi olsun. Müşteriniz istediği cihazdan saniyeler içinde öder, ödeme tamamlandığı anda size haber verilir.'
+        method:
+            bank: Banka
+            cards: Kartlar
+            eu_bank: 'AB bankası'
+            wallet: Cüzdan
+        ps: 'SolidInvoice, ödeme sağlayıcınızın ücretlerine hiçbir ek ücret eklemez. Yalnızca Stripe veya PayPal’ın aldığı ücreti ödersiniz.'
+        subject: 'Fatura gönderildi. Şimdi kartla ödeme almaya başlayın'
+    upgrade_offer:
+        cta: 'Yüzde %percent% indirimimi al'
+        eyebrow: 'Size bir hediyemiz var'
+        fine_print: 'İstediğiniz zaman iptal edin. Sürpriz ücret yok.'
+        heading: 'Deneme süreniz bitmeden %plan% planında yüzde %percent% indirim.'
+        lede: 'Deneme süreniz %date% tarihinde bitiyor ve hesabınız ardından Free planına geçiyor. Her şeyi kullanmaya devam etmek isterseniz bu kodla daha uygun fiyata geçebilirsiniz.'
+        per: '/ ay'
+        ps: 'Free planı size yetiyorsa bir şey yapmanız gerekmez. Müşterileriniz ve faturalarınız yerinde kalır.'
+        subject: 'Deneme süreniz bitmeden bir hediye: %plan% planında yüzde %percent% indirim'
+    verify:
+        body: '%email% adresine bir doğrulama bağlantısı gönderdik. Bağlantıya tıklayana kadar fatura taslağı hazırlayabilir, ancak gönderemezsiniz.'
+        cta: 'E-posta adresimi doğrula'
+        eyebrow: 'Son bir adım kaldı'
+        title: 'Fatura göndermeye başlamak için e-postanızı doğrulayın'
+        why: 'Müşterilere fatura gönderilmeden önce her yeni hesaptan adresini doğrulamasını istiyoruz. Bu, SolidInvoice’in sahte fatura göndermek için kullanılmasını önler ve tek bir tıklama yeterlidir.'
+        wrong_address: 'Adres yanlış mı? Profilinizden değiştirin, ardından SolidInvoice içindeki uyarıda yer alan yeniden gönderme bağlantısını kullanın.'
+    verify_email_final_reminder:
+        heading: 'Faturalarınız tek bir tıklama bekliyor.'
+        lede: 'Aradan birkaç gün geçti ve %email% adresi hâlâ doğrulanmadı. Bu yüzden oluşturduğunuz hiçbir şey henüz müşterilere gönderilemiyor.'
+        subject: 'E-postanızı doğrulamadan faturalarınız gönderilemez'
+    verify_email_reminder:
+        heading: 'İlk faturanızı göndermek için e-postanızı doğrulayın.'
+        lede: 'Hesabınız hazır. İlk faturanızın müşterinize ulaşabilmesi için son adım %email% adresini doğrulamak.'
+        subject: 'Fatura göndermek için e-postanızı doğrulayın'
+    welcome:
+        closing: 'Başlamak için en iyi yer ilk faturanız. Yalnızca birkaç dakika sürer.'
+        cta: 'İlk faturanızı oluşturun'
+        eyebrow: 'Hesabınız hazır'
+        feature:
+            dashboard:
+                desc: 'Gösterge panelinizde ödenmemiş, vadesi geçmiş ve ödenmiş tutarları görürsünüz.'
+                title: 'Kimin borcu olduğunu görün'
+            invoices:
+                desc: 'Müşterinizi fatura hazırlarken ekleyin. Kalemler, vergi ve son ödeme tarihi hazır gelir.'
+                title: 'İlk faturanızı gönderin'
+            payments:
+                desc: 'Stripe veya PayPal hesabınızı bağlayın, müşterileriniz doğrudan fatura üzerinden kartla ödesin.'
+                title: 'Çevrimiçi ödeme alın'
+            quotes:
+                desc: 'Önce teklif gönderin. Müşteriniz onayladığında teklif faturaya dönüşür.'
+                title: 'Faturadan önce teklif verin'
+        heading: 'Aramıza hoş geldiniz, %name%.'
+        intro: 'Çoğu kişi şuradan başlar:'
+        lede: 'Hesabınız ayarlandı ve kullanıma hazır.'
+        ps: 'Sorularınız mı var? Bu e-postayı yanıtlamanız yeterli. Gerçek bir insan cevap verir.'
+        subject: 'SolidInvoice hesabınız hazır'
+payment:
+    description: 'Yeni bir ödeme yapıldı'
+    details:
+        amount: Tutar
+        client: Müşteri
+        date: Tarih
+        invoice: Fatura
+        method: 'Ödeme yöntemi'
+        status: Durum
+    notification:
+        message: 'Bir ödeme alındı.'
+        subject: 'Bir ödeme alındı'
+    receipt:
+        amount_paid: 'Ödenen tutar'
+        balance: 'Kalan bakiye'
+        info: 'Ödemeniz için teşekkür ederiz. %company%, #%invoice% numaralı fatura için %amount% tutarındaki ödemenizi aldı.'
+        number: 'Makbuz no.'
+        reference: Referans
+        subject: 'Ödeme makbuzu %number%'
+        title: 'Makbuz %number%'
+    view_invoice: 'Faturayı görüntüle'
+quote:
+    amount_payable: 'Ödenecek tutar'
+    created: Oluşturulma
+    discount: İndirim
+    expires: 'Son geçerlilik'
+    info: '%company% size %created% tarihli bir teklif gönderdi'
+    number: 'Teklif no.'
+    schema:
+        view: 'Teklifi görüntüle'
+    status:
+        subject: 'Teklif durumu değişti'
+    status_change:
+        client: Müşteri
+        heading: 'Bir teklifin durumu değişti'
+        id: Teklif
+        message: 'Bir teklifin durumu güncellendi.'
+        new_status: 'Yeni durum'
+        view_quote: 'Teklifi görüntüle'
+    subtotal: 'Ara toplam'
+    tax: Vergi
+    terms: 'Hüküm ve koşullar'
+    title: 'Teklif %id%'
+    total: Toplam
+    view: 'Teklifi görüntüle'
+    withholding: Tevkifat
+reset_password:
+    alternative: 'Yukarıdaki düğme çalışmıyorsa bu bağlantıyı kopyalayıp tarayıcınıza yapıştırın:'
+    button_text: 'Şifreyi sıfırla'
+    expires: 'Bağlantının geçerlilik süresi: %resetTimestamp%.'
+    message_html: "<strong>%username%</strong> kullanıcısı için şifre sıfırlama isteğinde bulunuldu.\n\nBu istekte bulunmadıysanız bu mesajı dikkate almayın.\n\nŞifrenizi sıfırlamak için lütfen aşağıdaki bağlantıyı kullanın\n"
+    security: 'Şifre sıfırlama isteğinde bulunmadıysanız bu e-postayı dikkate almayın. Şifreniz değişmeyecek.'
+    subject: 'Şifrenizi sıfırlayın: %username%'
+trial_downgraded:
+    closing: 'Free planının neleri kapsadığıyla ilgili sorularınız mı var? Bu e-postayı yanıtlayın, yardımcı olalım.'
+    cta: 'Ücretli planları karşılaştırın'
+    greeting: 'Merhaba,'
+    heading: 'Artık Free planındasınız'
+    intro: 'SolidInvoice deneme süreniz bitti ve hesabınızı Free planına geçirdik. Müşterileriniz, faturalarınız ve ödeme geçmişiniz yerli yerinde; bugün de fatura göndermeye devam edebilirsiniz.'
+    keep:
+        clients: 'En fazla 3 etkin müşteri'
+        heading: 'Free planına dahil olanlar'
+        invoices: 'Sınırsız fatura'
+        payments: 'Çevrimiçi ödemeler; müşterileriniz doğrudan fatura üzerinden ödeyebilir'
+    lost:
+        branding: 'Faturalarınızdan “Altyapı: SolidInvoice” ibaresini kaldırma'
+        clients: '3’ten fazla etkin müşteri'
+        heading: 'Ücretli plan gerektirenler'
+        recurring: 'Tekrarlayan faturalar'
+        reminders: 'Otomatik ödeme hatırlatmaları'
+        seats: 'Ekip üyelerini davet etme'
+    subject: 'Deneme süreniz bitti, artık Free planındasınız'
+    upsell: 'Planınızı yükseltmek yaklaşık bir dakika sürer ve oluşturduğunuz her şey sizinle gelir.'

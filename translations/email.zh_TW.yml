@@ -1,0 +1,362 @@
+client:
+    create:
+        contacts:
+            heading: '聯絡人'
+            name: '姓名'
+        details:
+            email: '電子郵件'
+            name: '客戶名稱'
+            website: '網站'
+        heading: '已建立新客戶。'
+        message: '系統已新增一位客戶。'
+        subject: '已建立新客戶'
+        view_client: '查看客戶'
+email:
+    confirmation:
+        alternative: '如果無法使用上方按鈕，請複製以下連結並貼到瀏覽器：'
+        button: '確認電子郵件地址'
+        message: '請點選下方按鈕，確認您的電子郵件地址，協助我們保障您的帳號安全。'
+        security: '如果您沒有建立帳號，請忽略這封郵件。'
+        title: '請確認您的電子郵件地址'
+export:
+    ready:
+        subject: '您的資料匯出檔已準備就緒'
+invitation:
+    accept: '接受邀請'
+    alternative: '如果無法使用上方按鈕，請複製以下連結並貼到瀏覽器：'
+    company: '公司'
+    email: '您的電子郵件'
+    info: '如果您並未預期收到此邀請，請忽略這封郵件。'
+    instructions: '請點選下方按鈕設定密碼，並加入團隊。'
+    message: '您受邀加入 SolidInvoice 上的 %company%。'
+    reminder:
+        expires: '到期時間'
+        info: '如果您不想加入，請忽略這封郵件，邀請會自動失效。'
+        instructions: '請在邀請到期前，點選下方按鈕接受邀請。'
+        message: '您加入 SolidInvoice 上 %company% 的邀請即將到期。'
+        title: '您加入 %company% 的邀請即將到期'
+    title: '邀請您加入 %company%'
+invoice:
+    amount_payable: '應付金額'
+    balance: '應付餘額'
+    created: '建立日期'
+    discount: '折扣'
+    due: '付款期限'
+    info: '您收到一張來自 %company% 的請款單，開立日期：%created%'
+    line_tax: '項目稅額'
+    manual_reminder:
+        closing: '感謝您的惠顧，也謝謝您撥冗處理這張請款單。'
+        heading: '請款單付款提醒'
+        message: '提醒您，請款單 %invoice% 尚待付款。請查看下方的請款單詳細資料，並儘快安排付款。'
+        subject: '付款提醒：請款單 %id%'
+        title: '付款提醒'
+    notification_overdue:
+        alert: '請款單已標示為逾期'
+        client: '客戶'
+        due_date: '付款期限'
+        heading: '請款單逾期通知'
+        invoice_number: '請款單號碼'
+        message: '有一張請款單已超過付款期限且尚未全額付清，系統已自動標示為逾期。'
+        outstanding_balance: '未付餘額'
+        status: '狀態'
+        view_invoice: '查看請款單詳細資料'
+    number: '請款單號碼'
+    overdue:
+        invoice_number: '請款單號碼'
+    pay_now: '立即付款'
+    payment_method: '付款（%method%）'
+    recurring_created:
+        heading: '定期請款單已產生新的請款單'
+        message: '系統已依定期請款單自動建立一張請款單。'
+        subject: '已依定期請款單建立請款單 %id%'
+        view_invoice: '查看請款單'
+    reminder:
+        amount_due: '應付金額'
+        closing:
+            overdue: '請您儘速處理，謝謝。'
+            pre_due: '感謝您的惠顧，也謝謝您準時付款。'
+        contact: '如果您對這張請款單有任何疑問，歡迎隨時與我們聯絡。'
+        details: '請款單詳細資料'
+        heading:
+            overdue_1: '付款提醒'
+            overdue_14: '緊急：請立即處理'
+            overdue_7: '付款已逾期'
+            pre_due: '貼心提醒'
+        invoice_date: '請款日期'
+        message:
+            default: '提醒您留意請款單 %invoice%。'
+            overdue_1: '請款單 %invoice% 已於昨天到期。如果您已付款，請忽略此提醒；如果尚未付款，請儘快處理，謝謝。'
+        subject:
+            default: '請款單付款提醒：%id%'
+            overdue_1: '付款提醒：請款單 %id%'
+            overdue_14: '緊急：請款單 %id% 請立即處理'
+            overdue_7: '付款逾期：請款單 %id%'
+            pre_due: '付款期限將至：請款單 %id%'
+        title:
+            default: '請款單提醒'
+            overdue_1: '付款提醒'
+            overdue_14: '緊急：請立即付款'
+            overdue_7: '付款已逾期'
+            pre_due: '付款期限將至'
+        view_and_pay: '查看請款單並付款'
+    reminder_stopped:
+        actions:
+            contact: '透過電話或電子郵件直接聯絡客戶'
+            heading: '建議處理方式'
+            history: '查看客戶的付款紀錄和帳戶狀態'
+            payment_plan: '視需要安排分期付款'
+            services: '評估是否繼續提供服務'
+        days_overdue: '逾期天數'
+        footer: '這是系統自動寄出的通知。除非手動寄送，否則系統不會再針對這張請款單寄提醒郵件給客戶。'
+        heading: '最後一次提醒已寄出，請親自跟進'
+        message: '請款單 %invoice% 的最後一次自動付款提醒已寄出，所有排定的提醒皆已完成。建議您親自聯絡客戶，處理這筆未付款項。'
+        outstanding_amount: '未付金額'
+        subject: '請款單 %id% 的最後一次提醒已寄出，請親自跟進'
+        title: '需要親自跟進'
+    schema:
+        view: '查看請款單'
+    status:
+        subject: '請款單狀態變更'
+    status_change:
+        client: '客戶'
+        heading: '請款單狀態已變更'
+        id: '請款單'
+        message: '有一張請款單的狀態已更新。'
+        new_status: '新狀態'
+        view_invoice: '查看請款單'
+    subtotal: '小計'
+    tax: '稅額'
+    terms: '條款與條件'
+    test_copy:
+        button: '確認我的電子郵件'
+        message: '這就是 %client% 會收到的請款單 %id%，並附上 PDF 檔。確認您的電子郵件地址後，就可以寄給對方。'
+        only_you: '只有您收到這份測試郵件，系統尚未寄送任何內容給 %client%。'
+        subject: '測試郵件：請款單 %id%'
+        title: '請款單 %id% 的測試郵件'
+    title: '請款單 %id%'
+    total: '總計'
+    view:
+        online: '線上查看：%url%'
+    withholding: '扣繳稅款'
+layout:
+    powered_by: '系統提供：'
+    powered_by_cta: '免費寄送您自己的請款單'
+notification:
+    preferences: '通知偏好設定'
+    sent_for: '您收到的是 %company% 的通知。'
+onboarding:
+    coupon:
+        desc: '前三個月享 %percent%% 折扣。請在 %date% 試用期結束前，於結帳時輸入此優惠碼。'
+        heading: '您的優惠碼'
+    feedback:
+        cta: '分享您的意見'
+        eyebrow: '想請教您'
+        heading: 'SolidInvoice 用起來還順手嗎？'
+        lede: '您已經使用 SolidInvoice 一段時間了。我們很想知道哪些功能好用、哪裡不方便，還有您覺得少了什麼。'
+        note: '大約需要 5 分鐘。所有問題都可以略過，問卷採匿名填寫。'
+        ps: '隨時都可以從使用者選單的「分享意見」開啟問卷。'
+        subject: 'SolidInvoice 用起來還順手嗎？'
+    footer:
+        reason: '您收到這封郵件，是因為您註冊了 SolidInvoice。'
+        tagline: '專為自由工作者和小型企業打造的請款工具。'
+    send_first_invoice:
+        cta: '建立第一張請款單'
+        eyebrow: '您的第一張請款單'
+        heading: '只要兩分鐘，就能完成第一張請款單。'
+        included_body: '項目明細、稅金、折扣、定期排程和付款期限，全都內建。只要新增付款方式，客戶就會看到「立即付款」按鈕。'
+        included_heading: '每張請款單都內建，不必另外設定'
+        lede: '選擇客戶、新增項目，然後按下「寄送」。還沒有客戶嗎？在請款單表單中就能直接新增。排版、寄送和追蹤，都交給 SolidInvoice。'
+        mock:
+            billed_to: '請款對象'
+            client_email: hello@northbeam.co
+            client_name: 'Northbeam Design Studio'
+            col_amount: '金額'
+            col_desc: '說明'
+            col_qty: '數量'
+            col_rate: '單價'
+            due: '付款期限'
+            due_date: '2026年5月8日'
+            due_terms: '14 天內付款'
+            item1: '品牌識別 · 前期訪談'
+            item2: '標誌設計與修改'
+            label: '請款單'
+            status_sent: '已寄出'
+            total_due: '應付總額'
+        ps: '按下「寄送」之前，草稿都只是草稿。客戶要等到請款單寄出後才看得到。'
+        subject: '2 分鐘完成您的第一張請款單'
+    signature:
+        greeting: '祝使用愉快，'
+        team: '— SolidInvoice 團隊'
+    trial_about_to_end:
+        charged:
+            body: '您的工作區會繼續運作，不會中斷。如果要變更方案或取消，請在 %date% 前完成，就不會收取任何費用。'
+            cta: '查看您的方案'
+            eyebrow: '提醒 · 即將扣款'
+            heading: '我們將於 %date% 從您的信用卡扣款。'
+            lede: '{1}您的 %plan% 試用明天結束，我們將於 %date% 從您新增的信用卡扣款。|]1,Inf[您的 %plan% 試用將於 %days% 天後結束，我們將於 %date% 從您新增的信用卡扣款。'
+            subject: '我們將於 %date% 從您的信用卡扣款'
+        cta:
+            upgrade: '繼續使用 %plan%'
+        days_label: '剩餘天數'
+        eyebrow: '提醒 · 試用即將結束'
+        fine_print: '對帳務或後續安排有疑問嗎？直接回覆這封郵件，每一封我們都會看。'
+        heading: '{1}您的試用明天結束。|]1,Inf[您的試用將於 %days% 天後結束。'
+        keep:
+            1: '您的客戶、請款單和付款紀錄，全部原封不動'
+            2: '最多 3 位使用中的客戶，請款單數量不限'
+            3: '線上付款功能，客戶仍可刷卡付款'
+        keep_heading: '改用 Free 方案後仍可使用'
+        lede: '您的帳號將於 %date% 轉為 Free 方案。所有資料都會保留，您也可以繼續開立請款單。'
+        paid:
+            1: '超過 3 位使用中的客戶'
+            2: '可自訂任何週期的定期請款單'
+            3: '逾期請款單自動提醒'
+            4: '多位團隊成員共用一個帳號'
+            5: '使用您自己的品牌，不顯示 SolidInvoice 頁尾'
+        paid_heading: '%plan% 還提供'
+        subject: '{1}試用明天結束，這些功能您仍可使用|]1,Inf[試用將於 %days% 天後結束，這些功能您仍可使用'
+        trial_ends: '試用結束時間：<b style="color: #475569;">%date%</b>'
+        usage:
+            clients: '已新增的客戶'
+            collected: '已付款的請款單'
+            invoices: '已寄出的請款單'
+        usage_heading: '您的工作區目前的成果'
+    turn_invoices_into_payments:
+        callout:
+            sub: '付款越方便，客戶付得越快。'
+            title: '與只提供銀行轉帳的請款單相比，可線上付款的請款單收款速度快得多'
+        cta: '連結付款方式'
+        eyebrow: '請款單已寄出'
+        heading: '第一張請款單寄出了，接下來讓客戶刷卡付款吧。'
+        how:
+            1: '前往「設定」→「付款方式」，連結 Stripe 或 PayPal（只要 30 秒）。'
+            2: '之後寄出的每張請款單，都會自動附上「立即付款」按鈕。'
+            3: '客戶付款後，您會立即收到通知，請款單狀態也會變成<b style="color: #2e963a;">已付款</b>。'
+        how_heading: '運作方式'
+        lede: '只要連結一次 Stripe 或 PayPal，您寄出的每張請款單都會有「立即付款」按鈕。客戶用任何裝置都能在幾秒內完成付款，款項一付清，您就會收到通知。'
+        method:
+            bank: '銀行'
+            cards: '信用卡'
+            eu_bank: '歐盟銀行'
+            wallet: '電子錢包'
+        ps: 'SolidInvoice 不會另外收取任何手續費，您只需支付 Stripe 或 PayPal 收取的費用。'
+        subject: '請款單已寄出，讓客戶刷卡付款吧'
+    upgrade_offer:
+        cta: '領取 %percent%% 折扣'
+        eyebrow: '送您的禮物'
+        fine_print: '隨時可取消，沒有額外費用。'
+        heading: '試用結束前，送您 %plan% 方案 %percent%% 折扣。'
+        lede: '您的試用將於 %date% 結束，之後帳號會轉為 Free 方案。如果想保留所有功能，可以使用這組優惠碼，享有更優惠的價格。'
+        per: '/月'
+        ps: '如果 Free 方案已經夠用，就不需要做任何事。您的客戶和請款單都會保留。'
+        subject: '試用結束前送您一份禮物：%plan% 方案 %percent%% 折扣'
+    verify:
+        body: '我們已將確認連結寄到 %email%。在您點選連結之前，可以建立請款單草稿，但無法寄出。'
+        cta: '確認我的電子郵件'
+        eyebrow: '只差一步'
+        title: '確認電子郵件，即可開始寄送請款單'
+        why: '每個新帳號都必須先確認電子郵件地址，才能寄送請款單給客戶。這樣可以防止有人利用 SolidInvoice 寄送假請款單，而您只需要點一下。'
+        wrong_address: '地址不正確嗎？請在個人資料中變更，再使用 SolidInvoice 橫幅中的重新寄送連結。'
+    verify_email_final_reminder:
+        heading: '只差點一下，就能寄出請款單。'
+        lede: '已經過了幾天，%email% 仍未確認，因此您建立的內容都還無法寄給客戶。'
+        subject: '確認電子郵件後，才能寄出請款單'
+    verify_email_reminder:
+        heading: '確認電子郵件，寄出您的第一張請款單。'
+        lede: '您的帳號已準備就緒。只要確認 %email%，就能將第一張請款單寄給客戶。'
+        subject: '確認電子郵件，開始寄送請款單'
+    welcome:
+        closing: '建議從第一張請款單開始，只需要幾分鐘。'
+        cta: '建立第一張請款單'
+        eyebrow: '您的帳號已準備就緒'
+        feature:
+            dashboard:
+                desc: '在儀表板上就能看到哪些款項尚未收取、哪些已逾期、哪些已付清。'
+                title: '掌握誰還沒付款'
+            invoices:
+                desc: '建立時可以順便新增客戶，項目明細、稅金和付款期限全都內建。'
+                title: '寄送第一張請款單'
+            payments:
+                desc: '連結 Stripe 或 PayPal，客戶就能直接從請款單刷卡付款。'
+                title: '線上收款'
+            quotes:
+                desc: '先寄送報價單，客戶接受後就會轉成請款單。'
+                title: '先報價，再請款'
+        heading: '%name%，歡迎加入。'
+        intro: '大多數人會從這裡開始：'
+        lede: '您的帳號已設定完成，可以開始使用。'
+        ps: '有問題嗎？直接回覆這封郵件，會有專人為您解答。'
+        subject: '您的 SolidInvoice 帳號已準備就緒'
+payment:
+    description: '收到一筆新付款'
+    details:
+        amount: '金額'
+        client: '客戶'
+        date: '日期'
+        invoice: '請款單'
+        method: '付款方式'
+        status: '狀態'
+    notification:
+        message: '已收到一筆付款。'
+        subject: '已收到付款'
+    receipt:
+        amount_paid: '付款金額'
+        balance: '剩餘未付金額'
+        info: '感謝您的付款。%company% 已收到請款單 #%invoice% 的款項 %amount%。'
+        number: '收據號碼'
+        reference: '參考編號'
+        subject: '付款收據 %number%'
+        title: '收據 %number%'
+    view_invoice: '查看請款單'
+quote:
+    amount_payable: '應付金額'
+    created: '建立日期'
+    discount: '折扣'
+    expires: '有效期限'
+    info: '您收到一張來自 %company% 的報價單，開立日期：%created%'
+    number: '報價單號碼'
+    schema:
+        view: '查看報價單'
+    status:
+        subject: '報價單狀態變更'
+    status_change:
+        client: '客戶'
+        heading: '報價單狀態已變更'
+        id: '報價單'
+        message: '有一張報價單的狀態已更新。'
+        new_status: '新狀態'
+        view_quote: '查看報價單'
+    subtotal: '小計'
+    tax: '稅額'
+    terms: '條款與條件'
+    title: '報價單 %id%'
+    total: '總計'
+    view: '查看報價單'
+    withholding: '扣繳稅款'
+reset_password:
+    alternative: '如果無法使用上方按鈕，請複製以下連結並貼到瀏覽器：'
+    button_text: '重設密碼'
+    expires: '此連結的有效時間為 %resetTimestamp%。'
+    message_html: "我們收到了重設使用者 <strong>%username%</strong> 密碼的要求。\n\n如果您沒有要求重設密碼，請忽略這封郵件。\n\n若要重設密碼，請點選以下連結：\n"
+    security: '如果您沒有要求重設密碼，請忽略這封郵件，您的密碼不會變更。'
+    subject: '重設 %username% 的密碼'
+trial_downgraded:
+    closing: '想進一步瞭解 Free 方案的內容嗎？直接回覆這封郵件，我們很樂意協助。'
+    cta: '比較付費方案'
+    greeting: '您好，'
+    heading: '您目前使用的是 Free 方案'
+    intro: '您的 SolidInvoice 試用已結束，帳號已轉為 Free 方案。您的客戶、請款單和付款紀錄全都還在，今天就可以繼續寄送請款單。'
+    keep:
+        clients: '最多 3 位使用中的客戶'
+        heading: 'Free 方案包含'
+        invoices: '請款單數量不限'
+        payments: '線上付款，客戶可直接從請款單付款'
+    lost:
+        branding: '移除請款單上的「系統提供：SolidInvoice」頁尾'
+        clients: '超過 3 位使用中的客戶'
+        heading: '需要付費方案'
+        recurring: '定期請款單'
+        reminders: '自動付款提醒'
+        seats: '邀請團隊成員'
+    subject: '試用已結束，您已轉為 Free 方案'
+    upsell: '升級只需要大約一分鐘，您建立的所有內容都會保留。'

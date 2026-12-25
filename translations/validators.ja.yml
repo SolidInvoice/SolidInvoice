@@ -1,0 +1,125 @@
+client:
+    constraint:
+        contacts:
+            min: 'この取引先に担当者を 1 人以上追加してください'
+        plan_limit: '現在のプランで登録できる取引先数の上限に達しました。'
+        unique_name: '「{{ value }}」という名前の取引先はすでに存在します。'
+core:
+    company:
+        name:
+            max_length: '会社名は {{ limit }} 文字以内で入力してください。'
+            min_length: '会社名は {{ limit }} 文字以上で入力してください。'
+            no_url: '会社名にウェブサイトのアドレスを含めることはできません。'
+            not_blank: '会社名を入力してください。'
+            too_many_digits: '会社名に使用できる数字は 5 個までです。'
+    constraint:
+        application_url_host: 'このドメインは、アプリケーションのデフォルトの URL 用に予約されています。'
+    custom_field:
+        field_key: '項目キーは半角の英小文字で始め、英小文字、数字、アンダースコアのみを使用してください。'
+        options_required: '選択項目には、選択肢が 1 つ以上必要です。'
+        similar_label: '選択した対象には、よく似た名前のカスタム項目がすでに存在します。'
+        unique_label: '選択した対象には、この名前のカスタム項目がすでに存在します。'
+        visibility_not_supported: '公開範囲を設定できるのは、請求書と見積書のカスタム項目のみです。'
+        visibility_required: '請求書と見積書のカスタム項目には、公開範囲の設定が必要です。'
+    image_upload:
+        invalid_image: 'アップロードされたファイルは有効な画像ではありません。'
+        invalid_mime_type: 'アップロードできるのは、JPEG、PNG、GIF、WebP 形式の画像のみです。'
+document:
+    mark_sent:
+        channel_email: '書類をメールで送信するには、send エンドポイントを使用してください。'
+    send:
+        no_recipients: '送信先がありません。メールアドレスを登録した担当者を追加してください。'
+        unknown_contact: 'この書類の取引先に登録されている担当者ではありません。'
+install:
+    database:
+        driver:
+            not_blank: 'データベースドライバーを選択してください。'
+    requirements:
+        not_met: 'お使いのシステムは、SolidInvoice の実行に必要な最小要件を満たしていません。以下の問題を解決してください。'
+    user_account:
+        email:
+            not_blank: 'メールアドレスを入力してください'
+        first_name:
+            not_blank: '名を入力してください'
+        last_name:
+            not_blank: '姓を入力してください'
+        locale:
+            not_blank: 'ロケールを選択してください'
+        password:
+            not_blank: '安全なパスワードを入力してください'
+invoice:
+    invoice_id:
+        unique: 'この請求書番号はすでに使用されています。'
+    lines:
+        min: '請求書に明細を 1 行以上追加してください'
+    plan_limit: '現在のプランで今月作成できる請求書数の上限に達しました。'
+    users:
+        min: 'この請求書の送信先を選択してください。取引先に担当者がまだいない場合は、メールアドレスを登録した担当者を追加してください。'
+notification:
+    constraint:
+        transport_setting:
+            unique_name: 'この名前はすでに使用されています'
+payment:
+    amount:
+        greater_than_zero: '{{ compared_value }} より大きい値を入力してください。'
+product:
+    price:
+        negative: '価格に負の値は指定できません。'
+        too_large: '価格が大きすぎます。整数部分は 13 桁以内で入力してください。'
+        too_many_decimals: '価格の小数点以下は 6 桁以内で入力してください。'
+    quantity:
+        not_positive: '数量は 0 より大きい値にしてください。'
+        too_large: '数量が大きすぎます。整数部分は 14 桁以内で入力してください。'
+quote:
+    lines:
+        min: '見積書に明細を 1 行以上追加してください'
+    quote_id:
+        unique: 'この見積書番号はすでに使用されています。'
+    users:
+        min: 'この見積書の送信先を選択してください。取引先に担当者がまだいない場合は、メールアドレスを登録した担当者を追加してください。'
+    validity:
+        date_required: 'この見積書の有効期限を選択してください。'
+recurring_invoice:
+    end_date:
+        future: '終了日には未来の日付を指定してください'
+    lines:
+        min: '請求書に明細を 1 行以上追加してください'
+    schedule:
+        days:
+            monthly_required: '毎月の繰り返しでは、日を 1 つ以上選択してください'
+            weekly_required: '毎週の繰り返しでは、曜日を 1 つ以上選択してください'
+            yearly_required: '毎年の繰り返しでは、月を 1 つ以上選択してください'
+        end_date:
+            required: '終了日を指定してください'
+        end_occurrence:
+            required: '繰り返しの回数を指定してください'
+        end_type:
+            required: '終了条件を選択してください'
+        type:
+            required: '繰り返しの種類を選択してください'
+    users:
+        min: '請求書の送信先となる担当者を 1 人以上選択してください'
+tax:
+    constraint:
+        exactly_one_document: 'InvoiceTax には、invoice、quote、recurring invoice のいずれか 1 つだけを設定してください。'
+        exactly_one_line: 'LineTax には、invoiceLine と quoteLine のいずれか 1 つだけを設定してください。'
+        incompatible:
+            flat_rate_compound: '定額の税を複合税にすることはできません。'
+            inclusive_compound: '内税と複合税を同時に設定することはできません。'
+        same_company_as_client: '税務登録番号の取引先は、同じ会社に属している必要があります。'
+user:
+    email:
+        throwaway: '使い捨てまたは一時的なメールアドレスは使用できません。常用しているメールアドレスを入力してください。'
+    invitation:
+        exists: 'このメールアドレス宛ての招待がすでに存在します'
+    password:
+        compromised: 'このパスワードはデータ漏洩で流出しています。別のパスワードを使用してください。'
+        min_length: 'パスワードは {{ limit }} 文字以上で入力してください'
+        min_length_long: 'パスワードは {{ limit }} 文字以上で入力してください'
+        mismatch: 'パスワードが一致しません。'
+        not_blank: 'パスワードを入力してください'
+        weak: 'パスワードの強度が不足しています。英字、数字、記号を組み合わせた、より推測されにくいパスワードを使用してください。'
+    register:
+        accept_terms: '登録するには利用規約に同意してください'
+    turnstile:
+        failed: 'CAPTCHA の認証に失敗しました。もう一度お試しください。'

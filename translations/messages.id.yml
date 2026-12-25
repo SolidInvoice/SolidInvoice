@@ -1,0 +1,2672 @@
+action:
+    activate: Aktifkan
+    archive: Arsipkan
+    back: Kembali
+    cancel: Batal
+    change: Ubah
+    close: Tutup
+    confirm: Konfirmasi
+    create: Buat
+    delete: Hapus
+    edit: Edit
+    reactivate: 'Aktifkan kembali'
+    save: Simpan
+    view: Lihat
+affiliate:
+    card:
+        text: 'Dapatkan hingga %earnings% per tahun untuk setiap pelanggan yang Anda ajak.'
+        title: 'Ajak & dapatkan komisi'
+    footer_link: 'Ajak & dapatkan komisi'
+    page:
+        details:
+            commission:
+                text: 'Anda mendapat %commission% dari setiap pembayaran yang dilakukan pelanggan ajakan Anda ke SolidInvoice Cloud, bukan hanya dari pembayaran pertama. Nilainya bisa mencapai %earnings% per tahun untuk setiap pelanggan di paket Business. Pendaftar yang tidak pernah membayar tidak dihitung.'
+                title: 'Penghasilan Anda'
+            payout:
+                text: 'Program ini dikelola oleh Lemon Squeezy. Mereka mencatat pelanggan yang Anda ajak, menampilkan penghasilan Anda di dasbor afiliasi, dan membayarkannya kepada Anda.'
+                title: 'Cara Anda dibayar'
+            terms:
+                link: 'Baca ketentuan program afiliasi'
+            title: 'Cara kerja program'
+            who:
+                text: 'Siapa saja, baik pengguna SolidInvoice Cloud maupun yang menghosting SolidInvoice sendiri.'
+                title: 'Siapa yang bisa bergabung'
+    pitch:
+        cta: 'Gabung program afiliasi'
+        lead: 'Ajak pelanggan baru ke SolidInvoice Cloud dan dapatkan %commission% dari setiap pembayaran mereka, bulan demi bulan. Pengguna self-hosted juga bisa ikut.'
+        steps:
+            earn: 'Dapatkan %commission% dari setiap pembayaran mereka'
+            join: 'Gabung program afiliasi'
+            share: 'Bagikan link referensi Anda'
+        title: 'Dapatkan hingga %earnings% per tahun untuk setiap pelanggan yang Anda ajak'
+    prompt:
+        not_now: 'Nanti saja'
+billing:
+    discount: Diskon
+    due_date: 'Tanggal jatuh tempo'
+    notes_help: 'Catatan tidak akan terlihat oleh klien'
+    subtotal: Subtotal
+    tax: Pajak
+    total: Total
+    withholding: 'Pemotongan pajak & penyesuaian'
+change_password:
+    form:
+        confirm_password: 'Konfirmasi kata sandi baru'
+        current_password: 'Kata sandi saat ini'
+        new_password: 'Kata sandi baru'
+    requirements:
+        breach: 'Hindari kata sandi yang pernah bocor dalam kebocoran data'
+        length: 'Minimal 8 karakter'
+        mix: 'Gunakan gabungan huruf, angka, dan simbol agar lebih aman'
+        title: 'Persyaratan kata sandi'
+    section:
+        description: 'Masukkan kata sandi saat ini, lalu buat yang baru'
+        title: 'Perbarui kata sandi Anda'
+    subtitle: 'Perbarui kata sandi agar akun Anda tetap aman'
+client:
+    address:
+        add: 'Tambah alamat'
+        city: Kota
+        country:
+            label: Negara
+            select: 'Pilih negara'
+        delete: 'Hapus alamat'
+        delete_confirm: 'Yakin ingin menghapus alamat ini?'
+        delete_confirm_inline: 'Yakin ingin menghapus alamat ini?'
+        edit: 'Edit alamat'
+        empty_hint: 'Belum ada alamat. Klik tombol di bawah untuk menambahkannya.'
+        info: 'Info alamat'
+        label: Alamat
+        state: Provinsi
+        street1: 'Alamat baris 1'
+        street2: 'Alamat baris 2'
+        view_map: 'Lihat peta'
+        zip: 'Kode pos'
+    addresses:
+        empty:
+            description: 'Tambahkan alamat penagihan atau pengiriman untuk klien ini.'
+            title: 'Belum ada alamat'
+    contact:
+        add: 'Tambah kontak'
+        delete: 'Hapus kontak'
+        delete_confirm: 'Yakin ingin menghapus kontak ini?'
+        delete_confirm_inline: 'Yakin ingin menghapus kontak ini?'
+        details:
+            email: Email
+        edit: 'Edit kontak'
+        email:
+            label: Email
+        empty_hint: 'Klik tombol di bawah untuk menambahkan kontak pertama Anda'
+        first_name:
+            label: 'Nama depan'
+            placeholder: Budi
+        info: 'Info kontak'
+        label: Kontak
+        last_name:
+            label: 'Nama belakang'
+            placeholder: Santoso
+    contacts:
+        empty:
+            description: 'Tambahkan kontak untuk mengirim invoice dan penawaran ke klien ini.'
+            title: 'Belum ada kontak'
+        info:
+            list: 'Pilih kontak yang akan menerima %type%'
+    create:
+        success: 'Klien berhasil disimpan!'
+    custom_fields: 'Kolom khusus'
+    delete:
+        confirm:
+            message: 'Klien ini beserta semua data terkait, termasuk invoice, penawaran, dan pembayaran, akan dihapus secara permanen. Tindakan ini tidak dapat dibatalkan.'
+            title: 'Hapus %name%?'
+    delete_invalid_csrf: 'Token CSRF tidak valid'
+    delete_success: 'Klien berhasil dihapus'
+    form:
+        address_description: 'Tambahkan alamat penagihan atau pengiriman untuk klien ini'
+        contact_description: 'Tambahkan minimal satu narahubung untuk klien ini'
+        currency:
+            empty_value: 'Default sistem'
+        currency_code:
+            label: 'Kode mata uang'
+        feature_gated:
+            generic: 'Fitur ini memerlukan paket yang lebih tinggi. Tingkatkan paket Anda untuk membukanya.'
+            upgrade: 'Tingkatkan sekarang'
+            with_plan: 'Fitur ini tersedia di paket %plan%. Tingkatkan paket Anda untuk membukanya.'
+        info_description: 'Informasi dasar tentang bisnis klien Anda'
+        name:
+            label: Nama
+            placeholder: 'PT Contoh'
+        payment_terms:
+            help: 'Menentukan tanggal jatuh tempo pada invoice baru untuk klien ini.'
+            label: 'Syarat pembayaran'
+            placeholder: 'Default perusahaan (%terms%)'
+        subtitle: 'Tambahkan klien baru untuk mulai membuat invoice dan penawaran'
+        tax_identifiers_description: 'Nomor registrasi pajak klien (NPWP, VAT, GSTIN, ABN, dll.). Nomor ini tercantum di invoice dan penawaran untuk klien ini.'
+        title:
+            add: 'Tambah klien'
+            edit: 'Edit klien - %client%'
+        website:
+            label: 'Situs web'
+    grid:
+        create: 'Buat klien'
+        currency: 'Mata uang'
+        outstanding_balance: 'Tagihan belum lunas'
+        total_balance: 'Total tagihan'
+        website: 'Situs web'
+    heading:
+        addresses: Alamat
+        contacts: Kontak
+    info: 'Info klien'
+    invoices:
+        empty:
+            description: 'Buat invoice saat Anda siap menagih klien ini.'
+            title: 'Belum ada invoice'
+    menu:
+        add: 'Tambah klien'
+        create:
+            invoice: 'Buat invoice'
+            quote: 'Buat penawaran'
+        list: 'Daftar klien'
+        main: Klien
+    modal:
+        add_contact: 'Tambah kontak'
+        add_credit: 'Tambah saldo kredit'
+        credit:
+            amount: Jumlah
+            tip: "<strong>Tips:</strong> Untuk mengurangi saldo, tambahkan '-' di depan jumlahnya, misalnya <code>%amount%</code>"
+    name: 'Nama klien'
+    quotes:
+        empty:
+            description: 'Buat penawaran untuk mengajukan harga kepada klien ini.'
+            title: 'Belum ada penawaran'
+    save: 'Simpan klien'
+    stats:
+        active_clients: 'Klien aktif'
+        archived_clients: 'Klien diarsipkan'
+        credit: 'Saldo kredit'
+        income: 'Total pendapatan'
+        invoices: Invoice
+        outstanding: 'Belum lunas'
+        outstanding_balance: 'Tagihan belum lunas'
+        quotes: Penawaran
+        tooltip:
+            total_outstanding: 'Jumlah invoice klien ini yang belum lunas'
+            total_paid: 'Jumlah invoice klien ini yang sudah lunas'
+        total_contacts: 'Total kontak'
+    tabs:
+        active: Aktif
+        archived: Diarsipkan
+    tax_identifiers:
+        add: 'Tambah nomor identitas pajak'
+        info: 'Nomor identitas pajak'
+    view:
+        actions:
+            add_contact: 'Tambah kontak'
+            add_credit: 'Tambah saldo kredit'
+            create_invoice: 'Buat invoice'
+            create_quote: 'Buat penawaran'
+        more_actions: 'Tindakan lainnya'
+        tabs:
+            info: Info
+            invoices: Invoice
+            payments: Pembayaran
+            quotes: Penawaran
+            receipts: Kuitansi
+company:
+    country:
+        help: 'Lokasi bisnis Anda.'
+        label: Negara
+        placeholder: 'Pilih negara'
+    create:
+        back: Kembali
+        cancel_anytime: 'Batalkan kapan saja'
+        checkout_after_create: 'Setelah membuat perusahaan ini, Anda akan memilih paket dan melanjutkan ke checkout.'
+        create_button: 'Buat perusahaan'
+        currency_help: 'Semua invoice dan pembayaran akan menggunakan mata uang ini'
+        free_title: 'Gratis selamanya. Tanpa kartu kredit.'
+        name_help: 'Nama ini akan tercantum di invoice dan penawaran Anda'
+        name_placeholder: 'misalnya PT Contoh'
+        need_help: 'Butuh bantuan?'
+        payment_after_create: 'Pembuatan perusahaan ini memerlukan pembayaran.'
+        payment_required_title: 'Pembayaran diperlukan'
+        self_hosted_text: 'Buat perusahaan tanpa batas dan tanpa biaya tambahan. Data Anda, kendali Anda.'
+        self_hosted_title: 'Kebebasan self-hosted'
+        subtitle: 'Siapkan ruang kerja Anda dan mulai kelola bisnis dalam hitungan menit'
+        then: Selanjutnya
+        then_per_month: 'Selanjutnya %price%/bulan'
+        title: 'Buat perusahaan Anda'
+        trial_text: 'Nikmati akses penuh selama %duration%, sepenuhnya gratis. Tidak perlu kartu kredit.'
+        trial_text_paid: 'Nikmati akses penuh selama %duration%. Kami akan meminta detail pembayaran Anda untuk memulai. Batalkan kapan saja sebelum masa uji coba berakhir dan Anda tidak akan ditagih.'
+        trial_title: 'Mulai uji coba gratis'
+        trial_title_paid: 'Mulai uji coba'
+        trial_used: 'Anda sudah pernah menggunakan uji coba gratis.'
+        view_docs: 'Lihat dokumentasi'
+    select:
+        click_to_access: 'Klik untuk membuka'
+        create_button: 'Buat perusahaan'
+        create_new: 'Buat perusahaan baru'
+        create_new_help: 'Siapkan ruang kerja lain untuk mengelola bisnis yang berbeda'
+        subtitle: 'Pilih perusahaan untuk melanjutkan'
+        welcome_back: 'Selamat datang kembali, %name%'
+contact:
+    email: Email
+custom_field:
+    add: 'Tambah kolom'
+    badge:
+        client_visible: 'Terlihat oleh klien'
+        internal: Internal
+    empty: 'Belum ada kolom khusus. Klik Tambah kolom untuk membuatnya.'
+    flash:
+        created: 'Kolom khusus berhasil dibuat.'
+        deleted: 'Kolom khusus berhasil dihapus.'
+        invalid_csrf: 'Token CSRF tidak valid. Silakan coba lagi.'
+        updated: 'Kolom khusus berhasil diperbarui.'
+    form:
+        default_value:
+            help: 'Opsional. Nilai ini otomatis mengisi data baru. Kosongkan jika tidak memerlukan nilai default.'
+            label: 'Nilai default'
+            placeholder: 'Tanpa nilai default'
+        field_label:
+            label: Label
+        option:
+            add: 'Tambah opsi'
+            delete: 'Hapus opsi'
+            hint: '(untuk jenis Pilih satu dan Pilih beberapa)'
+            placeholder: 'Label opsi'
+        target:
+            help: 'Pilih di mana kolom ini akan muncul.'
+            label: 'Berlaku untuk'
+        type:
+            label: Jenis
+        visibility:
+            help: 'Kolom internal hanya muncul di tampilan admin. Kolom yang terlihat oleh klien juga muncul di PDF dan tampilan online.'
+            label: Visibilitas
+    page:
+        edit_title: 'Edit kolom khusus'
+        new_title: 'Kolom khusus baru'
+    reorder:
+        handle: 'Seret untuk mengubah urutan'
+        hint: 'Seret ikon di sebelah kiri setiap baris untuk mengubah urutan kolom.'
+    tab:
+        client: 'Kolom klien'
+        contact: 'Kolom kontak'
+        invoice: 'Kolom invoice'
+        quote: 'Kolom penawaran'
+    target:
+        client: Klien
+        contact: Kontak
+        invoice: Invoice
+        quote: Penawaran
+    title: 'Kolom khusus'
+    type:
+        checkbox: 'Kotak centang'
+        date: Tanggal
+        email: Email
+        multi_select: 'Pilih beberapa'
+        number: Angka
+        select: 'Pilih satu'
+        text: Teks
+        textarea: 'Teks panjang'
+        url: URL
+    visibility:
+        client_visible: 'Terlihat oleh klien'
+        internal: 'Hanya internal'
+custom_fields:
+    label: 'Kolom khusus'
+dashboard:
+    actions:
+        add_client: 'Tambah klien'
+        create_invoice: 'Invoice baru'
+        create_quote: 'Penawaran baru'
+        title: 'Tindakan cepat'
+        view_payments: Pembayaran
+    activity:
+        generated_from_recurring: '%invoice% dibuat secara otomatis'
+        label:
+            invoice: Invoice
+            payment: Pembayaran
+            quote: Penawaran
+            recurring: Berulang
+        no_activity: 'Belum ada aktivitas terbaru'
+        payment_for_invoice: 'diterima untuk %invoice%'
+        sent_to_client: '%invoice% dikirim ke klien'
+        title: 'Aktivitas terbaru'
+        view_all: 'Lihat semua'
+        was_accepted: '%quote% diterima oleh klien'
+        was_created: '%invoice% dibuat'
+        was_declined: '%quote% ditolak oleh klien'
+    attention:
+        draft_invoices: 'Draf invoice'
+        draft_label: Draf
+        expiring_quotes: 'Penawaran segera kedaluwarsa'
+        no_items: 'Semuanya beres! Tidak ada yang perlu ditangani.'
+        overdue_invoices: 'Invoice lewat jatuh tempo'
+        pending_quotes: 'Penawaran menunggu jawaban'
+        showing: '%shown% dari %total%'
+        title: 'Perlu perhatian'
+        upcoming_recurring: 'Invoice berulang mendatang'
+        valid_until: 'Sampai %date%'
+        view_all: 'Lihat semua'
+    charts:
+        distribution_title: 'Status invoice'
+        invoices: Invoice
+        no_data: 'Belum ada data pendapatan'
+        no_data_hint: 'Pembayaran yang diterima akan muncul di sini'
+        no_invoices: 'Belum ada invoice'
+        revenue_title: 'Tren pendapatan'
+    checklist:
+        activate_subscription:
+            description: 'Pilih paket agar akun Anda tetap aktif'
+            name: 'Aktifkan langganan Anda'
+        add_product:
+            description: 'Tambahkan produk atau jasa yang bisa dipakai kembali di invoice dan penawaran'
+            name: 'Tambahkan produk'
+        add_tax_rate:
+            description: 'Atur tarif pajak untuk invoice Anda'
+            name: 'Tambahkan tarif pajak'
+        banner_description: 'Langkah-langkah ini menyiapkan data perusahaan, logo, tarif pajak, dan metode pembayaran Anda. Semuanya bisa dilewati dan dilanjutkan nanti.'
+        banner_title: 'Beberapa hal yang perlu disiapkan'
+        complete: Selesai
+        completed: Selesai
+        configure_payment_gateway:
+            description: 'Terima pembayaran online dari klien'
+            name: 'Konfigurasikan gateway pembayaran'
+        create_client:
+            description: 'Tambahkan klien untuk mulai membuat invoice'
+            name: 'Buat klien pertama Anda'
+        create_company:
+            description: 'Detail bisnis Anda sudah tersimpan'
+            name: 'Buat perusahaan Anda'
+        customize_settings:
+            description: 'Lengkapi detail bisnis dan preferensi Anda'
+            name: 'Sesuaikan pengaturan perusahaan'
+        dismiss: 'Sembunyikan daftar'
+        dismiss_confirm: 'Daftar ini akan disembunyikan secara permanen dan tidak akan muncul lagi. Halaman penyiapannya tetap ada di pengaturan jika nanti Anda membutuhkannya.'
+        dismiss_confirm_title: 'Sembunyikan daftar penyiapan?'
+        dismissed_message: 'Daftar penyiapan disembunyikan.'
+        items_title: 'Tugas penyiapan'
+        percent_complete: '%percentage% persen selesai'
+        remaining: Tersisa
+        send_invoice:
+            description: 'Buat invoice dan kirim ke klien'
+            name: 'Kirim invoice pertama Anda'
+        status:
+            completed: Selesai
+            not_started: 'Belum dimulai'
+        subtitle: '%completed% dari %total% tugas selesai'
+        success_message: 'Semuanya sudah siap. Data Anda sudah tersimpan, jadi sekarang Anda tinggal membuat invoice.'
+        success_title: 'Semua sudah siap'
+        title: 'Mulai menggunakan SolidInvoice'
+        upload_logo:
+            description: 'Tampilkan logo Anda di invoice dan penawaran'
+            name: 'Upload logo perusahaan'
+        view_checklist: 'Lihat daftar penyiapan'
+        view_progress: 'Lihat progres penyiapan'
+    create:
+        client: Klien
+        invoice: Invoice
+        quote: Penawaran
+    distribution:
+        status:
+            cancelled: Dibatalkan
+            draft: Draf
+            overdue: 'Lewat jatuh tempo'
+            paid: Lunas
+            pending: Menunggu
+    error:
+        body: 'Data ini tidak dapat dimuat, jadi angka yang tampil di sini belum lengkap. Invoice dan pembayaran Anda tetap aman. Coba lagi sebentar lagi. Jika masih gagal, periksa log server untuk detailnya.'
+        retry: 'Coba lagi'
+        title: 'Data gagal dimuat'
+    hero:
+        outstanding: 'Belum lunas'
+        overdue: 'Lewat jatuh tempo'
+        this_month: 'Bulan ini'
+        total_revenue: 'Total pendapatan'
+    title: Dasbor
+datagrid:
+    actions: Tindakan
+    all: Semua
+    apply: Terapkan
+    bulk_actions: 'Tindakan massal'
+    clear: Hapus
+    clear_selection: 'Batalkan pilihan'
+    columns:
+        label: Kolom
+        reset: 'Kembalikan ke default'
+        toggle: 'Tampilkan/sembunyikan kolom'
+    confirm:
+        batch: 'Yakin ingin melakukan tindakan ini pada item yang dipilih?'
+        single: 'Yakin ingin melakukan tindakan ini?'
+    currency:
+        system_default: 'Default sistem (%currency%)'
+    current_page: '(halaman saat ini)'
+    empty:
+        client:
+            description: 'Tambahkan orang dan perusahaan yang Anda tagih. Setelah itu, Anda bisa mengirim invoice atau penawaran kepada mereka dalam hitungan detik.'
+            title: 'Belum ada klien'
+        invoice:
+            description: 'Buat invoice pertama Anda dan kirim dalam waktu kurang dari satu menit. Aktifkan pembayaran online agar klien bisa membayar langsung dari invoice.'
+            title: 'Belum ada invoice'
+        payment:
+            create: 'Buat invoice'
+            description: 'Pembayaran akan muncul di sini setelah klien membayar invoice. Kirim invoice untuk mulai menerima pembayaran.'
+            title: 'Belum ada pembayaran'
+        product:
+            description: 'Simpan produk atau jasa Anda sekali saja, lalu tambahkan ke invoice dan penawaran dengan satu klik.'
+            title: 'Belum ada produk'
+        quote:
+            description: 'Kirim penawaran yang rapi untuk memenangkan proyek. Setelah disetujui klien, penawaran bisa menjadi invoice dengan satu klik.'
+            title: 'Belum ada penawaran'
+    expand: Luaskan
+    expand_row: 'Luaskan baris'
+    export:
+        format:
+            csv:
+                hint: 'Cocok untuk spreadsheet'
+                label: CSV
+            json:
+                hint: 'Dapat dibaca mesin'
+                label: JSON
+            xml:
+                hint: 'Markup terstruktur'
+                label: XML
+        label: Ekspor
+        subtitle: 'Pilih format untuk mendownload hasil yang difilter.'
+    filter:
+        choose: 'Pilih nilai'
+        date_range:
+            end: 'Tanggal akhir'
+            from: 'Dari: %date%'
+            start: 'Tanggal awal'
+            to: 'Sampai: %date%'
+        remove: 'Klik untuk menghapus'
+    filters: Filter
+    flash:
+        not_found: 'Tindakan tidak ditemukan.'
+        not_implemented: 'Tindakan belum tersedia.'
+        select_one: 'Pilih minimal satu item.'
+        success: Berhasil
+    footer:
+        showing: 'Menampilkan %start% - %end% dari %total% hasil'
+    items_per_page: 'Item per halaman'
+    more_actions: 'Tindakan lainnya'
+    no_results:
+        empty: 'Mulailah dengan membuat item pertama Anda.'
+        filtered: 'Coba ubah kata pencarian atau filter untuk menemukan yang Anda cari.'
+        label: 'Tidak ada hasil'
+    per_page: Tampilkan
+    search:
+        label: Cari
+        placeholder: Cari...
+    select_all: 'Pilih semua'
+    select_row: 'Pilih baris'
+email_verification:
+    banner:
+        message: 'Beberapa fitur (mengirim invoice, mengaktifkan invoice berulang) dinonaktifkan sampai Anda memverifikasi alamat email. Periksa kotak masuk Anda untuk menemukan link verifikasi.'
+        title: 'Verifikasi email Anda'
+    blocked:
+        activate_recurring_invoice: 'Verifikasi alamat email Anda sebelum mengaktifkan invoice berulang ini.'
+    flash:
+        send_invoice: 'Verifikasi alamat email Anda sebelum mengirim invoice. Periksa kotak masuk Anda untuk menemukan link verifikasi.'
+        send_quote: 'Verifikasi alamat email Anda sebelum mengirim penawaran. Periksa kotak masuk Anda untuk menemukan link verifikasi.'
+        send_receipt: 'Verifikasi alamat email Anda sebelum mengirim kuitansi. Periksa kotak masuk Anda untuk menemukan link verifikasi.'
+        send_reminder: 'Verifikasi alamat email Anda sebelum mengirim pengingat pembayaran. Periksa kotak masuk Anda untuk menemukan link verifikasi.'
+    tooltip:
+        send_invoice: 'Verifikasi alamat email Anda sebelum mengirim invoice ini.'
+exception:
+    403:
+        text: 'Anda tidak memiliki izin untuk melihat halaman ini.'
+        title: 'Akses ditolak'
+    404:
+        text: 'Halaman yang Anda cari tidak dapat ditemukan.'
+        title: 'Halaman tidak ditemukan'
+    500:
+        text: 'Terjadi kesalahan di sistem kami. Coba lagi sebentar lagi.'
+        title: 'Kesalahan server internal'
+    action:
+        dashboard: 'Buka dasbor'
+        sign_in: Masuk
+    generic:
+        text: 'Terjadi kesalahan tak terduga. Silakan coba lagi.'
+        title: 'Ups, terjadi kesalahan'
+export:
+    actions: Tindakan
+    completed: Selesai
+    download: Download
+    email:
+        archive_size: 'Ukuran arsip'
+        archive_size_value: '%size% MB'
+        auth_note: 'Untuk membuka link download ini, Anda harus masuk sebagai pengguna yang meminta ekspor.'
+        details: Detail
+        download_export: 'Download ekspor'
+        download_link: 'Download ekspor Anda'
+        ready: 'Ekspor data Anda sudah siap'
+        ready_body: 'Ekspor data lengkap yang Anda minta sudah selesai. Arsip berisi satu file untuk setiap jenis data, serta file manifes yang menjelaskan isinya.'
+        ready_heading: 'Ekspor siap didownload'
+        requested: Diminta
+    empty: 'Anda belum pernah meminta ekspor.'
+    failed_generic: 'Ekspor gagal. Coba lagi, atau hubungi tim dukungan jika masalah berlanjut.'
+    format: Format
+    history_title: 'Riwayat ekspor'
+    request_button: 'Minta ekspor'
+    request_help: 'Ekspor berjalan di latar belakang. Anda akan menerima email berisi link download setelah arsip siap.'
+    request_title: 'Minta ekspor baru'
+    requested: Diminta
+    size: Ukuran
+    title: 'Ekspor data'
+feature:
+    automated_reminders:
+        bullets:
+            1: 'Jadwal pengingat yang bisa diatur'
+            2: 'Teks email khusus untuk setiap tahap'
+            3: 'Berhenti otomatis setelah dibayar'
+        description: 'Tidak perlu lagi menagih invoice secara manual. SolidInvoice mengingatkan klien sesuai jadwal pilihan Anda sampai mereka membayar.'
+        headline: 'Pengingat pembayaran otomatis'
+    available_on_plan: 'Tersedia di paket %plan% dan yang lebih tinggi.'
+    contact_admin: 'Hubungi administrator Anda untuk mengaktifkan fitur ini.'
+    custom_branding:
+        bullets:
+            1: 'Logo sendiri di penawaran, invoice, dan email'
+            2: 'Sembunyikan "Didukung oleh SolidInvoice"'
+            3: 'Portal klien dengan merek Anda'
+        description: 'Ganti merek SolidInvoice di portal klien, PDF, dan email agar semua yang dilihat klien mencerminkan bisnis Anda.'
+        headline: 'Tampilkan merek Anda sendiri'
+    custom_domain:
+        bullets:
+            1: 'Arahkan CNAME dari domain mana pun milik Anda'
+            2: 'Sertifikat TLS otomatis'
+            3: 'Portal dan link email dengan merek Anda'
+        description: 'Tampilkan portal klien di billing.yourcompany.com, bukan di subdomain SolidInvoice. Kesan profesional seperti ini diperhatikan klien.'
+        headline: 'Gunakan domain Anda sendiri'
+    custom_fields:
+        bullets:
+            1: 'Kolom khusus untuk klien, kontak, invoice, dan penawaran'
+            2: 'Pilih khusus internal atau terlihat oleh klien di PDF'
+            3: 'Disalin otomatis ke invoice berulang dan saat penawaran diubah menjadi invoice'
+        description: 'Tambahkan kolom Anda sendiri ke klien, kontak, invoice, dan penawaran untuk mencatat kode proyek, nomor PO, atau hal lain yang khas dalam penagihan Anda.'
+        headline: 'Catat data yang penting bagi Anda'
+    custom_templates:
+        bullets:
+            1: 'Galeri templat karya desainer yang terus bertambah'
+            2: 'Satu pilihan berlaku untuk invoice dan penawaran'
+            3: 'Konsisten di PDF, email, dan tampilan web'
+        description: 'Pilih templat yang dirancang secara profesional untuk invoice dan penawaran Anda. Templat ini dipakai di semua yang dilihat klien: PDF, email, dan portal klien.'
+        headline: 'Tampil beda dengan templat karya desainer'
+    invoices_per_month:
+        bullets:
+            1: 'Lebih banyak invoice per bulan, bahkan tanpa batas'
+            2: 'Tidak tersendat di akhir bulan'
+            3: 'Invoice berulang tetap berjalan'
+        description: 'Terus kirim tagihan tanpa hambatan. Paket yang lebih tinggi menaikkan batas bulanan agar arus kas Anda tidak pernah tertahan.'
+        headline: 'Batas invoice bulanan tercapai'
+    mcp_access:
+        bullets:
+            1: 'Server Model Context Protocol bawaan'
+            2: 'Akses agen dengan cakupan terbatas ala OAuth'
+            3: 'Bisa dipakai dengan Claude, Cursor, Cline, dan lainnya'
+        description: 'Beri Claude, Cursor, atau agen lain yang mendukung MCP akses aman ke data SolidInvoice Anda agar mereka dapat membuat penawaran, invoice, dan laporan untuk Anda.'
+        headline: 'Biarkan agen AI bekerja untuk Anda'
+    multi_currency:
+        bullets:
+            1: 'Mata uang bisa diatur per klien'
+            2: 'Perhitungan uang yang akurat, tanpa galat floating-point'
+            3: 'Laporan dikonversi ke mata uang utama Anda'
+        description: 'Kirim penawaran dan invoice dalam mata uang yang dipakai setiap klien, dengan nilai uang yang dihitung tepat dari awal sampai akhir.'
+        headline: 'Tagih klien dalam mata uang mereka'
+    online_payments:
+        bullets:
+            1: 'Stripe, PayPal, dan gateway Payum lainnya'
+            2: 'Gunakan kunci pembayaran Anda sendiri'
+            3: 'Invoice otomatis ditandai lunas setelah dibayar'
+        description: 'Tambahkan tombol Bayar sekarang ke setiap invoice dengan kunci Stripe atau PayPal Anda sendiri. Akun merchant tetap milik Anda.'
+        headline: 'Terima pembayaran online'
+    products:
+        bullets:
+            1: 'Simpan nama, deskripsi, dan harga sekali saja'
+            2: 'Tambahkan ke invoice dan penawaran dengan satu klik'
+            3: 'Edit produk tanpa mengubah dokumen lama'
+        description: 'Simpan produk dan jasa Anda, lalu tambahkan ke invoice dan penawaran dengan satu klik tanpa perlu mengetik ulang setiap kali.'
+        headline: 'Buat tagihan lebih cepat dengan produk tersimpan'
+    quotes:
+        bullets:
+            1: 'Penawaran PDF dengan merek Anda'
+            2: 'Ubah menjadi invoice dengan satu klik'
+            3: 'Pantau status dikirim, dilihat, dan diterima'
+        description: 'Menangkan lebih banyak proyek dengan penawaran rapi bermerek sendiri yang langsung menjadi invoice begitu diterima klien.'
+        headline: 'Kirim penawaran profesional'
+    recurring_invoices:
+        bullets:
+            1: 'Jadwal harian, mingguan, bulanan, atau khusus'
+            2: 'Terkirim otomatis pada hari pembuatannya'
+            3: 'Jeda, lanjutkan, atau akhiri kapan saja'
+        description: 'Atur sekali dan terima pembayaran setiap bulan. Penagihan berulang cocok untuk kontrak bulanan, langganan, dan pekerjaan rutin lainnya.'
+        headline: 'Invoice berulang yang berjalan otomatis'
+    rest_api_access:
+        bullets:
+            1: 'REST API lengkap (JSON-LD, HAL, JSON, XML)'
+            2: 'Token API yang dapat dicabut'
+            3: 'Integrasi: Zapier, n8n, kode Anda sendiri'
+        description: 'Hubungkan SolidInvoice ke sistem Anda: sinkronkan klien, kirim invoice, dan otomatiskan penagihan dari mana saja.'
+        headline: 'Akses terprogram melalui REST API'
+    team_seats:
+        bullets:
+            1: 'Beberapa kursi dengan akses berbasis peran'
+            2: 'Riwayat klien dan invoice bersama'
+            3: 'Jejak audit aktivitas per pengguna'
+        description: 'Ajak rekan tim ke SolidInvoice agar penawaran, invoice, dan tindak lanjut tidak lagi dikerjakan satu orang.'
+        headline: 'Undang tim Anda'
+    total_clients:
+        bullets:
+            1: 'Lebih banyak klien, bahkan tanpa batas'
+            2: 'Alur kerja sama, tanpa migrasi'
+            3: 'Naik atau turun paket kapan saja'
+        description: 'Kelola lebih banyak klien tanpa akun terpisah. Tingkatkan paket Anda untuk terus menerima klien baru seiring bisnis Anda berkembang.'
+        headline: 'Batas jumlah klien tercapai'
+    trial_move_up: 'Tambahkan %plan% ke uji coba Anda'
+    trial_start_short: 'Coba %plan% gratis'
+    upgrade_required: 'Fitur ini memerlukan paket yang lebih tinggi'
+    upgrade_to: 'Tingkatkan ke %plan%'
+    view_all_plans: 'Lihat semua paket'
+flash:
+    company_deleted: 'Perusahaan berhasil dihapus.'
+    template_already_unlocked: 'Templat ini sudah terbuka.'
+forgot_password:
+    check_email:
+        content: "Kami telah mengirimkan email berisi link untuk mengatur ulang kata sandi Anda.\n\nJika email belum masuk, periksa folder spam atau coba lagi.\n"
+        expiry: 'Link ini berlaku selama %tokenLifetime%'
+        heading: 'Periksa email Anda'
+        title: 'Email terkirim'
+    request:
+        back_to_login: 'Kembali ke halaman masuk'
+        description: 'Lupa kata sandi? Masukkan email Anda untuk mengatur ulang kata sandi.'
+        heading: 'Lupa kata sandi?'
+        submit: 'Atur ulang kata sandi'
+        title: 'Lupa kata sandi?'
+        username: 'Alamat email'
+    reset:
+        heading: 'Atur ulang kata sandi Anda'
+        title: 'Atur ulang kata sandi'
+form:
+    address: Alamat
+    placeholder:
+        address_line: 'Gedung, lantai, unit, dll.'
+        choose: Pilih...
+        choose_currency: 'Pilih mata uang'
+        city: Kota
+        postal_code: 'Kode pos'
+        state_province: Provinsi
+        street: 'Jl. Contoh No. 123'
+        vat_example: 'misalnya GB123456789'
+    validate: Validasi
+    validate_vat: 'Validasi nomor VAT (khusus negara Uni Eropa)'
+installation:
+    already_installed: 'Aplikasi sudah terinstal'
+    database:
+        choose:
+            message: 'Jika Anda ragu memilih database, kami menyarankan %sqlite% untuk sebagian besar pengguna. Pilihan ini tidak memerlukan penyiapan atau konfigurasi tambahan dan cocok untuk bisnis kecil hingga menengah.'
+            title: 'Pilih koneksi database Anda'
+        driver: Driver
+        drivers:
+            sqlite: 'Database tertanam (SQLite)'
+        host: Host
+        name: 'Nama database'
+        password: 'Kata sandi'
+        port: Port
+        recommended: Disarankan
+        select_driver: 'Pilih driver database'
+        type: 'Jenis database'
+        user: 'Nama pengguna'
+    finish_page:
+        add_clients:
+            description: 'Mulailah dengan menambahkan klien dan informasi kontaknya'
+            title: 'Tambahkan klien'
+        all_set: 'Semuanya beres! Siap mengelola invoice Anda?'
+        configure_settings:
+            description: 'Lengkapi detail perusahaan dan preferensi Anda'
+            title: 'Sesuaikan pengaturan'
+        create_invoice:
+            description: 'Buat invoice profesional pertama Anda dalam hitungan detik'
+            title: 'Buat invoice'
+        launch: 'Buka SolidInvoice'
+        subtitle: 'Selamat! SolidInvoice berhasil diinstal dan dikonfigurasi.'
+        summary:
+            admin: 'Akun administrator Anda siap digunakan'
+            database: 'Database telah dibuat dan dikonfigurasi'
+            migrations: 'Semua migrasi yang diperlukan telah diterapkan'
+            secret: 'Aplikasi diamankan dengan kunci rahasia yang unik'
+            title: 'Ringkasan instalasi'
+        title: 'Instalasi selesai!'
+        whats_next: 'Apa selanjutnya?'
+    flow:
+        database_config: 'Konfigurasi database'
+        finish: Selesai
+        install: Instal
+        review: Tinjau
+        start: Mulai
+        system_requirements: 'Persyaratan sistem'
+        user_account: 'Akun pengguna'
+    label: Instalasi
+    process:
+        step:
+            admin_user: 'Membuat pengguna admin'
+            build_id: 'Membuat ID build'
+            createdb: 'Membuat database'
+            migrations: 'Membuat skema database'
+            secret: 'Membuat kunci rahasia'
+        title:
+            busy: Menginstal...
+            complete: 'Instalasi selesai'
+    process_page:
+        connection_lost: 'Koneksi terputus atau langkah ini gagal diselesaikan'
+        error: 'Kesalahan: %message%'
+        hide_logs: 'Sembunyikan log'
+        retry: 'Coba lagi'
+        view_logs: 'Lihat log'
+    progress_complete: '%progress%% selesai'
+    progress_log:
+        admin_user_created: 'Pengguna admin berhasil dibuat'
+        admin_user_exists: 'Pengguna admin sudah ada, pembuatan dilewati'
+        build_id_generated: 'ID build dibuat: %build_id%'
+        database_created: 'Database "%database%" berhasil dibuat'
+        schema_up_to_date: 'Skema database sudah dalam versi terbaru.'
+    requirements:
+        all_met: 'Semua persyaratan sistem terpenuhi'
+        all_met_message: 'Anda dapat melanjutkan instalasi.'
+        mandatory: Wajib
+        message: 'Pastikan sistem Anda memenuhi persyaratan minimum sebelum melanjutkan.'
+        not_met: 'Beberapa persyaratan belum terpenuhi'
+        optional: Disarankan
+    requirements_check:
+        gd:
+            help: 'Instal ekstensi PHP GD'
+            test: 'Ekstensi GD diperlukan untuk membuat PDF invoice dan penawaran'
+        mbstring:
+            help: 'Instal ekstensi PHP mbstring'
+            test: 'Ekstensi mbstring diperlukan untuk membuat PDF invoice dan penawaran'
+        openssl:
+            help: 'Instal dan aktifkan ekstensi <strong>Openssl</strong>.'
+            test: 'openssl harus dimuat'
+        php_version:
+            help: 'Anda menggunakan PHP versi "<strong>%installed%</strong>", sedangkan SolidInvoice memerlukan minimal PHP "<strong>%required%</strong>". Perbarui PHP Anda sebelum menggunakan SolidInvoice, sebaiknya ke versi terbaru.'
+            test: 'Versi PHP minimal %required% (terinstal: %installed%)'
+        writable_dir:
+            help: 'Beri pengguna server web izin menulis ke direktori "%dir%".'
+            test: 'Direktori "%dir%" harus dapat ditulisi'
+    requirements_page:
+        cache_directory: 'Direktori cache'
+        config_directory: 'Direktori konfigurasi'
+        current_user: 'Pengguna saat ini'
+        edit_config_hint: 'Edit file ini untuk mengubah pengaturan PHP'
+        log_directory: 'Direktori log'
+        max_execution_time: 'Waktu eksekusi maksimum'
+        memory_limit: 'Batas memori'
+        operating_system: 'Sistem operasi'
+        php_config_file: 'File konfigurasi PHP'
+        php_version: 'Versi PHP'
+        recommended: Disarankan
+        required: Wajib
+        status:
+            failed: Gagal
+            passed: Lolos
+            warning: Peringatan
+        system_information: 'Informasi sistem'
+        upload_max_size: 'Ukuran upload maksimum'
+        web_server: 'Server web'
+    review:
+        admin_account: 'Akun administrator'
+        disabled: Nonaktif
+        enabled: Aktif
+        language: Bahasa
+        message: 'Tinjau informasi di bawah ini. Setelah Anda melanjutkan, instalasi akan dimulai dengan pengaturan ini.'
+        telemetry: 'Statistik penggunaan'
+        title: 'Tinjau konfigurasi instalasi Anda'
+    start:
+        begin: 'Mulai instalasi'
+        feature:
+            clients:
+                description: 'Simpan data klien, kontak, dan riwayat komunikasi'
+                title: 'Manajemen klien'
+            insights:
+                description: 'Pantau pembayaran, pengeluaran, dan dapatkan laporan keuangan terperinci'
+                title: 'Wawasan keuangan'
+            invoicing:
+                description: 'Buat invoice dan penawaran menarik sesuai gaya Anda dalam hitungan detik'
+                title: 'Invoice profesional'
+            payments:
+                description: 'Terima pembayaran online melalui berbagai integrasi gateway pembayaran'
+                title: 'Pembayaran online'
+        intro: 'Anda akan menyiapkan platform invoice open source yang andal untuk membantu Anda mengelola keuangan bisnis dengan mudah.'
+        ready: 'Siap memulai?'
+        screenshot_placeholder: '[Placeholder tangkapan layar - Pratinjau dasbor]'
+        setup:
+            line1: 'Wizard instalasi ini akan memandu Anda selama proses penyiapan.'
+            line2: 'Hanya perlu beberapa menit untuk mengonfigurasi database, menyiapkan akun, dan mulai menggunakan SolidInvoice.'
+            title: 'Penyiapan cepat & mudah'
+        tagline: 'Solusi lengkap untuk invoice dan penagihan'
+        thank_you: 'Terima kasih telah memilih SolidInvoice!'
+        welcome: 'Selamat datang di'
+    step:
+        database_configuration: 'Konfigurasi database'
+    telemetry:
+        details_toggle: 'Apa yang kami kumpulkan?'
+        never_sent:
+            heading: 'Yang tidak pernah kami kirim:'
+            items:
+                1: 'Invoice, penawaran, klien, jumlah pembayaran, atau data bisnis apa pun'
+                2: 'Nama, alamat email, alamat IP, atau informasi apa pun yang dapat mengidentifikasi seseorang'
+        sent:
+            heading: 'Yang kami kirim (anonim dan teragregasi):'
+            items:
+                1: 'ID instalasi acak (tidak terkait dengan Anda atau data Anda)'
+                2: 'Versi SolidInvoice dan jenis instalasi (manual, Docker, dll.)'
+                3: 'Versi PHP, sistem operasi, dan versinya'
+                4: 'Jenis dan versi database, serta bahasa yang dikonfigurasi'
+                5: 'Peristiwa fitur anonim (misalnya "sebuah invoice dibuat"), tanpa pernah menyertakan isinya'
+    title: 'Instalasi %app_name%'
+    user_account:
+        application_url: 'URL aplikasi'
+        application_url_help: 'URL untuk mengakses instance SolidInvoice ini. Sertakan protokolnya (http:// atau https://).'
+        email_address: 'Alamat email'
+        first_name: 'Nama depan'
+        last_name: 'Nama belakang'
+        locale: Bahasa
+        locale_help: 'Saat ini hanya bahasa "en" yang didukung. Untuk memilih bahasa lain, instal ekstensi ''intl'''
+        locale_label: 'Bahasa dan wilayah'
+        locale_placeholder: 'Pilih bahasa dan wilayah'
+        name: Nama
+        password: 'Kata sandi'
+        telemetry: 'Kirim statistik penggunaan anonim'
+        telemetry_help: 'Bantu kami meningkatkan SolidInvoice dengan membagikan data penggunaan anonim. Informasi pribadi atau bisnis tidak pernah dikumpulkan.'
+invoice:
+    action:
+        create: 'Buat invoice'
+        create_recurring: 'Buat invoice berulang'
+        edit: 'Edit invoice'
+        pay_now: 'Bayar sekarang'
+        pdf: PDF
+        print: Cetak
+    amount_payable: 'Jumlah yang harus dibayar'
+    balance: 'Tagihan belum lunas'
+    balance_due: 'Sisa tagihan'
+    client:
+        choose: 'Pilih klien'
+        create: 'Tambahkan sekarang'
+        create_new: 'Detail klien baru'
+        empty: 'Anda belum membuat klien.'
+        inline:
+            currency_note: 'Klien ini akan menggunakan mata uang default sistem.'
+    clone:
+        success: 'Invoice berhasil diduplikasi'
+    create:
+        new: 'Buat invoice'
+        subtitle: 'Buat invoice profesional untuk klien Anda'
+        success: 'Invoice berhasil dibuat'
+        title: 'Buat invoice'
+    custom_fields: 'Kolom khusus'
+    date: 'Tanggal invoice'
+    edit:
+        paid: 'Invoice yang sudah lunas tidak dapat diedit'
+        success: 'Invoice berhasil diperbarui'
+        title: 'Edit invoice'
+    email:
+        send_failed: 'Email invoice gagal dikirim. Periksa konfigurasi email Anda di Pengaturan.'
+    external:
+        footer:
+            cta: 'Kirim invoice Anda sendiri, gratis'
+            description: 'Aplikasi invoice untuk pekerja lepas dan bisnis kecil'
+            powered_by: 'Didukung oleh'
+        tagline: 'Invoice profesional jadi mudah'
+    from: Dari
+    grid:
+        balance: 'Sisa tagihan'
+        invoice_number: 'No. invoice'
+        next_run_date: 'Tanggal pembuatan berikutnya'
+        payable: 'Harus dibayar'
+    id:
+        cancel: 'Batal mengedit ID invoice'
+        edit: 'Edit ID invoice'
+        save: 'Simpan ID invoice'
+    invoice_status:
+        overdue: 'Lewat jatuh tempo'
+    invoice_taxes:
+        add: 'Tambah pajak invoice'
+        heading:
+            direction: Efek
+            note: Catatan
+        informational: 'Hanya informasi'
+        remove: 'Hapus pajak invoice'
+        subtitle: 'Tambahkan pajak di tingkat invoice, seperti pemotongan pajak (PPh, TDS) atau biaya tambahan dengan nominal tetap.'
+    item:
+        add: 'Tambah item'
+        description:
+            add: 'Tambah deskripsi'
+            label: 'Deskripsi item'
+            placeholder: 'Jelaskan produk atau jasa...'
+        heading:
+            name: Item
+            price: Harga
+            qty: Qty
+        name:
+            label: 'Nama item'
+            placeholder: 'misalnya Desain situs web'
+        remove: 'Hapus item'
+        reorder: 'Ubah urutan item: seret, atau pindahkan dengan tombol panah atas dan bawah'
+        reordered: 'Item dipindahkan ke posisi %position% dari %total%'
+        tax:
+            add: '+ Tambah pajak'
+            remove: 'Hapus pajak'
+    items:
+        empty:
+            description: 'Tambahkan item pertama Anda untuk memulai'
+            title: 'Belum ada item'
+        title: 'Daftar item'
+    label: 'No. invoice'
+    line_tax: 'Pajak per item'
+    list:
+        recurring_title: 'Invoice berulang'
+        title: Invoice
+    manual_reminder:
+        error:
+            invalid_csrf: 'Token CSRF tidak valid'
+            no_contacts: 'Pengingat tidak dapat dikirim: invoice tidak memiliki kontak'
+            send_failed: 'Pengingat pembayaran gagal dikirim'
+        success: 'Pengingat pembayaran berhasil dikirim'
+    menu:
+        list: 'Daftar invoice'
+        main: Invoice
+        recurring:
+            create: 'Buat invoice berulang'
+            list: 'Daftar invoice berulang'
+            main: 'Invoice berulang'
+    modal:
+        send_paid:
+            confirm: 'Kirim invoice'
+            heading: 'Kirim invoice yang sudah lunas?'
+            message: 'Email untuk invoice %invoice_id% akan dikirim ulang ke kontak di bawah ini.'
+            recipients: 'Email akan dikirim ke:'
+            title: 'Kirim invoice lunas'
+        send_reminder:
+            confirm: 'Kirim pengingat'
+            heading: 'Kirim pengingat pembayaran?'
+            message: 'Email pengingat pembayaran untuk invoice %invoice_id% akan dikirim ke kontak di bawah ini.'
+            recipients: 'Email akan dikirim ke:'
+            title: 'Kirim pengingat pembayaran'
+    notes: Catatan
+    number_prefix: No.
+    paid_date: 'Tanggal pelunasan'
+    payment:
+        label: Pembayaran
+    payment_terms:
+        due_help: 'Dihitung dari syarat pembayaran. Pilih Khusus untuk menentukan tanggal sendiri.'
+        label: 'Syarat pembayaran'
+        recurring_help: 'Setiap invoice yang dibuat akan jatuh tempo sesuai syarat ini, dihitung sejak tanggal penerbitannya.'
+    pdf:
+        due_today: 'JATUH TEMPO HARI INI'
+        payment_description: 'Klik tombol atau buka URL di bawah ini untuk membayar secara online dengan aman.'
+        payment_title: 'Bayar invoice ini secara online'
+        payment_url_label: 'URL pembayaran'
+        title: INVOICE
+    recurring:
+        activate_start: 'Aktifkan dan mulai'
+        create:
+            subtitle: 'Atur pembuatan invoice otomatis'
+            title: 'Buat invoice berulang'
+        date_start: 'Tanggal mulai'
+        day_of_month:
+            label: 'Tanggal dalam bulan'
+            placeholder: 'Pilih tanggal'
+        days:
+            friday: Jumat
+            monday: Senin
+            saturday: Sabtu
+            sunday: Minggu
+            thursday: Kamis
+            tuesday: Selasa
+            wednesday: Rabu
+        days_of_month: 'Tanggal dalam bulan'
+        edit:
+            title: 'Edit invoice berulang'
+        end_after_occurrences: 'Berakhir setelah'
+        end_date: 'Tanggal berakhir'
+        end_occurrence_placeholder: 'Jumlah invoice'
+        end_type: 'Akhir pengulangan'
+        end_type_option:
+            after: 'Setelah x kali'
+            never: 'Tidak pernah'
+            'on': 'Pada tanggal berikut'
+        frequency: Frekuensi
+        frequency_summary:
+            daily: 'Setiap hari'
+            list_last_separator: ' dan '
+            list_separator: ', '
+            monthly: 'Setiap bulan pada tanggal %days%'
+            weekly: 'Setiap %days%'
+            yearly: 'Setiap %months%'
+        generated: 'Invoice yang dibuat'
+        months:
+            april: April
+            august: Agustus
+            december: Desember
+            february: Februari
+            january: Januari
+            july: Juli
+            june: Juni
+            march: Maret
+            may: Mei
+            november: November
+            october: Oktober
+            september: September
+        pause: Jeda
+        repeats_in_months: 'Berulang pada bulan'
+        repeats_on: 'Berulang pada'
+        resume: Lanjutkan
+        schedule:
+            description: 'Atur kapan invoice dibuat secara otomatis'
+            title: 'Jadwal pengulangan'
+        start_date: 'Tanggal mulai'
+        total_generated: 'Total dibuat'
+        type:
+            daily: Harian
+            label: 'Jenis pengulangan'
+            monthly: Bulanan
+            placeholder: 'Pilih jenis pengulangan'
+            weekly: Mingguan
+            yearly: Tahunan
+        upcoming: 'Jadwal mendatang'
+        variables:
+            day: 'Tanggal invoice (misalnya "15")'
+            day_name: 'Nama hari (misalnya "Rabu")'
+            example_input: 'Langganan bulan {month}'
+            example_label: Contoh
+            example_output: 'Langganan bulan %month%'
+            help_button: 'Variabel yang tersedia untuk deskripsi'
+            month: 'Nama bulan (misalnya "Januari")'
+            text: 'Anda dapat menggunakan placeholder berikut dalam deskripsi item. Placeholder akan diganti saat invoice dibuat:'
+            year: 'Tahun (misalnya "2026")'
+    save:
+        draft: 'Simpan sebagai draf'
+        publish: Terbitkan
+        publish_only: 'Terbitkan tanpa mengirim'
+        send: 'Kirim ke klien'
+        update: 'Simpan perubahan'
+    send:
+        invalid_csrf: 'Token CSRF tidak valid'
+        no_recipients: 'Tidak ada penerima untuk invoice ini. Edit invoice dan pilih kontak yang memiliki alamat email.'
+        resend_link: 'kirim link baru'
+        verify_hint: 'Konfirmasi alamat email Anda untuk mengirim invoice. Tidak menemukan emailnya? Periksa folder spam, atau'
+    send_to: 'Kirim invoice ke:'
+    stats:
+        active_recurring: 'Berulang aktif'
+        outstanding_balance: 'Belum lunas'
+        pending_invoices: Menunggu
+        status_breakdown: 'Rincian status'
+        status_format: '%active% aktif, %draft% draf, %paused% dijeda'
+        total_generated: 'Total dibuat'
+        total_income: 'Total pendapatan'
+        total_invoices: 'Total invoice'
+        upcoming_7_days: '7 hari ke depan'
+    subtotal: Subtotal
+    summary: 'Ringkasan invoice'
+    tabs:
+        active: Aktif
+        archived: Diarsipkan
+        label: 'Navigasi daftar invoice'
+        recurring_active: Aktif
+        recurring_archived: Diarsipkan
+        recurring_completed: Selesai
+    template:
+        compact:
+            label: INVOICE
+        default:
+            contact_email: 'Email: %email%'
+            from: 'Dari:'
+            payment: 'Pembayaran:'
+            to: 'Kepada:'
+        editorial:
+            heading: 'Rincian tagihan'
+            signoff: 'Dengan penuh terima kasih,'
+        friendly:
+            greeting: 'Halo %name%,'
+            intro: 'Sekali lagi, terima kasih atas kerja sama Anda. Berikut invoice untuk pekerjaan ini. Hubungi kami jika ada yang kurang sesuai.'
+            signoff: 'Salam hangat, sampai jumpa lagi.'
+        modern:
+            label: Tagihan
+        photographer:
+            client_label: Untuk
+            intro_title: 'Terima kasih atas kerja samanya'
+            signoff: 'Sampai jumpa di karya berikutnya,'
+            studio_label: 'Dari studio'
+            subtitle: 'Fotografi & cerita visual'
+        studio:
+            client: Klien
+            deliverable: 'Hasil kerja'
+            engagement: 'Proyek untuk %client%'
+            project_label: Proyek
+            studio: Studio
+    terms: 'Syarat & ketentuan'
+    terms_notes:
+        title: 'Syarat & catatan'
+        toggle: 'Tampilkan atau sembunyikan syarat dan catatan'
+    test_copy:
+        button: 'Kirim salinan uji ke email saya'
+        sent: 'Salinan uji sudah dikirim. Buka di kotak masuk Anda, lalu konfirmasi email untuk mulai mengirim invoice.'
+        too_many: 'Jatah salinan uji Anda sudah habis. Konfirmasi email Anda melalui link yang kami kirim untuk mulai mengirim invoice.'
+    title: 'Invoice #%id%'
+    to: Kepada
+    total_due: 'Total tagihan'
+    totals:
+        title: Ringkasan
+    transition:
+        action:
+            accept: 'Invoice telah diterima'
+            archive: 'Invoice telah diarsipkan'
+            cancel: 'Invoice telah dibatalkan'
+            edit: 'Invoice telah dikembalikan menjadi draf'
+            new: 'Invoice sekarang berstatus draf'
+            overdue: 'Invoice sekarang lewat jatuh tempo'
+            pay: 'Invoice telah lunas'
+            reopen: 'Invoice telah dibuka kembali'
+            sent: 'Invoice telah dikirim'
+        exception:
+            accept: 'Invoice tidak dapat diterima'
+            archive: 'Invoice tidak dapat diarsipkan'
+            cancel: 'Invoice tidak dapat dibatalkan'
+            pay: 'Invoice tidak dapat dibayar'
+            reopen: 'Invoice tidak dapat dibuka kembali'
+            sent: 'Invoice tidak dapat dikirim'
+        recurring:
+            action:
+                activate: 'Invoice berulang sekarang aktif'
+                archive: 'Invoice berulang telah diarsipkan'
+                cancel: 'Invoice berulang telah dibatalkan'
+                complete: 'Jadwal invoice berulang telah selesai'
+                edit: 'Invoice berulang telah dikembalikan menjadi draf'
+                new: 'Invoice berulang sekarang berstatus draf'
+                pause: 'Invoice berulang telah dijeda'
+                resume: 'Invoice berulang telah dilanjutkan'
+    view:
+        online: 'Lihat invoice ini secara online di: %url%'
+        payments: Pembayaran
+        related_quote: 'Penawaran terkait'
+        toolbar:
+            cancel: Batalkan
+            clone: Duplikat
+            copy_link: 'Salin link klien'
+            link_copied: 'Link disalin'
+            more_actions: 'Tindakan lainnya'
+            pay_now: 'Bayar sekarang'
+            reopen: 'Buka kembali'
+            send: Kirim
+            send_reminder: 'Kirim pengingat'
+            toggle_dropdown: 'Buka atau tutup menu'
+            view_quote: 'Lihat penawaran'
+    withholding: 'Pemotongan pajak'
+label:
+    client: Klien
+    created: Dibuat
+    description: Deskripsi
+    email_address: 'Alamat email'
+    invoice: Invoice
+    loading: Memuat...
+    name: Nama
+    'no': Tidak
+    optional: Opsional
+    options: Opsi
+    quote: Penawaran
+    required: Wajib
+    search: Cari
+    status: Status
+    'yes': Ya
+layout:
+    add_company: 'Tambah perusahaan'
+    api_keys: 'Kunci API'
+    aria:
+        logo: Tabler
+        open_create_menu: 'Buka menu buat baru'
+        open_user_menu: 'Buka menu pengguna'
+    data_export: 'Ekspor data'
+    documentation: Dokumentasi
+    feedback: 'Beri masukan'
+    powered_by: 'Didukung oleh'
+    profile: Profil
+    sponsor: 'Jadi sponsor'
+    unsplash_credit: 'Download gratis foto resolusi tinggi bebas pakai karya Julian Zett'
+licensing:
+    product:
+        remove_branding:
+            description: 'Hapus merek SolidInvoice dari invoice, penawaran, email, dan portal klien Anda.'
+            label: 'Hapus merek SolidInvoice'
+        template:
+            description: 'Membuka satu templat desain untuk satu perusahaan, selamanya.'
+            label: 'Templat invoice'
+mcp:
+    connected_apps:
+        empty: 'Anda belum menghubungkan agen AI.'
+        last_used: 'Terakhir digunakan'
+        never_used: 'Belum pernah digunakan'
+        revoke: 'Cabut akses'
+        scopes: Cakupan
+        title: 'Aplikasi terhubung'
+    consent:
+        authorize: Izinkan
+        company: Perusahaan
+        heading: '%client% ingin mengakses akun SolidInvoice Anda'
+        permissions: 'Izin yang diminta'
+        redirect: 'Callback: %uri%'
+        remember: 'Jangan tanya lagi untuk aplikasi dan perusahaan ini'
+        revoke_hint: 'Anda dapat mencabut akses aplikasi ini kapan saja di halaman'
+        revoke_hint_link: 'aplikasi terhubung'
+        scope:
+            read: 'Membaca invoice, penawaran, klien, pembayaran, pajak, produk, dan analitik Anda'
+            write: 'Membuat dan mengubah invoice, penawaran, klien, pembayaran, pajak, dan produk'
+        title: 'Izinkan aplikasi'
+    error:
+        title: 'Kesalahan otorisasi'
+    upgrade:
+        contact_admin: 'Hubungi administrator Anda untuk meningkatkan paket dan mengaktifkan akses MCP.'
+        description: 'Paket Anda saat ini tidak mencakup akses MCP. Tingkatkan langganan Anda untuk memberi izin kepada agen dan alat AI.'
+        title: 'Akses MCP tidak tersedia'
+menu:
+    addons: Add-on
+    products: Produk
+    top:
+        api: 'Token API'
+        custom_fields: 'Kolom khusus'
+        integrations: Integrasi
+        logout: Keluar
+        profile: Profil
+        settings: Pengaturan
+        system: Sistem
+        tax: 'Tarif pajak'
+        users: Pengguna
+notification:
+    flash:
+        added: 'Integrasi berhasil ditambahkan'
+        deleted: 'Integrasi berhasil dihapus'
+        no_delete_permission: 'Anda tidak memiliki izin untuk menghapus integrasi ini'
+        not_exist: 'Integrasi tidak ditemukan'
+        updated: 'Integrasi berhasil diperbarui'
+        validation_errors: 'Perbaiki kesalahan validasi'
+    integration:
+        add: 'Tambah integrasi %type%'
+        configure_credentials: 'Konfigurasikan kredensial integrasi notifikasi'
+        delete: 'Hapus integrasi'
+        delete_confirm: 'Yakin ingin menghapus %name%?'
+        delete_title: 'Hapus integrasi'
+        delete_undone: 'Tindakan ini tidak dapat dibatalkan'
+        delete_warning: 'Integrasi notifikasi ini akan dihapus dan tidak dapat dipulihkan.'
+        save: 'Simpan integrasi'
+        save_button: 'Simpan integrasi'
+    marketplace:
+        all_providers: 'Semua penyedia'
+        browse: 'Jelajahi integrasi'
+        clear_search: 'Hapus pencarian'
+        close_esc: 'Tutup (Esc)'
+        configure: Konfigurasikan
+        configured: Terkonfigurasi
+        configured_title: 'Integrasi terkonfigurasi'
+        edit: 'Edit %name%'
+        empty_subtitle: 'Konfigurasikan integrasi notifikasi pertama Anda untuk mulai mengirim notifikasi SMS atau chat.'
+        empty_title: 'Belum ada integrasi yang dikonfigurasi'
+        featured_providers: 'Penyedia unggulan'
+        heading: 'Integrasi notifikasi'
+        modal_title: 'Konfigurasikan integrasi notifikasi'
+        no_results: 'Tidak ada integrasi yang cocok dengan pencarian Anda'
+        search_aria: 'Cari integrasi notifikasi'
+        search_placeholder: 'Cari integrasi...'
+        subtitle: 'Kirim notifikasi lewat SMS atau platform chat'
+        title: Marketplace
+    provider:
+        amazon_sns: 'Kirim SMS dan notifikasi push dengan Amazon SNS'
+        discord: 'Kirim pesan ke server Discord'
+        fake_chat: 'Uji notifikasi chat saat pengembangan'
+        fake_sms: 'Uji notifikasi SMS tanpa mengirim pesan sungguhan'
+        generic: 'Kirim notifikasi %type% lewat %name%'
+        google_chat: 'Kirim notifikasi ke ruang Google Chat'
+        mattermost: 'Komunikasi tim yang dihosting sendiri'
+        message_bird: 'Platform pesan SMS global'
+        microsoft_teams: 'Kirim pesan ke saluran Microsoft Teams'
+        rocket_chat: 'Platform chat tim open source'
+        sinch: 'Komunikasi cloud untuk pengiriman SMS'
+        slack: 'Kirim notifikasi ke saluran Slack'
+        telegram: 'Kirim notifikasi lewat bot Telegram'
+        twilio: 'Kirim notifikasi SMS dengan Twilio'
+        type_chat: chat
+        vonage: 'Pesan SMS andal lewat Vonage (sebelumnya Nexmo)'
+    send_failed: 'Notifikasi gagal dikirim. Periksa konfigurasi email Anda di Pengaturan.'
+    type:
+        chat: Chat
+        sms: SMS
+        unknown: 'Tidak diketahui'
+notifications:
+    categories:
+        client: 'Notifikasi klien'
+        invoice: 'Notifikasi invoice'
+        other: 'Notifikasi lainnya'
+        payment: 'Notifikasi pembayaran'
+        quote: 'Notifikasi penawaran'
+    email_always_available: 'Notifikasi email selalu tersedia. Tambahkan integrasi untuk menerima notifikasi lewat saluran lain.'
+    email_channel: Email
+    empty:
+        description: 'Peristiwa notifikasi akan muncul di sini jika sudah tersedia di sistem'
+        title: 'Tidak ada notifikasi yang tersedia'
+    events:
+        client_created:
+            description: 'Saat klien baru ditambahkan ke akun Anda'
+            title: 'Klien dibuat'
+        invoice_overdue:
+            description: 'Saat invoice melewati tanggal jatuh tempo dan masih menunggu pembayaran'
+            title: 'Invoice lewat jatuh tempo'
+        invoice_reminder:
+            description: 'Pengingat yang dikirim ke klien tentang invoice yang akan jatuh tempo atau sudah melewatinya'
+            title: 'Pengingat pembayaran invoice'
+        invoice_reminder_stopped:
+            description: 'Memberi tahu pengguna setelah pengingat otomatis terakhir dikirim untuk invoice yang lewat jatuh tempo'
+            title: 'Invoice perlu ditindaklanjuti secara manual'
+        invoice_status_changed:
+            description: 'Saat status invoice berubah (draf, dikirim, lunas, dll.)'
+            title: 'Status invoice berubah'
+        payment_received:
+            description: 'Saat pembayaran untuk invoice diterima'
+            title: 'Pembayaran diterima'
+        quote_status_changed:
+            description: 'Saat status penawaran berubah (draf, dikirim, diterima, dll.)'
+            title: 'Status penawaran berubah'
+        recurring_invoice_created:
+            description: 'Saat invoice dibuat otomatis dari invoice berulang'
+            title: 'Invoice berulang dibuat'
+    flash:
+        saved: 'Notifikasi berhasil disimpan!'
+    manage_integrations: 'Kelola integrasi'
+    notification_channels: 'Saluran notifikasi'
+    save_preferences: 'Simpan preferensi'
+    subtitle: 'Pilih peristiwa yang memicu notifikasi dan di mana Anda menerimanya'
+    title: 'Preferensi notifikasi'
+onboarding:
+    company:
+        description: 'Tambahkan nama bisnis dan mata uang Anda. Setelah itu, Anda akan membuat dan mengirim invoice pertama.'
+        fields:
+            currency:
+                help: 'Mata uang yang akan Anda gunakan untuk invoice dan penawaran'
+                label: 'Mata uang'
+            heard_about:
+                choices:
+                    ai_assistant: 'ChatGPT / Claude / asisten AI'
+                    colleague: 'Kolega atau klien'
+                    github: 'GitHub / self-hosted'
+                    google: 'Pencarian Google'
+                    invoice_received: 'Invoice yang saya terima'
+                    launch: 'Product Hunt / Hacker News'
+                    other: Lainnya
+                    review_site: 'Situs ulasan (G2, Capterra)'
+                label: 'Dari mana Anda mengetahui SolidInvoice? (opsional)'
+                other_placeholder: 'Dari mana Anda mengetahui kami?'
+                placeholder: 'Pilih salah satu'
+            name:
+                help: 'Nama bisnis Anda yang akan tercantum di invoice dan penawaran'
+                label: 'Nama perusahaan'
+                placeholder: 'PT Contoh'
+        submit: 'Lanjut ke invoice pertama Anda'
+        title: 'Siapa pengirim invoice ini?'
+        welcome: 'Selamat datang di %app_name%!'
+    flash:
+        first_invoice: 'Perusahaan Anda sudah siap. Langkah terakhir: tambahkan klien dan kirim invoice pertama Anda.'
+    page_title: 'Mulai - %app_name%'
+payment:
+    action:
+        pay: 'Bayar sekarang'
+    amount:
+        help: 'Masukkan jumlah yang ingin Anda bayar'
+        label: 'Jumlah pembayaran'
+    balance_remaining: 'Sisa tagihan'
+    capture_online:
+        help: 'Jika diaktifkan, Anda akan diarahkan ke gateway pembayaran untuk menyelesaikan pembayaran'
+        label: 'Proses pembayaran secara online'
+    create:
+        credit: 'Saldo kredit:'
+        exception:
+            amount_exceeds_balance: 'Jumlah pembayaran melebihi sisa tagihan'
+            invoice_cannot_be_paid: 'Invoice ini tidak dapat dibayar'
+            no_payment_methods: 'Saat ini tidak ada metode pembayaran yang tersedia'
+            not_enough_credit: 'Saldo kredit tidak mencukupi'
+        invoice_date: 'Tanggal invoice'
+        payment_label: Pembayaran
+        subtitle: 'Selesaikan pembayaran Anda dengan aman'
+        title: 'Bayar invoice #%id%'
+    details: 'Detail pembayaran'
+    flash:
+        status:
+            authorized: 'Pembayaran telah diotorisasi'
+            cancelled: 'Pembayaran telah dibatalkan'
+            credit: 'Pembayaran ini telah dikonversi menjadi saldo kredit.'
+            expired: 'Pembayaran telah kedaluwarsa'
+            failed: 'Pembayaran gagal'
+            new: 'Pembayaran baru dibuat'
+            pending: 'Pembayaran masih menunggu'
+            refunded: 'Dana pembayaran telah dikembalikan'
+            success: 'Pembayaran berhasil'
+            suspended: 'Pembayaran telah ditangguhkan'
+            unconfirmed: 'Pembayaran ini belum dapat kami konfirmasi. Periksa lagi sebentar lagi, atau hubungi penyedia pembayaran Anda.'
+            unknown: 'Terjadi kesalahan yang tidak diketahui'
+    form:
+        help:
+            internal: 'Jika dipilih, opsi pembayaran ini hanya tersedia untuk penggunaan internal. Klien tidak akan bisa memilihnya untuk membayar.'
+        label:
+            internal: 'Hanya untuk penggunaan internal'
+        payment_method:
+            placeholder: 'Pilih metode pembayaran'
+    gateway:
+        _fallback:
+            tagline: 'Terima pembayaran melalui gateway ini.'
+        about:
+            title: 'Tentang gateway ini'
+        authorize_net_aim:
+            display_name: 'Authorize.Net (AIM)'
+            tagline: 'Integrasi lama Authorize.Net AIM.'
+        badge:
+            advanced: Lanjutan
+            recommended: Disarankan
+        bank_transfer:
+            display_name: 'Transfer bank'
+            overview: 'Catat pembayaran klien lewat transfer bank. Cantumkan rekening bank Anda di invoice agar klien tahu ke mana harus membayar, lalu tandai invoice sebagai lunas setelah dana masuk.'
+            tagline: 'Catat pembayaran lewat transfer bank langsung.'
+        be2bill_direct:
+            display_name: 'Be2Bill Direct'
+            tagline: 'Integrasi lama Be2Bill Direct.'
+        be2bill_offsite:
+            display_name: 'Be2Bill Offsite'
+            tagline: 'Integrasi lama Be2Bill dengan halaman pembayaran di situs Be2Bill.'
+        card_terminal:
+            display_name: 'Mesin EDC'
+            overview: 'Catat pembayaran kartu yang Anda terima langsung di mesin EDC Anda sendiri. SolidInvoice tidak menagih kartu. Anda menandai invoice sebagai lunas setelah pembayaran disetujui di mesin.'
+            tagline: 'Catat pembayaran kartu di mesin EDC Anda sendiri.'
+        cash:
+            display_name: Tunai
+            overview: 'Catat uang tunai yang Anda terima dari klien. Tidak ada penagihan online. Anda menandai invoice sebagai lunas setelah uang diterima.'
+            tagline: 'Catat pembayaran tunai yang diterima langsung.'
+        cheque:
+            display_name: Cek
+            overview: 'Catat cek yang Anda terima dari klien. Tidak ada penagihan online. Anda menandai invoice sebagai lunas setelah cek dicairkan.'
+            tagline: 'Catat pembayaran dengan cek.'
+        compare:
+            title: 'Bingung memilih yang mana?'
+        custom:
+            display_name: 'Metode khusus'
+            overview: 'Buat metode pembayaran Anda sendiri, misalnya dompet digital lokal atau gateway yang tidak ada di SolidInvoice. Pembayaran dicatat secara manual.'
+            tagline: 'Buat metode pembayaran sendiri yang dicatat secara manual.'
+        field:
+            enabled:
+                help: 'Aktifkan agar metode pembayaran ini tersedia. Biarkan nonaktif selama Anda masih menyiapkannya.'
+                label: Aktif
+            name:
+                help: 'Label untuk mengenali metode ini di SolidInvoice. Hanya Anda yang melihatnya, bukan klien. Misalnya "Stripe - akun utama".'
+                label: 'Nama tampilan'
+                placeholder: 'misalnya Stripe - akun utama'
+            paypal:
+                partner:
+                    help: 'Partner Payflow Anda, biasanya "PayPal".'
+                    label: Partner
+                password:
+                    help: 'Dari layar kredensial API PayPal yang sama. Kosongkan saat mengedit untuk mempertahankan nilai yang tersimpan.'
+                    label: 'Kata sandi API'
+                signature:
+                    help: 'Rangkaian karakter panjang yang tercantum bersama kredensial API PayPal Anda.'
+                    label: 'Tanda tangan API'
+                username:
+                    help: 'Dari akun PayPal Anda di Account Settings > API access > NVP/SOAP API credentials.'
+                    label: 'Nama pengguna API'
+                vendor:
+                    help: 'ID login merchant (vendor) Payflow Anda.'
+                    label: 'Login vendor / merchant'
+            sandbox:
+                help: 'Gunakan lingkungan uji gateway dengan kredensial uji, tanpa uang sungguhan. Nonaktifkan untuk menerima pembayaran sebenarnya.'
+                label: 'Mode uji (sandbox)'
+            stripe:
+                publishable_key:
+                    help: 'Diawali dengan "pk_". Kunci ini aman dibagikan secara publik karena hanya mengidentifikasi akun Stripe Anda di browser.'
+                    label: 'Kunci publik (publishable key)'
+                secret_key:
+                    help: 'Diawali dengan "sk_". Rahasiakan kunci ini karena dapat digunakan untuk melakukan penagihan melalui akun Anda. Jangan pernah membagikannya.'
+                    label: 'Kunci rahasia (secret key)'
+        klarna_checkout:
+            display_name: 'Klarna Checkout'
+            tagline: 'Integrasi lama Klarna Checkout.'
+        klarna_invoice:
+            display_name: 'Klarna Invoice'
+            tagline: 'Integrasi lama Klarna Invoice.'
+        marketplace:
+            subtitle: 'Pilih cara menerima pembayaran dari klien, atau catat pembayaran yang Anda terima secara offline.'
+        offline:
+            display_name: 'Pembayaran offline'
+            overview: 'Gunakan ini untuk mencatat pembayaran yang Anda terima di luar aplikasi, seperti cek, kartu yang dibayar langsung, atau metode lainnya. Tidak ada penagihan otomatis. Anda cukup menandai invoice sebagai lunas.'
+            tagline: 'Catat pembayaran yang dilakukan di luar SolidInvoice.'
+        payex:
+            display_name: PayEx
+            tagline: 'Integrasi lama PayEx.'
+        paypal:
+            comparison: 'PayPal Express Checkout (disarankan): dapat digunakan dengan akun PayPal Business standar dan merupakan pilihan tepat bagi hampir semua orang. PayPal Pro (Payflow): pelanggan tetap berada di situs Anda, tetapi memerlukan akun berbayar PayPal Payments Pro / Payflow. Pilih Pro hanya jika PayPal memang telah menyiapkannya untuk Anda.'
+            setup_label: 'Dapatkan kredensial API PayPal Anda'
+        paypal_express_checkout:
+            display_name: 'PayPal Express Checkout'
+            overview: 'PayPal Express Checkout mengarahkan klien ke PayPal untuk menyetujui pembayaran, lalu mengembalikan mereka ke SolidInvoice. Klien dapat membayar dengan saldo PayPal atau kartu kredit/debit. Pembayaran dengan kartu tidak memerlukan akun PayPal.'
+            tagline: 'Klien bisa membayar dengan akun PayPal atau kartu.'
+        paypal_pro_checkout:
+            display_name: 'PayPal Pro (Payflow)'
+            overview: 'PayPal Pro (Payflow) memproses pembayaran kartu tanpa mengarahkan pelanggan ke PayPal. Fitur ini memerlukan akun berbayar PayPal Payments Pro atau Payflow. Jika tidak memilikinya, gunakan PayPal Express Checkout.'
+            tagline: 'Terima pembayaran kartu di situs Anda (perlu akun PayPal Pro).'
+        section:
+            credentials:
+                subtitle: 'Hubungkan akun Anda. Kunci ini dapat ditemukan di dasbor penyedia Anda.'
+                title: Kredensial
+            details:
+                subtitle: 'Cara metode pembayaran ini dikenali di SolidInvoice.'
+                title: Detail
+            more:
+                subtitle: 'Pemroses tambahan dan lama. Gunakan hanya jika Anda sudah memiliki akun di sana.'
+                title: 'Gateway lainnya'
+            offline:
+                subtitle: 'Catat pembayaran yang Anda terima di luar SolidInvoice, seperti uang tunai atau transfer bank.'
+                title: 'Metode offline & manual'
+            online:
+                subtitle: 'Tagih kartu secara otomatis. Klien Anda membayar melalui checkout yang aman.'
+                title: 'Gateway pembayaran online'
+        setup:
+            default_label: 'Cara mendapatkan kunci API Anda'
+        stripe:
+            comparison: 'Stripe Checkout (disarankan): halaman pembayaran dihosting oleh Stripe. Ini pilihan yang paling mudah disiapkan dan paling aman, tanpa urusan kepatuhan tambahan untuk Anda. Stripe.js: kolom kartu ditampilkan langsung di SolidInvoice sehingga terasa lebih menyatu, tetapi tanggung jawab kepatuhan PCI Anda lebih besar. Jika ragu, pilih Stripe Checkout.'
+            setup_label: 'Dapatkan kunci API Stripe Anda'
+        stripe_checkout:
+            display_name: 'Stripe Checkout'
+            overview: 'Stripe mengarahkan klien ke halaman pembayaran aman yang dihosting oleh Stripe, lalu mengembalikan mereka setelah membayar. Ini cara tercepat dan teraman untuk menerima kartu karena semua data kartu yang sensitif ditangani oleh Stripe.'
+            tagline: 'Terima kartu di halaman pembayaran aman yang dihosting Stripe.'
+        stripe_js:
+            display_name: Stripe.js
+            overview: 'Stripe.js menampilkan kolom input kartu langsung di SolidInvoice tanpa mengarahkan klien ke Stripe. Proses checkout terasa lebih mulus, tetapi tanggung jawab kepatuhan PCI Anda lebih besar. Sebagian besar bisnis sebaiknya menggunakan Stripe Checkout.'
+            tagline: 'Tampilkan kolom kartu langsung di SolidInvoice (lanjutan).'
+    history:
+        title: 'Riwayat pembayaran'
+    invoice_details: 'Detail invoice'
+    invoice_summary: 'Ringkasan invoice'
+    line_items: 'Daftar item'
+    list:
+        grid:
+            amount: Jumlah
+            completed_date: 'Tanggal selesai'
+            invoice: Invoice
+            invoice_number: 'No. invoice'
+            message: Pesan
+            method: 'Metode pembayaran'
+        title: Pembayaran
+    marketplace:
+        action:
+            configure: Konfigurasikan
+        active:
+            title: 'Metode pembayaran aktif'
+        badge:
+            configured: Terkonfigurasi
+            disabled: Nonaktif
+            enabled: Aktif
+            test_mode: 'Mode uji'
+        edit_aria: 'Edit %name%'
+        empty:
+            browse: 'Jelajahi gateway pembayaran'
+            no_gateways: 'Tidak ada gateway yang cocok dengan pencarian Anda'
+            no_methods: 'Belum ada metode pembayaran yang dikonfigurasi'
+            no_methods_hint: 'Mulailah dengan memilih gateway dari marketplace di sebelah kiri.'
+        gateways:
+            title: 'Gateway pembayaran'
+        modal:
+            close_title: 'Tutup (Esc)'
+            title: 'Konfigurasikan gateway pembayaran'
+        search:
+            aria: 'Cari gateway pembayaran'
+            clear: 'Hapus pencarian'
+            placeholder: 'Cari gateway...'
+        tab:
+            active: Aktif
+            marketplace: Marketplace
+    menu:
+        main: Pembayaran
+        methods: 'Metode pembayaran'
+        receipts: Kuitansi
+    method:
+        add: 'Tambah metode pembayaran'
+        credit: 'Saldo kredit'
+        delete_has_payments: 'Metode pembayaran ini tidak dapat dihapus karena sudah memiliki pembayaran terkait'
+        deleted: 'Metode pembayaran berhasil dihapus'
+        invalid_gateway_name: 'Format nama gateway tidak valid'
+        label: 'Metode pembayaran'
+        not_found: 'Metode pembayaran tidak ditemukan'
+        offline: Offline
+        online: Online
+        updated: 'Metode pembayaran berhasil diperbarui!'
+        validation_errors: 'Perbaiki kesalahan validasi'
+    method_settings:
+        choice:
+            placeholder: 'Silakan pilih'
+    methods:
+        available: 'Metode pembayaran yang tersedia'
+        title: 'Metode pembayaran'
+    notes:
+        help: 'Catatan ini hanya untuk penggunaan internal'
+        label: Catatan
+        placeholder: 'Tambahkan catatan tentang pembayaran ini...'
+    receipt:
+        action:
+            download: 'Download kuitansi'
+            send: 'Kirim kuitansi'
+            view: 'Lihat kuitansi'
+        amount_paid: 'Jumlah dibayar'
+        balance: 'Sisa tagihan'
+        confirm_send: 'Kirim email berisi kuitansi untuk setiap pembayaran yang dipilih ke kontak di invoice terkait?'
+        description: 'Pembayaran untuk invoice #%invoice%'
+        empty:
+            description: 'Kuitansi tersedia untuk setiap pembayaran yang telah diterima.'
+            title: 'Belum ada kuitansi'
+        flash:
+            no_contacts: 'Invoice tidak memiliki kontak untuk dikirimi kuitansi.'
+            send_failed: 'Kuitansi tidak dapat dikirim. Silakan coba lagi.'
+            sent: 'Kuitansi telah dikirim.'
+        form:
+            send:
+                help: 'Kirim kuitansi pembayaran ini lewat email ke kontak di invoice'
+                label: 'Kirim kuitansi digital'
+        invoice_total: 'Total invoice'
+        list:
+            title: Kuitansi
+        modal:
+            recipients: 'Kuitansi beserta salinan PDF akan dikirim lewat email ke:'
+        never_sent: 'Belum dikirim'
+        number: 'No. kuitansi'
+        payment_date: 'Tanggal pembayaran'
+        pdf:
+            title: Kuitansi
+        received_from: 'Diterima dari'
+        sent_at: 'Kuitansi terakhir dikirim'
+        thank_you: 'Terima kasih atas pembayaran Anda.'
+    record:
+        error:
+            amount_invalid: 'Jumlah harus berupa angka desimal, seperti "150.00".'
+            amount_not_positive: 'Jumlah harus lebih dari nol.'
+            amount_too_large: 'Jumlah terlalu besar.'
+            amount_too_precise: 'Angka desimal pada jumlah melebihi batas untuk %currency%.'
+            currency_mismatch: 'Mata uang pembayaran %currency% tidak sama dengan mata uang invoice %invoice_currency%.'
+            invoice_not_issued: 'Invoice belum diterbitkan, jadi belum bisa menerima pembayaran.'
+            invoice_not_payable: 'Invoice dengan status "%status%" tidak dapat menerima pembayaran.'
+            method_unavailable: 'Metode pembayaran "%method%" tidak ada, dinonaktifkan, atau merupakan gateway online.'
+            no_client: 'Invoice tidak memiliki klien.'
+            no_method: 'Belum ada metode pembayaran offline aktif yang dikonfigurasi.'
+            paid_at_future: 'Tanggal pembayaran tidak boleh di masa mendatang.'
+            paid_at_too_old: 'Tanggal pembayaran tidak boleh lebih dari satu tahun sebelum tanggal invoice.'
+    reference:
+        help: 'Nomor referensi opsional untuk pembayaran ini'
+        label: Referensi
+        placeholder: 'misalnya ID transaksi, nomor cek'
+    settings:
+        delete_aria: 'Hapus metode pembayaran'
+        delete_modal:
+            confirm: 'Yakin ingin menghapus %name%?'
+            subtitle: 'Tindakan ini tidak dapat dibatalkan'
+            title: 'Hapus metode pembayaran'
+            warning: 'Metode pembayaran ini akan dihapus dan tidak dapat dipulihkan.'
+        save: 'Simpan metode pembayaran'
+        save_aria: 'Simpan metode pembayaran'
+    stats:
+        failed: Gagal
+        pending: Menunggu
+        this_month: 'Bulan ini'
+        total_received: 'Total diterima'
+    view:
+        title: 'Pembayaran sebesar %amount%'
+    void:
+        error:
+            credit_spent: 'Klien sudah menggunakan saldo kredit dari pembayaran ini, jadi pembayaran tidak dapat dibatalkan.'
+            not_captured: 'Hanya pembayaran yang sudah selesai yang dapat dibatalkan.'
+            not_manual: 'Hanya pembayaran yang dicatat manual yang dapat dibatalkan. Kembalikan dana pembayaran online melalui gateway terkait.'
+            too_old: 'Pembayaran hanya dapat dibatalkan dalam %days% hari setelah dibayar.'
+payment_terms:
+    custom: Khusus
+    due_on_receipt: 'Saat invoice diterima'
+    end_of_month: 'Akhir bulan'
+    end_of_next_month: 'Akhir bulan depan'
+    net_14: 'Net 14'
+    net_15: 'Net 15'
+    net_30: 'Net 30'
+    net_45: 'Net 45'
+    net_60: 'Net 60'
+    net_7: 'Net 7'
+    net_90: 'Net 90'
+pdf:
+    additional_information: 'Informasi tambahan'
+    page: 'Halaman %page% dari %total%'
+product:
+    add: 'Tambah produk'
+    details: 'Detail produk'
+    edit: 'Edit produk'
+    flash:
+        saved: 'Produk berhasil disimpan'
+    form:
+        description: 'Tentukan nama, deskripsi, harga, dan pajak default untuk produk ini'
+        no_tax: 'Tanpa pajak'
+        price: Harga
+        quantity: Kuantitas
+        subtitle: 'Simpan produk untuk menambahkannya ke invoice dan penawaran dengan satu klik'
+        tax: Pajak
+    grid:
+        create: 'Tambah produk'
+        delete_confirm: 'Yakin ingin menghapus produk yang dipilih? Invoice dan penawaran yang sudah menggunakannya tidak terpengaruh.'
+        price: Harga
+        quantity: Kuantitas
+        tax: Pajak
+    picker:
+        manage: 'Kelola produk'
+        no_results: 'Produk tidak ditemukan'
+        placeholder: '+ Tambah produk…'
+        upgrade: '+ Tambah produk'
+    title: Produk
+profile:
+    api:
+        create: 'Buat token'
+        doc_link: 'dokumentasi API'
+        doc_notice: 'Untuk melihat dokumentasi API, buka halaman %link%.'
+        flash:
+            created: 'Token API berhasil dibuat'
+            revoked: 'Token API berhasil dicabut'
+        form:
+            description_placeholder: 'Deskripsi opsional untuk token ini...'
+            title: 'Buat token API'
+            title_created: 'Token API berhasil dibuat'
+            title_new: 'Buat token API baru'
+            token_confirmed: 'Saya sudah menyalin token'
+            token_copied: Tersalin!
+            token_copy: Salin
+            token_copy_warning: 'Salin token ini sekarang. Demi keamanan, token tidak akan ditampilkan lagi.'
+            token_important: Penting!
+            token_name: 'Nama token'
+            token_usage: 'Gunakan token ini di header X-API-TOKEN untuk permintaan API.'
+            token_value: 'Nilai token'
+        grid:
+            last_used: 'Terakhir digunakan'
+            usage_count: 'Jumlah penggunaan'
+        history:
+            description: 'Menampilkan permintaan API yang dibuat dengan token ini.'
+            list:
+                date: Tanggal
+                endpoint: Endpoint
+                ip: 'Alamat IP'
+                method: Metode
+                user_agent: 'User agent'
+            modal_title: 'Riwayat permintaan API - %name%'
+            status_code:
+                client_error: '4xx Kesalahan klien'
+                redirect: '3xx Pengalihan'
+                server_error: '5xx Kesalahan server'
+                success: '2xx Berhasil'
+        stats:
+            active_tokens: 'Token aktif'
+            calls_month: 'Panggilan API bulan ini'
+            last_activity: 'Aktivitas terakhir'
+            most_used: 'Token paling sering dipakai'
+        title: 'Token API'
+        tokens:
+            history: 'Lihat riwayat'
+            revoke: Cabut
+            used:
+                never: 'Belum pernah'
+    edit:
+        section:
+            personal:
+                description: 'Nama dan informasi kontak Anda'
+                title: 'Data pribadi'
+        subtitle: 'Perbarui informasi pribadi dan detail kontak Anda'
+        success: 'Profil Anda telah diperbarui'
+        title: 'Perbarui profil'
+    nav:
+        api_keys: 'Kunci API'
+        change_password: 'Ubah kata sandi'
+        connected_apps: 'Aplikasi terhubung'
+        data_export: 'Ekspor data'
+        notifications: Notifikasi
+        preferences: Preferensi
+        profile: Profil
+        refer_and_earn: 'Ajak & dapatkan komisi'
+        two_factor: 'Verifikasi 2 langkah'
+    password_change:
+        success: 'Kata sandi Anda telah diperbarui'
+    show:
+        email: Email
+        first_name: 'Nama depan'
+        last_login: 'Terakhir masuk'
+        last_name: 'Nama belakang'
+        mobile: 'Nomor ponsel'
+        personal:
+            description: 'Detail kontak dan informasi akun Anda'
+            title: 'Informasi pribadi'
+        security:
+            2fa_enabled: 'Verifikasi 2 langkah aktif'
+            description: 'Kelola pengaturan keamanan akun Anda'
+            enable: Aktifkan
+            google:
+                badge: Terhubung
+                link: 'Hubungkan akun Anda dengan Google agar lebih mudah masuk'
+                linked: 'Akun Anda terhubung dengan Google'
+                sign_in: 'Masuk dengan Google'
+                title: 'Akun Google'
+            manage: Kelola
+            password:
+                description: 'Ubah kata sandi agar akun Anda tetap aman'
+                title: 'Kata sandi'
+            title: Keamanan
+        title: 'Profil - %username%'
+        update_profile: 'Perbarui profil'
+quote:
+    action:
+        create:
+            success: 'Penawaran berhasil dibuat'
+        edit:
+            success: 'Penawaran berhasil diperbarui'
+        pdf: PDF
+        print: Cetak
+    amount_payable: 'Jumlah yang harus dibayar'
+    client:
+        choose: 'Pilih klien'
+        create: 'Tambahkan sekarang'
+        create_new: 'Detail klien baru'
+        empty: 'Anda belum membuat klien.'
+        inline:
+            currency_note: 'Klien ini akan menggunakan mata uang default sistem.'
+    clone:
+        success: 'Penawaran berhasil diduplikasi'
+    create:
+        new: 'Buat penawaran'
+        subtitle: 'Buat penawaran profesional untuk klien Anda'
+        title: 'Buat penawaran'
+    custom_fields:
+        title: 'Kolom khusus'
+    edit:
+        title: 'Edit penawaran'
+    email:
+        send_failed: 'Email penawaran gagal dikirim. Periksa konfigurasi email Anda di Pengaturan.'
+    external:
+        footer:
+            cta: 'Kirim invoice Anda sendiri, gratis'
+            description: 'Aplikasi invoice untuk pekerja lepas dan bisnis kecil'
+            powered_by: 'Didukung oleh'
+        tagline: 'Invoice profesional jadi mudah'
+    from: Dari
+    grid:
+        quote_number: 'No. penawaran'
+    id:
+        cancel: 'Batal mengedit ID penawaran'
+        edit: 'Edit ID penawaran'
+        save: 'Simpan ID penawaran'
+    invoice_taxes:
+        add: 'Tambah pajak'
+        heading:
+            direction: Efek
+            note: Catatan
+        informational: 'Hanya informasi'
+        remove: 'Hapus pajak'
+        subtitle: 'Tambahkan pajak di tingkat dokumen, seperti pemotongan pajak atau biaya tambahan dengan nominal tetap.'
+    item:
+        add: 'Tambah item'
+        description:
+            add: 'Tambah deskripsi'
+            label: 'Deskripsi item'
+            placeholder: 'Jelaskan produk atau jasa...'
+        heading:
+            name: Item
+            price: Harga
+            qty: Qty
+        name:
+            label: 'Nama item'
+            placeholder: 'misalnya Desain situs web'
+        remove: 'Hapus item'
+        reorder: 'Ubah urutan item: seret, atau pindahkan dengan tombol panah atas dan bawah'
+        reordered: 'Item dipindahkan ke posisi %position% dari %total%'
+        tax:
+            add: '+ Tambah pajak'
+            remove: 'Hapus pajak'
+    items:
+        empty:
+            description: 'Tambahkan item pertama Anda untuk memulai'
+            title: 'Belum ada item'
+        title: 'Daftar item'
+    label: 'No. penawaran'
+    line_tax: 'Pajak per item'
+    list:
+        title: Penawaran
+    menu:
+        list: 'Daftar penawaran'
+        main: Penawaran
+    notes: Catatan
+    pdf:
+        date: 'Tanggal penawaran'
+        expired: KEDALUWARSA
+        expires_today: 'BERAKHIR HARI INI'
+        prepared_for: 'Dibuat untuk'
+        title: PENAWARAN
+        total: 'Total penawaran'
+        valid_until: 'Berlaku sampai'
+    save:
+        draft: 'Simpan sebagai draf'
+        publish: Terbitkan
+        send: 'Simpan dan kirim'
+        update: Perbarui
+    send:
+        verify_hint: 'Konfirmasi alamat email Anda untuk mengirim penawaran. Tidak menemukan emailnya? Periksa folder spam, atau'
+    send_to: 'Kirim penawaran ke:'
+    stats:
+        accepted_quotes: Diterima
+        declined_quotes: Ditolak
+        pending_quotes: Menunggu
+        total_quotes: 'Total penawaran'
+    subtotal: Subtotal
+    summary: 'Ringkasan penawaran'
+    tabs:
+        active: Aktif
+        archived: Diarsipkan
+        label: 'Navigasi daftar penawaran'
+    template:
+        friendly:
+            greeting: 'Halo %name%,'
+            intro: 'Terima kasih atas minat Anda untuk bekerja sama. Berikut penawaran untuk pekerjaan ini. Hubungi kami jika ada yang kurang sesuai.'
+            signoff: 'Salam hangat, sampai jumpa lagi.'
+    terms: Syarat
+    terms_notes:
+        title: 'Syarat & catatan'
+        toggle: 'Tampilkan atau sembunyikan syarat dan catatan'
+    title: 'Penawaran #%id%'
+    to: Kepada
+    totals:
+        title: Ringkasan
+    transition:
+        action:
+            accept: 'Penawaran diterima dan invoice telah dibuat'
+            archive: 'Penawaran telah diarsipkan'
+            cancel: 'Penawaran telah dibatalkan'
+            decline: 'Penawaran telah ditolak'
+            expire: 'Penawaran telah kedaluwarsa'
+            new: 'Penawaran sekarang berstatus draf'
+            publish: 'Penawaran telah diterbitkan'
+            reopen: 'Penawaran telah dibuka kembali'
+            send: 'Penawaran telah dikirim'
+            sent: 'Penawaran telah dikirim'
+        exception:
+            accept: 'Penawaran tidak dapat diterima'
+            archive: 'Penawaran tidak dapat diarsipkan'
+    valid_until: 'Berlaku sampai'
+    validity:
+        date_help: 'Dihitung dari masa berlaku. Pilih Tanggal khusus untuk menentukan sendiri.'
+        label: 'Berlaku selama'
+        period:
+            14_days: '14 hari'
+            30_days: '30 hari'
+            60_days: '60 hari'
+            7_days: '7 hari'
+            90_days: '90 hari'
+            custom: 'Tanggal khusus'
+            none: 'Tanpa batas waktu'
+    view:
+        related_invoice: 'Invoice terkait'
+        toolbar:
+            accept: Terima
+            cancel: Batalkan
+            clone: Duplikat
+            decline: Tolak
+            more_actions: 'Tindakan lainnya'
+            publish_and_send: 'Terbitkan dan kirim'
+            reopen: 'Buka kembali'
+            send: Kirim
+            toggle_dropdown: 'Buka atau tutup menu'
+            view_invoice: 'Lihat invoice'
+    withholding: 'Pemotongan pajak'
+saas:
+    action:
+        back: Kembali
+        contact_support: 'Hubungi tim dukungan'
+        contact_support_short: 'Hubungi tim dukungan'
+    cancelled:
+        changed_mind: 'Berubah pikiran?'
+        data_safe: 'Kami akan senang jika Anda kembali! Data Anda aman dan tetap tersedia saat Anda mengaktifkan kembali langganan.'
+        feature_clients: 'Pengelolaan klien dan kontak'
+        feature_history: 'Akses ke riwayat pembayaran dan laporan'
+        feature_invoices: 'Pembuatan invoice dan penawaran baru'
+        feature_payments: 'Pembayaran online dari klien'
+        feature_recurring: 'Invoice berulang dan langganan'
+        features_heading: 'Fitur yang tersedia setelah diaktifkan kembali:'
+        reactivate: 'Aktifkan kembali langganan'
+        subtitle: 'Langganan Anda telah dibatalkan. Anda bisa kembali kapan saja dengan %price%/bulan.'
+        title: 'Sayang sekali Anda pergi'
+    change:
+        description: 'Pilih paket lain. Peningkatan paket langsung berlaku. Perpindahan ke paket gratis berlaku di akhir periode penagihan saat ini.'
+        heading: 'Ganti paket Anda'
+        title: 'Ganti paket'
+    company:
+        access_other: 'Anda memiliki akses ke perusahaan lain.'
+        switch_to: 'Beralih ke %company%'
+    confirm:
+        feature: Fitur
+        free_notice: 'Paket berbayar Anda tetap berlaku sampai akhir periode penagihan saat ini, lalu otomatis beralih ke paket gratis.'
+        heading: 'Konfirmasi penurunan ke paket %plan%'
+        paid_notice: 'Paket Anda akan langsung beralih ke %plan%. Perubahan ini diproses oleh penyedia pembayaran kami dan penyesuaian biayanya akan diperhitungkan pada invoice Anda berikutnya.'
+        title: 'Konfirmasi penurunan paket'
+        what_changes: 'Yang berubah'
+    feature:
+        approaching_limit: 'Mendekati batas paket'
+        available_on_plan: 'Fitur ini tersedia di paket %plan%.'
+        remaining: 'Tersisa %remaining% dari %total%.'
+        upgrade_required: 'Perlu paket lebih tinggi'
+        upgrade_to: 'Tingkatkan ke %plan%'
+    flash:
+        checkout_failed: 'Sesi checkout tidak dapat dibuat. Coba lagi nanti.'
+        downgrade_cancel_failed: 'Perubahan terjadwal tidak dapat dibatalkan: %error%'
+        downgrade_cancelled: 'Perubahan paket terjadwal telah dibatalkan.'
+        downgrade_scheduled: 'Paket Anda akan diturunkan di akhir periode penagihan saat ini.'
+        free_plan_active: 'Paket gratis Anda sekarang aktif.'
+        invalid_plan: 'Paket yang dipilih tidak valid.'
+        invalid_token: 'Token keamanan tidak valid. Silakan coba lagi.'
+        no_plans_available: 'Tidak ada paket langganan yang tersedia.'
+        no_subscription: 'Langganan tidak ditemukan.'
+        no_subscription_short: 'Langganan tidak ditemukan'
+        plan_changed: 'Paket Anda telah diganti.'
+        plan_update_failed: 'Paket Anda tidak dapat diperbarui: %error%'
+        plan_updated: 'Paket Anda telah diperbarui.'
+        subscription_activated: 'Langganan Anda telah diaktifkan.'
+        trial_ended_on_free: 'Masa uji coba Anda telah berakhir, jadi akun Anda sekarang menggunakan paket Free. Semua yang Anda buat masih ada di sini.'
+        trial_started: '%plan% aktif sampai %date%. Tidak perlu kartu.'
+        trial_upgraded: 'Uji coba Anda sekarang mencakup %plan%. Tanggal berakhirnya tetap %date%.'
+    menu:
+        billing: Langganan
+    overview:
+        cancel_change: 'Batalkan perubahan'
+        change_plan: 'Ganti paket'
+        choose_to_continue: 'Pilih paket untuk melanjutkan.'
+        current_plan: 'Paket saat ini'
+        free: Gratis
+        manage_payment_method: 'Kelola metode pembayaran'
+        next_renewal: 'Perpanjangan berikutnya'
+        past_due_message: 'Perbarui detail pembayaran Anda agar langganan tetap aktif.'
+        past_due_title: 'Pembayaran lewat jatuh tempo'
+        paused_message: 'Langganan Anda sedang dijeda.'
+        pending_change_message: 'Anda akan dipindahkan ke paket %plan% pada %date%.'
+        pending_change_title: 'Perubahan paket dijadwalkan'
+        plan_features: 'Fitur paket'
+        renewal: Perpanjangan
+        renewal_none: —
+        started: Dimulai
+        status:
+            active: Aktif
+            cancelled: Dibatalkan
+            expired: Kedaluwarsa
+            inactive: 'Tidak aktif'
+            past_due: 'Lewat jatuh tempo'
+            paused: Dijeda
+            pending: Menunggu
+            trial: 'Uji coba'
+            unpaid: 'Belum dibayar'
+        title: Langganan
+        trial_ended: 'Masa uji coba Anda telah berakhir.'
+        trial_ends: 'Uji coba berakhir'
+        trial_keep_features: 'Berlangganan untuk tetap menggunakan semua fitur setelah masa uji coba berakhir.'
+    paused:
+        feature_clients: 'Pengelolaan klien dan kontak'
+        feature_invoices: 'Invoice dan penawaran tanpa batas'
+        feature_payments: 'Pemrosesan pembayaran profesional'
+        feature_recurring: 'Invoice berulang dan langganan'
+        feature_reports: 'Laporan dan wawasan keuangan'
+        features_heading: 'Lanjutkan langganan untuk mengakses fitur berikut:'
+        resume: 'Lanjutkan langganan'
+        subtitle: 'Anda tidak akan ditagih selama langganan dijeda. Lanjutkan kapan saja dengan %price%/bulan untuk kembali mengakses semua fitur.'
+        title: 'Langganan Anda dijeda'
+        while_paused: 'Selama dijeda'
+        while_paused_message: 'Data Anda tetap aman dan tersimpan. Anda tidak akan ditagih selama masa ini, tetapi fitur tidak dapat diakses sampai langganan dilanjutkan.'
+    pending:
+        activate: Mulai
+        already_activated: 'Sudah aktif?'
+        just_completed_message: 'Jika Anda baru saja menyelesaikan pembayaran, aktivasi langganan mungkin perlu waktu sebentar. Muat ulang halaman ini atau tunggu beberapa detik.'
+        just_completed_title: 'Baru saja menyelesaikan checkout?'
+        need_help: 'Butuh bantuan?'
+        secure_checkout: 'Checkout aman · Batalkan kapan saja · Tanpa biaya tersembunyi'
+        secure_checkout_paid_trial: 'Checkout aman · Batalkan kapan saja selama uji coba · Tanpa biaya tersembunyi'
+        subtitle: 'Pilih paket untuk membuka fitur invoice, pembayaran online, dan laporan, lalu terus jalankan bisnis Anda. Ganti atau batalkan kapan saja.'
+        subtitle_paid_trial: 'Pilih paket dan tambahkan detail pembayaran Anda untuk memulai. Anda bisa membatalkannya kapan saja.'
+        switch_company: 'Beralih ke perusahaan lain'
+        title: 'Dapatkan akses penuh ke SolidInvoice'
+        title_paid_trial: 'Pilih paket Anda'
+    plan:
+        choose: 'Pilih paket'
+        continue_free: 'Lanjutkan dengan Free'
+        current: 'Paket saat ini'
+        included: Termasuk
+        just_getting_started: 'Baru memulai?'
+        no_credit_card: 'Tidak perlu kartu kredit'
+        not_included: 'Tidak termasuk'
+        per_month: /bulan
+        recommended: Disarankan
+        subscribe: Berlangganan
+        subscribe_to: 'Berlangganan %plan%'
+        unlimited: 'Tanpa batas'
+        your_current_plan: 'Paket Anda saat ini'
+    pricing:
+        subtitle: 'Pilih paket yang sesuai dengan kebutuhan Anda. Anda bisa menggantinya nanti.'
+        title: 'Pilih paket Anda'
+    recurring:
+        feature_blocked: 'Invoice berulang tidak tersedia di paket Anda saat ini.'
+        feature_blocked_upgrade: 'Invoice berulang tidak tersedia di paket Anda saat ini. Tingkatkan ke %plan% untuk mengaktifkan invoice berulang ini.'
+    trial_banner:
+        cancelled:
+            cta: 'Perpanjang langganan'
+            message: 'Langganan Anda telah dibatalkan. Akses Anda akan berakhir pada %date%.'
+            title: 'Langganan dibatalkan'
+        coupon:
+            cta: 'Pertahankan %plan%'
+            message: 'Masa uji coba Anda berakhir pada %date%. Pertahankan %plan% dan dapatkan diskon %percent%% untuk 3 bulan pertama dengan kode %code%.'
+            title: 'Diskon %percent%% untuk %plan%'
+        ending:
+            cta: 'Pertahankan %plan%'
+            message: 'Pertahankan %plan% agar tetap bisa menggunakan semua yang sudah Anda coba.'
+            title: 'Uji coba %plan% Anda berakhir pada %date%'
+    trial_expired:
+        activate: 'Aktifkan langganan'
+        activate_save: 'Aktifkan & hemat %percent%%'
+        feature_clients: 'Pengelolaan klien dan kontak'
+        feature_invoices: 'Invoice dan penawaran tanpa batas'
+        feature_payments: 'Pemrosesan pembayaran profesional'
+        feature_recurring: 'Invoice berulang dan langganan'
+        feature_reports: 'Laporan dan wawasan keuangan'
+        features_heading: 'Terus nikmati fitur berikut:'
+        promo_code: 'Kode promo'
+        promo_heading: 'Tunggu dulu, ada diskon %percent%% untuk Anda'
+        promo_message: 'Aktifkan langganan Anda sekarang dan gunakan kode <strong>%code%</strong> saat checkout untuk mendapatkan <strong>diskon %percent%% selama 3 bulan pertama</strong>. Invoice Anda pun terus berjalan tanpa jeda.'
+        title: 'Masa uji coba Anda telah berakhir'
+    trial_start:
+        after: 'Setelah berakhir, Anda kembali ke %plan% dan semua data Anda tetap ada.'
+        button: 'Mulai uji coba %plan%'
+        move_up:
+            body: 'Uji coba Anda beralih ke %plan% dan tetap berakhir pada %date%. Tidak perlu kartu.'
+            button: 'Alihkan uji coba saya ke %plan%'
+            heading: 'Tambahkan %plan% ke uji coba Anda'
+        no_card: 'Tidak perlu kartu.'
+        title: 'Coba %plan%'
+    welcome:
+        cancel_anytime: 'Batalkan kapan saja'
+        cancel_anytime_detail: 'Jika berubah pikiran sebelum masa uji coba berakhir, Anda tidak perlu membayar sepeser pun.'
+        cta_caption: 'Anda tidak akan ditagih sampai masa uji coba berakhir.'
+        cta_no_trial: 'Buka akses penuh'
+        included_heading: 'Yang Anda dapatkan'
+        just_completed_message: 'Jika Anda baru saja memasukkan detail pembayaran, konfirmasinya mungkin perlu beberapa detik. Muat ulang halaman, atau tunggu sebentar sampai halaman ini diperbarui sendiri.'
+        just_completed_title: 'Baru saja selesai checkout?'
+        need_help: 'Ada pertanyaan sebelum mulai?'
+        no_charge: 'Tanpa biaya hari ini'
+        no_charge_detail: 'Kami baru akan menagih setelah masa uji coba gratis Anda berakhir.'
+        plan_label: 'Paket Anda'
+        plan_then: 'selanjutnya %price%/bulan'
+        secure_checkout: 'Checkout aman'
+        secure_checkout_detail: 'Detail kartu Anda dienkripsi dan ditangani oleh penyedia pembayaran kami.'
+        subtitle_no_trial: 'Tambahkan detail pembayaran untuk mengaktifkan langganan, lalu mulai kirim invoice, pantau pembayaran, dan terima uang Anda dari satu tempat.'
+        title: 'Selamat bergabung, %name%'
+        title_no_name: 'Selamat bergabung'
+        title_no_trial: 'Satu langkah lagi menuju akses penuh'
+search:
+    at_least: 'minimal'
+    at_most: 'maksimal'
+    available_qualifiers: 'Kata kunci filter yang tersedia'
+    between_range: 'dalam rentang'
+    comparison_operators: 'Operator perbandingan'
+    description: Deskripsi
+    error: 'Pencarian gagal. Silakan coba lagi.'
+    exact_match: 'sama persis'
+    example_overdue: 'Semua data yang lewat jatuh tempo di semua bagian'
+    example_paid: 'Invoice lunas dengan jumlah di atas 500'
+    example_payments: 'Pembayaran diurutkan dari jumlah terbesar ke terkecil'
+    example_pending: 'Item menunggu yang terkait dengan Acme Corp'
+    example_queries: 'Contoh pencarian'
+    example_quotes: 'Penawaran yang dibuat setelah 1 Januari 2024'
+    filter_amount: 'Filter berdasarkan jumlah'
+    filter_client: 'Filter berdasarkan nama klien'
+    filter_created: 'Filter berdasarkan tanggal pembuatan'
+    filter_status: 'Filter berdasarkan status data'
+    greater_than: 'lebih dari'
+    groups:
+        clients: Klien
+        contacts: Kontak
+        invoices: Invoice
+        payments: Pembayaran
+        quotes: Penawaran
+        recurring_invoices: 'Invoice berulang'
+    guide: 'Panduan pencarian'
+    guide_title: 'Panduan pencarian'
+    intro: 'Ketik untuk mencari di semua bagian. Gunakan kata kunci filter untuk mempersempit hasil. Beberapa filter dapat digabungkan dalam satu pencarian.'
+    less_than: 'kurang dari'
+    limit_section: 'Batasi pencarian ke bagian tertentu'
+    no_results: 'Tidak ada hasil'
+    operators_apply_to: 'Berlaku untuk %amount% dan %created%'
+    placeholder: Cari...
+    qualifier: Filter
+    qualifiers:
+        amount: Jumlah
+        client: Klien
+        created: Dibuat
+        in: Bagian
+        sort: Urutan
+        status: Status
+    remove_filter: Hapus
+    searching: Mencari...
+    sort_results: 'Urutkan hasil'
+    supports_operators: 'Mendukung operator perbandingan dan rentang, lihat di bawah'
+    values_syntax: 'Nilai / sintaks'
+security:
+    login:
+        login: Masuk
+        login_with_google: 'Masuk dengan Google'
+        no_account: 'Belum punya akun?'
+        or: atau
+        register_now: 'Daftar sekarang'
+    register:
+        cta: 'Buat akun gratis Anda'
+        features:
+            clients:
+                description: 'Simpan semua informasi klien dengan rapi di satu tempat'
+                title: 'Manajemen klien'
+            invoices:
+                description: 'Buat invoice menarik sesuai gaya Anda dalam hitungan detik'
+                title: 'Invoice profesional'
+            payments:
+                description: 'Terima pembayaran online dan pantau setiap transaksi'
+                title: 'Pemantauan pembayaran'
+            subtitle: 'Bergabunglah dengan ribuan pekerja lepas dan bisnis kecil yang mengelola keuangannya dengan SolidInvoice'
+            tax:
+                description: 'Perhitungan pajak otomatis dan laporan terperinci'
+                title: 'Pengelolaan pajak'
+            title: 'Mulai buat invoice dalam hitungan menit'
+        heading: 'Buat akun gratis Anda'
+        links:
+            google: 'Daftar dengan Google'
+            login: 'Sudah punya akun?'
+            signin: Masuk
+        password: 'Kata sandi'
+        placeholders:
+            email: nama@email.com
+            password: 'Buat kata sandi yang kuat'
+        show_password: 'Tampilkan kata sandi'
+        subheading: 'Mulai gunakan SolidInvoice hari ini'
+        terms_agreement: 'Saya menyetujui Syarat & Ketentuan dan Kebijakan Privasi'
+        terms_agreement_html: 'Saya menyetujui <a href="https://solidinvoice.co/terms-of-service" target="_blank" class="link-primary" rel="external noreferrer noopener">Syarat & Ketentuan</a> dan <a href="https://solidinvoice.co/privacy-policy" target="_blank" class="link-primary" rel="external noreferrer noopener">Kebijakan Privasi</a>'
+        title: Daftar
+        trust:
+            control: 'Data Anda, kendali Anda'
+            encryption: 'Enkripsi setingkat bank'
+            opensource: 'Open source'
+    two_factor:
+        code_aria_label: 'Masukkan kode verifikasi 6 digit'
+        code_placeholder: '000000'
+        email:
+            check_inbox: 'Periksa kotak masuk dan folder spam Anda'
+            description: 'Kami telah mengirim kode verifikasi 6 digit ke alamat email Anda'
+            expires: 'Kode berlaku selama 10 menit'
+            no_code: 'Belum menerima kode?'
+            resend: 'Kirim ulang kode'
+            title: 'Verifikasi email'
+        lost_authenticator: 'Kehilangan akses ke aplikasi autentikator? Gunakan %link_start%kode cadangan%link_end%.'
+        security_notice: 'Ini adalah langkah keamanan tambahan untuk melindungi akun Anda'
+        settings:
+            backup:
+                description: 'Gunakan kode ini jika Anda kehilangan akses ke perangkat autentikasi'
+                download: Download
+                download_text: 'Download sebagai file teks'
+                important: 'Penting:'
+                regenerate: 'Buat kode baru'
+                save_notice: 'Simpan kode ini di tempat yang aman. Setiap kode hanya bisa dipakai sekali.'
+                store_safely: 'Simpan di tempat yang aman. Setiap kode hanya bisa dipakai sekali'
+                title: 'Kode cadangan'
+                view: 'Lihat kode'
+            disable: Nonaktifkan
+            email:
+                codes_sent_to: 'Kode akan dikirim ke'
+                description: 'Terima kode verifikasi lewat email saat Anda masuk'
+                title: 'Autentikasi email'
+            enable: Aktifkan
+            modal:
+                enter_code: 'Masukkan kode 6 digit dari aplikasi Anda'
+                manual_entry: 'Tidak bisa memindai? Masukkan secara manual'
+                manual_instruction: 'Masukkan kode ini di aplikasi autentikator Anda:'
+                qr_alt: 'Kode QR'
+                scan_instruction: 'Pindai kode QR ini dengan aplikasi autentikator Anda'
+                scan_qr: 'Pindai kode QR'
+                setup_title: 'Siapkan aplikasi autentikator'
+                verify_code: 'Verifikasi kode'
+                verify_enable: 'Verifikasi & aktifkan'
+            set_up: Siapkan
+            status:
+                disabled: Nonaktif
+                enabled: Aktif
+            totp:
+                configured: 'Aplikasi autentikator Anda sudah dikonfigurasi dan siap digunakan'
+                description: 'Gunakan Google Authenticator, Authy, atau aplikasi serupa untuk verifikasi'
+                not_configured: 'Siapkan aplikasi autentikator untuk keamanan yang lebih baik'
+                title: 'Aplikasi autentikator'
+            trusted:
+                badge: 'Perangkat tepercaya'
+                description: 'Perangkat ini tepercaya dan tidak memerlukan verifikasi 2 langkah'
+                note: 'Anda tidak akan diminta memasukkan kode verifikasi di perangkat ini'
+                revoke: 'Jangan percayai lagi'
+                title: 'Perangkat tepercaya'
+        subtitle: 'Tambahkan lapisan keamanan ekstra ke akun Anda'
+        title: 'Verifikasi 2 langkah'
+        totp:
+            description: 'Masukkan kode verifikasi dari aplikasi autentikator Anda'
+        trust_device: 'Percayai perangkat ini selama 30 hari'
+        try_another_method: 'Coba metode verifikasi lain'
+        use_email: 'Gunakan email'
+        use_totp: 'Gunakan aplikasi autentikator'
+        verification_code: 'Kode verifikasi'
+        verify_continue: 'Verifikasi & lanjutkan'
+settings:
+    address:
+        city: Kota
+        city_placeholder: Kota
+        country: Negara
+        state: Provinsi
+        state_placeholder: Provinsi
+        street1: Alamat
+        street1_placeholder: 'Alamat baris 1'
+        street2: 'Alamat baris 2'
+        street2_placeholder: 'Gedung, lantai, unit, dll. (opsional)'
+        zip: 'Kode pos'
+        zip_placeholder: 'Kode pos'
+    bcc_address:
+        help: 'Terima salinan tersembunyi (BCC) dari setiap email %type% yang dikirim.'
+    description:
+        design:
+            template: 'Templat desain untuk invoice dan penawaran di semua tempat klien melihatnya: PDF, email, dan portal klien.'
+        invoice:
+            bcc_address: 'Kirim salinan BCC invoice ke alamat ini'
+            email_subject: 'Untuk menyertakan ID invoice di subjek, tambahkan placeholder {id} di posisi yang Anda inginkan'
+            id_generation:
+                id_prefix: 'Contoh: INV-'
+                id_suffix: 'Contoh: -INV'
+            payment_terms: 'Syarat pembayaran default untuk invoice baru. Setiap klien bisa memiliki syaratnya sendiri.'
+            reminder:
+                enabled: 'Aktifkan pengingat pembayaran invoice otomatis'
+                pre_due_days: 'Jumlah hari sebelum jatuh tempo untuk mengirim pengingat (0 untuk menonaktifkan)'
+                pre_due_enabled: 'Kirim pengingat sebelum invoice jatuh tempo'
+            watermark: 'Tampilkan watermark berisi status di invoice'
+        payment:
+            receipt:
+                auto_send: 'Kirim kuitansi ke klien lewat email setiap kali pembayaran diterima'
+        quote:
+            bcc_address: 'Kirim salinan BCC penawaran ke alamat ini'
+            email_subject: 'Untuk menyertakan ID penawaran di subjek, tambahkan placeholder {id} di posisi yang Anda inginkan'
+            id_generation:
+                id_prefix: 'Contoh: QUOT-'
+                id_suffix: 'Contoh: -QUOT'
+            watermark: 'Tampilkan watermark berisi status di penawaran'
+        system:
+            domain:
+                custom_domain: 'Domain khusus untuk perusahaan ini (kosongkan untuk menggunakan URL default).'
+    email_subject:
+        help: 'Gunakan {id} untuk menyertakan nomor %type%. Contoh: "%type% baru - #{id}"'
+        placeholder: '%type% baru - #{id}'
+    logo:
+        help: 'Disarankan: gambar persegi, minimal 200x200px. Format PNG atau JPG.'
+    mail_transport:
+        provider:
+            label: 'Penyedia email'
+            placeholder: 'Pilih penyedia email'
+    numbering:
+        description: 'Atur cara pembuatan nomor %type%.'
+    numbering_strategy:
+        help: 'Pilih cara pembuatan ID %type%.'
+    page:
+        company:
+            business_address: 'Alamat bisnis'
+            business_details: 'Detail bisnis'
+            contact_details: 'Detail kontak'
+            contact_email: 'Email kontak'
+            contact_email_placeholder: contact@yourcompany.com
+            contact_help: 'Informasi ini akan tercantum di invoice dan penawaran Anda.'
+            currency: 'Mata uang default'
+            currency_help: 'Mata uang default untuk invoice dan penawaran baru. Invoice dan penawaran yang sudah diterbitkan tetap menggunakan mata uang aslinya.'
+            logo: 'Logo perusahaan'
+            name: 'Nama perusahaan'
+            name_placeholder: 'Nama perusahaan Anda'
+            phone: 'Nomor telepon'
+            phone_placeholder: '+62 812-3456-7890'
+            profile: 'Profil perusahaan'
+        danger:
+            delete: 'Hapus perusahaan'
+            delete_help: 'Hapus perusahaan Anda dan semua data terkait secara permanen. Tindakan ini tidak dapat dibatalkan.'
+            modal:
+                company_name_aria: 'Nama perusahaan yang harus diketik'
+                confirm_prompt: 'Untuk mengonfirmasi penghapusan, ketik nama perusahaan persis seperti di bawah ini:'
+                input_placeholder: 'Masukkan nama perusahaan untuk konfirmasi'
+                title: 'Konfirmasi penghapusan perusahaan'
+                warning: Peringatan!
+                warning_help: 'Perusahaan Anda dan semua data terkait, termasuk invoice, penawaran, klien, dan pembayaran, akan dihapus secara permanen. Tindakan ini tidak dapat dibatalkan.'
+            title: 'Zona berbahaya'
+        design:
+            template:
+                available: 'Templat Anda'
+                default: Default
+                more: 'Templat lainnya'
+                more_help: 'Setiap templat dibeli sekali untuk perusahaan ini. Buka templat untuk menggunakannya.'
+                preview_full: 'Buka pratinjau lengkap'
+                preview_title: 'Pratinjau templat'
+                subtitle: 'Pilih desain untuk invoice dan penawaran Anda di semua tempat klien melihatnya: PDF, email, dan portal klien.'
+                title: 'Templat invoice & penawaran'
+                unlock: 'Buka templat'
+                unlock_continue: 'Lanjut ke checkout'
+                unlock_price: '%price%, sekali bayar.'
+                unlock_scope: 'Membuka templat ini hanya untuk %company%, termasuk pembaruan mendatang. Perusahaan lain memerlukan lisensi sendiri.'
+                unlock_title: 'Buka "%template%" untuk %company%'
+        display:
+            title: 'Pengaturan tampilan'
+            watermark: 'Tampilkan watermark status'
+        domain:
+            custom_domain: 'Domain khusus'
+            dns_footer: 'Setelah CNAME terpasang, domain khusus Anda otomatis mengarah ke SolidInvoice tanpa langkah tambahan.'
+            dns_help: 'Setelah menyimpan, tambahkan data CNAME di penyedia DNS Anda agar domain mengarah ke SolidInvoice. Perubahan DNS bisa memerlukan waktu hingga 24 jam untuk menyebar.'
+            dns_name: 'Nama / host'
+            dns_title: 'Perlu pengaturan DNS'
+            dns_type: Jenis
+            dns_value: 'Nilai / target'
+            subtitle: 'Gunakan SolidInvoice dari domain Anda sendiri (misalnya invoices.yourcompany.com), bukan dari URL default.'
+            title: Domain
+        email:
+            bcc: 'Alamat email BCC'
+            delivery:
+                subtitle: 'Pilih dan konfigurasikan layanan pengiriman email Anda.'
+                title: 'Pengiriman email'
+            notifications: 'Notifikasi email'
+            sender:
+                from_address: 'Alamat email pengirim'
+                from_address_help: 'Balasan akan dikirim ke alamat ini.'
+                from_name: 'Nama pengirim'
+                from_name_help: 'Nama yang muncul di kolom "Dari".'
+                from_name_placeholder: 'Nama perusahaan Anda'
+                subtitle: 'Atur bagaimana email Anda terlihat oleh penerima.'
+                title: 'Informasi pengirim'
+            subject: 'Subjek email'
+        general:
+            title: 'Pengaturan umum'
+        numbering:
+            example: 'Contoh:'
+            prefix: 'Awalan ID'
+            prefix_help: 'Ditambahkan sebelum nomor. Misalnya, "INV-" menghasilkan INV-001'
+            strategy: 'Metode penomoran'
+            suffix: 'Akhiran ID'
+            suffix_help: 'Ditambahkan setelah nomor. Misalnya, "-2024" menghasilkan 001-2024'
+            title: 'Format penomoran'
+        payment_terms:
+            help: 'Invoice baru menggunakan syarat ini. Klien bisa memiliki syarat sendiri. Jika memilih Khusus, Anda mengisi sendiri tanggal jatuh temponya.'
+            label: 'Syarat pembayaran default'
+            title: 'Syarat pembayaran'
+        receipt:
+            auto_send: 'Kirim kuitansi secara otomatis'
+            auto_send_help: 'Kirim kuitansi beserta salinan PDF lewat email ke kontak invoice setiap kali pembayaran diterima, baik online, dicatat di aplikasi, maupun melalui API. Saat mencatat pembayaran sendiri, Anda tetap bisa memilih untuk tidak mengirimnya.'
+            title: 'Kuitansi pembayaran'
+        reminder:
+            enable: 'Aktifkan pengingat otomatis'
+            enable_help: 'Jika diaktifkan, pengingat pembayaran akan dikirim otomatis sesuai jadwal di bawah ini.'
+            how_help: 'Pengingat dikirim setiap hari pukul 09.00. Setiap invoice menerima maksimal 4 pengingat otomatis (1 sebelum jatuh tempo + 3 setelahnya). Setelah pengingat terakhir, Anda akan menerima notifikasi untuk menangani invoice secara manual. Invoice yang sudah lunas tidak menerima pengingat.'
+            how_label: 'Cara kerjanya:'
+            overdue:
+                subtitle: 'Pengingat otomatis dikirim 1, 7, dan 14 hari setelah invoice lewat jatuh tempo. Setelah pengingat terakhir (hari ke-14), notifikasi dikirim ke pengguna internal untuk tindak lanjut manual.'
+                title: 'Jadwal pengingat setelah jatuh tempo'
+                tone_help: 'Nada pesan pengingat makin mendesak: sopan pada hari ke-1, tegas pada hari ke-7, dan mendesak pada hari ke-14 setelah jatuh tempo.'
+                tone_label: 'Nada bertahap:'
+            pre_due:
+                days: 'Hari sebelum jatuh tempo'
+                days_help: 'Kirim pengingat sekian hari sebelum invoice jatuh tempo (0 untuk mengirim pada tanggal jatuh tempo).'
+                enable: 'Aktifkan pengingat sebelum jatuh tempo'
+                subtitle: 'Kirim pengingat ramah sebelum tanggal jatuh tempo agar klien membayar tepat waktu.'
+                title: 'Pengingat sebelum jatuh tempo'
+            subtitle: 'Kirim pengingat pembayaran otomatis kepada klien untuk invoice yang belum dibayar. Pengingat dikirim sebelum tanggal jatuh tempo dan secara berkala setelah invoice lewat jatuh tempo.'
+            title: 'Pengingat pembayaran'
+        save: 'Simpan pengaturan'
+        tab:
+            design: Desain
+            email: Email
+            invoice: Invoice
+            payment: Pembayaran
+            quote: Penawaran
+            system: Perusahaan
+    save: Simpan
+    saved:
+        success: 'Pengaturan berhasil disimpan!'
+    upgrade:
+        activate: 'Aktifkan langganan'
+        activate_tooltip: 'Aktifkan langganan Anda untuk membuka fitur ini'
+        label: 'Tingkatkan paket'
+        label_plan: 'Tingkatkan ke %plan%'
+        tooltip: 'Tingkatkan paket Anda untuk membuka fitur ini'
+        tooltip_plan: 'Tingkatkan ke %plan% untuk membuka fitur ini'
+    watermark:
+        help: 'Tampilkan watermark (misalnya LUNAS, DRAF) di dokumen %type%.'
+status:
+    accepted: Diterima
+    active: Aktif
+    archived: Diarsipkan
+    authorized: Diotorisasi
+    cancelled: Dibatalkan
+    captured: Terbayar
+    complete: Selesai
+    completed: Selesai
+    credit: 'Saldo kredit'
+    declined: Ditolak
+    disabled: Nonaktif
+    draft: Draf
+    expired: Kedaluwarsa
+    failed: Gagal
+    inactive: 'Tidak aktif'
+    issued: Diterbitkan
+    new: Baru
+    overdue: 'Lewat jatuh tempo'
+    paid: Lunas
+    paused: Dijeda
+    pending: Menunggu
+    processing: Diproses
+    refunded: 'Dana dikembalikan'
+    suspended: Ditangguhkan
+    unknown: 'Tidak diketahui'
+tax:
+    category:
+        exempt: Dibebaskan
+        out_of_scope: 'Di luar cakupan pajak'
+        reverse_charge: 'Reverse charge'
+        standard: Standar
+        zero_rated: 'Tarif 0%'
+    company_identifiers:
+        add: 'Tambah nomor identitas pajak'
+        description: 'Tambahkan nomor identitas pajak bisnis Anda sendiri (NPWP, VAT, GST, ABN, dll.). Nomor ini akan tercantum di invoice dan penawaran yang Anda terbitkan.'
+        empty: 'Belum ada nomor identitas pajak. Tambahkan untuk menampilkannya di invoice Anda.'
+        label: Jenis
+        other: Lainnya
+        primary: Utama
+        remove: 'Hapus nomor identitas pajak'
+        save: 'Simpan nomor identitas pajak'
+        title: 'Nomor identitas pajak perusahaan'
+        value: Nomor
+    default_rate:
+        gst: 'GST %rate%%'
+        vat: 'PPN %rate%%'
+    direction:
+        additive: Menambah
+        deductive: Mengurangi
+        informational: 'Hanya informasi'
+    exclusive: Eksklusif
+    flat_rate: 'Nominal tetap'
+    grid:
+        category: Kategori
+        delete_confirm: "Yakin ingin menghapus tarif pajak yang dipilih?\n\nPerhatikan bahwa tarif pajak yang dihapus juga akan hilang dari semua invoice dan penawaran yang menggunakannya, sehingga totalnya berubah."
+        rate: Tarif
+        type: Jenis
+    inclusive: Inklusif
+    invoice_tax:
+        note:
+            label: Catatan
+            placeholder: 'Catatan opsional (misalnya keterangan PPN reverse charge)'
+        tax:
+            placeholder: 'Pilih pajak'
+    line_tax:
+        tax:
+            placeholder: 'Tanpa pajak'
+    rates:
+        add: 'Tambah tarif pajak'
+        details: 'Detail pajak'
+        edit: 'Edit tarif pajak'
+        explanation: "<b>Inklusif</b>: Pajak sudah termasuk dalam harga item<br />\n<b>Eksklusif</b>: Pajak dihitung di luar harga item<br />\n<b>Nominal tetap</b>: Jumlah yang sama dikenakan berapa pun harga itemnya<br />\n"
+        flash:
+            saved: 'Tarif pajak berhasil disimpan'
+        form:
+            description: 'Tentukan detail tarif pajak dan metode perhitungannya'
+            subtitle: 'Atur tarif pajak untuk invoice dan penawaran'
+        title: 'Tarif pajak'
+        type:
+            select: Pilih
+users:
+    empty:
+        description: 'Mulailah dengan mengundang anggota tim pertama Anda untuk bekerja sama.'
+        title: 'Belum ada pengguna'
+    grid:
+        invitation:
+            actions:
+                resend: 'Kirim ulang undangan'
+            batch_delete_confirm: 'Yakin ingin menghapus undangan yang dipilih?'
+            delete_confirm: 'Yakin ingin menghapus undangan ini?'
+            expires: 'Berlaku sampai'
+            invited: Diundang
+            invited_by: 'Diundang oleh'
+        joined: Bergabung
+        never_logged_in: 'Belum pernah'
+    invitation:
+        accept:
+            success: 'Undangan berhasil diterima! Sekarang Anda dapat masuk.'
+        already_member: 'Pengguna ini sudah memiliki akses ke perusahaan.'
+        delete:
+            success: 'Undangan berhasil dihapus!'
+        success: 'Undangan berhasil dikirim!'
+    invitations:
+        empty:
+            description: 'Semua undangan sudah diterima atau tidak ada undangan yang masih terbuka.'
+            title: 'Tidak ada undangan yang masih terbuka'
+    invite:
+        details:
+            description: 'Masukkan alamat email orang yang ingin Anda undang'
+            title: 'Detail undangan'
+        email:
+            help: 'Pengguna akan menerima email undangan berisi petunjuk untuk menyiapkan akunnya'
+            label: 'Alamat email'
+        info: 'Pengguna yang diundang akan menerima email berisi link untuk menerima undangan dan menyiapkan akunnya. Link undangan berlaku selama 7 hari.'
+        send: 'Kirim undangan'
+        subtitle: 'Kirim undangan kepada pengguna baru untuk bergabung dengan organisasi Anda'
+        title: 'Undang pengguna'
+    invite_user: 'Undang pengguna'
+    stats:
+        active_users: 'Pengguna aktif'
+        pending_invitations: 'Undangan terbuka'
+        recently_joined: 'Baru bergabung (30 hari)'
+    tabs:
+        active_users: 'Pengguna aktif'
+        pending_invitations: 'Undangan terbuka'
+    title: Pengguna

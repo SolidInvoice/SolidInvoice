@@ -386,7 +386,7 @@ Live Components (`symfony/ux-live-component`, and `Twig/Components/` directories
 
 `TRANSLATING.md` is a real spec, and CI enforces it: `translations-lint.yml` runs
 `lint:yaml`, `lint:translations`, `lint:twig` and
-`src/CoreBundle/Tests/Translation/TranslationCatalogTest.php` (sorted snake_case keys, ICU
+`src/CoreBundle/Tests/Translation` (sorted snake_case keys, ICU
 plurals, no undefined/unused keys, no natural-language keys, no hard-coded template text).
 The rules that bite:
 

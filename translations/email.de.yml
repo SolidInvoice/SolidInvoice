@@ -1,0 +1,362 @@
+client:
+    create:
+        contacts:
+            heading: Kontakte
+            name: Name
+        details:
+            email: E-Mail
+            name: Kundenname
+            website: Website
+        heading: 'Ein neuer Kunde wurde erstellt.'
+        message: 'Ein neuer Kunde wurde hinzugefügt.'
+        subject: 'Ein neuer Kunde wurde erstellt'
+        view_client: 'Kundendetails anzeigen'
+email:
+    confirmation:
+        alternative: 'Falls die Schaltfläche oben nicht funktioniert, kopieren Sie diesen Link in die Adresszeile Ihres Browsers:'
+        button: 'E-Mail-Adresse bestätigen'
+        message: 'Bitte bestätigen Sie Ihre E-Mail-Adresse, indem Sie auf die Schaltfläche unten klicken. So tragen Sie zur Sicherheit Ihres Kontos bei.'
+        security: 'Wenn Sie kein Konto erstellt haben, können Sie diese E-Mail ignorieren.'
+        title: 'Bitte bestätigen Sie Ihre E-Mail-Adresse'
+export:
+    ready:
+        subject: 'Ihr Datenexport ist fertig'
+invitation:
+    accept: 'Einladung annehmen'
+    alternative: 'Falls die Schaltfläche oben nicht funktioniert, kopieren Sie diesen Link in die Adresszeile Ihres Browsers:'
+    company: Unternehmen
+    email: 'Ihre E-Mail-Adresse'
+    info: 'Wenn Sie diese Einladung nicht erwartet haben, können Sie diese E-Mail ignorieren.'
+    instructions: 'Klicken Sie auf die Schaltfläche unten, um Ihr Passwort festzulegen und dem Team beizutreten.'
+    message: 'Sie wurden eingeladen, %company% auf SolidInvoice beizutreten.'
+    reminder:
+        expires: 'Läuft ab'
+        info: 'Wenn Sie nicht mehr beitreten möchten, können Sie diese E-Mail ignorieren. Die Einladung läuft dann automatisch ab.'
+        instructions: 'Klicken Sie auf die Schaltfläche unten, um Ihre Einladung anzunehmen, bevor sie abläuft.'
+        message: 'Ihre Einladung, %company% auf SolidInvoice beizutreten, läuft bald ab.'
+        title: 'Ihre Einladung zu %company% läuft bald ab'
+    title: 'Einladung zu %company%'
+invoice:
+    amount_payable: Zahlbetrag
+    balance: 'Offener Betrag'
+    created: Erstellt
+    discount: Rabatt
+    due: Fälligkeitsdatum
+    info: 'Sie haben von %company% eine Rechnung vom %created% erhalten'
+    line_tax: Positionssteuern
+    manual_reminder:
+        closing: 'Wir danken Ihnen für Ihr Vertrauen und die zeitnahe Begleichung dieser Rechnung.'
+        heading: 'Zahlungserinnerung zu Ihrer Rechnung'
+        message: 'Wir möchten Sie freundlich an die Rechnung %invoice% erinnern. Bitte prüfen Sie die folgenden Rechnungsdetails und veranlassen Sie die Zahlung so bald wie möglich.'
+        subject: 'Zahlungserinnerung: Rechnung %id%'
+        title: Zahlungserinnerung
+    notification_overdue:
+        alert: 'Rechnung als überfällig markiert'
+        client: Kunde
+        due_date: Fälligkeitsdatum
+        heading: 'Hinweis: Rechnung überfällig'
+        invoice_number: Rechnungsnummer
+        message: 'Eine Rechnung wurde automatisch als überfällig markiert, weil sie bis zum Fälligkeitsdatum nicht vollständig bezahlt wurde.'
+        outstanding_balance: 'Offener Betrag'
+        status: Status
+        view_invoice: 'Rechnungsdetails anzeigen'
+    number: Rechnungsnr.
+    overdue:
+        invoice_number: Rechnungsnummer
+    pay_now: 'Jetzt bezahlen'
+    payment_method: 'Zahlung (%method%)'
+    recurring_created:
+        heading: 'Eine neue Rechnung wurde aus einer Serienrechnung erstellt'
+        message: 'Aus einer Serienrechnung wurde automatisch eine Rechnung erstellt.'
+        subject: 'Rechnung %id% wurde aus einer Serienrechnung erstellt'
+        view_invoice: 'Rechnung anzeigen'
+    reminder:
+        amount_due: 'Fälliger Betrag'
+        closing:
+            overdue: 'Vielen Dank, dass Sie sich umgehend darum kümmern.'
+            pre_due: 'Wir danken Ihnen für Ihr Vertrauen und Ihre pünktliche Zahlung.'
+        contact: 'Wenn Sie Fragen zu dieser Rechnung haben, melden Sie sich gern bei uns.'
+        details: Rechnungsdetails
+        heading:
+            overdue_1: Zahlungserinnerung
+            overdue_14: 'Dringend: Bitte sofort bezahlen'
+            overdue_7: 'Zahlung überfällig'
+            pre_due: 'Freundliche Erinnerung'
+        invoice_date: Rechnungsdatum
+        message:
+            default: 'Dies ist eine Erinnerung an die Rechnung %invoice%.'
+            overdue_1: 'Die Rechnung %invoice% ist seit gestern überfällig. Falls Sie die Zahlung bereits veranlasst haben, betrachten Sie diese Erinnerung bitte als gegenstandslos. Andernfalls bitten wir Sie, die Rechnung zeitnah zu begleichen.'
+        subject:
+            default: 'Zahlungserinnerung zur Rechnung %id%'
+            overdue_1: 'Zahlungserinnerung: Rechnung %id%'
+            overdue_14: 'DRINGEND: Rechnung %id% – bitte sofort bezahlen'
+            overdue_7: 'Zahlung überfällig: Rechnung %id%'
+            pre_due: 'Zahlung bald fällig: Rechnung %id%'
+        title:
+            default: 'Erinnerung an Ihre Rechnung'
+            overdue_1: Zahlungserinnerung
+            overdue_14: 'Dringend: Zahlung erforderlich'
+            overdue_7: 'Zahlung überfällig'
+            pre_due: 'Zahlung bald fällig'
+        view_and_pay: 'Rechnung ansehen und bezahlen'
+    reminder_stopped:
+        actions:
+            contact: 'Kontaktieren Sie den Kunden direkt per Telefon oder E-Mail'
+            heading: 'Empfohlene Maßnahmen'
+            history: 'Prüfen Sie den Zahlungsverlauf und den Kontostatus des Kunden'
+            payment_plan: 'Bieten Sie bei Bedarf eine Ratenzahlung an'
+            services: 'Überlegen Sie, ob Sie weitere Leistungen erbringen möchten'
+        days_overdue: 'Tage überfällig'
+        footer: 'Dies ist eine automatische Benachrichtigung. Zu dieser Rechnung werden keine weiteren Erinnerungen an den Kunden gesendet, es sei denn, Sie senden sie manuell.'
+        heading: 'Letzte Erinnerung gesendet – bitte manuell nachfassen'
+        message: 'Die letzte automatische Zahlungserinnerung für die Rechnung %invoice% wurde gesendet. Damit sind alle geplanten Erinnerungen abgeschlossen. Wir empfehlen, wegen der offenen Zahlung manuell nachzufassen.'
+        outstanding_amount: 'Offener Betrag'
+        subject: 'Letzte Erinnerung zur Rechnung %id% gesendet – bitte manuell nachfassen'
+        title: 'Manuelles Nachfassen erforderlich'
+    schema:
+        view: 'Rechnung anzeigen'
+    status:
+        subject: 'Rechnungsstatus geändert'
+    status_change:
+        client: Kunde
+        heading: 'Der Status einer Rechnung hat sich geändert'
+        id: Rechnung
+        message: 'Der Status einer Rechnung wurde aktualisiert.'
+        new_status: 'Neuer Status'
+        view_invoice: 'Rechnung anzeigen'
+    subtotal: Zwischensumme
+    tax: Steuer
+    terms: Bedingungen
+    test_copy:
+        button: 'E-Mail-Adresse bestätigen'
+        message: 'So erhält %client% die Rechnung %id%, mit dem PDF im Anhang. Bestätigen Sie Ihre E-Mail-Adresse, damit Sie die Rechnung senden können.'
+        only_you: 'Dieses Testexemplar haben nur Sie erhalten. An %client% wurde nichts gesendet.'
+        subject: 'Testexemplar: Rechnung %id%'
+        title: 'Testexemplar der Rechnung %id%'
+    title: 'Rechnung %id%'
+    total: Gesamtbetrag
+    view:
+        online: 'Online ansehen: %url%'
+    withholding: Einbehalt
+layout:
+    powered_by: 'Powered by'
+    powered_by_cta: 'Eigene Rechnungen kostenlos senden'
+notification:
+    preferences: Benachrichtigungseinstellungen
+    sent_for: 'Sie erhalten diese Benachrichtigung für %company%.'
+onboarding:
+    coupon:
+        desc: '%percent% % Rabatt auf Ihre ersten drei Monate. Geben Sie diesen Code beim Bezahlen ein, bevor Ihre Testphase am %date% endet.'
+        heading: 'Ihr Rabattcode'
+    feedback:
+        cta: 'Feedback geben'
+        eyebrow: 'Kurze Frage'
+        heading: 'Wie gefällt Ihnen SolidInvoice?'
+        lede: 'Sie nutzen SolidInvoice jetzt schon eine Weile. Uns interessiert, was gut funktioniert, was Sie stört und was Ihnen fehlt.'
+        note: 'Es dauert etwa 5 Minuten. Alle Fragen sind freiwillig und das Formular ist anonym.'
+        ps: 'Das Formular finden Sie jederzeit unter „Feedback geben“ in Ihrem Benutzermenü.'
+        subject: 'Wie gefällt Ihnen SolidInvoice?'
+    footer:
+        reason: 'Sie erhalten diese E-Mail, weil Sie sich bei SolidInvoice registriert haben.'
+        tagline: 'Rechnungen für Selbstständige und kleine Unternehmen.'
+    send_first_invoice:
+        cta: 'Erste Rechnung erstellen'
+        eyebrow: 'Ihre erste Rechnung'
+        heading: 'Ihre erste Rechnung dauert etwa zwei Minuten.'
+        included_body: 'Positionen, Steuern, Rabatte, Serienrechnungen und Fälligkeiten sind bereits integriert. Fügen Sie eine Zahlungsmethode hinzu, sieht Ihr Kunde außerdem eine „Jetzt bezahlen“-Schaltfläche.'
+        included_heading: 'Bei jeder Rechnung dabei, ganz ohne Einrichtung'
+        lede: 'Kunden auswählen, Position hinzufügen, auf „Senden“ klicken. Noch kein Kunde angelegt? Das geht direkt im Rechnungsformular. Um Gestaltung, Versand und Nachverfolgung kümmert sich SolidInvoice.'
+        mock:
+            billed_to: 'Rechnung an'
+            client_email: hello@northbeam.co
+            client_name: 'Northbeam Design Studio'
+            col_amount: Betrag
+            col_desc: Beschreibung
+            col_qty: Menge
+            col_rate: Preis
+            due: Fällig
+            due_date: '8. Mai 2026'
+            due_terms: '14 Tage netto'
+            item1: 'Markenidentität · Konzeptphase'
+            item2: 'Logodesign und Korrekturen'
+            label: Rechnung
+            status_sent: Gesendet
+            total_due: 'Fälliger Betrag'
+        ps: 'Ein Entwurf bleibt ein Entwurf, bis Sie auf „Senden“ klicken. Ihr Kunde sieht die Rechnung erst nach dem Versand.'
+        subject: 'Ihre erste Rechnung in 2 Minuten'
+    signature:
+        greeting: 'Bis bald in SolidInvoice!'
+        team: '— Ihr SolidInvoice-Team'
+    trial_about_to_end:
+        charged:
+            body: 'Sie können Ihren Arbeitsbereich ohne Unterbrechung weiter nutzen. Wenn Sie vor dem %date% den Tarif wechseln oder kündigen, wird nichts abgebucht.'
+            cta: 'Tarif überprüfen'
+            eyebrow: 'Hinweis · Bevorstehende Abbuchung'
+            heading: 'Ihre Karte wird am %date% belastet.'
+            lede: 'Ihre Testphase für %plan% endet morgen. Die hinterlegte Karte wird am %date% belastet.|Ihre Testphase für %plan% endet in %days% Tagen. Die hinterlegte Karte wird am %date% belastet.'
+            subject: 'Ihre Karte wird am %date% belastet'
+        cta:
+            upgrade: '%plan% behalten'
+        days_label: 'Verbleibende Tage'
+        eyebrow: 'Hinweis · Testphase endet bald'
+        fine_print: 'Haben Sie Fragen zur Abrechnung oder dazu, wie es weitergeht? Antworten Sie einfach auf diese E-Mail. Wir lesen jede Nachricht.'
+        heading: 'Ihre Testphase endet morgen.|Ihre Testphase endet in %days% Tagen.'
+        keep:
+            1: 'Alle Kunden, Rechnungen und Zahlungen, genau so, wie sie sind'
+            2: 'Unbegrenzt viele Rechnungen für bis zu 3 aktive Kunden'
+            3: 'Online-Zahlungen, damit Ihre Kunden weiterhin per Karte bezahlen können'
+        keep_heading: 'Das behalten Sie mit Free'
+        lede: 'Am %date% wechselt Ihr Konto in den Tarif Free. Nichts wird gelöscht, und Sie können weiter Rechnungen schreiben.'
+        paid:
+            1: 'Mehr als 3 aktive Kunden'
+            2: 'Serienrechnungen nach beliebigem Zeitplan'
+            3: 'Automatische Erinnerungen bei überfälligen Rechnungen'
+            4: 'Mehrere Teammitglieder in einem Konto'
+            5: 'Ihr eigenes Branding, ohne SolidInvoice-Fußzeile'
+        paid_heading: 'Das kommt mit %plan% dazu'
+        subject: 'Ihre Testphase endet morgen. Das behalten Sie|Ihre Testphase endet in %days% Tagen. Das behalten Sie'
+        trial_ends: 'Ende der Testphase: <b style="color: #475569;">%date%</b>'
+        usage:
+            clients: 'Angelegte Kunden'
+            collected: 'Bezahlte Rechnungen'
+            invoices: 'Gesendete Rechnungen'
+        usage_heading: 'Ihr Arbeitsbereich bis jetzt'
+    turn_invoices_into_payments:
+        callout:
+            sub: 'Je einfacher das Bezahlen ist, desto eher bezahlen Ihre Kunden.'
+            title: 'Rechnungen mit Online-Zahlung werden deutlich schneller bezahlt als Rechnungen, die nur eine Überweisung zulassen'
+        cta: 'Zahlungsmethode verbinden'
+        eyebrow: 'Rechnung gesendet'
+        heading: 'Ihre erste Rechnung ist unterwegs. Lassen Sie Ihre Kunden jetzt per Karte bezahlen.'
+        how:
+            1: 'Öffnen Sie Einstellungen → Zahlungsmethoden und verbinden Sie Stripe oder PayPal (30 Sekunden).'
+            2: 'Jede Rechnung, die Sie senden, enthält automatisch eine „Jetzt bezahlen“-Schaltfläche.'
+            3: 'Ihr Kunde bezahlt. Sie werden sofort benachrichtigt. Der Status der Rechnung wechselt auf <b style="color: #2e963a;">Bezahlt</b>.'
+        how_heading: 'So funktioniert es'
+        lede: 'Verbinden Sie Stripe oder PayPal einmal, und jede Rechnung erhält eine „Jetzt bezahlen“-Schaltfläche. Ihre Kunden bezahlen in Sekunden auf jedem Gerät, und Sie werden sofort über die Zahlung benachrichtigt.'
+        method:
+            bank: Bank
+            cards: Karten
+            eu_bank: EU-Bank
+            wallet: Wallet
+        ps: 'SolidInvoice erhebt keine Gebühren zusätzlich zu denen Ihres Zahlungsanbieters. Sie zahlen nur, was Stripe oder PayPal berechnen.'
+        subject: 'Rechnung gesendet. Jetzt per Karte bezahlen lassen'
+    upgrade_offer:
+        cta: '%percent% % Rabatt sichern'
+        eyebrow: 'Ein Geschenk für Sie'
+        fine_print: 'Jederzeit kündbar. Keine versteckten Gebühren.'
+        heading: '%percent% % Rabatt auf %plan%, bevor Ihre Testphase endet.'
+        lede: 'Ihre Testphase endet am %date%. Danach wechselt Ihr Konto in den Tarif Free. Wenn Sie alle Funktionen behalten möchten, wird es mit diesem Code günstiger.'
+        per: '/ Monat'
+        ps: 'Wenn Ihnen Free genügt, müssen Sie nichts tun. Ihre Kunden und Rechnungen bleiben erhalten.'
+        subject: 'Ein Geschenk vor dem Ende Ihrer Testphase: %percent% % Rabatt auf %plan%'
+    verify:
+        body: 'Wir haben einen Bestätigungslink an %email% gesendet. Bis Sie darauf klicken, können Sie Rechnungen als Entwurf erstellen, aber nicht senden.'
+        cta: 'E-Mail-Adresse bestätigen'
+        eyebrow: 'Noch ein Schritt'
+        title: 'Bestätigen Sie Ihre E-Mail-Adresse, um Rechnungen zu senden'
+        why: 'Bei jedem neuen Konto muss die Adresse bestätigt werden, bevor Rechnungen an Kunden gehen. So verhindern wir, dass SolidInvoice für gefälschte Rechnungen missbraucht wird. Ein Klick genügt.'
+        wrong_address: 'Falsche Adresse? Ändern Sie sie in Ihrem Profil und fordern Sie dann über das Banner in SolidInvoice einen neuen Link an.'
+    verify_email_final_reminder:
+        heading: 'Ihren Rechnungen fehlt nur noch ein Klick.'
+        lede: 'Seit einigen Tagen ist %email% noch nicht bestätigt. Deshalb können Sie bisher nichts an Kunden senden.'
+        subject: 'Bestätigen Sie Ihre E-Mail-Adresse, damit Ihre Rechnungen rausgehen können'
+    verify_email_reminder:
+        heading: 'Bestätigen Sie Ihre E-Mail-Adresse, um Ihre erste Rechnung zu senden.'
+        lede: 'Ihr Konto ist bereit. Bevor Ihre erste Rechnung an einen Kunden gehen kann, müssen Sie nur noch %email% bestätigen.'
+        subject: 'Bestätigen Sie Ihre E-Mail-Adresse, um Rechnungen zu senden'
+    welcome:
+        closing: 'Am besten beginnen Sie mit Ihrer ersten Rechnung. Das dauert nur wenige Minuten.'
+        cta: 'Erste Rechnung erstellen'
+        eyebrow: 'Ihr Konto ist bereit'
+        feature:
+            dashboard:
+                desc: 'Ihr Dashboard zeigt, was offen, überfällig und bezahlt ist.'
+                title: 'Sehen, wer Ihnen Geld schuldet'
+            invoices:
+                desc: 'Legen Sie Ihren Kunden direkt beim Schreiben an. Positionen, Steuern und Fälligkeitsdatum sind schon vorgesehen.'
+                title: 'Erste Rechnung senden'
+            payments:
+                desc: 'Verbinden Sie Stripe oder PayPal, damit Ihre Kunden direkt aus der Rechnung heraus per Karte bezahlen können.'
+                title: 'Online bezahlt werden'
+            quotes:
+                desc: 'Senden Sie zuerst ein Angebot. Nimmt Ihr Kunde es an, wird daraus eine Rechnung.'
+                title: 'Erst das Angebot, dann die Rechnung'
+        heading: 'Schön, dass Sie da sind, %name%.'
+        intro: 'So starten die meisten:'
+        lede: 'Ihr Konto ist eingerichtet und einsatzbereit.'
+        ps: 'Haben Sie Fragen? Antworten Sie einfach auf diese E-Mail. Bei uns antwortet ein Mensch.'
+        subject: 'Ihr SolidInvoice-Konto ist bereit'
+payment:
+    description: 'Eine neue Zahlung wurde geleistet'
+    details:
+        amount: Betrag
+        client: Kunde
+        date: Datum
+        invoice: Rechnung
+        method: Zahlungsmethode
+        status: Status
+    notification:
+        message: 'Eine Zahlung ist eingegangen.'
+        subject: 'Eine Zahlung ist eingegangen'
+    receipt:
+        amount_paid: 'Gezahlter Betrag'
+        balance: Restbetrag
+        info: 'Vielen Dank für Ihre Zahlung. %company% hat %amount% für die Rechnung %invoice% erhalten.'
+        number: Quittungsnr.
+        reference: Referenz
+        subject: 'Zahlungsquittung %number%'
+        title: 'Quittung %number%'
+    view_invoice: 'Rechnung anzeigen'
+quote:
+    amount_payable: Zahlbetrag
+    created: Erstellt
+    discount: Rabatt
+    expires: 'Gültig bis'
+    info: 'Sie haben von %company% ein Angebot vom %created% erhalten'
+    number: Angebotsnr.
+    schema:
+        view: 'Angebot anzeigen'
+    status:
+        subject: 'Angebotsstatus geändert'
+    status_change:
+        client: Kunde
+        heading: 'Der Status eines Angebots hat sich geändert'
+        id: Angebot
+        message: 'Der Status eines Angebots wurde aktualisiert.'
+        new_status: 'Neuer Status'
+        view_quote: 'Angebot anzeigen'
+    subtotal: Zwischensumme
+    tax: Steuer
+    terms: Bedingungen
+    title: 'Angebot %id%'
+    total: Gesamtbetrag
+    view: 'Angebot anzeigen'
+    withholding: Einbehalt
+reset_password:
+    alternative: 'Falls die Schaltfläche oben nicht funktioniert, kopieren Sie diesen Link in die Adresszeile Ihres Browsers:'
+    button_text: 'Passwort zurücksetzen'
+    expires: 'Dieser Link läuft in %resetTimestamp% ab.'
+    message_html: "Für das Konto <strong>%username%</strong> wurde das Zurücksetzen des Passworts angefordert.\n\nWenn Sie das nicht angefordert haben, können Sie diese Nachricht ignorieren.\n\nUm Ihr Passwort zurückzusetzen, folgen Sie bitte dem Link unten\n"
+    security: 'Wenn Sie das nicht angefordert haben, können Sie diese E-Mail ignorieren. Ihr Passwort bleibt unverändert.'
+    subject: 'Passwort für %username% zurücksetzen'
+trial_downgraded:
+    closing: 'Haben Sie Fragen zum Umfang von Free? Antworten Sie auf diese E-Mail, wir helfen Ihnen gern.'
+    cta: 'Kostenpflichtige Tarife vergleichen'
+    greeting: 'Guten Tag,'
+    heading: 'Sie nutzen jetzt den Tarif Free'
+    intro: 'Ihre SolidInvoice-Testphase ist beendet, daher haben wir Ihr Konto auf den Tarif Free umgestellt. Ihre Kunden, Rechnungen und Ihr Zahlungsverlauf sind weiterhin da, und Sie können auch heute Rechnungen senden.'
+    keep:
+        clients: 'Bis zu 3 aktive Kunden'
+        heading: 'In Free enthalten'
+        invoices: 'Unbegrenzt viele Rechnungen'
+        payments: 'Online-Zahlungen, damit Kunden direkt aus der Rechnung heraus bezahlen können'
+    lost:
+        branding: 'Fußzeile „Powered by SolidInvoice“ aus Ihren Rechnungen entfernen'
+        clients: 'Mehr als 3 aktive Kunden'
+        heading: 'Nur in kostenpflichtigen Tarifen'
+        recurring: Serienrechnungen
+        reminders: 'Automatische Zahlungserinnerungen'
+        seats: 'Teammitglieder einladen'
+    subject: 'Ihre Testphase ist beendet. Sie nutzen jetzt den Tarif Free'
+    upsell: 'Ein Upgrade dauert etwa eine Minute, und alles, was Sie bereits erstellt haben, bleibt erhalten.'

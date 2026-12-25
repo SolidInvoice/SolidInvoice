@@ -1,0 +1,125 @@
+client:
+    constraint:
+        contacts:
+            min: '請至少為此客戶新增一位聯絡人'
+        plan_limit: '客戶數量已達目前方案的上限。'
+        unique_name: '已有名為「{{ value }}」的客戶。'
+core:
+    company:
+        name:
+            max_length: '公司名稱不能超過 {{ limit }} 個字元。'
+            min_length: '公司名稱至少需要 {{ limit }} 個字元。'
+            no_url: '公司名稱不能包含網址。'
+            not_blank: '請輸入公司名稱。'
+            too_many_digits: '公司名稱不能包含超過 5 個數字。'
+    constraint:
+        application_url_host: '此網域保留給預設的應用程式網址使用。'
+    custom_field:
+        field_key: '欄位鍵名必須以小寫英文字母開頭，且只能包含小寫英文字母、數字和底線。'
+        options_required: '選單欄位至少需要一個選項。'
+        similar_label: '所選的適用對象已有名稱相近的自訂欄位。'
+        unique_label: '所選的適用對象已有同名的自訂欄位。'
+        visibility_not_supported: '只有請款單和報價單的自訂欄位可以設定顯示範圍。'
+        visibility_required: '請款單和報價單的自訂欄位必須設定顯示範圍。'
+    image_upload:
+        invalid_image: '上傳的檔案不是有效的圖片。'
+        invalid_mime_type: '請上傳 JPEG、PNG、GIF 或 WebP 格式的圖片。'
+document:
+    mark_sent:
+        channel_email: '若要以電子郵件寄送文件，請使用 send 端點。'
+    send:
+        no_recipients: '沒有可寄送的對象，請新增有電子郵件地址的聯絡人。'
+        unknown_contact: '此聯絡人不屬於這份文件的客戶。'
+install:
+    database:
+        driver:
+            not_blank: '請選取資料庫驅動程式。'
+    requirements:
+        not_met: '您的系統未達到執行 SolidInvoice 的最低需求，請先解決下列問題。'
+    user_account:
+        email:
+            not_blank: '請輸入電子郵件地址'
+        first_name:
+            not_blank: '請輸入名字'
+        last_name:
+            not_blank: '請輸入姓氏'
+        locale:
+            not_blank: '請選取語言'
+        password:
+            not_blank: '請輸入安全的密碼'
+invoice:
+    invoice_id:
+        unique: '此請款單號碼已在使用中。'
+    lines:
+        min: '請款單至少需要一個項目'
+    plan_limit: '本月的請款單數量已達目前方案的上限。'
+    users:
+        min: '請選擇這張請款單的收件人。如果客戶還沒有聯絡人，請新增一位有電子郵件地址的聯絡人。'
+notification:
+    constraint:
+        transport_setting:
+            unique_name: '此名稱已在使用中'
+payment:
+    amount:
+        greater_than_zero: '此數值必須大於 {{ compared_value }}。'
+product:
+    price:
+        negative: '價格不能是負數。'
+        too_large: '價格過大，整數部分最多 13 位數。'
+        too_many_decimals: '價格最多只能有 6 位小數。'
+    quantity:
+        not_positive: '數量必須大於零。'
+        too_large: '數量過大，整數部分最多 14 位數。'
+quote:
+    lines:
+        min: '報價單至少需要一個項目'
+    quote_id:
+        unique: '此報價單號碼已在使用中。'
+    users:
+        min: '請選擇這張報價單的收件人。如果客戶還沒有聯絡人，請新增一位有電子郵件地址的聯絡人。'
+    validity:
+        date_required: '請選擇這張報價單的有效期限。'
+recurring_invoice:
+    end_date:
+        future: '結束日期必須晚於今天'
+    lines:
+        min: '請款單至少需要一個項目'
+    schedule:
+        days:
+            monthly_required: '每月重複時，請至少選取一個日期'
+            weekly_required: '每週重複時，請至少選取一天'
+            yearly_required: '每年重複時，請至少選取一個月份'
+        end_date:
+            required: '請指定結束日期'
+        end_occurrence:
+            required: '請指定重複次數'
+        end_type:
+            required: '請選取結束方式'
+        type:
+            required: '請選取重複週期'
+    users:
+        min: '請至少為請款單選取一位收件人'
+tax:
+    constraint:
+        exactly_one_document: 'InvoiceTax 必須且只能設定請款單、報價單或定期請款單其中一項。'
+        exactly_one_line: 'LineTax 必須且只能設定 invoiceLine 或 quoteLine 其中一項。'
+        incompatible:
+            flat_rate_compound: '定額稅不能設為複合稅。'
+            inclusive_compound: '稅金不能同時設為內含稅和複合稅。'
+        same_company_as_client: '稅號所屬的客戶必須屬於同一家公司。'
+user:
+    email:
+        throwaway: '不接受拋棄式或臨時電子郵件地址，請使用長期有效的電子郵件地址。'
+    invitation:
+        exists: '已邀請過此電子郵件地址'
+    password:
+        compromised: '此密碼曾在資料外洩事件中曝光，請改用其他密碼。'
+        min_length: '密碼至少需要 {{ limit }} 個字元'
+        min_length_long: '密碼長度至少需要 {{ limit }} 個字元'
+        mismatch: '兩次輸入的密碼不一致。'
+        not_blank: '請輸入密碼'
+        weak: '密碼強度不足，請混合使用英文字母、數字和符號，設定更安全的密碼。'
+    register:
+        accept_terms: '您必須同意服務條款才能註冊'
+    turnstile:
+        failed: '人機驗證失敗，請再試一次。'
