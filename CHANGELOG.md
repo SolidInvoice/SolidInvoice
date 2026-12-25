@@ -46,6 +46,8 @@ Changelog
 * Deleting a custom field whose name contains an apostrophe now shows its confirmation prompt
 * Apostrophes in plain-text emails no longer show up as `&#039;`
 * Adding a new client while creating an invoice or quote now respects the plan's client limit
+* A weekly recurring invoice now runs on the days ticked in the form, and its schedule names those days. Before, everything was one day early: an invoice set to Monday was created, and described, as Sunday. Existing schedules move to the ticked day on upgrade
+* API and MCP: the `days` of a weekly recurring invoice are now 0 (Monday) to 6 (Sunday), the numbers the form saves. Before, 0 was Sunday, so check weekly schedules that were created through the API or MCP
 
 
 3.1.3 / Unreleased

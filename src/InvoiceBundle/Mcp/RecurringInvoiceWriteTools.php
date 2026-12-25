@@ -70,7 +70,7 @@ final readonly class RecurringInvoiceWriteTools
      *                                                     "end_type": "never"|"on"|"after" (default "never"),
      *                                                     "end_date": ISO-8601 (required if end_type="on"),
      *                                                     "end_occurrence": int (required if end_type="after"),
-     *                                                     "days": list<int>}
+     *                                                     "days": list<int> (weekly: 0 = Monday to 6 = Sunday; monthly: 1-31; yearly: months 1-12)}
      * @param string|null                     $date_end       Hard stop date for generated invoices (optional)
      * @param string|null                     $discount_type  "percentage" or "money" (optional)
      * @param string|null                  $discount_value Decimal string, required if discount_type is set: a percentage ("10") or an amount in the client's currency ("25.00")
