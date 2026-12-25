@@ -1,6 +1,10 @@
 {
     "controllers": {
         "@solidworx/platform": {
+            "autocomplete": {
+                "enabled": true,
+                "fetch": "lazy"
+            },
             "modal": {
                 "enabled": true,
                 "fetch": "lazy"
@@ -14,6 +18,10 @@
                 "fetch": "lazy"
             },
             "country-select": {
+                "enabled": true,
+                "fetch": "lazy"
+            },
+            "date-picker": {
                 "enabled": true,
                 "fetch": "lazy"
             },
