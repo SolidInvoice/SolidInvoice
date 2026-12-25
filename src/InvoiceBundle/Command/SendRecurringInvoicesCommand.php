@@ -71,17 +71,18 @@ final class SendRecurringInvoicesCommand extends Command
 
                 foreach ($recurringInvoices as $recurringInvoice) {
                     try {
+                        $nextRunDate = $this->recurringSchedule->getNextRunDate($recurringInvoice->getRecurringOptions());
+
+                        if ($nextRunDate instanceof CarbonInterface && $nextRunDate->isToday() && ! $recurringInvoice->hasInvoiceForDay($nextRunDate)) {
+                            $this->bus->dispatch(new CreateInvoiceFromRecurring($recurringInvoice->getId()));
+                        }
+
+                        // Last, so that the next run tries again if the last invoice could not be created
                         $endDate = $this->recurringSchedule->getEndDate($recurringInvoice->getRecurringOptions());
 
                         if ($endDate instanceof CarbonInterface && ($endDate->isToday() || $endDate->isPast())) {
                             $recurringInvoice->setStatus(RecurringInvoiceStatus::Complete);
                             $entityManager->persist($recurringInvoice);
-                        }
-
-                        $nextRunDate = $this->recurringSchedule->getNextRunDate($recurringInvoice->getRecurringOptions());
-
-                        if ($nextRunDate instanceof CarbonInterface && $nextRunDate->isToday() && ! $recurringInvoice->hasInvoiceForDay($nextRunDate)) {
-                            $this->bus->dispatch(new CreateInvoiceFromRecurring($recurringInvoice->getId()));
                         }
                     } catch (Throwable $e) {
                         $this->logger->error(
