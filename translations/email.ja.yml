@@ -1,0 +1,362 @@
+client:
+    create:
+        contacts:
+            heading: '担当者'
+            name: '名前'
+        details:
+            email: 'メール'
+            name: '取引先名'
+            website: 'ウェブサイト'
+        heading: '新しい取引先が作成されました'
+        message: '新しい取引先が追加されました。'
+        subject: '新しい取引先が作成されました'
+        view_client: '取引先を表示'
+email:
+    confirmation:
+        alternative: '上のボタンが機能しない場合は、次のリンクをコピーしてブラウザに貼り付けてください:'
+        button: 'メールアドレスを確認する'
+        message: '下のボタンをクリックして、メールアドレスの確認を完了してください。アカウントを安全に保つために必要な手順です。'
+        security: 'アカウントを作成した覚えがない場合は、このメールを無視してください。'
+        title: 'メールアドレスの確認をお願いします'
+export:
+    ready:
+        subject: 'データのエクスポートが完了しました'
+invitation:
+    accept: '招待を承諾'
+    alternative: '上のボタンが機能しない場合は、次のリンクをコピーしてブラウザに貼り付けてください:'
+    company: '会社'
+    email: 'メールアドレス'
+    info: 'この招待に心当たりがない場合は、このメールを無視してください。'
+    instructions: '下のボタンをクリックしてパスワードを設定し、チームに参加してください。'
+    message: 'SolidInvoice の%company%に招待されました。'
+    reminder:
+        expires: '有効期限'
+        info: '参加をご希望でない場合は、このメールを無視してください。招待は自動的に期限切れになります。'
+        instructions: '有効期限が切れる前に、下のボタンをクリックして招待を承諾してください。'
+        message: 'SolidInvoice の%company%への招待は、まもなく有効期限が切れます。'
+        title: '%company%への招待の有効期限がまもなく切れます'
+    title: '%company%への招待'
+invoice:
+    amount_payable: 'お支払金額'
+    balance: '請求残高'
+    created: '作成日'
+    discount: '値引き'
+    due: '支払期限'
+    info: '%company%より、%created%付の請求書をお送りいたします。'
+    line_tax: '明細の税'
+    manual_reminder:
+        closing: '平素よりお引き立ていただき、誠にありがとうございます。お早めのご対応をよろしくお願いいたします。'
+        heading: 'お支払いのご案内'
+        message: '請求書 %invoice% のお支払いについてご案内いたします。下記の内容をご確認のうえ、お早めにお支払いくださいますようお願いいたします。'
+        subject: 'お支払いのご案内: 請求書 %id%'
+        title: 'お支払いのご案内'
+    notification_overdue:
+        alert: '請求書が期限超過になりました'
+        client: '取引先'
+        due_date: '支払期限'
+        heading: '請求書の期限超過のお知らせ'
+        invoice_number: '請求書番号'
+        message: '全額の入金がないまま支払期限を過ぎたため、請求書のステータスが自動的に「期限超過」に変更されました。'
+        outstanding_balance: '未入金残高'
+        status: 'ステータス'
+        view_invoice: '請求書の詳細を表示'
+    number: '請求書番号'
+    overdue:
+        invoice_number: '請求書番号'
+    pay_now: '今すぐ支払う'
+    payment_method: '入金（%method%）'
+    recurring_created:
+        heading: '定期請求書から新しい請求書が作成されました'
+        message: '定期請求書から請求書が自動で作成されました。'
+        subject: '定期請求書から請求書 %id% が作成されました'
+        view_invoice: '請求書を表示'
+    reminder:
+        amount_due: 'ご請求金額'
+        closing:
+            overdue: '至急ご対応くださいますようお願いいたします。'
+            pre_due: '平素よりお引き立ていただき、誠にありがとうございます。期限までのお支払いをよろしくお願いいたします。'
+        contact: 'この請求書についてご不明な点がございましたら、お気軽にお問い合わせください。'
+        details: '請求書の詳細'
+        heading:
+            overdue_1: 'お支払いのご案内'
+            overdue_14: '【重要】至急ご対応をお願いいたします'
+            overdue_7: 'お支払期限が過ぎております'
+            pre_due: 'お支払期限のご案内'
+        invoice_date: '請求日'
+        message:
+            default: '請求書 %invoice% についてご案内いたします。'
+            overdue_1: '請求書 %invoice% は、昨日が支払期限でした。すでにお支払いがお済みの場合は、行き違いにつきご容赦ください。お済みでない場合は、お早めにお支払いくださいますようお願いいたします。'
+        subject:
+            default: '請求書のお支払いのご案内: %id%'
+            overdue_1: 'お支払いのご案内: 請求書 %id%'
+            overdue_14: '【重要】請求書 %id% - 至急ご対応をお願いいたします'
+            overdue_7: 'お支払期限が過ぎております: 請求書 %id%'
+            pre_due: 'お支払期限のご案内: 請求書 %id%'
+        title:
+            default: '請求書のご案内'
+            overdue_1: 'お支払いのご案内'
+            overdue_14: '【重要】お支払いのお願い'
+            overdue_7: 'お支払期限が過ぎております'
+            pre_due: 'お支払期限のご案内'
+        view_and_pay: '請求書を確認して支払う'
+    reminder_stopped:
+        actions:
+            contact: '電話またはメールで取引先に直接連絡する'
+            heading: '推奨される対応'
+            history: '取引先の入金履歴とアカウントの状況を確認する'
+            payment_plan: '必要に応じて分割払いを検討する'
+            services: '今後もサービスの提供を続けるかどうかを検討する'
+        days_overdue: '超過日数'
+        footer: 'これは自動送信された通知です。手動で送信しない限り、この請求書について取引先にリマインダーが送信されることはありません。'
+        heading: '最後のリマインダーを送信しました - 手動での対応が必要です'
+        message: '請求書 %invoice% について、最後の自動支払いリマインダーを送信しました。予定されていたリマインダーはすべて送信済みです。未払いを解消するため、手動での対応をおすすめします。'
+        outstanding_amount: '未入金残高'
+        subject: '請求書 %id% の最後のリマインダーを送信しました - 手動での対応が必要です'
+        title: '手動での対応が必要です'
+    schema:
+        view: '請求書を表示'
+    status:
+        subject: '請求書のステータス変更'
+    status_change:
+        client: '取引先'
+        heading: '請求書のステータスが変わりました'
+        id: '請求書'
+        message: '請求書のステータスが更新されました。'
+        new_status: '新しいステータス'
+        view_invoice: '請求書を表示'
+    subtotal: '小計'
+    tax: '税'
+    terms: '取引条件'
+    test_copy:
+        button: 'メールアドレスを確認する'
+        message: '%client%に届く請求書 %id% の見本です。PDF も添付しています。メールアドレスの確認を完了すると、実際に送信できるようになります。'
+        only_you: 'このテストメールはご自身にのみ送信されています。%client%には何も送信されていません。'
+        subject: 'テスト送信: 請求書 %id%'
+        title: '請求書 %id% のテスト送信'
+    title: '請求書 %id%'
+    total: '合計'
+    view:
+        online: 'オンラインで表示: %url%'
+    withholding: '源泉徴収'
+layout:
+    powered_by: 'Powered by'
+    powered_by_cta: '無料で請求書を送信してみる'
+notification:
+    preferences: '通知設定'
+    sent_for: 'この通知は%company%に関するものです。'
+onboarding:
+    coupon:
+        desc: '最初の 3 か月間 %percent%% オフ。トライアルが終了する%date%より前に、お支払い手続きでこのコードを入力してください。'
+        heading: '割引コード'
+    feedback:
+        cta: 'ご意見・ご感想を送る'
+        eyebrow: 'アンケートのお願い'
+        heading: 'SolidInvoice の使い心地はいかがですか？'
+        lede: 'SolidInvoice をお使いいただき、しばらく経ちました。よかった点、使いにくい点、足りない機能など、ぜひお聞かせください。'
+        note: '所要時間は 5 分ほどです。すべての質問が任意回答で、匿名でお答えいただけます。'
+        ps: 'このフォームは、ユーザーメニューの「ご意見・ご感想を送る」からいつでも開けます。'
+        subject: 'SolidInvoice の使い心地はいかがですか？'
+    footer:
+        reason: 'このメールは、SolidInvoice にご登録いただいた方にお送りしています。'
+        tagline: 'フリーランスと小規模事業者のための請求書サービス。'
+    send_first_invoice:
+        cta: '最初の請求書を作成'
+        eyebrow: '最初の請求書'
+        heading: '最初の請求書は 2 分ほどで作成できます。'
+        included_body: '明細、税、値引き、定期スケジュール、支払期限の機能を標準で備えています。支払い方法を追加すると、取引先に届く請求書に「今すぐ支払う」ボタンも表示されます。'
+        included_heading: 'すべての請求書に標準搭載。追加の設定は不要です'
+        lede: '取引先を選び、品目を追加して、「送信」をクリックするだけです。取引先をまだ登録していなくても、請求書の作成画面からそのまま追加できます。書式、送信、状況の確認は SolidInvoice にお任せください。'
+        mock:
+            billed_to: '請求先'
+            client_email: hello@northbeam.co
+            client_name: 'Northbeam Design Studio'
+            col_amount: '金額'
+            col_desc: '内容'
+            col_qty: '数量'
+            col_rate: '単価'
+            due: '支払期限'
+            due_date: '2026年5月8日'
+            due_terms: '14 日以内'
+            item1: 'ブランドアイデンティティ · 調査'
+            item2: 'ロゴデザイン・修正'
+            label: '請求書'
+            status_sent: '送信済み'
+            total_due: 'ご請求金額'
+        ps: '「送信」をクリックするまでは下書きのままです。送信するまで、取引先に請求書が見えることはありません。'
+        subject: '最初の請求書は 2 分で作成できます'
+    signature:
+        greeting: '今後とも SolidInvoice をよろしくお願いいたします。'
+        team: 'SolidInvoice チーム'
+    trial_about_to_end:
+        charged:
+            body: 'ワークスペースは中断なくそのままご利用いただけます。プランの変更や解約をご希望の場合は、%date%より前にお手続きいただければ料金は発生しません。'
+            cta: 'プランを確認'
+            eyebrow: 'お知らせ · お支払い予定'
+            heading: '%date%にカードへの請求が行われます。'
+            lede: '[0,1]%plan% のトライアルは明日終了し、%date%にご登録のカードに請求されます。|]1,Inf[%plan% のトライアルはあと %days% 日で終了し、%date%にご登録のカードに請求されます。'
+            subject: '%date%にカードへの請求が行われます'
+        cta:
+            upgrade: '%plan% を継続'
+        days_label: '残り日数'
+        eyebrow: 'お知らせ · トライアル終了間近'
+        fine_print: 'お支払いや今後の流れについてご不明な点がございましたら、このメールにご返信ください。すべてのメールに目を通しています。'
+        heading: '[0,1]トライアルは明日終了します。|]1,Inf[トライアルはあと %days% 日で終了します。'
+        keep:
+            1: '取引先、請求書、入金履歴はすべてそのまま'
+            2: '有効な取引先 3 件まで、請求書を無制限に作成'
+            3: 'オンライン決済（取引先は引き続きカードで支払えます）'
+        keep_heading: 'Free プランで引き続き利用できる機能'
+        lede: '%date%に、アカウントは Free プランに切り替わります。データが削除されることはなく、請求書も引き続き作成できます。'
+        paid:
+            1: '4 件以上の有効な取引先'
+            2: '自由なスケジュールの定期請求書'
+            3: '期限超過の請求書の自動リマインダー'
+            4: '1 つのアカウントをチームで利用'
+            5: 'SolidInvoice のフッターなしで、自社ブランドを表示'
+        paid_heading: '%plan% で追加される機能'
+        subject: '[0,1]トライアルは明日終了します。終了後も利用できる機能のご案内|]1,Inf[トライアルはあと %days% 日で終了します。終了後も利用できる機能のご案内'
+        trial_ends: 'トライアル終了: <b style="color: #475569;">%date%</b>'
+        usage:
+            clients: '追加した取引先'
+            collected: '入金済みの請求書'
+            invoices: '送信した請求書'
+        usage_heading: 'これまでのワークスペースの実績'
+    turn_invoices_into_payments:
+        callout:
+            sub: '支払いが簡単なら、取引先もすぐに支払えます。'
+            title: 'オンラインで支払える請求書は、銀行振込のみの請求書よりも大幅に早く支払われています'
+        cta: '支払い方法を接続'
+        eyebrow: '請求書を送信しました'
+        heading: '最初の請求書を送信しました。次は、カードで支払えるようにしましょう。'
+        how:
+            1: '「設定」→「支払い方法」を開き、Stripe または PayPal を接続します（30 秒で完了）。'
+            2: '以降に送信するすべての請求書に、「今すぐ支払う」ボタンが自動で表示されます。'
+            3: '取引先が支払うと、すぐに通知が届き、請求書のステータスが<b style="color: #2e963a;">入金済み</b>に変わります。'
+        how_heading: 'ご利用の流れ'
+        lede: 'Stripe または PayPal を一度接続すれば、送信するすべての請求書に「今すぐ支払う」ボタンが表示されます。取引先はどのデバイスからでもすぐに支払うことができ、支払いが完了するとすぐに通知が届きます。'
+        method:
+            bank: '銀行'
+            cards: 'カード'
+            eu_bank: 'EU の銀行'
+            wallet: 'ウォレット'
+        ps: 'SolidInvoice が決済サービスの料金に手数料を上乗せすることはありません。お支払いいただくのは、Stripe または PayPal の手数料のみです。'
+        subject: '請求書を送信しました。次はカード決済を設定しましょう'
+    upgrade_offer:
+        cta: '%percent%% オフで申し込む'
+        eyebrow: '特別なご案内'
+        fine_print: 'いつでも解約できます。追加費用はありません。'
+        heading: 'トライアル終了前の特典: %plan% が %percent%% オフ'
+        lede: 'トライアルは%date%に終了し、その後アカウントは Free プランに切り替わります。すべての機能を引き続きお使いになりたい方のために、割引コードをご用意しました。'
+        per: '/ 月'
+        ps: 'Free プランで十分な場合は、お手続きは不要です。取引先と請求書はそのまま残ります。'
+        subject: 'トライアル終了前の特典: %plan% が %percent%% オフ'
+    verify:
+        body: '%email% 宛てに確認用のリンクをお送りしました。リンクをクリックするまで、請求書は下書きとして作成できますが、送信はできません。'
+        cta: 'メールアドレスを確認する'
+        eyebrow: 'あと 1 ステップ'
+        title: 'メールアドレスを確認して、請求書の送信を始めましょう'
+        why: '取引先に請求書を送信する前に、新しいアカウントのすべての方にメールアドレスの確認をお願いしています。SolidInvoice が偽の請求書の送信に悪用されるのを防ぐためで、ワンクリックで完了します。'
+        wrong_address: 'メールアドレスが間違っている場合は、プロフィールで変更し、SolidInvoice の画面上部のバナーから確認メールを再送信してください。'
+    verify_email_final_reminder:
+        heading: 'あとワンクリックで請求書を送信できます。'
+        lede: '数日が経過しましたが、%email% の確認がまだ完了していません。そのため、作成した書類を取引先に送信することはできません。'
+        subject: 'メールアドレスの確認が完了するまで、請求書を送信できません'
+    verify_email_reminder:
+        heading: 'メールアドレスを確認して、最初の請求書を送信しましょう。'
+        lede: 'アカウントの準備が整いました。最初の請求書を取引先に送信するには、最後に %email% の確認を完了してください。'
+        subject: '請求書を送信するには、メールアドレスの確認が必要です'
+    welcome:
+        closing: 'まずは最初の請求書を作成してみましょう。数分で完了します。'
+        cta: '最初の請求書を作成'
+        eyebrow: 'アカウントの準備が整いました'
+        feature:
+            dashboard:
+                desc: '未入金、期限超過、入金済みの状況をダッシュボードで確認できます。'
+                title: '未入金の状況を把握'
+            invoices:
+                desc: '取引先は作成中に追加できます。明細、税、支払期限の機能もすべて備わっています。'
+                title: '最初の請求書を送信'
+            payments:
+                desc: 'Stripe または PayPal を接続すると、取引先は請求書から直接カードで支払えます。'
+                title: 'オンラインで支払いを受け付ける'
+            quotes:
+                desc: 'まず見積書を送信しましょう。取引先が承諾すると、請求書に変換されます。'
+                title: '請求の前に見積もり'
+        heading: '%name%さん、ようこそ。'
+        intro: '多くの方は、次のことから始めています:'
+        lede: 'アカウントの設定が完了し、すぐにご利用いただけます。'
+        ps: 'ご不明な点がございましたら、このメールにご返信ください。担当者が直接お答えします。'
+        subject: 'SolidInvoice アカウントの準備が整いました'
+payment:
+    description: '新しい入金がありました'
+    details:
+        amount: '金額'
+        client: '取引先'
+        date: '日付'
+        invoice: '請求書'
+        method: '支払い方法'
+        status: 'ステータス'
+    notification:
+        message: '入金がありました。'
+        subject: '入金がありました'
+    receipt:
+        amount_paid: '領収金額'
+        balance: '残高'
+        info: 'お支払いいただき、誠にありがとうございます。%company%は、請求書 #%invoice% の代金として %amount% を領収いたしました。'
+        number: '領収書番号'
+        reference: '参照番号'
+        subject: '領収書 %number%'
+        title: '領収書 %number%'
+    view_invoice: '請求書を表示'
+quote:
+    amount_payable: 'お支払金額'
+    created: '作成日'
+    discount: '値引き'
+    expires: '有効期限'
+    info: '%company%より、%created%付の見積書をお送りいたします。'
+    number: '見積書番号'
+    schema:
+        view: '見積書を表示'
+    status:
+        subject: '見積書のステータス変更'
+    status_change:
+        client: '取引先'
+        heading: '見積書のステータスが変わりました'
+        id: '見積書'
+        message: '見積書のステータスが更新されました。'
+        new_status: '新しいステータス'
+        view_quote: '見積書を表示'
+    subtotal: '小計'
+    tax: '税'
+    terms: '取引条件'
+    title: '見積書 %id%'
+    total: '合計'
+    view: '見積書を表示'
+    withholding: '源泉徴収'
+reset_password:
+    alternative: '上のボタンが機能しない場合は、次のリンクをコピーしてブラウザに貼り付けてください:'
+    button_text: 'パスワードを再設定'
+    expires: 'このリンクの有効期間は %resetTimestamp%です。'
+    message_html: "ユーザー <strong>%username%</strong> のパスワードを再設定するリクエストを受け付けました。\n\nパスワードの再設定をリクエストした覚えがない場合は、このメールを無視してください。\n\nパスワードを再設定するには、以下のリンクを開いてください。\n"
+    security: 'パスワードの再設定をリクエストした覚えがない場合は、このメールを無視してください。パスワードは変更されません。'
+    subject: '%username% のパスワードの再設定'
+trial_downgraded:
+    closing: 'Free プランの内容についてご不明な点がございましたら、このメールにご返信ください。'
+    cta: '有料プランを比較'
+    greeting: 'いつもご利用いただきありがとうございます。'
+    heading: 'Free プランに切り替わりました'
+    intro: 'SolidInvoice のトライアルが終了したため、アカウントを Free プランに切り替えました。取引先、請求書、入金履歴はすべてそのまま残っており、今日からも引き続き請求書を送信できます。'
+    keep:
+        clients: '有効な取引先 3 件まで'
+        heading: 'Free プランに含まれる機能'
+        invoices: '請求書を無制限に作成'
+        payments: 'オンライン決済（取引先は請求書から直接支払えます）'
+    lost:
+        branding: '請求書の「Powered by SolidInvoice」フッターの削除'
+        clients: '4 件以上の有効な取引先'
+        heading: '有料プランが必要な機能'
+        recurring: '定期請求書'
+        reminders: '支払いリマインダーの自動送信'
+        seats: 'チームメンバーの招待'
+    subject: 'トライアルが終了し、Free プランに切り替わりました'
+    upsell: 'アップグレードは 1 分ほどで完了し、これまでに作成したデータもすべて引き継がれます。'

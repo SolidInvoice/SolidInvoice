@@ -69,4 +69,4 @@ jobs:
       # Sorted keys, snake_case ids, ICU plurals, no missing/unused keys, no natural-language keys
       # and no hard-coded text in templates. See TRANSLATING.md.
       - name: Check catalogs against the code
-        run: bin/phpunit src/CoreBundle/Tests/Translation/TranslationCatalogTest.php
+        run: bin/phpunit src/CoreBundle/Tests/Translation

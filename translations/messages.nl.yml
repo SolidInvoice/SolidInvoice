@@ -1,0 +1,2672 @@
+action:
+    activate: Activeren
+    archive: Archiveren
+    back: Teruggaan
+    cancel: Annuleren
+    change: Wijzigen
+    close: Sluiten
+    confirm: Bevestigen
+    create: Maken
+    delete: Verwijderen
+    edit: Bewerken
+    reactivate: 'Opnieuw activeren'
+    save: Opslaan
+    view: Bekijken
+affiliate:
+    card:
+        text: 'Verdien tot %earnings% per jaar voor elke klant die je aanbrengt.'
+        title: 'Klanten aanbrengen'
+    footer_link: 'Klanten aanbrengen'
+    page:
+        details:
+            commission:
+                text: 'Je verdient %commission% van elke betaling die een aangebrachte klant aan SolidInvoice Cloud doet, dus niet alleen van de eerste. Dat kan oplopen tot %earnings% per jaar per klant met het Business-abonnement. Aanmeldingen die nooit betalen, tellen niet mee.'
+                title: 'Wat je verdient'
+            payout:
+                text: 'Lemon Squeezy voert het programma voor ons uit. Zij houden bij wie je aanbrengt, tonen je verdiensten in hun affiliate-dashboard en betalen je uit.'
+                title: 'Hoe je wordt uitbetaald'
+            terms:
+                link: 'Lees de affiliatevoorwaarden'
+            title: 'Hoe het programma werkt'
+            who:
+                text: 'Iedereen, of je nu SolidInvoice Cloud gebruikt of SolidInvoice zelf host.'
+                title: 'Wie mee kan doen'
+    pitch:
+        cta: 'Aanmelden voor het affiliateprogramma'
+        lead: 'Breng nieuwe klanten aan bij SolidInvoice Cloud en verdien %commission% van elke betaling die ze doen, maand na maand. Host je SolidInvoice zelf? Dan kun je ook meedoen.'
+        steps:
+            earn: 'Verdien %commission% van elke betaling die ze doen'
+            join: 'Meld je aan voor het affiliateprogramma'
+            share: 'Deel je persoonlijke link'
+        title: 'Verdien tot %earnings% per jaar voor elke klant die je aanbrengt'
+    prompt:
+        not_now: 'Niet nu'
+billing:
+    discount: Korting
+    due_date: Vervaldatum
+    notes_help: 'Notities zijn niet zichtbaar voor de klant'
+    subtotal: Subtotaal
+    tax: Btw
+    total: Totaal
+    withholding: 'Inhoudingen en correcties'
+change_password:
+    form:
+        confirm_password: 'Nieuw wachtwoord herhalen'
+        current_password: 'Huidig wachtwoord'
+        new_password: 'Nieuw wachtwoord'
+    requirements:
+        breach: 'Gebruik geen wachtwoorden die bij een datalek zijn uitgelekt'
+        length: 'Minimaal 8 tekens lang'
+        mix: 'Combineer letters, cijfers en symbolen voor een veiliger wachtwoord'
+        title: Wachtwoordvereisten
+    section:
+        description: 'Vul je huidige wachtwoord in en kies een nieuw wachtwoord'
+        title: 'Je wachtwoord wijzigen'
+    subtitle: 'Wijzig je wachtwoord om je account veilig te houden'
+client:
+    address:
+        add: 'Adres toevoegen'
+        city: Plaats
+        country:
+            label: Land
+            select: 'Kies een land'
+        delete: 'Adres verwijderen'
+        delete_confirm: 'Weet je zeker dat je dit adres wilt verwijderen?'
+        delete_confirm_inline: 'Weet je zeker dat je het adres wilt verwijderen?'
+        edit: 'Adres bewerken'
+        empty_hint: 'Er zijn nog geen adressen. Klik op de knop hieronder om er een toe te voegen.'
+        info: Adresgegevens
+        label: Adres
+        state: Staat/provincie
+        street1: 'Adresregel 1'
+        street2: 'Adresregel 2'
+        view_map: 'Kaart bekijken'
+        zip: Postcode
+    addresses:
+        empty:
+            description: 'Voeg een factuur- of afleveradres toe voor deze klant.'
+            title: 'Nog geen adressen'
+    contact:
+        add: 'Contactpersoon toevoegen'
+        delete: 'Contactpersoon verwijderen'
+        delete_confirm: 'Weet je zeker dat je deze contactpersoon wilt verwijderen?'
+        delete_confirm_inline: 'Weet je zeker dat je de contactpersoon wilt verwijderen?'
+        details:
+            email: E-mail
+        edit: 'Contactpersoon bewerken'
+        email:
+            label: E-mail
+        empty_hint: 'Klik op de knop hieronder om je eerste contactpersoon toe te voegen'
+        first_name:
+            label: Voornaam
+            placeholder: Jan
+        info: Contactgegevens
+        label: Contactpersoon
+        last_name:
+            label: Achternaam
+            placeholder: Jansen
+    contacts:
+        empty:
+            description: 'Voeg contactpersonen toe om facturen en offertes naar deze klant te versturen.'
+            title: 'Nog geen contactpersonen'
+        info:
+            list: 'Kies de contactpersonen voor verzending (%type%)'
+    create:
+        success: 'De klant is opgeslagen.'
+    custom_fields: 'Aangepaste velden'
+    delete:
+        confirm:
+            message: 'Deze klant wordt definitief verwijderd, samen met alle bijbehorende gegevens, zoals facturen, offertes en betalingen. Dit kan niet ongedaan worden gemaakt.'
+            title: '%name% verwijderen?'
+    delete_invalid_csrf: 'Ongeldig CSRF-token'
+    delete_success: 'De klant is verwijderd'
+    form:
+        address_description: 'Voeg factuur- of afleveradressen toe voor deze klant'
+        contact_description: 'Voeg minimaal één contactpersoon toe voor deze klant'
+        currency:
+            empty_value: Systeemstandaard
+        currency_code:
+            label: Valutacode
+        feature_gated:
+            generic: 'Voor deze functie heb je een hoger abonnement nodig. Upgrade om de functie te ontgrendelen.'
+            upgrade: 'Nu upgraden'
+            with_plan: 'Deze functie is beschikbaar in het %plan%-abonnement. Upgrade om de functie te ontgrendelen.'
+        info_description: 'Basisgegevens van het bedrijf van je klant'
+        name:
+            label: Naam
+            placeholder: 'Voorbeeld B.V.'
+        payment_terms:
+            help: 'Bepaalt de vervaldatum van nieuwe facturen voor deze klant.'
+            label: Betalingsvoorwaarden
+            placeholder: 'Bedrijfsstandaard (%terms%)'
+        subtitle: 'Voeg een nieuwe klant toe om facturen en offertes te kunnen maken'
+        tax_identifiers_description: 'De fiscale nummers van de klant (zoals btw-nummer, GSTIN, TIN of ABN). Deze staan op facturen en offertes aan deze klant.'
+        title:
+            add: 'Klant toevoegen'
+            edit: 'Klant bewerken - %client%'
+        website:
+            label: Website
+    grid:
+        create: 'Klant toevoegen'
+        currency: Valuta
+        outstanding_balance: 'Openstaand saldo'
+        total_balance: 'Totaal saldo'
+        website: Website
+    heading:
+        addresses: Adressen
+        contacts: Contactpersonen
+    info: Klantgegevens
+    invoices:
+        empty:
+            description: 'Maak een factuur zodra je deze klant iets in rekening wilt brengen.'
+            title: 'Nog geen facturen'
+    menu:
+        add: 'Klant toevoegen'
+        create:
+            invoice: 'Factuur maken'
+            quote: 'Offerte maken'
+        list: Klantenlijst
+        main: Klanten
+    modal:
+        add_contact: 'Contactpersoon toevoegen'
+        add_credit: 'Tegoed toevoegen'
+        credit:
+            amount: Bedrag
+            tip: '<strong>Tip:</strong> zet een ''-'' voor het bedrag om tegoed af te trekken, bijv. <code>%amount%</code>'
+    name: Klantnaam
+    quotes:
+        empty:
+            description: 'Maak een offerte om deze klant een prijsvoorstel te doen.'
+            title: 'Nog geen offertes'
+    save: 'Klant opslaan'
+    stats:
+        active_clients: 'Actieve klanten'
+        archived_clients: 'Gearchiveerde klanten'
+        credit: Tegoed
+        income: 'Totale inkomsten'
+        invoices: Facturen
+        outstanding: Openstaand
+        outstanding_balance: 'Openstaand saldo'
+        quotes: Offertes
+        tooltip:
+            total_outstanding: 'Aantal openstaande facturen van deze klant'
+            total_paid: 'Aantal betaalde facturen van deze klant'
+        total_contacts: 'Aantal contactpersonen'
+    tabs:
+        active: Actief
+        archived: Gearchiveerd
+    tax_identifiers:
+        add: 'Fiscaal nummer toevoegen'
+        info: 'Fiscale nummers'
+    view:
+        actions:
+            add_contact: 'Contactpersoon toevoegen'
+            add_credit: 'Tegoed toevoegen'
+            create_invoice: 'Factuur maken'
+            create_quote: 'Offerte maken'
+        more_actions: 'Meer acties'
+        tabs:
+            info: Gegevens
+            invoices: Facturen
+            payments: Betalingen
+            quotes: Offertes
+            receipts: Betaalbewijzen
+company:
+    country:
+        help: 'Het land waar je bedrijf gevestigd is.'
+        label: Land
+        placeholder: 'Kies een land'
+    create:
+        back: Terug
+        cancel_anytime: 'Altijd opzegbaar'
+        checkout_after_create: 'Nadat je dit bedrijf hebt aangemaakt, kies je een abonnement en ga je door naar de betaling.'
+        create_button: 'Bedrijf aanmaken'
+        currency_help: 'Alle facturen en betalingen zijn in deze valuta'
+        free_title: 'Altijd gratis. Geen creditcard nodig.'
+        name_help: 'Deze naam komt op je facturen en offertes'
+        name_placeholder: 'bijv. Voorbeeld B.V.'
+        need_help: 'Hulp nodig?'
+        payment_after_create: 'Voor dit bedrijf is een betaald abonnement nodig.'
+        payment_required_title: 'Betaling vereist'
+        self_hosted_text: 'Maak zoveel bedrijven aan als je wilt, zonder extra kosten. Jouw gegevens, jouw beheer.'
+        self_hosted_title: 'De vrijheid van zelf hosten'
+        subtitle: 'Stel je werkruimte in en beheer binnen een paar minuten je bedrijf'
+        then: Daarna
+        then_per_month: 'Daarna %price%/maand'
+        title: 'Je bedrijf aanmaken'
+        trial_text: 'Je krijgt %duration% volledige toegang, helemaal gratis. Geen creditcard nodig.'
+        trial_text_paid: 'Je krijgt %duration% volledige toegang. We vragen vooraf om je betaalgegevens. Zeg je op voordat de proefperiode eindigt, dan betaal je niets.'
+        trial_title: 'Start je gratis proefperiode'
+        trial_title_paid: 'Start je proefperiode'
+        trial_used: 'Je hebt je gratis proefperiode al gebruikt.'
+        view_docs: 'Documentatie bekijken'
+    select:
+        click_to_access: 'Klik om te openen'
+        create_button: 'Bedrijf aanmaken'
+        create_new: 'Nieuw bedrijf aanmaken'
+        create_new_help: 'Stel nog een werkruimte in om een ander bedrijf te beheren'
+        subtitle: 'Kies een bedrijf om door te gaan'
+        welcome_back: 'Welkom terug, %name%'
+contact:
+    email: E-mail
+custom_field:
+    add: 'Veld toevoegen'
+    badge:
+        client_visible: 'Zichtbaar voor klant'
+        internal: Intern
+    empty: 'Nog geen aangepaste velden. Klik op ‘Veld toevoegen’ om er een te maken.'
+    flash:
+        created: 'Het aangepaste veld is gemaakt.'
+        deleted: 'Het aangepaste veld is verwijderd.'
+        invalid_csrf: 'Ongeldig CSRF-token. Probeer het opnieuw.'
+        updated: 'Het aangepaste veld is bijgewerkt.'
+    form:
+        default_value:
+            help: 'Optioneel. Wordt bij nieuwe records vooraf ingevuld. Laat leeg als je geen standaardwaarde wilt.'
+            label: Standaardwaarde
+            placeholder: 'Geen standaardwaarde'
+        field_label:
+            label: Label
+        option:
+            add: 'Optie toevoegen'
+            delete: 'Optie verwijderen'
+            hint: '(voor enkele en meervoudige keuze)'
+            placeholder: 'Label van de optie'
+        target:
+            help: 'Kies waar dit veld moet verschijnen.'
+            label: 'Van toepassing op'
+        type:
+            label: Type
+        visibility:
+            help: 'Interne velden zie je alleen in het beheer. Velden die zichtbaar zijn voor de klant, staan ook op de pdf en de online versie.'
+            label: Zichtbaarheid
+    page:
+        edit_title: 'Aangepast veld bewerken'
+        new_title: 'Nieuw aangepast veld'
+    reorder:
+        handle: 'Sleep om de volgorde te wijzigen'
+        hint: 'Sleep aan de greep links van een rij om de volgorde van de velden te wijzigen.'
+    tab:
+        client: Klantvelden
+        contact: Contactpersoonvelden
+        invoice: Factuurvelden
+        quote: Offertevelden
+    target:
+        client: Klant
+        contact: Contactpersoon
+        invoice: Factuur
+        quote: Offerte
+    title: 'Aangepaste velden'
+    type:
+        checkbox: Selectievakje
+        date: Datum
+        email: E-mail
+        multi_select: 'Meervoudige keuze'
+        number: Getal
+        select: 'Enkele keuze'
+        text: Tekst
+        textarea: 'Lange tekst'
+        url: URL
+    visibility:
+        client_visible: 'Zichtbaar voor de klant'
+        internal: 'Alleen intern'
+custom_fields:
+    label: 'Aangepaste velden'
+dashboard:
+    actions:
+        add_client: 'Klant toevoegen'
+        create_invoice: 'Nieuwe factuur'
+        create_quote: 'Nieuwe offerte'
+        title: 'Snelle acties'
+        view_payments: Betalingen
+    activity:
+        generated_from_recurring: '%invoice% is automatisch aangemaakt'
+        label:
+            invoice: Factuur
+            payment: Betaling
+            quote: Offerte
+            recurring: Terugkerend
+        no_activity: 'Geen recente activiteit'
+        payment_for_invoice: 'ontvangen voor %invoice%'
+        sent_to_client: '%invoice% is naar de klant verstuurd'
+        title: 'Recente activiteit'
+        view_all: 'Alles bekijken'
+        was_accepted: '%quote% is geaccepteerd'
+        was_created: '%invoice% is aangemaakt'
+        was_declined: '%quote% is afgewezen'
+    attention:
+        draft_invoices: Conceptfacturen
+        draft_label: Concept
+        expiring_quotes: 'Offertes die bijna verlopen'
+        no_items: 'Je bent helemaal bij. Niets vraagt nu je aandacht.'
+        overdue_invoices: 'Achterstallige facturen'
+        pending_quotes: 'Openstaande offertes'
+        showing: '%shown% van %total%'
+        title: 'Vraagt je aandacht'
+        upcoming_recurring: 'Binnenkort gepland'
+        valid_until: 'Tot %date%'
+        view_all: 'Alles bekijken'
+    charts:
+        distribution_title: Factuurstatus
+        invoices: Facturen
+        no_data: 'Nog geen omzetgegevens'
+        no_data_hint: 'Zodra je betalingen ontvangt, verschijnen ze hier'
+        no_invoices: 'Nog geen facturen'
+        revenue_title: Omzetontwikkeling
+    checklist:
+        activate_subscription:
+            description: 'Kies een abonnement om je account actief te houden'
+            name: 'Je abonnement activeren'
+        add_product:
+            description: 'Voeg een product of dienst toe die je vaker op facturen en offertes gebruikt'
+            name: 'Een product toevoegen'
+        add_tax_rate:
+            description: 'Stel btw-tarieven in voor je facturen'
+            name: 'Een btw-tarief toevoegen'
+        banner_description: 'Met deze stappen stel je je bedrijfsgegevens, logo, btw-tarieven en betaalmethoden in. Je kunt elke stap overslaan en er later op terugkomen.'
+        banner_title: 'Nog een paar dingen om in te stellen'
+        complete: Voltooid
+        completed: Voltooid
+        configure_payment_gateway:
+            description: 'Laat klanten online betalen'
+            name: 'Een betaalprovider instellen'
+        create_client:
+            description: 'Voeg een klant toe om te kunnen factureren'
+            name: 'Je eerste klant toevoegen'
+        create_company:
+            description: 'Je bedrijfsgegevens zijn opgeslagen'
+            name: 'Je bedrijf aanmaken'
+        customize_settings:
+            description: 'Stel je bedrijfsgegevens en voorkeuren in'
+            name: 'Bedrijfsinstellingen aanpassen'
+        dismiss: 'Checklist verbergen'
+        dismiss_confirm: 'Je verbergt de checklist voorgoed: hij komt niet meer terug. Alles is daarna nog wel te vinden in je instellingen.'
+        dismiss_confirm_title: 'Startchecklist verbergen?'
+        dismissed_message: 'De startchecklist is verborgen.'
+        items_title: 'Stappen om te beginnen'
+        percent_complete: '%percentage% procent voltooid'
+        remaining: 'Nog te doen'
+        send_invoice:
+            description: 'Maak een factuur en verstuur die naar een klant'
+            name: 'Je eerste factuur versturen'
+        status:
+            completed: Voltooid
+            not_started: 'Nog niet begonnen'
+        subtitle: '%completed% van %total% stappen voltooid'
+        success_message: 'Alles is ingesteld en je gegevens zijn opgeslagen. Vanaf nu hoef je alleen nog te factureren.'
+        success_title: 'Je bent er klaar voor'
+        title: 'Aan de slag met SolidInvoice'
+        upload_logo:
+            description: 'Zet je logo op facturen en offertes'
+            name: 'Bedrijfslogo uploaden'
+        view_checklist: 'Startchecklist bekijken'
+        view_progress: 'Voortgang van de startchecklist bekijken'
+    create:
+        client: Klant
+        invoice: Factuur
+        quote: Offerte
+    distribution:
+        status:
+            cancelled: Geannuleerd
+            draft: Concept
+            overdue: 'Te laat'
+            paid: Betaald
+            pending: Openstaand
+    error:
+        body: 'We konden deze gegevens niet laden, dus de cijfers hier zijn niet volledig. Je facturen en betalingen zijn veilig. Probeer het zo meteen opnieuw. Blijft het misgaan? Kijk dan in de serverlogs voor meer informatie.'
+        retry: 'Opnieuw proberen'
+        title: 'Dit kon niet worden geladen'
+    hero:
+        outstanding: 'Openstaand bedrag'
+        overdue: 'Te laat'
+        this_month: 'Deze maand'
+        total_revenue: 'Totale omzet'
+    title: Dashboard
+datagrid:
+    actions: Acties
+    all: Alle
+    apply: Toepassen
+    bulk_actions: Bulkacties
+    clear: Wissen
+    clear_selection: 'Selectie wissen'
+    columns:
+        label: Kolommen
+        reset: 'Standaardweergave herstellen'
+        toggle: 'Kolommen tonen of verbergen'
+    confirm:
+        batch: 'Weet je zeker dat je deze actie op de geselecteerde items wilt uitvoeren?'
+        single: 'Weet je zeker dat je deze actie wilt uitvoeren?'
+    currency:
+        system_default: 'Systeemstandaard (%currency%)'
+    current_page: '(huidige pagina)'
+    empty:
+        client:
+            description: 'Voeg de mensen en bedrijven toe aan wie je factureert. Daarna stuur je ze binnen een paar tellen een factuur of offerte.'
+            title: 'Nog geen klanten'
+        invoice:
+            description: 'Maak je eerste factuur en verstuur hem binnen een minuut. Zet online betalen aan, dan kunnen klanten direct vanaf de factuur betalen.'
+            title: 'Nog geen facturen'
+        payment:
+            create: 'Een factuur maken'
+            description: 'Zodra een klant een factuur betaalt, zie je de betaling hier. Verstuur een factuur om betaald te krijgen.'
+            title: 'Nog geen betalingen'
+        product:
+            description: 'Sla één keer op wat je verkoopt en zet het daarna met één klik op facturen en offertes.'
+            title: 'Nog geen producten'
+        quote:
+            description: 'Stuur een verzorgde offerte om de opdracht binnen te halen. Accepteert de klant, dan maak je er met één klik een factuur van.'
+            title: 'Nog geen offertes'
+    expand: Uitklappen
+    expand_row: 'Rij uitklappen'
+    export:
+        format:
+            csv:
+                hint: 'Geschikt voor spreadsheets'
+                label: CSV
+            json:
+                hint: 'Leesbaar voor software'
+                label: JSON
+            xml:
+                hint: 'Gestructureerde opmaak'
+                label: XML
+        label: Exporteren
+        subtitle: 'Kies een indeling om de gefilterde resultaten te downloaden.'
+    filter:
+        choose: 'Kies een waarde'
+        date_range:
+            end: Einddatum
+            from: 'Van: %date%'
+            start: Startdatum
+            to: 'Tot en met: %date%'
+        remove: 'Klik om te verwijderen'
+    filters: Filters
+    flash:
+        not_found: 'Deze actie bestaat niet.'
+        not_implemented: 'Deze actie is niet beschikbaar.'
+        select_one: 'Selecteer minimaal één item.'
+        success: Gelukt
+    footer:
+        showing: '%start%–%end% van %total% resultaten'
+    items_per_page: 'Items per pagina'
+    more_actions: 'Meer acties'
+    no_results:
+        empty: 'Maak je eerste item om te beginnen.'
+        filtered: 'Pas je zoekopdracht of filters aan om te vinden wat je zoekt.'
+        label: 'Geen resultaten gevonden'
+    per_page: Toon
+    search:
+        label: Zoeken
+        placeholder: Zoeken...
+    select_all: 'Alles selecteren'
+    select_row: 'Rij selecteren'
+email_verification:
+    banner:
+        message: 'Sommige functies (facturen versturen en terugkerende facturen activeren) zijn uitgeschakeld totdat je je e-mailadres bevestigt. Je vindt de bevestigingslink in je inbox.'
+        title: 'Bevestig je e-mailadres'
+    blocked:
+        activate_recurring_invoice: 'Bevestig eerst je e-mailadres. Daarna kun je deze terugkerende factuur activeren.'
+    flash:
+        send_invoice: 'Bevestig je e-mailadres voordat je facturen verstuurt. Je vindt de bevestigingslink in je inbox.'
+        send_quote: 'Bevestig je e-mailadres voordat je offertes verstuurt. Je vindt de bevestigingslink in je inbox.'
+        send_receipt: 'Bevestig je e-mailadres voordat je betaalbewijzen verstuurt. Je vindt de bevestigingslink in je inbox.'
+        send_reminder: 'Bevestig je e-mailadres voordat je betalingsherinneringen verstuurt. Je vindt de bevestigingslink in je inbox.'
+    tooltip:
+        send_invoice: 'Bevestig je e-mailadres voordat je deze factuur verstuurt.'
+exception:
+    403:
+        text: 'Je hebt geen toestemming om deze pagina te bekijken.'
+        title: 'Geen toegang'
+    404:
+        text: 'We konden de pagina die je zoekt niet vinden.'
+        title: 'Pagina niet gevonden'
+    500:
+        text: 'Er is aan onze kant iets misgegaan. Probeer het zo meteen opnieuw.'
+        title: 'Interne serverfout'
+    action:
+        dashboard: 'Naar het dashboard'
+        sign_in: Inloggen
+    generic:
+        text: 'Er is een onverwachte fout opgetreden. Probeer het opnieuw.'
+        title: 'Oeps, er is iets misgegaan'
+export:
+    actions: Acties
+    completed: Voltooid
+    download: Downloaden
+    email:
+        archive_size: 'Grootte van het archief'
+        archive_size_value: '%size% MB'
+        auth_note: 'Deze downloadlink werkt alleen als je bent ingelogd met het account waarmee de export is aangevraagd.'
+        details: Details
+        download_export: 'Export downloaden'
+        download_link: 'Download je export'
+        ready: 'Je gegevensexport staat klaar'
+        ready_body: 'De volledige gegevensexport die je hebt aangevraagd is klaar. Het archief bevat één bestand per soort gegevens en een manifest dat de inhoud beschrijft.'
+        ready_heading: 'Export klaar om te downloaden'
+        requested: Aangevraagd
+    empty: 'Je hebt nog geen exports aangevraagd.'
+    failed_generic: 'De export is mislukt. Probeer het opnieuw of neem contact op met support als het probleem blijft bestaan.'
+    format: Indeling
+    history_title: Exportgeschiedenis
+    request_button: 'Export aanvragen'
+    request_help: 'Exports worden op de achtergrond gemaakt. Zodra het archief klaarstaat, krijg je een e-mail met een downloadlink.'
+    request_title: 'Nieuwe export aanvragen'
+    requested: Aangevraagd
+    size: Grootte
+    title: Gegevensexport
+feature:
+    automated_reminders:
+        bullets:
+            1: 'Zelf instellen wanneer herinneringen worden verstuurd'
+            2: 'Eigen e-mailtekst per fase'
+            3: 'Stopt automatisch na betaling'
+        description: 'Zit niet langer zelf achter je facturen aan. SolidInvoice herinnert klanten volgens het schema dat je kiest, tot ze betalen.'
+        headline: 'Automatische betalingsherinneringen'
+    available_on_plan: 'Beschikbaar vanaf het %plan%-abonnement.'
+    contact_admin: 'Vraag je beheerder om deze functie in te schakelen.'
+    custom_branding:
+        bullets:
+            1: 'Eigen logo op offertes, facturen en e-mails'
+            2: '‘Powered by SolidInvoice’ verbergen'
+            3: 'Klantportaal in je eigen huisstijl'
+        description: 'Vervang de SolidInvoice-huisstijl in het klantportaal, op pdf’s en in e-mails, zodat klanten overal jouw merk zien.'
+        headline: 'Alles in je eigen huisstijl'
+    custom_domain:
+        bullets:
+            1: 'CNAME voor elk domein dat van jou is'
+            2: 'Automatische TLS-certificaten'
+            3: 'Links in portaal en e-mails met je eigen domein'
+        description: 'Laat het klantportaal draaien op billing.yourcompany.com in plaats van op een subdomein van SolidInvoice. Dat oogt professioneel en valt klanten op.'
+        headline: 'Gebruik je eigen domein'
+    custom_fields:
+        bullets:
+            1: 'Aangepaste velden voor klanten, contactpersonen, facturen en offertes'
+            2: 'Alleen intern of zichtbaar voor de klant op pdf’s'
+            3: 'Automatisch overgenomen bij terugkerende facturen en bij het omzetten van offerte naar factuur'
+        description: 'Voeg je eigen velden toe aan klanten, contactpersonen, facturen en offertes. Zo houd je projectcodes, inkoopnummers of andere gegevens bij die bij jouw manier van factureren horen.'
+        headline: 'Leg vast wat voor jou belangrijk is'
+    custom_templates:
+        bullets:
+            1: 'Een groeiende collectie professionele sjablonen'
+            2: 'Eén keuze voor zowel facturen als offertes'
+            3: 'Dezelfde stijl in pdf, e-mail en online weergave'
+        description: 'Kies een professioneel ontworpen sjabloon voor je facturen en offertes. Klanten zien het overal terug: op pdf’s, in e-mails en in het klantportaal.'
+        headline: 'Val op met professionele sjablonen'
+    invoices_per_month:
+        bullets:
+            1: 'Meer (of onbeperkt) facturen per maand'
+            2: 'Geen beperkingen aan het einde van de maand'
+            3: 'Terugkerende facturen lopen gewoon door'
+        description: 'Factureer zonder onderbreking. Met een hoger abonnement gaat de maandlimiet omhoog, zodat je nooit op je geld hoeft te wachten.'
+        headline: 'Maandlimiet voor facturen bereikt'
+    mcp_access:
+        bullets:
+            1: 'Ingebouwde Model Context Protocol-server'
+            2: 'Toegang voor agents met scopes, zoals bij OAuth'
+            3: 'Werkt met onder andere Claude, Cursor en Cline'
+        description: 'Geef Claude, Cursor of een andere agent met MCP-ondersteuning veilig toegang tot je SolidInvoice-gegevens, zodat die namens jou offertes, facturen en rapporten kan maken.'
+        headline: 'Laat AI-agents voor je werken'
+    multi_currency:
+        bullets:
+            1: 'Per klant een eigen valuta'
+            2: 'Nauwkeurige bedragen zonder afrondingsfouten'
+            3: 'Rapporten omgerekend naar je basisvaluta'
+        description: 'Stuur elke klant offertes en facturen in de gewenste valuta. Bedragen worden van begin tot eind correct verwerkt.'
+        headline: 'Factureer klanten in hun eigen valuta'
+    online_payments:
+        bullets:
+            1: 'Stripe, PayPal en andere Payum-gateways'
+            2: 'Gebruik je eigen API-sleutels'
+            3: 'Facturen worden na ontvangst automatisch op betaald gezet'
+        description: 'Zet een knop ‘Nu betalen’ op elke factuur met je eigen sleutels van Stripe of PayPal. Jij houdt zelf het contract met de betaalprovider.'
+        headline: 'Ontvang online betalingen'
+    products:
+        bullets:
+            1: 'Namen, omschrijvingen en prijzen één keer opslaan'
+            2: 'Met één klik toevoegen aan facturen en offertes'
+            3: 'Producten bewerken zonder dat oude documenten veranderen'
+        description: 'Sla op wat je verkoopt en zet het met één klik op facturen en offertes, in plaats van steeds dezelfde regels opnieuw te typen.'
+        headline: 'Factureer sneller met opgeslagen producten'
+    quotes:
+        bullets:
+            1: 'Pdf-offertes in je eigen huisstijl'
+            2: 'Met één klik omzetten in een factuur'
+            3: 'Zie wat verstuurd, bekeken en geaccepteerd is'
+        description: 'Haal meer opdrachten binnen met verzorgde offertes in je eigen huisstijl, die een factuur worden zodra ze zijn geaccepteerd.'
+        headline: 'Verstuur professionele offertes'
+    recurring_invoices:
+        bullets:
+            1: 'Dagelijks, wekelijks, maandelijks of een eigen schema'
+            2: 'Automatisch verstuurd op de dag dat ze worden aangemaakt'
+            3: 'Altijd te pauzeren, hervatten of beëindigen'
+        description: 'Stel het één keer in en krijg elke maand betaald. Ideaal voor vaste contracten, abonnementen en ander terugkerend werk.'
+        headline: 'Terugkerende facturen op de automatische piloot'
+    rest_api_access:
+        bullets:
+            1: 'Volledige REST API (JSON-LD, HAL, JSON, XML)'
+            2: 'API-tokens die je kunt intrekken'
+            3: 'Integraties: Zapier, n8n of je eigen code'
+        description: 'Koppel SolidInvoice aan je andere systemen: synchroniseer klanten, verstuur facturen en automatiseer je facturatie vanaf elke plek.'
+        headline: 'Toegang voor je software via de REST API'
+    team_seats:
+        bullets:
+            1: 'Meerdere gebruikers, elk met een eigen rol'
+            2: 'Gedeelde klant- en factuurgeschiedenis'
+            3: 'Activiteitenlogboek per gebruiker'
+        description: 'Werk samen met collega’s in SolidInvoice, zodat offertes, facturen en opvolging niet langer op één persoon neerkomen.'
+        headline: 'Nodig je team uit'
+    total_clients:
+        bullets:
+            1: 'Meer (of onbeperkt) klanten'
+            2: 'Dezelfde manier van werken, niets om te verhuizen'
+            3: 'Altijd te upgraden of downgraden'
+        description: 'Beheer meer klanten zonder met losse accounts te werken. Upgrade om nieuwe klanten te blijven toevoegen terwijl je groeit.'
+        headline: 'Klantenlimiet bereikt'
+    trial_move_up: '%plan% toevoegen aan je proefperiode'
+    trial_start_short: '%plan% gratis proberen'
+    upgrade_required: 'Voor deze functie is een upgrade nodig'
+    upgrade_to: 'Upgraden naar %plan%'
+    view_all_plans: 'Alle abonnementen bekijken'
+flash:
+    company_deleted: 'Het bedrijf is verwijderd.'
+    template_already_unlocked: 'Dit sjabloon is al ontgrendeld.'
+forgot_password:
+    check_email:
+        content: "We hebben je een e-mail gestuurd met een link waarmee je je wachtwoord kunt resetten.\n\nGeen e-mail ontvangen? Kijk in je spammap of probeer het opnieuw.\n"
+        expiry: 'Deze link verloopt over %tokenLifetime%'
+        heading: 'Kijk in je inbox'
+        title: 'E-mail verstuurd'
+    request:
+        back_to_login: 'Terug naar inloggen'
+        description: 'Wachtwoord vergeten? Vul je e-mailadres in om je wachtwoord te resetten.'
+        heading: 'Wachtwoord vergeten?'
+        submit: 'Wachtwoord resetten'
+        title: 'Wachtwoord vergeten?'
+        username: E-mailadres
+    reset:
+        heading: 'Reset je wachtwoord'
+        title: 'Wachtwoord resetten'
+form:
+    address: Adres
+    placeholder:
+        address_line: 'Appartement, verdieping, unit enz.'
+        choose: 'Maak een keuze...'
+        choose_currency: 'Kies een valuta'
+        city: Plaats
+        postal_code: Postcode
+        state_province: Staat/provincie
+        street: 'Voorbeeldstraat 123'
+        vat_example: 'bijv. NL123456789B01'
+    validate: Controleren
+    validate_vat: 'Btw-nummer controleren (alleen EU-landen)'
+installation:
+    already_installed: 'De applicatie is al geïnstalleerd'
+    database:
+        choose:
+            message: 'Weet je niet welke database je moet gebruiken? Voor de meeste gebruikers raden we %sqlite% aan. Je hoeft er niets extra voor in te stellen en het werkt uitstekend voor kleine en middelgrote bedrijven.'
+            title: 'Kies je databaseverbinding'
+        driver: Driver
+        drivers:
+            sqlite: 'Ingebouwde database (SQLite)'
+        host: Host
+        name: Databasenaam
+        password: Wachtwoord
+        port: Poort
+        recommended: Aanbevolen
+        select_driver: 'Kies een databasedriver'
+        type: Databasetype
+        user: Gebruikersnaam
+    finish_page:
+        add_clients:
+            description: 'Begin met het toevoegen van je klanten en hun contactgegevens'
+            title: 'Klanten toevoegen'
+        all_set: 'Alles staat klaar. Zullen we beginnen met factureren?'
+        configure_settings:
+            description: 'Pas je bedrijfsgegevens en voorkeuren aan'
+            title: 'Instellingen aanpassen'
+        create_invoice:
+            description: 'Maak binnen een paar tellen je eerste professionele factuur'
+            title: 'Factuur maken'
+        launch: 'SolidInvoice openen'
+        subtitle: 'Gefeliciteerd! SolidInvoice is geïnstalleerd en ingesteld.'
+        summary:
+            admin: 'Je beheerdersaccount is klaar voor gebruik'
+            database: 'De database is aangemaakt en ingesteld'
+            migrations: 'Alle benodigde migraties zijn uitgevoerd'
+            secret: 'De applicatie is beveiligd met een unieke geheime sleutel'
+            title: 'Samenvatting van de installatie'
+        title: 'Installatie voltooid!'
+        whats_next: 'Wat nu?'
+    flow:
+        database_config: Database
+        finish: Afronden
+        install: Installeren
+        review: Controleren
+        start: Start
+        system_requirements: Systeemvereisten
+        user_account: Gebruikersaccount
+    label: Installatie
+    process:
+        step:
+            admin_user: 'Beheerder aanmaken'
+            build_id: 'Build-ID genereren'
+            createdb: 'Database aanmaken'
+            migrations: 'Databaseschema aanmaken'
+            secret: 'Geheime sleutel genereren'
+        title:
+            busy: 'Bezig met installeren...'
+            complete: 'Installatie voltooid'
+    process_page:
+        connection_lost: 'De verbinding is verbroken of een stap is mislukt'
+        error: 'Fout: %message%'
+        hide_logs: 'Logs verbergen'
+        retry: 'Opnieuw proberen'
+        view_logs: 'Logs bekijken'
+    progress_complete: '%progress%% voltooid'
+    progress_log:
+        admin_user_created: 'Beheerder aangemaakt'
+        admin_user_exists: 'Er is al een beheerder, stap overgeslagen'
+        build_id_generated: 'Build-ID gegenereerd: %build_id%'
+        database_created: 'Database "%database%" aangemaakt'
+        schema_up_to_date: 'Het databaseschema is al bijgewerkt.'
+    requirements:
+        all_met: 'Je systeem voldoet aan alle vereisten'
+        all_met_message: 'Je kunt doorgaan met de installatie.'
+        mandatory: Vereist
+        message: 'Controleer of je systeem aan de minimumvereisten voldoet voordat je doorgaat.'
+        not_met: 'Je systeem voldoet niet aan alle vereisten'
+        optional: Aanbevolen
+    requirements_check:
+        gd:
+            help: 'Installeer de PHP-extensie GD'
+            test: 'De GD-extensie is nodig om pdf-facturen en -offertes te maken'
+        mbstring:
+            help: 'Installeer de PHP-extensie mbstring'
+            test: 'De mbstring-extensie is nodig om pdf-facturen en -offertes te maken'
+        openssl:
+            help: 'Installeer de extensie <strong>Openssl</strong> en schakel deze in.'
+            test: 'openssl moet geladen zijn'
+        php_version:
+            help: 'Je gebruikt PHP-versie "<strong>%installed%</strong>", maar SolidInvoice heeft minimaal PHP "<strong>%required%</strong>" nodig. Werk PHP bij voordat je SolidInvoice gebruikt, bij voorkeur naar de nieuwste versie.'
+            test: 'De PHP-versie moet minimaal %required% zijn (%installed% geïnstalleerd)'
+        writable_dir:
+            help: 'Geef de gebruiker van de webserver schrijfrechten voor de map "%dir%".'
+            test: 'De map "%dir%" moet beschrijfbaar zijn'
+    requirements_page:
+        cache_directory: Cachemap
+        config_directory: Configuratiemap
+        current_user: 'Huidige gebruiker'
+        edit_config_hint: 'Bewerk dit bestand om de PHP-instellingen te wijzigen'
+        log_directory: Logmap
+        max_execution_time: 'Maximale uitvoeringstijd'
+        memory_limit: Geheugenlimiet
+        operating_system: Besturingssysteem
+        php_config_file: PHP-configuratiebestand
+        php_version: PHP-versie
+        recommended: Aanbevolen
+        required: Vereist
+        status:
+            failed: Mislukt
+            passed: Geslaagd
+            warning: Waarschuwing
+        system_information: Systeeminformatie
+        upload_max_size: 'Maximale uploadgrootte'
+        web_server: Webserver
+    review:
+        admin_account: Beheerdersaccount
+        disabled: Uitgeschakeld
+        enabled: Ingeschakeld
+        language: Taal
+        message: 'Controleer de onderstaande gegevens. Als je doorgaat, begint de installatie met deze instellingen.'
+        telemetry: Gebruiksstatistieken
+        title: 'Controleer je installatie-instellingen'
+    start:
+        begin: 'Installatie starten'
+        feature:
+            clients:
+                description: 'Houd je klanten, contactpersonen en communicatie overzichtelijk bij'
+                title: Klantbeheer
+            insights:
+                description: 'Volg betalingen en uitgaven en bekijk uitgebreide financiële rapporten'
+                title: 'Financieel inzicht'
+            invoicing:
+                description: 'Maak binnen een paar tellen mooie facturen en offertes in je eigen stijl'
+                title: 'Professioneel factureren'
+            payments:
+                description: 'Laat klanten online betalen via verschillende betaalproviders'
+                title: 'Online betalingen'
+        intro: 'Je staat op het punt een krachtig opensource-facturatieplatform te installeren, waarmee je de financiën van je bedrijf eenvoudig beheert.'
+        ready: 'Klaar om te beginnen?'
+        screenshot_placeholder: '[Plaats voor schermafbeelding: voorbeeld van het dashboard]'
+        setup:
+            line1: 'Deze installatiewizard leidt je stap voor stap door de installatie.'
+            line2: 'Binnen een paar minuten heb je de database ingesteld, je account aangemaakt en kun je met SolidInvoice aan de slag.'
+            title: 'Snel en eenvoudig ingesteld'
+        tagline: 'Je complete oplossing voor facturen en betalingen'
+        thank_you: 'Bedankt dat je voor SolidInvoice kiest!'
+        welcome: 'Welkom bij'
+    step:
+        database_configuration: Databaseconfiguratie
+    telemetry:
+        details_toggle: 'Wat verzamelen we?'
+        never_sent:
+            heading: 'Wat we nooit versturen:'
+            items:
+                1: 'Facturen, offertes, klanten, betaalde bedragen of andere bedrijfsgegevens'
+                2: 'Namen, e-mailadressen, IP-adressen of andere gegevens waarmee iemand te herkennen is'
+        sent:
+            heading: 'Wat we versturen (anoniem en gebundeld):'
+            items:
+                1: 'Een willekeurige installatie-ID (niet gekoppeld aan jou of je gegevens)'
+                2: 'De SolidInvoice-versie en het type installatie (handmatig, Docker enz.)'
+                3: 'De PHP-versie, het besturingssysteem en de versie daarvan'
+                4: 'Het type en de versie van de database, en de ingestelde taal en regio'
+                5: 'Anonieme gebruiksgebeurtenissen (bijv. ‘er is een factuur gemaakt’), maar nooit de inhoud ervan'
+    title: '%app_name% installeren'
+    user_account:
+        application_url: 'URL van de applicatie'
+        application_url_help: 'De URL waarop deze SolidInvoice-installatie bereikbaar is. Zet het protocol ervoor (http:// of https://).'
+        email_address: E-mailadres
+        first_name: Voornaam
+        last_name: Achternaam
+        locale: Taal
+        locale_help: 'Op dit moment wordt alleen "en" ondersteund. Installeer de extensie ''intl'' om een andere taal en regio te kiezen.'
+        locale_label: 'Taal en regio'
+        locale_placeholder: 'Kies een taal en regio'
+        name: Naam
+        password: Wachtwoord
+        telemetry: 'Anonieme gebruiksstatistieken versturen'
+        telemetry_help: 'Help ons SolidInvoice te verbeteren door anonieme gebruiksgegevens te delen. We verzamelen nooit persoonlijke of zakelijke gegevens.'
+invoice:
+    action:
+        create: 'Factuur maken'
+        create_recurring: 'Terugkerende factuur maken'
+        edit: 'Factuur bewerken'
+        pay_now: 'Nu betalen'
+        pdf: Pdf
+        print: Afdrukken
+    amount_payable: 'Te betalen bedrag'
+    balance: 'Openstaand saldo'
+    balance_due: 'Nog te betalen'
+    client:
+        choose: 'Kies een klant'
+        create: 'Voeg er nu een toe'
+        create_new: 'Gegevens nieuwe klant'
+        empty: 'Je hebt nog geen klanten toegevoegd.'
+        inline:
+            currency_note: 'Voor deze klant wordt de standaardvaluta van het systeem gebruikt.'
+    clone:
+        success: 'De factuur is gedupliceerd'
+    create:
+        new: 'Factuur maken'
+        subtitle: 'Maak professionele facturen voor je klanten'
+        success: 'De factuur is gemaakt'
+        title: 'Factuur maken'
+    custom_fields: 'Aangepaste velden'
+    date: Factuurdatum
+    edit:
+        paid: 'Je kunt een factuur die al betaald is niet meer bewerken'
+        success: 'De factuur is bijgewerkt'
+        title: 'Factuur bewerken'
+    email:
+        send_failed: 'De factuur kon niet worden gemaild. Controleer de e-mailconfiguratie bij Instellingen.'
+    external:
+        footer:
+            cta: 'Verstuur gratis je eigen facturen'
+            description: 'Factureren voor freelancers en kleine bedrijven'
+            powered_by: 'Powered by'
+        tagline: 'Professioneel factureren, zonder gedoe'
+    from: Van
+    grid:
+        balance: Saldo
+        invoice_number: Factuurnr.
+        next_run_date: 'Volgende datum'
+        payable: 'Te betalen'
+    id:
+        cancel: 'Bewerken van factuur-ID annuleren'
+        edit: 'Factuur-ID bewerken'
+        save: 'Factuur-ID opslaan'
+    invoice_status:
+        overdue: 'Te laat'
+    invoice_taxes:
+        add: 'Belasting op de factuur toevoegen'
+        heading:
+            direction: Richting
+            note: Opmerking
+        informational: 'Ter informatie'
+        remove: 'Belasting van de factuur verwijderen'
+        subtitle: 'Voeg belastingen over de hele factuur toe, zoals bronbelasting (TDS) of vaste toeslagen.'
+    item:
+        add: 'Regel toevoegen'
+        description:
+            add: 'Toelichting toevoegen'
+            label: 'Toelichting bij de regel'
+            placeholder: 'Beschrijf de dienst of het product...'
+        heading:
+            name: Omschrijving
+            price: Prijs
+            qty: Aantal
+        name:
+            label: 'Omschrijving van de regel'
+            placeholder: 'bijv. Website-ontwerp'
+        remove: 'Regel verwijderen'
+        reorder: 'Volgorde wijzigen: sleep de regel of verplaats deze met de pijltoetsen omhoog en omlaag'
+        reordered: 'Regel verplaatst naar positie %position% van %total%'
+        tax:
+            add: '+ Btw toevoegen'
+            remove: 'Btw verwijderen'
+    items:
+        empty:
+            description: 'Voeg je eerste regel toe om te beginnen'
+            title: 'Nog geen regels'
+        title: Factuurregels
+    label: Factuurnr.
+    line_tax: 'Btw op regels'
+    list:
+        recurring_title: 'Terugkerende facturen'
+        title: Facturen
+    manual_reminder:
+        error:
+            invalid_csrf: 'Ongeldig CSRF-token'
+            no_contacts: 'De herinnering kan niet worden verstuurd: de factuur heeft geen contactpersonen'
+            send_failed: 'De betalingsherinnering kon niet worden verstuurd'
+        success: 'De betalingsherinnering is verstuurd'
+    menu:
+        list: Facturenlijst
+        main: Facturen
+        recurring:
+            create: 'Terugkerende factuur maken'
+            list: 'Lijst met terugkerende facturen'
+            main: 'Terugkerende facturen'
+    modal:
+        send_paid:
+            confirm: 'Factuur versturen'
+            heading: 'Betaalde factuur opnieuw versturen?'
+            message: 'De e-mail met factuur %invoice_id% wordt opnieuw verstuurd naar de onderstaande contactpersonen.'
+            recipients: 'De e-mail gaat naar:'
+            title: 'Betaalde factuur versturen'
+        send_reminder:
+            confirm: 'Herinnering versturen'
+            heading: 'Betalingsherinnering versturen?'
+            message: 'De onderstaande contactpersonen krijgen per e-mail een betalingsherinnering voor factuur %invoice_id%.'
+            recipients: 'De e-mail gaat naar:'
+            title: 'Betalingsherinnering versturen'
+    notes: Notities
+    number_prefix: Nr.
+    paid_date: 'Betaald op'
+    payment:
+        label: Betaling
+    payment_terms:
+        due_help: 'Berekend op basis van de betalingsvoorwaarden. Kies ‘Aangepast’ om zelf een datum te kiezen.'
+        label: Betalingsvoorwaarden
+        recurring_help: 'Voor elke factuur die hieruit ontstaat gelden deze voorwaarden, gerekend vanaf de factuurdatum.'
+    pdf:
+        due_today: 'VERVALT VANDAAG'
+        payment_description: 'Klik op de knop of ga naar de onderstaande URL om veilig online te betalen.'
+        payment_title: 'Deze factuur online betalen'
+        payment_url_label: Betaallink
+        title: FACTUUR
+    recurring:
+        activate_start: 'Activeren en starten'
+        create:
+            subtitle: 'Laat facturen automatisch aanmaken'
+            title: 'Terugkerende factuur maken'
+        date_start: Startdatum
+        day_of_month:
+            label: 'Dag van de maand'
+            placeholder: 'Kies een dag'
+        days:
+            friday: vrijdag
+            monday: maandag
+            saturday: zaterdag
+            sunday: zondag
+            thursday: donderdag
+            tuesday: dinsdag
+            wednesday: woensdag
+        days_of_month: 'Dagen van de maand'
+        edit:
+            title: 'Terugkerende factuur bewerken'
+        end_after_occurrences: 'Eindigt na aantal facturen'
+        end_date: Einddatum
+        end_occurrence_placeholder: 'Aantal facturen'
+        end_type: 'Herhaling eindigt'
+        end_type_option:
+            after: 'Na een aantal keer'
+            never: Nooit
+            'on': 'Op een bepaalde datum'
+        frequency: Frequentie
+        frequency_summary:
+            daily: 'Elke dag'
+            list_last_separator: ' en '
+            list_separator: ', '
+            monthly: 'Elke %days% van de maand'
+            weekly: 'Elke %days%'
+            yearly: 'Elk jaar in %months%'
+        generated: 'Aangemaakte facturen'
+        months:
+            april: april
+            august: augustus
+            december: december
+            february: februari
+            january: januari
+            july: juli
+            june: juni
+            march: maart
+            may: mei
+            november: november
+            october: oktober
+            september: september
+        pause: Pauzeren
+        repeats_in_months: 'Herhalen in maanden'
+        repeats_on: 'Herhalen op'
+        resume: Hervatten
+        schedule:
+            description: 'Stel in wanneer facturen automatisch worden aangemaakt'
+            title: Herhalingsschema
+        start_date: Startdatum
+        total_generated: 'Aantal aangemaakt'
+        type:
+            daily: Dagelijks
+            label: 'Type herhaling'
+            monthly: Maandelijks
+            placeholder: 'Kies een type herhaling'
+            weekly: Wekelijks
+            yearly: Jaarlijks
+        upcoming: 'Volgende datums'
+        variables:
+            day: 'De dag van de factuur (bijv. "15")'
+            day_name: 'De naam van de dag (bijv. "woensdag")'
+            example_input: 'Abonnement voor {month}'
+            example_label: Voorbeeld
+            example_output: 'Abonnement voor %month%'
+            help_button: 'Beschikbare variabelen voor factuurregels'
+            month: 'De naam van de maand (bijv. "januari")'
+            text: 'Je kunt de volgende variabelen in factuurregels gebruiken. Ze worden ingevuld zodra er een factuur wordt aangemaakt:'
+            year: 'Het jaar (bijv. "2026")'
+    save:
+        draft: 'Opslaan als concept'
+        publish: 'Definitief maken'
+        publish_only: 'Definitief maken zonder te versturen'
+        send: 'Naar klant versturen'
+        update: 'Wijzigingen opslaan'
+    send:
+        invalid_csrf: 'Ongeldig CSRF-token'
+        no_recipients: 'Er is niemand om deze factuur naartoe te sturen. Bewerk de factuur en kies een contactpersoon met een e-mailadres.'
+        resend_link: 'vraag een nieuwe link aan'
+        verify_hint: 'Bevestig je e-mailadres om facturen te versturen. Geen e-mail ontvangen? Kijk in je spammap of'
+    send_to: 'Factuur versturen naar:'
+    stats:
+        active_recurring: 'Actief terugkerend'
+        outstanding_balance: 'Openstaand bedrag'
+        pending_invoices: Openstaand
+        status_breakdown: 'Verdeling per status'
+        status_format: '%active% actief, %draft% concept, %paused% gepauzeerd'
+        total_generated: 'Aantal aangemaakt'
+        total_income: 'Totale inkomsten'
+        total_invoices: 'Aantal facturen'
+        upcoming_7_days: 'Gepland in de komende 7 dagen'
+    subtotal: Subtotaal
+    summary: Factuuroverzicht
+    tabs:
+        active: Actief
+        archived: Gearchiveerd
+        label: 'Navigatie van de facturenlijst'
+        recurring_active: Actief
+        recurring_archived: Gearchiveerd
+        recurring_completed: Voltooid
+    template:
+        compact:
+            label: FACTUUR
+        default:
+            contact_email: 'E-mail: %email%'
+            from: 'Van:'
+            payment: 'Betaling:'
+            to: 'Aan:'
+        editorial:
+            heading: Factuuroverzicht
+            signoff: 'Met dank,'
+        friendly:
+            greeting: 'Hallo %name%,'
+            intro: 'Nogmaals bedankt voor de fijne samenwerking. Hierbij de factuur voor het uitgevoerde werk. Klopt er iets niet? Laat het gerust weten.'
+            signoff: 'Hartelijke groet en tot snel.'
+        modern:
+            label: Overzicht
+        photographer:
+            client_label: Voor
+            intro_title: 'Bedankt voor de samenwerking'
+            signoff: 'Graag tot een volgende samenwerking,'
+            studio_label: 'Uit de studio van'
+            subtitle: 'Fotografie en visuele verhalen'
+        studio:
+            client: Klant
+            deliverable: 'Geleverd werk'
+            engagement: 'Opdracht voor %client%'
+            project_label: Project
+            studio: Studio
+    terms: 'Algemene voorwaarden'
+    terms_notes:
+        title: 'Voorwaarden en notities'
+        toggle: 'Voorwaarden en notities tonen of verbergen'
+    test_copy:
+        button: 'Mail mij een testexemplaar'
+        sent: 'Het testexemplaar is verstuurd. Open het in je inbox en bevestig je e-mailadres om facturen te kunnen versturen.'
+        too_many: 'Je hebt al je testexemplaren gebruikt. Bevestig je e-mailadres via de link die we je hebben gestuurd om facturen te kunnen versturen.'
+    title: 'Factuur #%id%'
+    to: Aan
+    total_due: 'Totaal te betalen'
+    totals:
+        title: Overzicht
+    transition:
+        action:
+            accept: 'De factuur is geaccepteerd'
+            archive: 'De factuur is gearchiveerd'
+            cancel: 'De factuur is geannuleerd'
+            edit: 'De factuur is weer een concept'
+            new: 'De factuur is nu een concept'
+            overdue: 'De factuur is nu te laat'
+            pay: 'De factuur is betaald'
+            reopen: 'De factuur is heropend'
+            sent: 'De factuur is verstuurd'
+        exception:
+            accept: 'De factuur kan niet worden geaccepteerd'
+            archive: 'De factuur kan niet worden gearchiveerd'
+            cancel: 'De factuur kan niet worden geannuleerd'
+            pay: 'De factuur kan niet worden betaald'
+            reopen: 'De factuur kan niet worden heropend'
+            sent: 'De factuur kan niet worden verstuurd'
+        recurring:
+            action:
+                activate: 'De terugkerende factuur is nu actief'
+                archive: 'De terugkerende factuur is gearchiveerd'
+                cancel: 'De terugkerende factuur is geannuleerd'
+                complete: 'Het schema van de terugkerende factuur is voltooid'
+                edit: 'De terugkerende factuur is weer een concept'
+                new: 'De terugkerende factuur is nu een concept'
+                pause: 'De terugkerende factuur is gepauzeerd'
+                resume: 'De terugkerende factuur is hervat'
+    view:
+        online: 'Bekijk deze factuur online op: %url%'
+        payments: Betalingen
+        related_quote: 'Bijbehorende offerte'
+        toolbar:
+            cancel: 'Factuur annuleren'
+            clone: Dupliceren
+            copy_link: 'Klantlink kopiëren'
+            link_copied: 'Link gekopieerd'
+            more_actions: 'Meer acties'
+            pay_now: 'Nu betalen'
+            reopen: Heropenen
+            send: Versturen
+            send_reminder: 'Herinnering versturen'
+            toggle_dropdown: 'Menu openen of sluiten'
+            view_quote: 'Offerte bekijken'
+    withholding: Inhouding
+label:
+    client: Klant
+    created: Aangemaakt
+    description: Omschrijving
+    email_address: E-mailadres
+    invoice: Factuur
+    loading: Laden...
+    name: Naam
+    'no': Nee
+    optional: Optioneel
+    options: Opties
+    quote: Offerte
+    required: Verplicht
+    search: Zoeken
+    status: Status
+    'yes': Ja
+layout:
+    add_company: 'Bedrijf toevoegen'
+    api_keys: API-sleutels
+    aria:
+        logo: Tabler
+        open_create_menu: 'Menu voor nieuwe items openen'
+        open_user_menu: 'Gebruikersmenu openen'
+    data_export: Gegevensexport
+    documentation: Documentatie
+    feedback: 'Feedback geven'
+    powered_by: 'Powered by'
+    profile: Profiel
+    sponsor: Sponsoren
+    unsplash_credit: 'Download gratis hogeresolutiefoto’s van Julian Zett en gebruik ze zoals je wilt'
+licensing:
+    product:
+        remove_branding:
+            description: 'Verwijder de SolidInvoice-vermelding van je facturen, offertes, e-mails en klantportaal.'
+            label: 'SolidInvoice-vermelding verwijderen'
+        template:
+            description: 'Ontgrendelt voor altijd één ontwerpsjabloon voor één bedrijf.'
+            label: Factuursjabloon
+mcp:
+    connected_apps:
+        empty: 'Je hebt nog geen AI-agents gekoppeld.'
+        last_used: 'Laatst gebruikt'
+        never_used: 'Nooit gebruikt'
+        revoke: Intrekken
+        scopes: Scopes
+        title: 'Gekoppelde apps'
+    consent:
+        authorize: Autoriseren
+        company: Bedrijf
+        heading: '%client% wil toegang tot je SolidInvoice-account'
+        permissions: 'Gevraagde machtigingen'
+        redirect: 'Callback: %uri%'
+        remember: 'Niet meer vragen voor deze combinatie van app en bedrijf'
+        revoke_hint: 'Je kunt de toegang van deze app altijd intrekken bij je'
+        revoke_hint_link: 'gekoppelde apps'
+        scope:
+            read: 'Je facturen, offertes, klanten, betalingen, belastingen, producten en statistieken bekijken'
+            write: 'Facturen, offertes, klanten, betalingen, belastingen en producten maken en wijzigen'
+        title: 'App autoriseren'
+    error:
+        title: Autorisatiefout
+    upgrade:
+        contact_admin: 'Vraag je beheerder om het abonnement te upgraden en MCP-toegang in te schakelen.'
+        description: 'Je huidige abonnement bevat geen MCP-toegang. Upgrade je abonnement om AI-agents en tools te autoriseren.'
+        title: 'MCP-toegang niet beschikbaar'
+menu:
+    addons: Add-ons
+    products: Producten
+    top:
+        api: API-tokens
+        custom_fields: 'Aangepaste velden'
+        integrations: Integraties
+        logout: Uitloggen
+        profile: Profiel
+        settings: Instellingen
+        system: Systeem
+        tax: Btw-tarieven
+        users: Gebruikers
+notification:
+    flash:
+        added: 'De integratie is toegevoegd'
+        deleted: 'De integratie is verwijderd'
+        no_delete_permission: 'Je hebt geen toestemming om deze integratie te verwijderen'
+        not_exist: 'De integratie bestaat niet'
+        updated: 'De integratie is bijgewerkt'
+        validation_errors: 'Corrigeer de validatiefouten'
+    integration:
+        add: 'Integratie toevoegen: %type%'
+        configure_credentials: 'Inloggegevens van de meldingsintegratie instellen'
+        delete: 'Integratie verwijderen'
+        delete_confirm: 'Weet je zeker dat je %name% wilt verwijderen?'
+        delete_title: 'Integratie verwijderen'
+        delete_undone: 'Dit kan niet ongedaan worden gemaakt'
+        delete_warning: 'De meldingsintegratie wordt verwijderd. Dit kan niet worden teruggedraaid.'
+        save: 'Integratie opslaan'
+        save_button: 'Integratie opslaan'
+    marketplace:
+        all_providers: 'Alle providers'
+        browse: 'Integraties bekijken'
+        clear_search: 'Zoekopdracht wissen'
+        close_esc: 'Sluiten (Esc)'
+        configure: Configureren
+        configured: Ingesteld
+        configured_title: 'Ingestelde integraties'
+        edit: '%name% bewerken'
+        empty_subtitle: 'Stel je eerste meldingsintegratie in om meldingen via sms of chat te versturen.'
+        empty_title: 'Geen integraties ingesteld'
+        featured_providers: 'Uitgelichte providers'
+        heading: Meldingsintegraties
+        modal_title: 'Meldingsintegratie instellen'
+        no_results: 'Geen integraties gevonden voor je zoekopdracht'
+        search_aria: 'Meldingsintegraties zoeken'
+        search_placeholder: 'Integraties zoeken...'
+        subtitle: 'Verstuur meldingen via sms of chatplatforms'
+        title: Marketplace
+    provider:
+        amazon_sns: 'Sms- en pushberichten versturen met Amazon SNS'
+        discord: 'Berichten naar Discord-servers sturen'
+        fake_chat: 'Chatmeldingen testen tijdens de ontwikkeling'
+        fake_sms: 'Sms-meldingen testen zonder echte berichten te versturen'
+        generic: 'Meldingen via %name% versturen (%type%)'
+        google_chat: 'Meldingen naar ruimtes in Google Chat sturen'
+        mattermost: 'Zelf gehoste teamcommunicatie'
+        message_bird: 'Wereldwijd sms-platform'
+        microsoft_teams: 'Berichten in Microsoft Teams-kanalen plaatsen'
+        rocket_chat: 'Opensource-chatplatform voor teams'
+        sinch: 'Cloudcommunicatie voor het versturen van sms’jes'
+        slack: 'Meldingen naar Slack-kanalen sturen'
+        telegram: 'Meldingen versturen via Telegram-bots'
+        twilio: 'Sms-meldingen versturen met Twilio'
+        type_chat: chat
+        vonage: 'Betrouwbaar sms’en via Vonage (voorheen Nexmo)'
+    send_failed: 'De melding kon niet worden verstuurd. Controleer de e-mailconfiguratie bij Instellingen.'
+    type:
+        chat: Chat
+        sms: Sms
+        unknown: Onbekend
+notifications:
+    categories:
+        client: 'Meldingen over klanten'
+        invoice: 'Meldingen over facturen'
+        other: 'Overige meldingen'
+        payment: 'Meldingen over betalingen'
+        quote: 'Meldingen over offertes'
+    email_always_available: 'Meldingen per e-mail zijn altijd beschikbaar. Voeg integraties toe om meldingen ook via andere kanalen te ontvangen.'
+    email_channel: E-mail
+    empty:
+        description: 'Zodra er in het systeem gebeurtenissen beschikbaar zijn waarover je meldingen kunt krijgen, zie je ze hier'
+        title: 'Geen meldingen beschikbaar'
+    events:
+        client_created:
+            description: 'Als er een nieuwe klant aan je account is toegevoegd'
+            title: 'Klant toegevoegd'
+        invoice_overdue:
+            description: 'Als de vervaldatum van een openstaande factuur is verstreken'
+            title: 'Factuur te laat'
+        invoice_reminder:
+            description: 'Herinnering aan klanten over facturen die bijna vervallen of te laat zijn'
+            title: 'Betalingsherinnering voor factuur'
+        invoice_reminder_stopped:
+            description: 'Als de laatste automatische herinnering voor een achterstallige factuur is verstuurd'
+            title: 'Factuur zelf opvolgen'
+        invoice_status_changed:
+            description: 'Als de status van een factuur verandert (concept, verstuurd, betaald enz.)'
+            title: 'Factuurstatus gewijzigd'
+        payment_received:
+            description: 'Als er een betaling voor een factuur is ontvangen'
+            title: 'Betaling ontvangen'
+        quote_status_changed:
+            description: 'Als de status van een offerte verandert (concept, verstuurd, geaccepteerd enz.)'
+            title: 'Offertestatus gewijzigd'
+        recurring_invoice_created:
+            description: 'Als er automatisch een factuur is aangemaakt op basis van een terugkerende factuur'
+            title: 'Terugkerende factuur aangemaakt'
+    flash:
+        saved: 'Je meldingsvoorkeuren zijn opgeslagen.'
+    manage_integrations: 'Integraties beheren'
+    notification_channels: Meldingskanalen
+    save_preferences: 'Voorkeuren opslaan'
+    subtitle: 'Kies over welke gebeurtenissen je meldingen wilt krijgen en waar je ze ontvangt'
+    title: Meldingsvoorkeuren
+onboarding:
+    company:
+        description: 'Vul je bedrijfsnaam en valuta in. Daarna maak en verstuur je je eerste factuur.'
+        fields:
+            currency:
+                help: 'De valuta voor je facturen en offertes'
+                label: Valuta
+            heard_about:
+                choices:
+                    ai_assistant: 'ChatGPT / Claude / AI-assistent'
+                    colleague: 'Een collega of klant'
+                    github: 'GitHub / zelf hosten'
+                    google: 'Zoeken via Google'
+                    invoice_received: 'Een factuur die ik ontving'
+                    launch: 'Product Hunt / Hacker News'
+                    other: Anders
+                    review_site: 'Reviewsite (G2, Capterra)'
+                label: 'Hoe heb je SolidInvoice gevonden? (optioneel)'
+                other_placeholder: 'Waar heb je over ons gehoord?'
+                placeholder: 'Maak een keuze'
+            name:
+                help: 'Zo staat je bedrijf op facturen en offertes'
+                label: Bedrijfsnaam
+                placeholder: 'Voorbeeld B.V.'
+        submit: 'Door naar je eerste factuur'
+        title: 'Wie verstuurt de factuur?'
+        welcome: 'Welkom bij %app_name%!'
+    flash:
+        first_invoice: 'Je bedrijf is ingesteld. Laatste stap: voeg je klant toe en verstuur je eerste factuur.'
+    page_title: 'Aan de slag - %app_name%'
+payment:
+    action:
+        pay: 'Nu betalen'
+    amount:
+        help: 'Vul het bedrag in dat je wilt betalen'
+        label: 'Te betalen bedrag'
+    balance_remaining: 'Resterend saldo'
+    capture_online:
+        help: 'Als dit is ingeschakeld, ga je naar de betaalprovider om de betaling af te ronden'
+        label: 'Betaling online verwerken'
+    create:
+        credit: 'Tegoed:'
+        exception:
+            amount_exceeds_balance: 'Het bedrag is hoger dan het openstaande saldo'
+            invoice_cannot_be_paid: 'Deze factuur kan niet worden betaald'
+            no_payment_methods: 'Er zijn op dit moment geen betaalmethoden beschikbaar'
+            not_enough_credit: 'Er is niet genoeg tegoed beschikbaar'
+        invoice_date: Factuurdatum
+        payment_label: Betaling
+        subtitle: 'Rond je betaling veilig af'
+        title: 'Factuur #%id% betalen'
+    details: Betalingsgegevens
+    flash:
+        status:
+            authorized: 'De betaling is geautoriseerd'
+            cancelled: 'De betaling is geannuleerd'
+            credit: 'Deze betaling is omgezet in tegoed.'
+            expired: 'De betaling is verlopen'
+            failed: 'De betaling is mislukt'
+            new: 'Er is een nieuwe betaling aangemaakt'
+            pending: 'De betaling staat nog open'
+            refunded: 'De betaling is terugbetaald'
+            success: 'De betaling is voltooid'
+            suspended: 'De betaling is opgeschort'
+            unconfirmed: 'We konden deze betaling nog niet bevestigen. Kijk straks nog eens of neem contact op met je betaalprovider.'
+            unknown: 'Er is een onbekende fout opgetreden'
+    form:
+        help:
+            internal: 'Schakel dit in als je deze betaalmethode alleen intern wilt gebruiken. Klanten kunnen er dan niet mee betalen.'
+        label:
+            internal: 'Alleen voor intern gebruik'
+        payment_method:
+            placeholder: 'Kies een betaalmethode'
+    gateway:
+        _fallback:
+            tagline: 'Ontvang betalingen via deze betaalprovider.'
+        about:
+            title: 'Over deze betaalprovider'
+        authorize_net_aim:
+            display_name: 'Authorize.Net (AIM)'
+            tagline: 'Verouderde AIM-integratie van Authorize.Net.'
+        badge:
+            advanced: Geavanceerd
+            recommended: Aanbevolen
+        bank_transfer:
+            display_name: Bankoverschrijving
+            overview: 'Registreer betalingen die klanten per bankoverschrijving doen. Zet je bankgegevens op je facturen, zodat klanten weten waar ze naartoe moeten overmaken. Markeer de factuur als betaald zodra het geld binnen is.'
+            tagline: 'Registreer betalingen per bankoverschrijving.'
+        be2bill_direct:
+            display_name: 'Be2Bill Direct'
+            tagline: 'Verouderde directe integratie van Be2Bill.'
+        be2bill_offsite:
+            display_name: 'Be2Bill Offsite'
+            tagline: 'Verouderde integratie met betaalpagina bij Be2Bill.'
+        card_terminal:
+            display_name: Pinautomaat
+            overview: 'Registreer kaartbetalingen die je zelf met je eigen pinautomaat aanneemt. SolidInvoice schrijft niets van de kaart af. Je markeert de factuur als betaald zodra de betaling op de automaat is goedgekeurd.'
+            tagline: 'Registreer kaartbetalingen via je eigen pinautomaat.'
+        cash:
+            display_name: Contant
+            overview: 'Registreer contant geld dat je van klanten ontvangt. Er wordt online niets afgeschreven. Je markeert de factuur als betaald zodra je het geld hebt ontvangen.'
+            tagline: 'Registreer contante betalingen.'
+        cheque:
+            display_name: Cheque
+            overview: 'Registreer cheques die je van klanten ontvangt. Er wordt online niets afgeschreven. Je markeert de factuur als betaald zodra de cheque is verzilverd.'
+            tagline: 'Registreer betalingen per cheque.'
+        compare:
+            title: 'Weet je niet welke je moet kiezen?'
+        custom:
+            display_name: 'Eigen betaalmethode'
+            overview: 'Stel je eigen betaalmethode in, bijvoorbeeld een lokale betaalapp of een betaalprovider die niet in SolidInvoice staat. Je registreert de betalingen handmatig.'
+            tagline: 'Maak een eigen betaalmethode en registreer betalingen handmatig.'
+        field:
+            enabled:
+                help: 'Schakel dit in om de betaalmethode beschikbaar te maken. Laat het uitgeschakeld zolang je nog bezig bent met instellen.'
+                label: Ingeschakeld
+            name:
+                help: 'Een naam waaraan je deze methode in SolidInvoice herkent. Alleen jij ziet die, je klanten niet. Bijvoorbeeld ‘Stripe - hoofdaccount’.'
+                label: Weergavenaam
+                placeholder: 'bijv. Stripe - hoofdaccount'
+            paypal:
+                partner:
+                    help: 'Je Payflow-partner, meestal ‘PayPal’.'
+                    label: Partner
+                password:
+                    help: 'Staat op dezelfde pagina met PayPal API-gegevens. Laat dit veld bij het bewerken leeg om de opgeslagen waarde te behouden.'
+                    label: API-wachtwoord
+                signature:
+                    help: 'De lange handtekening die bij je PayPal API-gegevens staat.'
+                    label: API-handtekening
+                username:
+                    help: 'Te vinden in je PayPal-account bij Account Settings > API access > NVP/SOAP API credentials.'
+                    label: API-gebruikersnaam
+                vendor:
+                    help: 'De ID waarmee je als verkoper inlogt bij Payflow (vendor).'
+                    label: 'Vendor / merchant login'
+            sandbox:
+                help: 'Gebruik de testomgeving van de betaalprovider met testgegevens. Er gaat geen echt geld om. Schakel dit uit om echte betalingen te ontvangen.'
+                label: 'Testmodus (sandbox)'
+            stripe:
+                publishable_key:
+                    help: 'Begint met "pk_". Deze sleutel mag openbaar zijn: hij identificeert alleen je Stripe-account in de browser.'
+                    label: 'Publiceerbare sleutel'
+                secret_key:
+                    help: 'Begint met "sk_". Houd deze sleutel geheim en deel hem nooit: hiermee kunnen betalingen via je account worden uitgevoerd.'
+                    label: 'Geheime sleutel'
+        klarna_checkout:
+            display_name: 'Klarna Checkout'
+            tagline: 'Verouderde checkout-integratie van Klarna.'
+        klarna_invoice:
+            display_name: 'Klarna Invoice'
+            tagline: 'Verouderde factuurintegratie van Klarna.'
+        marketplace:
+            subtitle: 'Kies hoe je betalingen van je klanten wilt ontvangen, of registreer betalingen die je offline ontvangt.'
+        offline:
+            display_name: 'Offline betaling'
+            overview: 'Registreer hiermee betalingen die je buiten de app ontvangt, zoals een cheque, een pinbetaling of een andere methode. Er wordt niets automatisch afgeschreven. Je markeert de factuur gewoon als betaald.'
+            tagline: 'Registreer een betaling die buiten SolidInvoice om is gedaan.'
+        payex:
+            display_name: PayEx
+            tagline: 'Verouderde integratie van PayEx.'
+        paypal:
+            comparison: 'PayPal Express Checkout (aanbevolen): werkt met een gewoon zakelijk PayPal-account en is voor bijna iedereen de juiste keuze. PayPal Pro (Payflow): klanten blijven op je eigen site, maar je hebt een betaald PayPal Payments Pro- of Payflow-account nodig. Kies Pro alleen als PayPal dit speciaal voor je heeft ingesteld.'
+            setup_label: 'Je PayPal API-gegevens ophalen'
+        paypal_express_checkout:
+            display_name: 'PayPal Express Checkout'
+            overview: 'Met PayPal Express Checkout gaat je klant naar PayPal om de betaling goed te keuren en komt daarna terug in SolidInvoice. Klanten kunnen betalen met hun PayPal-saldo of met een creditcard of betaalpas. Voor kaartbetalingen is geen PayPal-account nodig.'
+            tagline: 'Laat klanten betalen met hun PayPal-account of een kaart.'
+        paypal_pro_checkout:
+            display_name: 'PayPal Pro (Payflow)'
+            overview: 'PayPal Pro (Payflow) verwerkt kaartbetalingen zonder klanten naar PayPal te sturen. Je hebt er een betaald PayPal Payments Pro- of Payflow-account voor nodig. Heb je dat niet? Gebruik dan PayPal Express Checkout.'
+            tagline: 'Ontvang kaartbetalingen op je eigen site (PayPal Pro-account nodig).'
+        section:
+            credentials:
+                subtitle: 'Koppel je account. Je vindt deze sleutels in het dashboard van je provider.'
+                title: Inloggegevens
+            details:
+                subtitle: 'Hoe je deze betaalmethode in SolidInvoice herkent.'
+                title: Gegevens
+            more:
+                subtitle: 'Extra en verouderde betaalproviders. Gebruik deze alleen als je er al een account hebt.'
+                title: 'Meer betaalproviders'
+            offline:
+                subtitle: 'Registreer betalingen die je buiten SolidInvoice ontvangt, zoals contant geld of een bankoverschrijving.'
+                title: 'Offline en handmatige methoden'
+            online:
+                subtitle: 'Laat kaartbetalingen automatisch verwerken. Je klant betaalt via een beveiligde betaalpagina.'
+                title: 'Online betaalproviders'
+        setup:
+            default_label: 'Zo kom je aan je API-sleutels'
+        stripe:
+            comparison: 'Stripe Checkout (aanbevolen): de betaalpagina staat bij Stripe. Dit is het eenvoudigst in te stellen en het veiligst, zonder extra complianceverplichtingen voor jou. Stripe.js: de kaartvelden staan direct in SolidInvoice. Dat oogt meer als één geheel, maar je krijgt meer verantwoordelijkheid voor PCI-compliance. Twijfel je? Kies dan Stripe Checkout.'
+            setup_label: 'Je Stripe API-sleutels ophalen'
+        stripe_checkout:
+            display_name: 'Stripe Checkout'
+            overview: 'Stripe stuurt je klant naar een beveiligde betaalpagina bij Stripe en na de betaling weer terug. Het is de snelste en veiligste manier om kaartbetalingen te ontvangen, omdat Stripe alle gevoelige kaartgegevens voor je verwerkt.'
+            tagline: 'Ontvang kaartbetalingen via een beveiligde betaalpagina van Stripe.'
+        stripe_js:
+            display_name: Stripe.js
+            overview: 'Met Stripe.js staan de invoervelden voor kaartgegevens direct in SolidInvoice en gaat de klant niet naar Stripe. Het afrekenen verloopt zo soepeler, maar je krijgt meer verantwoordelijkheid voor PCI-compliance. De meeste bedrijven kunnen beter Stripe Checkout gebruiken.'
+            tagline: 'Zet kaartvelden direct in SolidInvoice (geavanceerd).'
+    history:
+        title: Betalingsgeschiedenis
+    invoice_details: Factuurgegevens
+    invoice_summary: Factuuroverzicht
+    line_items: Factuurregels
+    list:
+        grid:
+            amount: Bedrag
+            completed_date: 'Voltooid op'
+            invoice: Factuur
+            invoice_number: Factuurnr.
+            message: Bericht
+            method: Betaalmethode
+        title: Betalingen
+    marketplace:
+        action:
+            configure: Configureren
+        active:
+            title: 'Actieve betaalmethoden'
+        badge:
+            configured: Ingesteld
+            disabled: Uitgeschakeld
+            enabled: Ingeschakeld
+            test_mode: Testmodus
+        edit_aria: '%name% bewerken'
+        empty:
+            browse: 'Betaalproviders bekijken'
+            no_gateways: 'Geen betaalproviders gevonden voor je zoekopdracht'
+            no_methods: 'Geen betaalmethoden ingesteld'
+            no_methods_hint: 'Kies links in de marketplace een betaalprovider om te beginnen.'
+        gateways:
+            title: Betaalproviders
+        modal:
+            close_title: 'Sluiten (Esc)'
+            title: 'Betaalprovider instellen'
+        search:
+            aria: 'Betaalproviders zoeken'
+            clear: 'Zoekopdracht wissen'
+            placeholder: 'Betaalproviders zoeken...'
+        tab:
+            active: Actief
+            marketplace: Marketplace
+    menu:
+        main: Betalingen
+        methods: Betaalmethoden
+        receipts: Betaalbewijzen
+    method:
+        add: 'Betaalmethode toevoegen'
+        credit: Tegoed
+        delete_has_payments: 'Deze betaalmethode kan niet worden verwijderd, omdat er betalingen aan gekoppeld zijn'
+        deleted: 'De betaalmethode is verwijderd'
+        invalid_gateway_name: 'Ongeldige naam voor de betaalprovider'
+        label: Betaalmethode
+        not_found: 'De betaalmethode bestaat niet'
+        offline: Offline
+        online: Online
+        updated: 'De betaalmethode is bijgewerkt.'
+        validation_errors: 'Corrigeer de validatiefouten'
+    method_settings:
+        choice:
+            placeholder: 'Maak een keuze'
+    methods:
+        available: 'Beschikbare betaalmethoden'
+        title: Betaalmethoden
+    notes:
+        help: 'Deze notities zijn alleen voor intern gebruik'
+        label: Notities
+        placeholder: 'Voeg eventueel notities over deze betaling toe...'
+    receipt:
+        action:
+            download: 'Betaalbewijs downloaden'
+            send: 'Betaalbewijs versturen'
+            view: 'Betaalbewijs bekijken'
+        amount_paid: 'Betaald bedrag'
+        balance: 'Resterend saldo'
+        confirm_send: 'Het betaalbewijs van elke geselecteerde betaling mailen naar de contactpersonen op de factuur?'
+        description: 'Betaling voor factuur #%invoice%'
+        empty:
+            description: 'Voor elke ontvangen betaling is een betaalbewijs beschikbaar.'
+            title: 'Nog geen betaalbewijzen'
+        flash:
+            no_contacts: 'De factuur heeft geen contactpersonen om het betaalbewijs naartoe te sturen.'
+            send_failed: 'Het betaalbewijs kon niet worden verstuurd. Probeer het opnieuw.'
+            sent: 'Het betaalbewijs is verstuurd.'
+        form:
+            send:
+                help: 'Mail een betaalbewijs van deze betaling naar de contactpersonen op de factuur'
+                label: 'Digitaal betaalbewijs versturen'
+        invoice_total: Factuurtotaal
+        list:
+            title: Betaalbewijzen
+        modal:
+            recipients: 'Het betaalbewijs wordt met een pdf als bijlage gemaild naar:'
+        never_sent: 'Nog niet verstuurd'
+        number: Betaalbewijsnr.
+        payment_date: Betaaldatum
+        pdf:
+            title: Betaalbewijs
+        received_from: 'Ontvangen van'
+        sent_at: 'Betaalbewijs laatst verstuurd'
+        thank_you: 'Bedankt voor de betaling.'
+    record:
+        error:
+            amount_invalid: 'Het bedrag moet een decimaal getal zijn, zoals "150.00".'
+            amount_not_positive: 'Het bedrag moet hoger zijn dan nul.'
+            amount_too_large: 'Het bedrag is te hoog.'
+            amount_too_precise: 'Het bedrag heeft meer decimalen dan %currency% toestaat.'
+            currency_mismatch: 'De valuta van de betaling (%currency%) komt niet overeen met de valuta van de factuur (%invoice_currency%).'
+            invoice_not_issued: 'De factuur is nog niet uitgereikt en kan dus nog niet worden betaald.'
+            invoice_not_payable: 'Een factuur met de status ‘%status%’ kan niet worden betaald.'
+            method_unavailable: 'De betaalmethode ‘%method%’ bestaat niet, is uitgeschakeld of loopt via een online betaalprovider.'
+            no_client: 'De factuur heeft geen klant.'
+            no_method: 'Er is geen ingeschakelde offline betaalmethode.'
+            paid_at_future: 'De betaaldatum mag niet in de toekomst liggen.'
+            paid_at_too_old: 'De betaaldatum mag niet meer dan een jaar vóór de factuurdatum liggen.'
+    reference:
+        help: 'Optioneel referentienummer voor deze betaling'
+        label: Referentie
+        placeholder: 'bijv. transactie-ID of chequenummer'
+    settings:
+        delete_aria: 'Betaalmethode verwijderen'
+        delete_modal:
+            confirm: 'Weet je zeker dat je %name% wilt verwijderen?'
+            subtitle: 'Dit kan niet ongedaan worden gemaakt'
+            title: 'Betaalmethode verwijderen'
+            warning: 'De betaalmethode wordt verwijderd. Dit kan niet worden teruggedraaid.'
+        save: 'Betaalmethode opslaan'
+        save_aria: 'Betaalmethode opslaan'
+    stats:
+        failed: Mislukt
+        pending: Openstaand
+        this_month: 'Deze maand'
+        total_received: 'Totaal ontvangen'
+    view:
+        title: 'Betaling van %amount%'
+    void:
+        error:
+            credit_spent: 'De klant heeft het tegoed van deze betaling al gebruikt. De betaling kan daarom niet meer ongeldig worden gemaakt.'
+            not_captured: 'Alleen een voltooide betaling kan ongeldig worden gemaakt.'
+            not_manual: 'Alleen een handmatig geregistreerde betaling kan ongeldig worden gemaakt. Betaal een online betaling terug via de betaalprovider.'
+            too_old: 'Een betaling kan alleen binnen %days% dagen na de betaaldatum ongeldig worden gemaakt.'
+payment_terms:
+    custom: Aangepast
+    due_on_receipt: 'Direct na ontvangst'
+    end_of_month: 'Einde van de maand'
+    end_of_next_month: 'Einde van de volgende maand'
+    net_14: 'Binnen 14 dagen'
+    net_15: 'Binnen 15 dagen'
+    net_30: 'Binnen 30 dagen'
+    net_45: 'Binnen 45 dagen'
+    net_60: 'Binnen 60 dagen'
+    net_7: 'Binnen 7 dagen'
+    net_90: 'Binnen 90 dagen'
+pdf:
+    additional_information: 'Aanvullende informatie'
+    page: 'Pagina %page% van %total%'
+product:
+    add: 'Product toevoegen'
+    details: Productgegevens
+    edit: 'Product bewerken'
+    flash:
+        saved: 'Het product is opgeslagen'
+    form:
+        description: 'Stel de naam, omschrijving, prijs en standaard-btw van dit product in'
+        no_tax: 'Geen btw'
+        price: Prijs
+        quantity: Aantal
+        subtitle: 'Sla een product op om het met één klik op facturen en offertes te zetten'
+        tax: Btw
+    grid:
+        create: 'Product toevoegen'
+        delete_confirm: 'Weet je zeker dat je de geselecteerde producten wilt verwijderen? Facturen en offertes waarop ze al staan, veranderen niet.'
+        price: Prijs
+        quantity: Aantal
+        tax: Btw
+    picker:
+        manage: 'Producten beheren'
+        no_results: 'Geen producten gevonden'
+        placeholder: '+ Product toevoegen…'
+        upgrade: '+ Product toevoegen'
+    title: Producten
+profile:
+    api:
+        create: 'Token maken'
+        doc_link: API-documentatie
+        doc_notice: 'Bekijk de API-documentatie op de pagina %link%.'
+        flash:
+            created: 'Het API-token is gemaakt'
+            revoked: 'Het API-token is ingetrokken'
+        form:
+            description_placeholder: 'Optionele omschrijving van dit token...'
+            title: 'API-token maken'
+            title_created: 'API-token gemaakt'
+            title_new: 'Nieuw API-token maken'
+            token_confirmed: 'Ik heb het token gekopieerd'
+            token_copied: Gekopieerd!
+            token_copy: Kopiëren
+            token_copy_warning: 'Kopieer dit token nu. Om veiligheidsredenen wordt het niet opnieuw getoond.'
+            token_important: Belangrijk!
+            token_name: 'Naam van het token'
+            token_usage: 'Gebruik dit token in de X-API-TOKEN-header van API-verzoeken.'
+            token_value: Tokenwaarde
+        grid:
+            last_used: 'Laatst gebruikt'
+            usage_count: 'Aantal keer gebruikt'
+        history:
+            description: 'API-verzoeken die met dit token zijn gedaan.'
+            list:
+                date: Datum
+                endpoint: Endpoint
+                ip: IP-adres
+                method: Methode
+                user_agent: User-agent
+            modal_title: 'Geschiedenis van API-verzoeken - %name%'
+            status_code:
+                client_error: '4xx Clientfout'
+                redirect: '3xx Omleiding'
+                server_error: '5xx Serverfout'
+                success: '2xx Geslaagd'
+        stats:
+            active_tokens: 'Actieve tokens'
+            calls_month: 'API-verzoeken deze maand'
+            last_activity: 'Laatste activiteit'
+            most_used: 'Meest gebruikte token'
+        title: API-tokens
+        tokens:
+            history: 'Geschiedenis bekijken'
+            revoke: Intrekken
+            used:
+                never: Nooit
+    edit:
+        section:
+            personal:
+                description: 'Je naam en contactgegevens'
+                title: 'Persoonlijke gegevens'
+        subtitle: 'Werk je persoonlijke gegevens en contactgegevens bij'
+        success: 'Je profiel is bijgewerkt'
+        title: 'Profiel bewerken'
+    nav:
+        api_keys: API-sleutels
+        change_password: 'Wachtwoord wijzigen'
+        connected_apps: 'Gekoppelde apps'
+        data_export: Gegevensexport
+        notifications: Meldingen
+        preferences: Voorkeuren
+        profile: Profiel
+        refer_and_earn: 'Klanten aanbrengen'
+        two_factor: Tweefactorauthenticatie
+    password_change:
+        success: 'Je wachtwoord is gewijzigd'
+    show:
+        email: E-mail
+        first_name: Voornaam
+        last_login: 'Laatst ingelogd'
+        last_name: Achternaam
+        mobile: 'Mobiel nummer'
+        personal:
+            description: 'Je contact- en accountgegevens'
+            title: 'Persoonlijke informatie'
+        security:
+            2fa_enabled: 'Tweefactorauthenticatie is ingeschakeld'
+            description: 'Beheer de beveiligingsinstellingen van je account'
+            enable: Inschakelen
+            google:
+                badge: Gekoppeld
+                link: 'Koppel je account aan Google om makkelijker in te loggen'
+                linked: 'Je account is gekoppeld aan Google'
+                sign_in: 'Inloggen met Google'
+                title: Google-account
+            manage: Beheren
+            password:
+                description: 'Wijzig je wachtwoord om je account veilig te houden'
+                title: Wachtwoord
+            title: Beveiliging
+        title: 'Profiel - %username%'
+        update_profile: 'Profiel bewerken'
+quote:
+    action:
+        create:
+            success: 'De offerte is gemaakt'
+        edit:
+            success: 'De offerte is bijgewerkt'
+        pdf: Pdf
+        print: Afdrukken
+    amount_payable: 'Te betalen bedrag'
+    client:
+        choose: 'Kies een klant'
+        create: 'Voeg er nu een toe'
+        create_new: 'Gegevens nieuwe klant'
+        empty: 'Je hebt nog geen klanten toegevoegd.'
+        inline:
+            currency_note: 'Voor deze klant wordt de standaardvaluta van het systeem gebruikt.'
+    clone:
+        success: 'De offerte is gedupliceerd'
+    create:
+        new: 'Offerte maken'
+        subtitle: 'Maak professionele offertes voor je klanten'
+        title: 'Offerte maken'
+    custom_fields:
+        title: 'Aangepaste velden'
+    edit:
+        title: 'Offerte bewerken'
+    email:
+        send_failed: 'De offerte kon niet worden gemaild. Controleer de e-mailconfiguratie bij Instellingen.'
+    external:
+        footer:
+            cta: 'Verstuur gratis je eigen facturen'
+            description: 'Factureren voor freelancers en kleine bedrijven'
+            powered_by: 'Powered by'
+        tagline: 'Professioneel factureren, zonder gedoe'
+    from: Van
+    grid:
+        quote_number: Offertenr.
+    id:
+        cancel: 'Bewerken van offerte-ID annuleren'
+        edit: 'Offerte-ID bewerken'
+        save: 'Offerte-ID opslaan'
+    invoice_taxes:
+        add: 'Belasting toevoegen'
+        heading:
+            direction: Richting
+            note: Opmerking
+        informational: 'Ter informatie'
+        remove: 'Belasting verwijderen'
+        subtitle: 'Voeg belastingen over het hele document toe, zoals bronbelasting of vaste toeslagen.'
+    item:
+        add: 'Regel toevoegen'
+        description:
+            add: 'Toelichting toevoegen'
+            label: 'Toelichting bij de regel'
+            placeholder: 'Beschrijf de dienst of het product...'
+        heading:
+            name: Omschrijving
+            price: Prijs
+            qty: Aantal
+        name:
+            label: 'Omschrijving van de regel'
+            placeholder: 'bijv. Website-ontwerp'
+        remove: 'Regel verwijderen'
+        reorder: 'Volgorde wijzigen: sleep de regel of verplaats deze met de pijltoetsen omhoog en omlaag'
+        reordered: 'Regel verplaatst naar positie %position% van %total%'
+        tax:
+            add: '+ Btw toevoegen'
+            remove: 'Btw verwijderen'
+    items:
+        empty:
+            description: 'Voeg je eerste regel toe om te beginnen'
+            title: 'Nog geen regels'
+        title: Offerteregels
+    label: Offertenr.
+    line_tax: 'Btw op regels'
+    list:
+        title: Offertes
+    menu:
+        list: Offertelijst
+        main: Offertes
+    notes: Notities
+    pdf:
+        date: Offertedatum
+        expired: VERLOPEN
+        expires_today: 'VERLOOPT VANDAAG'
+        prepared_for: 'Opgesteld voor'
+        title: OFFERTE
+        total: Offertetotaal
+        valid_until: 'Geldig tot'
+    save:
+        draft: 'Opslaan als concept'
+        publish: 'Definitief maken'
+        send: 'Opslaan en versturen'
+        update: Bijwerken
+    send:
+        verify_hint: 'Bevestig je e-mailadres om offertes te versturen. Geen e-mail ontvangen? Kijk in je spammap of'
+    send_to: 'Offerte versturen naar:'
+    stats:
+        accepted_quotes: Geaccepteerd
+        declined_quotes: Afgewezen
+        pending_quotes: Openstaand
+        total_quotes: 'Aantal offertes'
+    subtotal: Subtotaal
+    summary: Offerteoverzicht
+    tabs:
+        active: Actief
+        archived: Gearchiveerd
+        label: 'Navigatie van de offertelijst'
+    template:
+        friendly:
+            greeting: 'Hallo %name%,'
+            intro: 'Nogmaals bedankt voor de interesse in een samenwerking. Hierbij de offerte voor het werk. Klopt er iets niet? Laat het gerust weten.'
+            signoff: 'Hartelijke groet en tot snel.'
+    terms: Voorwaarden
+    terms_notes:
+        title: 'Voorwaarden en notities'
+        toggle: 'Voorwaarden en notities tonen of verbergen'
+    title: 'Offerte #%id%'
+    to: Aan
+    totals:
+        title: Overzicht
+    transition:
+        action:
+            accept: 'De offerte is geaccepteerd en er is een factuur aangemaakt'
+            archive: 'De offerte is gearchiveerd'
+            cancel: 'De offerte is geannuleerd'
+            decline: 'De offerte is afgewezen'
+            expire: 'De offerte is verlopen'
+            new: 'De offerte is nu een concept'
+            publish: 'De offerte is definitief gemaakt'
+            reopen: 'De offerte is heropend'
+            send: 'De offerte is verstuurd'
+            sent: 'De offerte is verstuurd'
+        exception:
+            accept: 'De offerte kan niet worden geaccepteerd'
+            archive: 'De offerte kan niet worden gearchiveerd'
+    valid_until: 'Geldig tot'
+    validity:
+        date_help: 'Bepaald door de geldigheidsduur. Kies ‘Aangepaste datum’ om zelf een datum te kiezen.'
+        label: Geldigheidsduur
+        period:
+            14_days: '14 dagen'
+            30_days: '30 dagen'
+            60_days: '60 dagen'
+            7_days: '7 dagen'
+            90_days: '90 dagen'
+            custom: 'Aangepaste datum'
+            none: 'Onbeperkt geldig'
+    view:
+        related_invoice: 'Bijbehorende factuur'
+        toolbar:
+            accept: Accepteren
+            cancel: 'Offerte annuleren'
+            clone: Dupliceren
+            decline: Afwijzen
+            more_actions: 'Meer acties'
+            publish_and_send: 'Definitief maken en versturen'
+            reopen: Heropenen
+            send: Versturen
+            toggle_dropdown: 'Menu openen of sluiten'
+            view_invoice: 'Factuur bekijken'
+    withholding: Inhouding
+saas:
+    action:
+        back: Terug
+        contact_support: 'Contact opnemen met support'
+        contact_support_short: 'Contact met support'
+    cancelled:
+        changed_mind: 'Toch van gedachten veranderd?'
+        data_safe: 'Je bent altijd weer welkom! Je gegevens zijn veilig en staan voor je klaar als je je abonnement opnieuw activeert.'
+        feature_clients: 'Beheer van klanten en contactpersonen'
+        feature_history: 'Toegang tot betalingsgeschiedenis en rapporten'
+        feature_invoices: 'Nieuwe facturen en offertes maken'
+        feature_payments: 'Online betalingen van klanten ontvangen'
+        feature_recurring: 'Terugkerende facturen en abonnementen'
+        features_heading: 'Hiervoor heb je een actief abonnement nodig:'
+        reactivate: 'Abonnement opnieuw activeren'
+        subtitle: 'Je abonnement is opgezegd. Wil je terugkomen? Dat kan altijd, voor %price%/maand.'
+        title: 'Jammer dat je weggaat'
+    change:
+        description: 'Kies een ander abonnement. Een upgrade gaat direct in. Een downgrade naar het gratis abonnement gaat in aan het einde van je huidige factureringsperiode.'
+        heading: 'Je abonnement wijzigen'
+        title: 'Abonnement wijzigen'
+    company:
+        access_other: 'Je hebt toegang tot andere bedrijven.'
+        switch_to: 'Overschakelen naar %company%'
+    confirm:
+        feature: Functie
+        free_notice: 'Je betaalde abonnement blijft werken tot het einde van je huidige factureringsperiode. Daarna ga je automatisch over op het gratis abonnement.'
+        heading: 'Downgrade naar %plan% bevestigen'
+        paid_notice: 'Je gaat direct over op %plan%. Onze betaalprovider verwerkt de wijziging en verrekent een eventueel verschil op je volgende factuur.'
+        title: 'Downgrade bevestigen'
+        what_changes: 'Wat er verandert'
+    feature:
+        approaching_limit: 'Je nadert de limiet van je abonnement'
+        available_on_plan: 'Deze functie is beschikbaar in het %plan%-abonnement.'
+        remaining: 'Nog %remaining% van %total% over.'
+        upgrade_required: 'Upgrade nodig'
+        upgrade_to: 'Upgraden naar %plan%'
+    flash:
+        checkout_failed: 'De betaalpagina kon niet worden geopend. Probeer het later opnieuw.'
+        downgrade_cancel_failed: 'De geplande wijziging kon niet worden geannuleerd: %error%'
+        downgrade_cancelled: 'De geplande wijziging van je abonnement is geannuleerd.'
+        downgrade_scheduled: 'Je abonnement wordt aan het einde van de huidige factureringsperiode gedowngraded.'
+        free_plan_active: 'Je gratis abonnement is nu actief.'
+        invalid_plan: 'Het gekozen abonnement is ongeldig.'
+        invalid_token: 'Ongeldig beveiligingstoken. Probeer het opnieuw.'
+        no_plans_available: 'Er zijn geen abonnementen beschikbaar.'
+        no_subscription: 'Geen abonnement gevonden.'
+        no_subscription_short: 'Geen abonnement gevonden'
+        plan_changed: 'Je abonnement is gewijzigd.'
+        plan_update_failed: 'Je abonnement kon niet worden bijgewerkt: %error%'
+        plan_updated: 'Je abonnement is bijgewerkt.'
+        subscription_activated: 'Je abonnement is geactiveerd.'
+        trial_ended_on_free: 'Je proefperiode is afgelopen. Je account heeft nu het Free-abonnement. Alles wat je hebt gemaakt, staat er nog.'
+        trial_started: '%plan% is actief tot %date%. Geen creditcard nodig.'
+        trial_upgraded: 'Je proefperiode bevat nu %plan%. De einddatum blijft %date%.'
+    menu:
+        billing: Abonnement
+    overview:
+        cancel_change: 'Wijziging annuleren'
+        change_plan: 'Abonnement wijzigen'
+        choose_to_continue: 'Kies een abonnement om door te gaan.'
+        current_plan: 'Huidig abonnement'
+        free: Gratis
+        manage_payment_method: 'Betaalmethode beheren'
+        next_renewal: 'Volgende verlenging'
+        past_due_message: 'Werk je betaalgegevens bij om je abonnement actief te houden.'
+        past_due_title: 'Betaling te laat'
+        paused_message: 'Je abonnement is op dit moment gepauzeerd.'
+        pending_change_message: 'Op %date% ga je over op het %plan%-abonnement.'
+        pending_change_title: 'Wijziging van je abonnement gepland'
+        plan_features: 'Functies van je abonnement'
+        renewal: Verlenging
+        renewal_none: —
+        started: Gestart
+        status:
+            active: Actief
+            cancelled: Opgezegd
+            expired: Verlopen
+            inactive: Inactief
+            past_due: 'Te laat'
+            paused: Gepauzeerd
+            pending: 'In afwachting'
+            trial: Proefperiode
+            unpaid: Onbetaald
+        title: Abonnement
+        trial_ended: 'Je proefperiode is afgelopen.'
+        trial_ends: 'Proefperiode eindigt'
+        trial_keep_features: 'Neem een abonnement om na de proefperiode alle functies te blijven gebruiken.'
+    paused:
+        feature_clients: 'Beheer van klanten en contactpersonen'
+        feature_invoices: 'Onbeperkt facturen en offertes'
+        feature_payments: 'Professionele betalingsverwerking'
+        feature_recurring: 'Terugkerende facturen en abonnementen'
+        feature_reports: 'Financiële rapporten en inzichten'
+        features_heading: 'Hervat je abonnement om dit weer te gebruiken:'
+        resume: 'Abonnement hervatten'
+        subtitle: 'Je betaalt niets zolang je abonnement gepauzeerd is. Voor %price%/maand hervat je het wanneer je wilt en heb je weer toegang tot alle functies.'
+        title: 'Je abonnement is gepauzeerd'
+        while_paused: 'Tijdens de pauze'
+        while_paused_message: 'Je gegevens zijn veilig en blijven voor je klaarstaan. Je betaalt in deze periode niets, maar kunt de functies pas weer gebruiken als je je abonnement hervat.'
+    pending:
+        activate: 'Aan de slag'
+        already_activated: 'Al geactiveerd?'
+        just_completed_message: 'Als je net hebt betaald, kan het even duren voordat je abonnement actief is. Vernieuw deze pagina of wacht een paar seconden.'
+        just_completed_title: 'Net betaald?'
+        need_help: 'Hulp nodig?'
+        secure_checkout: 'Veilig betalen · Altijd opzegbaar · Geen verborgen kosten'
+        secure_checkout_paid_trial: 'Veilig betalen · Opzegbaar tijdens je hele proefperiode · Geen verborgen kosten'
+        subtitle: 'Kies een abonnement om te factureren, online betalingen te ontvangen en rapporten te bekijken, zodat je bedrijf door kan draaien. Wijzigen of opzeggen kan altijd.'
+        subtitle_paid_trial: 'Kies een abonnement en vul je betaalgegevens in om te beginnen. Je kunt altijd opzeggen.'
+        switch_company: 'Overschakelen naar een ander bedrijf'
+        title: 'Krijg volledige toegang tot SolidInvoice'
+        title_paid_trial: 'Kies je abonnement'
+    plan:
+        choose: 'Abonnement kiezen'
+        continue_free: 'Doorgaan met Free'
+        current: 'Huidig abonnement'
+        included: Inbegrepen
+        just_getting_started: 'Net begonnen?'
+        no_credit_card: 'Geen creditcard nodig'
+        not_included: 'Niet inbegrepen'
+        per_month: /maand
+        recommended: Aanbevolen
+        subscribe: Abonneren
+        subscribe_to: 'Abonneren op %plan%'
+        unlimited: Onbeperkt
+        your_current_plan: 'Je huidige abonnement'
+    pricing:
+        subtitle: 'Kies het abonnement dat bij je past. Je kunt het later altijd wijzigen.'
+        title: 'Kies je abonnement'
+    recurring:
+        feature_blocked: 'Terugkerende facturen zijn niet beschikbaar in je huidige abonnement.'
+        feature_blocked_upgrade: 'Terugkerende facturen zijn niet beschikbaar in je huidige abonnement. Upgrade naar %plan% om deze terugkerende factuur te activeren.'
+    trial_banner:
+        cancelled:
+            cta: 'Abonnement verlengen'
+            message: 'Je abonnement is opgezegd. Je toegang eindigt op %date%.'
+            title: 'Abonnement opgezegd'
+        coupon:
+            cta: '%plan% houden'
+            message: 'Je proefperiode eindigt op %date%. Houd %plan% en krijg de eerste 3 maanden %percent%% korting met code %code%.'
+            title: '%percent%% korting op %plan%'
+        ending:
+            cta: '%plan% houden'
+            message: 'Houd %plan% om alles te blijven gebruiken wat je nu uitprobeert.'
+            title: 'Je proefperiode van %plan% eindigt op %date%'
+    trial_expired:
+        activate: 'Abonnement activeren'
+        activate_save: 'Activeren met %percent%% korting'
+        feature_clients: 'Beheer van klanten en contactpersonen'
+        feature_invoices: 'Onbeperkt facturen en offertes'
+        feature_payments: 'Professionele betalingsverwerking'
+        feature_recurring: 'Terugkerende facturen en abonnementen'
+        feature_reports: 'Financiële rapporten en inzichten'
+        features_heading: 'Blijf deze functies gebruiken:'
+        promo_code: Kortingscode
+        promo_heading: 'Ga nog niet weg: je krijgt %percent%% korting'
+        promo_message: 'Activeer nu je abonnement en gebruik bij het afrekenen de code <strong>%code%</strong> voor <strong>%percent%% korting op je eerste 3 maanden</strong>. Zo blijf je zonder onderbreking factureren.'
+        title: 'Je proefperiode is afgelopen'
+    trial_start:
+        after: 'Daarna ga je terug naar %plan% en houd je al je gegevens.'
+        button: 'Mijn proefperiode van %plan% starten'
+        move_up:
+            body: 'Je proefperiode gaat over naar %plan%. De einddatum blijft %date%. Geen creditcard nodig.'
+            button: 'Mijn proefperiode omzetten naar %plan%'
+            heading: '%plan% toevoegen aan je proefperiode'
+        no_card: 'Geen creditcard nodig.'
+        title: 'Probeer %plan%'
+    welcome:
+        cancel_anytime: 'Altijd opzegbaar'
+        cancel_anytime_detail: 'Bedenk je je voordat je proefperiode eindigt, dan betaal je geen cent.'
+        cta_caption: 'Je betaalt pas als je proefperiode eindigt.'
+        cta_no_trial: 'Volledige toegang krijgen'
+        included_heading: 'Wat je krijgt'
+        just_completed_message: 'Als je net je betaalgegevens hebt ingevuld, kan de bevestiging een paar seconden duren. Vernieuw de pagina of wacht even. De pagina wordt vanzelf bijgewerkt.'
+        just_completed_title: 'Net afgerekend?'
+        need_help: 'Heb je nog een vraag voordat je begint?'
+        no_charge: 'Vandaag betaal je niets'
+        no_charge_detail: 'We brengen pas iets in rekening als je gratis proefperiode eindigt.'
+        plan_label: 'Je abonnement'
+        plan_then: 'daarna %price%/maand'
+        secure_checkout: 'Veilig betalen'
+        secure_checkout_detail: 'Je kaartgegevens worden versleuteld en door onze betaalprovider verwerkt.'
+        subtitle_no_trial: 'Vul je betaalgegevens in om je abonnement te activeren. Daarna kun je facturen versturen, betalingen volgen en betaald krijgen, allemaal op één plek.'
+        title: 'Welkom aan boord, %name%'
+        title_no_name: 'Welkom aan boord'
+        title_no_trial: 'Nog één stap tot volledige toegang'
+search:
+    at_least: minimaal
+    at_most: maximaal
+    available_qualifiers: 'Beschikbare zoekfilters'
+    between_range: 'binnen een bereik'
+    comparison_operators: Vergelijkingsoperatoren
+    description: Omschrijving
+    error: 'Het zoeken is mislukt. Probeer het opnieuw.'
+    exact_match: 'exacte overeenkomst'
+    example_overdue: 'Alles wat te laat is, in alle onderdelen'
+    example_paid: 'Betaalde facturen met een bedrag boven 500'
+    example_payments: 'Betalingen gesorteerd van hoog naar laag bedrag'
+    example_pending: 'Openstaande items van Acme Corp'
+    example_queries: Voorbeeldzoekopdrachten
+    example_quotes: 'Offertes die na 1 januari 2024 zijn gemaakt'
+    filter_amount: 'Filteren op bedrag'
+    filter_client: 'Filteren op klantnaam'
+    filter_created: 'Filteren op aanmaakdatum'
+    filter_status: 'Filteren op status'
+    greater_than: 'groter dan'
+    groups:
+        clients: Klanten
+        contacts: Contactpersonen
+        invoices: Facturen
+        payments: Betalingen
+        quotes: Offertes
+        recurring_invoices: 'Terugkerende facturen'
+    guide: 'Hulp bij zoeken'
+    guide_title: 'Hulp bij zoeken'
+    intro: 'Typ om in alle onderdelen te zoeken. Met zoekfilters maak je de resultaten specifieker. Je kunt meerdere zoekfilters in één zoekopdracht combineren.'
+    less_than: 'kleiner dan'
+    limit_section: 'Alleen in één onderdeel zoeken'
+    no_results: 'Geen resultaten gevonden'
+    operators_apply_to: 'Geldt voor %amount% en %created%'
+    placeholder: Zoeken...
+    qualifier: Zoekfilter
+    qualifiers:
+        amount: Bedrag
+        client: Klant
+        created: Aangemaakt
+        in: Onderdeel
+        sort: Sorteren
+        status: Status
+    remove_filter: Verwijderen
+    searching: 'Bezig met zoeken...'
+    sort_results: 'Resultaten sorteren'
+    supports_operators: 'Werkt met vergelijkingsoperatoren en bereiken (zie hieronder)'
+    values_syntax: 'Waarden / syntaxis'
+security:
+    login:
+        login: Inloggen
+        login_with_google: 'Inloggen met Google'
+        no_account: 'Heb je nog geen account?'
+        or: of
+        register_now: 'Nu registreren'
+    register:
+        cta: 'Gratis account maken'
+        features:
+            clients:
+                description: 'Bewaar al je klantgegevens overzichtelijk op één plek'
+                title: Klantbeheer
+            invoices:
+                description: 'Maak binnen een paar tellen mooie facturen in je eigen stijl'
+                title: 'Professionele facturen'
+            payments:
+                description: 'Ontvang online betalingen en volg elke transactie'
+                title: 'Betalingen volgen'
+            subtitle: 'Duizenden freelancers en kleine bedrijven regelen hun financiën al met SolidInvoice'
+            tax:
+                description: 'Automatische btw-berekening en uitgebreide rapporten'
+                title: 'Btw bijhouden'
+            title: 'Begin binnen een paar minuten met factureren'
+        heading: 'Maak je gratis account'
+        links:
+            google: 'Registreren met Google'
+            login: 'Heb je al een account?'
+            signin: Inloggen
+        password: Wachtwoord
+        placeholders:
+            email: naam@example.com
+            password: 'Kies een sterk wachtwoord'
+        show_password: 'Wachtwoord tonen'
+        subheading: 'Ga vandaag nog aan de slag met SolidInvoice'
+        terms_agreement: 'Ik ga akkoord met de algemene voorwaarden en het privacybeleid'
+        terms_agreement_html: 'Ik ga akkoord met de <a href="https://solidinvoice.co/terms-of-service" target="_blank" class="link-primary" rel="external noreferrer noopener">algemene voorwaarden</a> en het <a href="https://solidinvoice.co/privacy-policy" target="_blank" class="link-primary" rel="external noreferrer noopener">privacybeleid</a>'
+        title: Registreren
+        trust:
+            control: 'Jouw gegevens, jouw beheer'
+            encryption: 'Versleuteling zoals bij banken'
+            opensource: Opensource
+    two_factor:
+        code_aria_label: 'Vul de zescijferige verificatiecode in'
+        code_placeholder: '000000'
+        email:
+            check_inbox: 'Kijk in je inbox en in je spammap'
+            description: 'We hebben een zescijferige verificatiecode naar je e-mailadres gestuurd'
+            expires: 'De code verloopt over 10 minuten'
+            no_code: 'Geen code ontvangen?'
+            resend: 'Code opnieuw versturen'
+            title: 'Verificatie per e-mail'
+        lost_authenticator: 'Kun je niet meer bij je authenticator-app? Gebruik dan een %link_start%back-upcode%link_end%.'
+        security_notice: 'Dit is een extra stap om je account te beveiligen'
+        settings:
+            backup:
+                description: 'Gebruik deze codes als je je authenticator-app niet meer kunt gebruiken'
+                download: Downloaden
+                download_text: 'Als tekstbestand downloaden'
+                important: 'Belangrijk:'
+                regenerate: 'Nieuwe codes genereren'
+                save_notice: 'Bewaar deze codes op een veilige plek. Elke code werkt maar één keer.'
+                store_safely: 'Bewaar ze veilig. Elke code werkt maar één keer'
+                title: Back-upcodes
+                view: 'Codes bekijken'
+            disable: Uitschakelen
+            email:
+                codes_sent_to: 'Codes worden verstuurd naar'
+                description: 'Ontvang een verificatiecode per e-mail wanneer je inlogt'
+                title: 'Verificatie per e-mail'
+            enable: Inschakelen
+            modal:
+                enter_code: 'Vul de zescijferige code uit je app in'
+                manual_entry: 'Lukt scannen niet? Vul de sleutel handmatig in'
+                manual_instruction: 'Vul deze code in je authenticator-app in:'
+                qr_alt: QR-code
+                scan_instruction: 'Scan deze QR-code met je authenticator-app'
+                scan_qr: 'QR-code scannen'
+                setup_title: 'Authenticator-app instellen'
+                verify_code: 'Code verifiëren'
+                verify_enable: 'Verifiëren en inschakelen'
+            set_up: Instellen
+            status:
+                disabled: Uitgeschakeld
+                enabled: Ingeschakeld
+            totp:
+                configured: 'Je authenticator-app is ingesteld en klaar voor gebruik'
+                description: 'Gebruik Google Authenticator, Authy of een vergelijkbare app voor de verificatie'
+                not_configured: 'Stel een authenticator-app in voor extra beveiliging'
+                title: Authenticator-app
+            trusted:
+                badge: 'Apparaat vertrouwd'
+                description: 'Dit apparaat wordt vertrouwd. Tweefactorauthenticatie is hier niet nodig'
+                note: 'Op dit apparaat vragen we niet om verificatiecodes'
+                revoke: 'Vertrouwen intrekken'
+                title: 'Vertrouwd apparaat'
+        subtitle: 'Voeg een extra beveiligingslaag toe aan je account'
+        title: Tweefactorauthenticatie
+        totp:
+            description: 'Vul de verificatiecode uit je authenticator-app in'
+        trust_device: 'Dit apparaat 30 dagen vertrouwen'
+        try_another_method: 'Andere verificatiemethode proberen'
+        use_email: 'E-mail gebruiken'
+        use_totp: 'Authenticator-app gebruiken'
+        verification_code: Verificatiecode
+        verify_continue: 'Verifiëren en doorgaan'
+settings:
+    address:
+        city: Plaats
+        city_placeholder: Plaats
+        country: Land
+        state: Staat/provincie
+        state_placeholder: 'Staat of provincie'
+        street1: 'Straat en huisnummer'
+        street1_placeholder: 'Adresregel 1'
+        street2: 'Adresregel 2'
+        street2_placeholder: 'Appartement, verdieping, unit enz. (optioneel)'
+        zip: Postcode
+        zip_placeholder: Postcode
+    bcc_address:
+        help: 'Ontvang een blinde kopie (bcc) van elke verstuurde e-mail van dit type: %type%.'
+    description:
+        design:
+            template: 'Ontwerpsjabloon voor facturen en offertes, overal waar klanten ze zien: op pdf’s, in e-mails en in het klantportaal.'
+        invoice:
+            bcc_address: 'Bcc-kopie van de factuur naar dit adres sturen'
+            email_subject: 'Zet {id} in het onderwerp op de plek waar je het factuurnummer wilt tonen'
+            id_generation:
+                id_prefix: 'Voorbeeld: FACT-'
+                id_suffix: 'Voorbeeld: -FACT'
+            payment_terms: 'Standaardbetalingsvoorwaarden voor nieuwe facturen. Per klant kun je hiervan afwijken.'
+            reminder:
+                enabled: 'Automatische betalingsherinneringen voor facturen inschakelen'
+                pre_due_days: 'Aantal dagen voor de vervaldatum waarop de herinnering vooraf wordt verstuurd (0 om uit te schakelen)'
+                pre_due_enabled: 'Herinnering versturen voordat de factuur vervalt'
+            watermark: 'Een watermerk met de status op de factuur tonen'
+        payment:
+            receipt:
+                auto_send: 'De klant bij elke ontvangen betaling een betaalbewijs mailen'
+        quote:
+            bcc_address: 'Bcc-kopie van de offerte naar dit adres sturen'
+            email_subject: 'Zet {id} in het onderwerp op de plek waar je het offertenummer wilt tonen'
+            id_generation:
+                id_prefix: 'Voorbeeld: OFF-'
+                id_suffix: 'Voorbeeld: -OFF'
+            watermark: 'Een watermerk met de status op de offerte tonen'
+        system:
+            domain:
+                custom_domain: 'Eigen domein voor dit bedrijf (laat leeg om de standaard-URL te gebruiken).'
+    email_subject:
+        help: 'Met {id} zet je het nummer in het onderwerp. Voorbeeld: "%type% #{id}"'
+        placeholder: '%type% #{id}'
+    logo:
+        help: 'Aanbevolen: een vierkante afbeelding van minimaal 200x200 px, in PNG- of JPG-formaat.'
+    mail_transport:
+        provider:
+            label: E-mailprovider
+            placeholder: 'Kies een e-mailprovider'
+    numbering:
+        description: 'Stel in hoe nummers worden gegenereerd. Documenttype: %type%.'
+    numbering_strategy:
+        help: 'Kies hoe ID’s worden gegenereerd. Documenttype: %type%.'
+    page:
+        company:
+            business_address: Bedrijfsadres
+            business_details: Bedrijfsgegevens
+            contact_details: Contactgegevens
+            contact_email: 'E-mailadres voor contact'
+            contact_email_placeholder: contact@yourcompany.com
+            contact_help: 'Deze gegevens komen op je facturen en offertes.'
+            currency: Standaardvaluta
+            currency_help: 'De standaardvaluta voor nieuwe facturen en offertes. Facturen en offertes die je al hebt uitgereikt, houden hun eigen valuta.'
+            logo: Bedrijfslogo
+            name: Bedrijfsnaam
+            name_placeholder: 'Je bedrijfsnaam'
+            phone: Telefoonnummer
+            phone_placeholder: '+31 20 123 4567'
+            profile: Bedrijfsprofiel
+        danger:
+            delete: 'Bedrijf verwijderen'
+            delete_help: 'Verwijder je bedrijf en alle bijbehorende gegevens definitief. Dit kan niet ongedaan worden gemaakt.'
+            modal:
+                company_name_aria: 'Bedrijfsnaam die je moet typen'
+                confirm_prompt: 'Typ de bedrijfsnaam precies zoals hieronder om het verwijderen te bevestigen:'
+                input_placeholder: 'Vul de bedrijfsnaam in om te bevestigen'
+                title: 'Verwijderen van bedrijf bevestigen'
+                warning: Waarschuwing!
+                warning_help: 'Hiermee verwijder je definitief je bedrijf en alle bijbehorende gegevens, zoals facturen, offertes, klanten en betalingen. Dit kan niet ongedaan worden gemaakt.'
+            title: Gevarenzone
+        design:
+            template:
+                available: 'Jouw sjablonen'
+                default: Standaard
+                more: 'Meer sjablonen'
+                more_help: 'Elk sjabloon is een eenmalige aankoop voor dit bedrijf. Ontgrendel er een om het te gebruiken.'
+                preview_full: 'Volledig voorbeeld openen'
+                preview_title: 'Voorbeeld van sjabloon'
+                subtitle: 'Kies het ontwerp voor je facturen en offertes, overal waar klanten ze zien: op pdf’s, in e-mails en in het klantportaal.'
+                title: 'Sjabloon voor facturen en offertes'
+                unlock: Ontgrendelen
+                unlock_continue: 'Doorgaan naar betalen'
+                unlock_price: '%price%, eenmalig.'
+                unlock_scope: 'Ontgrendelt dit sjabloon alleen voor %company%, inclusief toekomstige updates. Voor andere bedrijven is een eigen licentie nodig.'
+                unlock_title: '‘%template%’ ontgrendelen voor %company%'
+        display:
+            title: Weergave-instellingen
+            watermark: 'Watermerk met status tonen'
+        domain:
+            custom_domain: 'Eigen domein'
+            dns_footer: 'Zodra het CNAME-record is ingesteld, verwijst je eigen domein automatisch naar SolidInvoice. Je hoeft verder niets te doen.'
+            dns_help: 'Voeg na het opslaan een CNAME-record toe bij je DNS-provider, zodat je domein naar SolidInvoice verwijst. Het kan tot 24 uur duren voordat DNS-wijzigingen overal zijn doorgevoerd.'
+            dns_name: 'Naam / host'
+            dns_title: 'DNS-instellingen vereist'
+            dns_type: Type
+            dns_value: 'Waarde / doel'
+            subtitle: 'Gebruik SolidInvoice op je eigen domein (bijv. invoices.yourcompany.com) in plaats van op de standaard-URL.'
+            title: Domein
+        email:
+            bcc: Bcc-adres
+            delivery:
+                subtitle: 'Kies en configureer de dienst waarmee je e-mails worden verstuurd.'
+                title: 'E-mail versturen'
+            notifications: E-mailmeldingen
+            sender:
+                from_address: 'E-mailadres van afzender'
+                from_address_help: 'Antwoorden worden naar dit adres gestuurd.'
+                from_name: 'Naam van afzender'
+                from_name_help: 'De naam die in het veld ‘Van’ staat.'
+                from_name_placeholder: 'Je bedrijfsnaam'
+                subtitle: 'Stel in hoe ontvangers je e-mails zien.'
+                title: Afzendergegevens
+            subject: 'Onderwerp van de e-mail'
+        general:
+            title: 'Algemene instellingen'
+        numbering:
+            example: 'Voorbeeld:'
+            prefix: 'Voorvoegsel van ID'
+            prefix_help: 'Komt voor het nummer. Met "FACT-" krijg je bijv. FACT-001'
+            strategy: Nummeringsmethode
+            suffix: 'Achtervoegsel van ID'
+            suffix_help: 'Komt achter het nummer. Met "-2024" krijg je bijv. 001-2024'
+            title: Nummering
+        payment_terms:
+            help: 'Nieuwe facturen krijgen standaard deze voorwaarden. Per klant kun je andere voorwaarden instellen. Bij ‘Aangepast’ vul je de vervaldatum zelf in.'
+            label: Standaardbetalingsvoorwaarden
+            title: Betalingsvoorwaarden
+        receipt:
+            auto_send: 'Betaalbewijzen automatisch versturen'
+            auto_send_help: 'Mail bij elke ontvangen betaling een betaalbewijs met pdf naar de contactpersonen op de factuur, of de betaling nu online, in de app of via de API binnenkomt. Registreer je zelf een betaling, dan kun je hier nog van afwijken.'
+            title: Betaalbewijzen
+        reminder:
+            enable: 'Automatische herinneringen inschakelen'
+            enable_help: 'Als dit is ingeschakeld, worden betalingsherinneringen automatisch verstuurd volgens het onderstaande schema.'
+            how_help: 'Herinneringen worden dagelijks om 9.00 uur verstuurd. Per factuur gaan er maximaal 4 automatische herinneringen uit (1 voor de vervaldatum en 3 erna). Na de laatste herinnering krijg je een melding, zodat je de factuur zelf kunt opvolgen. Voor betaalde facturen worden geen herinneringen verstuurd.'
+            how_label: 'Zo werkt het:'
+            overdue:
+                subtitle: 'Automatische herinneringen worden 1, 7 en 14 dagen na de vervaldatum verstuurd. Na de laatste herinnering (dag 14) krijgen interne gebruikers een melding om de factuur zelf op te volgen.'
+                title: 'Herinneringen na de vervaldatum'
+                tone_help: 'De herinneringen worden steeds dringender: vriendelijk na 1 dag, ferm na 7 dagen en dringend na 14 dagen.'
+                tone_label: 'Toon van de berichten:'
+            pre_due:
+                days: 'Dagen voor de vervaldatum'
+                days_help: 'Hoeveel dagen voor de vervaldatum de herinnering wordt verstuurd (0 om op de vervaldatum zelf te versturen).'
+                enable: 'Herinnering vooraf inschakelen'
+                subtitle: 'Stuur voor de vervaldatum een vriendelijke herinnering, zodat klanten op tijd betalen.'
+                title: 'Herinnering voor de vervaldatum'
+            subtitle: 'Stuur klanten automatisch betalingsherinneringen voor openstaande facturen. Dat gebeurt voor de vervaldatum en op vaste momenten daarna.'
+            title: Betalingsherinneringen
+        save: 'Instellingen opslaan'
+        tab:
+            design: Ontwerp
+            email: E-mail
+            invoice: Facturen
+            payment: Betalingen
+            quote: Offertes
+            system: Bedrijf
+    save: Opslaan
+    saved:
+        success: 'Je instellingen zijn opgeslagen.'
+    upgrade:
+        activate: 'Abonnement activeren'
+        activate_tooltip: 'Activeer je abonnement om deze functie te ontgrendelen'
+        label: 'Abonnement upgraden'
+        label_plan: 'Upgraden naar %plan%'
+        tooltip: 'Upgrade je abonnement om deze functie te ontgrendelen'
+        tooltip_plan: 'Upgrade naar %plan% om deze functie te ontgrendelen'
+    watermark:
+        help: 'Toon een watermerk met de status (bijv. BETAALD of CONCEPT) op het document. Documenttype: %type%.'
+status:
+    accepted: Geaccepteerd
+    active: Actief
+    archived: Gearchiveerd
+    authorized: Geautoriseerd
+    cancelled: Geannuleerd
+    captured: Ontvangen
+    complete: Voltooid
+    completed: Voltooid
+    credit: Tegoed
+    declined: Afgewezen
+    disabled: Uitgeschakeld
+    draft: Concept
+    expired: Verlopen
+    failed: Mislukt
+    inactive: Inactief
+    issued: Uitgereikt
+    new: Nieuw
+    overdue: 'Te laat'
+    paid: Betaald
+    paused: Gepauzeerd
+    pending: Openstaand
+    processing: 'In verwerking'
+    refunded: Terugbetaald
+    suspended: Opgeschort
+    unknown: Onbekend
+tax:
+    category:
+        exempt: Vrijgesteld
+        out_of_scope: 'Buiten toepassingsgebied'
+        reverse_charge: Verlegd
+        standard: Standaard
+        zero_rated: Nultarief
+    company_identifiers:
+        add: 'Fiscaal nummer toevoegen'
+        description: 'Voeg de fiscale nummers van je eigen bedrijf toe (zoals btw-nummer, GST, TIN of ABN). Ze komen op de facturen en offertes die je uitreikt.'
+        empty: 'Er zijn nog geen fiscale nummers ingesteld. Voeg er een toe om het op je facturen te tonen.'
+        label: Type
+        other: Anders
+        primary: Primair
+        remove: 'Fiscaal nummer verwijderen'
+        save: 'Fiscale nummers opslaan'
+        title: 'Fiscale nummers van je bedrijf'
+        value: Nummer
+    default_rate:
+        gst: 'GST %rate%%'
+        vat: 'Btw %rate%%'
+    direction:
+        additive: Optellen
+        deductive: Aftrekken
+        informational: 'Ter informatie'
+    exclusive: Exclusief
+    flat_rate: 'Vast bedrag'
+    grid:
+        category: Categorie
+        delete_confirm: "Weet je zeker dat je de geselecteerde btw-tarieven wilt verwijderen?\n\nLet op: een verwijderd btw-tarief verdwijnt van alle facturen en offertes waarop het wordt gebruikt. Daardoor veranderen ook de totalen."
+        rate: Tarief
+        type: Type
+    inclusive: Inclusief
+    invoice_tax:
+        note:
+            label: Opmerking
+            placeholder: 'Optionele opmerking (bijv. ‘btw verlegd’)'
+        tax:
+            placeholder: 'Kies een belasting'
+    line_tax:
+        tax:
+            placeholder: 'Geen btw'
+    rates:
+        add: 'Btw-tarief toevoegen'
+        details: Btw-gegevens
+        edit: 'Btw-tarief bewerken'
+        explanation: "<b>Inclusief</b>: de btw is al bij de prijs van de regel inbegrepen<br />\n<b>Exclusief</b>: de btw komt boven op de prijs van de regel<br />\n<b>Vast bedrag</b>: er wordt een vast bedrag gerekend, ongeacht de prijs van de regel<br />\n"
+        flash:
+            saved: 'Het btw-tarief is opgeslagen'
+        form:
+            description: 'Stel het btw-tarief en de berekeningswijze in'
+            subtitle: 'Stel btw-tarieven in voor facturen en offertes'
+        title: Btw-tarieven
+        type:
+            select: 'Maak een keuze'
+users:
+    empty:
+        description: 'Nodig je eerste teamlid uit om samen te werken.'
+        title: 'Nog geen gebruikers'
+    grid:
+        invitation:
+            actions:
+                resend: 'Uitnodiging opnieuw versturen'
+            batch_delete_confirm: 'Weet je zeker dat je de geselecteerde uitnodigingen wilt verwijderen?'
+            delete_confirm: 'Weet je zeker dat je deze uitnodiging wilt verwijderen?'
+            expires: Verloopt
+            invited: Uitgenodigd
+            invited_by: 'Uitgenodigd door'
+        joined: 'Lid sinds'
+        never_logged_in: Nooit
+    invitation:
+        accept:
+            success: 'Je hebt de uitnodiging geaccepteerd. Je kunt nu inloggen.'
+        already_member: 'Deze gebruiker heeft al toegang tot het bedrijf.'
+        delete:
+            success: 'De uitnodiging is verwijderd.'
+        success: 'De uitnodiging is verstuurd.'
+    invitations:
+        empty:
+            description: 'Alle uitnodigingen zijn geaccepteerd of er zijn geen openstaande uitnodigingen.'
+            title: 'Geen openstaande uitnodigingen'
+    invite:
+        details:
+            description: 'Vul het e-mailadres in van de persoon die je wilt uitnodigen'
+            title: 'Gegevens voor de uitnodiging'
+        email:
+            help: 'De gebruiker krijgt een e-mail met een uitnodiging en uitleg om een account in te stellen'
+            label: E-mailadres
+        info: 'De uitgenodigde gebruiker krijgt een e-mail met een link om de uitnodiging te accepteren en een account in te stellen. De link verloopt na 7 dagen.'
+        send: 'Uitnodiging versturen'
+        subtitle: 'Nodig een nieuwe gebruiker uit voor je organisatie'
+        title: 'Gebruiker uitnodigen'
+    invite_user: 'Gebruiker uitnodigen'
+    stats:
+        active_users: 'Actieve gebruikers'
+        pending_invitations: 'Openstaande uitnodigingen'
+        recently_joined: 'Onlangs lid geworden (30 dagen)'
+    tabs:
+        active_users: 'Actieve gebruikers'
+        pending_invitations: 'Openstaande uitnodigingen'
+    title: Gebruikers

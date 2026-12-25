@@ -1,0 +1,2672 @@
+action:
+    activate: '有効にする'
+    archive: 'アーカイブ'
+    back: '戻る'
+    cancel: 'キャンセル'
+    change: '変更'
+    close: '閉じる'
+    confirm: '確認'
+    create: '作成'
+    delete: '削除'
+    edit: '編集'
+    reactivate: '再び有効にする'
+    save: '保存'
+    view: '表示'
+affiliate:
+    card:
+        text: '紹介したお客様 1 名につき、年間最大 %earnings% の報酬を獲得できます。'
+        title: '紹介プログラム'
+    footer_link: '紹介プログラム'
+    page:
+        details:
+            commission:
+                text: '紹介したお客様が SolidInvoice Cloud に支払う料金の %commission% が、初回だけでなく毎回報酬になります。Business プランの場合、1 名につき年間最大 %earnings% です。登録のみで支払いのないお客様は対象になりません。'
+                title: '報酬の内容'
+            payout:
+                text: 'プログラムの運営は Lemon Squeezy が担当します。紹介の記録、アフィリエイト管理画面での報酬の表示、報酬の支払いは、すべて Lemon Squeezy が行います。'
+                title: '報酬の受け取り方'
+            terms:
+                link: 'アフィリエイト規約を読む'
+            title: 'プログラムの仕組み'
+            who:
+                text: 'SolidInvoice Cloud をご利用の方も、SolidInvoice をご自身でホストしている方も、どなたでも参加できます。'
+                title: '参加できる方'
+    pitch:
+        cta: 'アフィリエイトプログラムに参加'
+        lead: 'SolidInvoice Cloud に新しいお客様を紹介すると、そのお客様が支払う料金の %commission% を毎月継続して受け取れます。セルフホスト版をお使いの方も参加できます。'
+        steps:
+            earn: '支払われる料金の %commission% を毎回受け取る'
+            join: 'アフィリエイトプログラムに参加する'
+            share: '紹介リンクを共有する'
+        title: '紹介したお客様 1 名につき、年間最大 %earnings% の報酬'
+    prompt:
+        not_now: '後で'
+billing:
+    discount: '値引き'
+    due_date: '支払期限'
+    notes_help: 'メモは取引先には表示されません'
+    subtotal: '小計'
+    tax: '税'
+    total: '合計'
+    withholding: '源泉徴収・調整'
+change_password:
+    form:
+        confirm_password: '新しいパスワード（確認用）'
+        current_password: '現在のパスワード'
+        new_password: '新しいパスワード'
+    requirements:
+        breach: '過去のデータ漏洩で流出したパスワードは使用しないでください'
+        length: '8 文字以上'
+        mix: '英字、数字、記号を組み合わせると、より安全です'
+        title: 'パスワードの要件'
+    section:
+        description: '現在のパスワードと新しいパスワードを入力してください'
+        title: 'パスワードの変更'
+    subtitle: 'アカウントを安全に保つため、パスワードを変更できます'
+client:
+    address:
+        add: '住所を追加'
+        city: '市区町村'
+        country:
+            label: '国'
+            select: '国を選択'
+        delete: '住所を削除'
+        delete_confirm: 'この住所を削除しますか？'
+        delete_confirm_inline: 'この住所を削除しますか？'
+        edit: '住所を編集'
+        empty_hint: '住所はまだ登録されていません。下のボタンから追加してください。'
+        info: '住所'
+        label: '住所'
+        state: '都道府県'
+        street1: '住所 1'
+        street2: '住所 2'
+        view_map: '地図を表示'
+        zip: '郵便番号'
+    addresses:
+        empty:
+            description: 'この取引先の請求先や送付先の住所を追加してください。'
+            title: '住所はまだありません'
+    contact:
+        add: '担当者を追加'
+        delete: '担当者を削除'
+        delete_confirm: 'この担当者を削除しますか？'
+        delete_confirm_inline: 'この担当者を削除しますか？'
+        details:
+            email: 'メール'
+        edit: '担当者を編集'
+        email:
+            label: 'メール'
+        empty_hint: '下のボタンから最初の担当者を追加してください'
+        first_name:
+            label: '名'
+            placeholder: '太郎'
+        info: '担当者情報'
+        label: '担当者'
+        last_name:
+            label: '姓'
+            placeholder: '山田'
+    contacts:
+        empty:
+            description: '担当者を追加すると、この取引先に請求書や見積書を送信できます。'
+            title: '担当者はまだいません'
+        info:
+            list: '%type%の送信先となる担当者を選択してください'
+    create:
+        success: '取引先を保存しました。'
+    custom_fields: 'カスタム項目'
+    delete:
+        confirm:
+            message: 'この取引先と、関連する請求書、見積書、入金などのデータがすべて完全に削除されます。この操作は取り消せません。'
+            title: '%name%を削除しますか？'
+    delete_invalid_csrf: 'CSRF トークンが無効です'
+    delete_success: '取引先を削除しました'
+    form:
+        address_description: 'この取引先の請求先または送付先の住所を追加します'
+        contact_description: 'この取引先の担当者を 1 人以上追加してください'
+        currency:
+            empty_value: 'システムのデフォルト'
+        currency_code:
+            label: '通貨コード'
+        feature_gated:
+            generic: 'この機能を利用するには、上位プランへのアップグレードが必要です。'
+            upgrade: '今すぐアップグレード'
+            with_plan: 'この機能は %plan% プランで利用できます。アップグレードしてご利用ください。'
+        info_description: '取引先の基本情報'
+        name:
+            label: '名前'
+            placeholder: '株式会社サンプル'
+        payment_terms:
+            help: 'この取引先に新しく作成する請求書の支払期限に反映されます。'
+            label: '支払条件'
+            placeholder: '会社のデフォルト（%terms%）'
+        subtitle: '取引先を追加して、請求書や見積書の作成を始めましょう'
+        tax_identifiers_description: '取引先の税務登録番号（適格請求書発行事業者の登録番号、VAT、GSTIN、TIN、ABN など）です。この取引先宛ての請求書と見積書に記載されます。'
+        title:
+            add: '取引先を追加'
+            edit: '取引先を編集 - %client%'
+        website:
+            label: 'ウェブサイト'
+    grid:
+        create: '取引先を作成'
+        currency: '通貨'
+        outstanding_balance: '未入金残高'
+        total_balance: '残高合計'
+        website: 'ウェブサイト'
+    heading:
+        addresses: '住所'
+        contacts: '担当者'
+    info: '取引先情報'
+    invoices:
+        empty:
+            description: 'この取引先に請求する準備ができたら、請求書を作成してください。'
+            title: '請求書はまだありません'
+    menu:
+        add: '取引先を追加'
+        create:
+            invoice: '請求書を作成'
+            quote: '見積書を作成'
+        list: '取引先一覧'
+        main: '取引先'
+    modal:
+        add_contact: '担当者を追加'
+        add_credit: '預り金を追加'
+        credit:
+            amount: '金額'
+            tip: '<strong>ヒント:</strong> 金額を差し引くには、金額の前に「-」を付けてください（例: <code>%amount%</code>）'
+    name: '取引先名'
+    quotes:
+        empty:
+            description: 'この取引先に価格を提案する見積書を作成してください。'
+            title: '見積書はまだありません'
+    save: '取引先を保存'
+    stats:
+        active_clients: '有効な取引先'
+        archived_clients: 'アーカイブ済みの取引先'
+        credit: '預り金残高'
+        income: '収入合計'
+        invoices: '請求書'
+        outstanding: '未入金'
+        outstanding_balance: '未入金残高'
+        quotes: '見積書'
+        tooltip:
+            total_outstanding: 'この取引先の未入金の請求書の件数'
+            total_paid: 'この取引先の入金済みの請求書の件数'
+        total_contacts: '担当者の合計'
+    tabs:
+        active: '有効'
+        archived: 'アーカイブ済み'
+    tax_identifiers:
+        add: '税務登録番号を追加'
+        info: '税務登録番号'
+    view:
+        actions:
+            add_contact: '担当者を追加'
+            add_credit: '預り金を追加'
+            create_invoice: '請求書を作成'
+            create_quote: '見積書を作成'
+        more_actions: 'その他の操作'
+        tabs:
+            info: '情報'
+            invoices: '請求書'
+            payments: '入金'
+            quotes: '見積書'
+            receipts: '領収書'
+company:
+    country:
+        help: '事業の拠点がある国です。'
+        label: '国'
+        placeholder: '国を選択'
+    create:
+        back: '戻る'
+        cancel_anytime: 'いつでも解約可能'
+        checkout_after_create: '会社を作成した後、プランを選択してお支払い手続きに進みます。'
+        create_button: '会社を作成'
+        currency_help: 'すべての請求書と入金にこの通貨が使用されます'
+        free_title: 'ずっと無料。クレジットカード不要。'
+        name_help: '請求書と見積書に表示されます'
+        name_placeholder: '例: 株式会社サンプル'
+        need_help: 'お困りですか？'
+        payment_after_create: 'この会社を作成するには、お支払いが必要です。'
+        payment_required_title: 'お支払いが必要です'
+        self_hosted_text: '追加料金なしで、会社をいくつでも作成できます。データはすべてご自身で管理できます。'
+        self_hosted_title: 'セルフホストで自由に'
+        subtitle: 'ワークスペースを設定すれば、数分で業務を始められます'
+        then: 'その後'
+        then_per_month: 'その後は月額 %price%'
+        title: '会社を作成'
+        trial_text: '%duration%の無料トライアルで、すべての機能をお試しいただけます。クレジットカードは不要です。'
+        trial_text_paid: '%duration%のトライアルで、すべての機能をお試しいただけます。開始時にお支払い情報の入力が必要ですが、トライアル終了前に解約すれば料金はかかりません。'
+        trial_title: '無料トライアルを開始'
+        trial_title_paid: 'トライアルを開始'
+        trial_used: '無料トライアルはすでにご利用済みです。'
+        view_docs: 'ドキュメントを表示'
+    select:
+        click_to_access: 'クリックして開く'
+        create_button: '会社を作成'
+        create_new: '新しい会社を作成'
+        create_new_help: '別の事業を管理するためのワークスペースを追加します'
+        subtitle: '続行するには会社を選択してください'
+        welcome_back: 'おかえりなさい、%name%さん'
+contact:
+    email: 'メール'
+custom_field:
+    add: '項目を追加'
+    badge:
+        client_visible: '取引先に表示'
+        internal: '社内用'
+    empty: 'カスタム項目はまだありません。「項目を追加」をクリックして作成してください。'
+    flash:
+        created: 'カスタム項目を作成しました。'
+        deleted: 'カスタム項目を削除しました。'
+        invalid_csrf: 'CSRF トークンが無効です。もう一度お試しください。'
+        updated: 'カスタム項目を更新しました。'
+    form:
+        default_value:
+            help: '任意です。新規作成時に自動で入力されます。不要な場合は空欄にしてください。'
+            label: 'デフォルト値'
+            placeholder: 'デフォルト値なし'
+        field_label:
+            label: '項目名'
+        option:
+            add: '選択肢を追加'
+            delete: '選択肢を削除'
+            hint: '（単一選択と複数選択で使用）'
+            placeholder: '選択肢の名前'
+        target:
+            help: 'この項目を表示する場所を選択してください。'
+            label: '対象'
+        type:
+            label: '種類'
+        visibility:
+            help: '社内用の項目は管理画面にのみ表示されます。取引先に表示する項目は、PDF とオンライン表示にも表示されます。'
+            label: '公開範囲'
+    page:
+        edit_title: 'カスタム項目を編集'
+        new_title: '新しいカスタム項目'
+    reorder:
+        handle: 'ドラッグして並べ替え'
+        hint: '各行の左にあるハンドルをドラッグすると、項目を並べ替えられます。'
+    tab:
+        client: '取引先の項目'
+        contact: '担当者の項目'
+        invoice: '請求書の項目'
+        quote: '見積書の項目'
+    target:
+        client: '取引先'
+        contact: '担当者'
+        invoice: '請求書'
+        quote: '見積書'
+    title: 'カスタム項目'
+    type:
+        checkbox: 'チェックボックス'
+        date: '日付'
+        email: 'メール'
+        multi_select: '複数選択'
+        number: '数値'
+        select: '単一選択'
+        text: 'テキスト'
+        textarea: '長いテキスト'
+        url: URL
+    visibility:
+        client_visible: '取引先に表示'
+        internal: '社内のみ'
+custom_fields:
+    label: 'カスタム項目'
+dashboard:
+    actions:
+        add_client: '取引先を追加'
+        create_invoice: '請求書を作成'
+        create_quote: '見積書を作成'
+        title: 'クイック操作'
+        view_payments: '入金'
+    activity:
+        generated_from_recurring: '%invoice% が自動で作成されました'
+        label:
+            invoice: '請求書'
+            payment: '入金'
+            quote: '見積書'
+            recurring: '定期'
+        no_activity: '最近のアクティビティはありません'
+        payment_for_invoice: '%invoice% への入金がありました'
+        sent_to_client: '%invoice% を取引先に送信しました'
+        title: '最近のアクティビティ'
+        view_all: 'すべて表示'
+        was_accepted: '%quote% が承諾されました'
+        was_created: '%invoice% が作成されました'
+        was_declined: '%quote% が辞退されました'
+    attention:
+        draft_invoices: '下書きの請求書'
+        draft_label: '下書き'
+        expiring_quotes: 'まもなく期限切れになる見積書'
+        no_items: '対応が必要な項目はありません。'
+        overdue_invoices: '期限超過の請求書'
+        pending_quotes: '対応待ちの見積書'
+        showing: '%total% 件中 %shown% 件'
+        title: '要対応'
+        upcoming_recurring: '今後の定期請求書'
+        valid_until: '%date%まで'
+        view_all: 'すべて表示'
+    charts:
+        distribution_title: '請求書のステータス'
+        invoices: '請求書'
+        no_data: '売上データはまだありません'
+        no_data_hint: '入金があると、ここに表示されます'
+        no_invoices: '請求書はまだありません'
+        revenue_title: '売上の推移'
+    checklist:
+        activate_subscription:
+            description: 'プランを選択して、アカウントを継続して利用できるようにします'
+            name: 'サブスクリプションを有効にする'
+        add_product:
+            description: '請求書や見積書で繰り返し使う商品やサービスを登録します'
+            name: '商品を追加する'
+        add_tax_rate:
+            description: '請求書に使用する税率を設定します'
+            name: '税率を追加する'
+        banner_description: '会社情報、ロゴ、税率、支払い方法を設定する手順です。どの手順もスキップして、後から設定できます。'
+        banner_title: 'いくつか設定が必要です'
+        complete: '完了'
+        completed: '完了'
+        configure_payment_gateway:
+            description: '取引先からのオンライン決済を受け付けます'
+            name: '決済サービスを設定する'
+        create_client:
+            description: '取引先を追加して、請求を始めます'
+            name: '最初の取引先を作成する'
+        create_company:
+            description: '会社情報は保存済みです'
+            name: '会社を作成する'
+        customize_settings:
+            description: '会社情報と各種設定を登録します'
+            name: '会社の設定をカスタマイズする'
+        dismiss: 'チェックリストを非表示にする'
+        dismiss_confirm: 'チェックリストは非表示になり、再び表示することはできません。各設定は、後からでも設定画面で変更できます。'
+        dismiss_confirm_title: 'セットアップのチェックリストを非表示にしますか？'
+        dismissed_message: 'セットアップのチェックリストを非表示にしました。'
+        items_title: 'セットアップ項目'
+        percent_complete: '%percentage% パーセント完了'
+        remaining: '残り'
+        send_invoice:
+            description: '請求書を作成して取引先に送信します'
+            name: '最初の請求書を送信する'
+        status:
+            completed: '完了'
+            not_started: '未着手'
+        subtitle: '%total% 件中 %completed% 件完了'
+        success_message: 'すべての設定が完了しました。情報は保存済みですので、あとは請求書を作成するだけです。'
+        success_title: '準備が整いました'
+        title: 'SolidInvoice を始める'
+        upload_logo:
+            description: '請求書と見積書にロゴを追加します'
+            name: '会社のロゴをアップロードする'
+        view_checklist: 'セットアップのチェックリストを表示'
+        view_progress: 'セットアップの進捗を表示'
+    create:
+        client: '取引先'
+        invoice: '請求書'
+        quote: '見積書'
+    distribution:
+        status:
+            cancelled: 'キャンセル済み'
+            draft: '下書き'
+            overdue: '期限超過'
+            paid: '入金済み'
+            pending: '対応待ち'
+    error:
+        body: 'データを読み込めなかったため、ここに表示されている数値は完全ではありません。請求書と入金のデータに影響はありません。しばらくしてからもう一度お試しください。解決しない場合は、サーバーログで詳細を確認できます。'
+        retry: '再試行'
+        title: '読み込めませんでした'
+    hero:
+        outstanding: '未入金'
+        overdue: '期限超過'
+        this_month: '今月'
+        total_revenue: '売上合計'
+    title: 'ダッシュボード'
+datagrid:
+    actions: '操作'
+    all: 'すべて'
+    apply: '適用'
+    bulk_actions: '一括操作'
+    clear: 'クリア'
+    clear_selection: '選択を解除'
+    columns:
+        label: '列'
+        reset: 'デフォルトに戻す'
+        toggle: '列の表示と非表示'
+    confirm:
+        batch: '選択した項目に対してこの操作を実行しますか？'
+        single: 'この操作を実行しますか？'
+    currency:
+        system_default: 'システムのデフォルト（%currency%）'
+    current_page: '（現在のページ）'
+    empty:
+        client:
+            description: '請求先となる個人や会社を追加してください。取引先を登録しておけば、請求書や見積書をすぐに送信できます。'
+            title: '取引先はまだありません'
+        invoice:
+            description: '最初の請求書は、1 分もかからずに作成して送信できます。オンライン決済を有効にすると、取引先は請求書から直接支払えます。'
+            title: '請求書はまだありません'
+        payment:
+            create: '請求書を作成'
+            description: '取引先が請求書の支払いをすると、ここに表示されます。まずは請求書を送信してください。'
+            title: '入金はまだありません'
+        product:
+            description: '販売する商品やサービスを一度登録しておけば、ワンクリックで請求書や見積書に追加できます。'
+            title: '商品はまだありません'
+        quote:
+            description: '見栄えのよい見積書を送って、受注につなげましょう。取引先が承諾すれば、ワンクリックで請求書に変換できます。'
+            title: '見積書はまだありません'
+    expand: '展開'
+    expand_row: '行を展開'
+    export:
+        format:
+            csv:
+                hint: '表計算ソフト向け'
+                label: CSV
+            json:
+                hint: 'プログラムでの処理向け'
+                label: JSON
+            xml:
+                hint: '構造化マークアップ'
+                label: XML
+        label: 'エクスポート'
+        subtitle: '絞り込んだ結果をダウンロードする形式を選択してください。'
+    filter:
+        choose: '値を選択'
+        date_range:
+            end: '終了日'
+            from: '開始: %date%'
+            start: '開始日'
+            to: '終了: %date%'
+        remove: 'クリックして解除'
+    filters: 'フィルター'
+    flash:
+        not_found: '操作が見つかりません。'
+        not_implemented: 'この操作は実装されていません。'
+        select_one: '項目を 1 つ以上選択してください。'
+        success: '完了しました'
+    footer:
+        showing: '%total% 件中 %start%～%end% 件を表示'
+    items_per_page: '1 ページあたりの件数'
+    more_actions: 'その他の操作'
+    no_results:
+        empty: '最初の項目を作成して始めましょう。'
+        filtered: '検索条件やフィルターを変更してお試しください。'
+        label: '該当する結果がありません'
+    per_page: '表示件数'
+    search:
+        label: '検索'
+        placeholder: '検索...'
+    select_all: 'すべて選択'
+    select_row: '行を選択'
+email_verification:
+    banner:
+        message: 'メールアドレスの確認が完了するまで、一部の機能（請求書の送信、定期請求書の有効化）は利用できません。受信トレイに届いた確認メールのリンクを開いてください。'
+        title: 'メールアドレスの確認'
+    blocked:
+        activate_recurring_invoice: 'この定期請求書を有効にする前に、メールアドレスの確認を完了してください。'
+    flash:
+        send_invoice: '請求書を送信する前に、メールアドレスの確認を完了してください。受信トレイに届いた確認メールのリンクを開いてください。'
+        send_quote: '見積書を送信する前に、メールアドレスの確認を完了してください。受信トレイに届いた確認メールのリンクを開いてください。'
+        send_receipt: '領収書を送信する前に、メールアドレスの確認を完了してください。受信トレイに届いた確認メールのリンクを開いてください。'
+        send_reminder: '支払いリマインダーを送信する前に、メールアドレスの確認を完了してください。受信トレイに届いた確認メールのリンクを開いてください。'
+    tooltip:
+        send_invoice: 'この請求書を送信する前に、メールアドレスの確認を完了してください。'
+exception:
+    403:
+        text: 'このページを表示する権限がありません。'
+        title: 'アクセスが拒否されました'
+    404:
+        text: 'お探しのページは見つかりませんでした。'
+        title: 'ページが見つかりません'
+    500:
+        text: 'サーバーで問題が発生しました。しばらくしてからもう一度お試しください。'
+        title: 'サーバー内部エラー'
+    action:
+        dashboard: 'ダッシュボードへ移動'
+        sign_in: 'ログイン'
+    generic:
+        text: '予期しないエラーが発生しました。もう一度お試しください。'
+        title: '問題が発生しました'
+export:
+    actions: '操作'
+    completed: '完了日時'
+    download: 'ダウンロード'
+    email:
+        archive_size: 'アーカイブのサイズ'
+        archive_size_value: '%size% MB'
+        auth_note: 'このダウンロードリンクを使用するには、エクスポートをリクエストしたユーザーとしてログインする必要があります。'
+        details: '詳細'
+        download_export: 'エクスポートをダウンロード'
+        download_link: 'エクスポートをダウンロード'
+        ready: 'データのエクスポートが完了しました'
+        ready_body: 'リクエストされた全データのエクスポートが完了しました。アーカイブには、データの種類ごとのファイルと、内容を記載したマニフェストが含まれています。'
+        ready_heading: 'エクスポートをダウンロードできます'
+        requested: 'リクエスト日時'
+    empty: 'エクスポートのリクエストはまだありません。'
+    failed_generic: 'エクスポートに失敗しました。もう一度お試しください。解決しない場合は、サポートまでお問い合わせください。'
+    format: '形式'
+    history_title: 'エクスポート履歴'
+    request_button: 'エクスポートをリクエスト'
+    request_help: 'エクスポートはバックグラウンドで実行されます。アーカイブの準備ができると、ダウンロードリンクをメールでお送りします。'
+    request_title: '新しいエクスポートをリクエスト'
+    requested: 'リクエスト日時'
+    size: 'サイズ'
+    title: 'データのエクスポート'
+feature:
+    automated_reminders:
+        bullets:
+            1: 'リマインダーの間隔を設定可能'
+            2: '段階ごとにメールの文面をカスタマイズ'
+            3: '入金があると自動で停止'
+        description: '手作業での督促はもう必要ありません。支払いが完了するまで、設定したスケジュールに沿って SolidInvoice が取引先にお知らせします。'
+        headline: '支払いリマインダーの自動送信'
+    available_on_plan: '%plan% 以上のプランで利用できます。'
+    contact_admin: 'この機能を有効にするには、管理者にお問い合わせください。'
+    custom_branding:
+        bullets:
+            1: '見積書、請求書、メールに独自のロゴを表示'
+            2: '「Powered by SolidInvoice」を非表示'
+            3: '取引先向けポータルも自社ブランドで統一'
+        description: '取引先向けポータル、PDF、メールの SolidInvoice ブランドを置き換え、取引先の目に触れるすべてを自社のデザインで統一できます。'
+        headline: '自社ブランドで統一'
+    custom_domain:
+        bullets:
+            1: '所有するドメインを CNAME で設定'
+            2: 'TLS 証明書を自動で発行'
+            3: 'ポータルとメールのリンクも自社ドメイン'
+        description: 'SolidInvoice のサブドメインではなく、billing.yourcompany.com のような自社ドメインで取引先向けポータルを公開できます。取引先からの信頼感も高まります。'
+        headline: '独自ドメインを使用'
+    custom_fields:
+        bullets:
+            1: '取引先、担当者、請求書、見積書に項目を追加'
+            2: '社内専用か、PDF で取引先にも見せるかを選択'
+            3: '定期請求書の作成時や、見積書から請求書への変換時に自動でコピー'
+        description: '取引先、担当者、請求書、見積書に独自の項目を追加できます。プロジェクトコードや発注番号など、自社の請求業務に必要な情報を管理できます。'
+        headline: '必要な情報を自由に記録'
+    custom_templates:
+        bullets:
+            1: '種類が増え続けるデザインテンプレート'
+            2: '一度選ぶだけで請求書と見積書の両方に適用'
+            3: 'PDF、メール、Web 表示でデザインを統一'
+        description: '請求書と見積書に、プロがデザインしたテンプレートを選べます。PDF、メール、取引先向けポータルなど、取引先が目にするすべての場所に適用されます。'
+        headline: '印象に残るデザインテンプレート'
+    invoices_per_month:
+        bullets:
+            1: '月間の請求書数の上限を引き上げ（または無制限）'
+            2: '月末でも制限なし'
+            3: '定期請求書も止まらず作成'
+        description: '請求業務を止めずに続けられます。上位プランなら月間の上限が引き上げられるため、入金の流れが滞る心配もありません。'
+        headline: '今月の請求書数の上限に達しました'
+    mcp_access:
+        bullets:
+            1: 'Model Context Protocol サーバーを標準搭載'
+            2: 'OAuth 方式のスコープでエージェントのアクセスを制限'
+            3: 'Claude、Cursor、Cline などに対応'
+        description: 'Claude や Cursor など、MCP 対応のエージェントに SolidInvoice のデータへの安全なアクセスを許可すると、見積書や請求書、レポートの作成を任せられます。'
+        headline: 'AI エージェントに業務を任せる'
+    multi_currency:
+        bullets:
+            1: '取引先ごとに通貨を設定'
+            2: '浮動小数点の誤差がない正確な金額計算'
+            3: 'レポートは基準通貨に換算して表示'
+        description: '取引先ごとに希望の通貨で見積書や請求書を作成できます。金額は最初から最後まで正確に処理されます。'
+        headline: '取引先の通貨で請求'
+    online_payments:
+        bullets:
+            1: 'Stripe、PayPal など、Payum 対応の決済サービス'
+            2: 'ご自身の決済用 API キーを使用'
+            3: '決済が完了すると請求書を自動で入金済みに変更'
+        description: 'ご自身の Stripe または PayPal のキーを使って、すべての請求書に「今すぐ支払う」ボタンを追加できます。決済サービスとの契約はそのままご利用いただけます。'
+        headline: 'オンラインで支払いを受け付ける'
+    products:
+        bullets:
+            1: '名前、説明、価格を一度だけ登録'
+            2: 'ワンクリックで請求書や見積書に追加'
+            3: '商品を編集しても過去の書類には影響なし'
+        description: '販売する商品やサービスを登録しておけば、毎回同じ明細を入力しなくても、ワンクリックで請求書や見積書に追加できます。'
+        headline: '商品を登録して請求をスピーディーに'
+    quotes:
+        bullets:
+            1: '自社ブランドの PDF 見積書'
+            2: 'ワンクリックで請求書に変換'
+            3: '送信、閲覧、承諾の状況を確認'
+        description: '自社ブランドの洗練された見積書で受注につなげましょう。承諾されると、すぐに請求書に変換できます。'
+        headline: 'プロフェッショナルな見積書を送信'
+    recurring_invoices:
+        bullets:
+            1: '毎日、毎週、毎月、または独自のスケジュール'
+            2: '作成日に自動で送信'
+            3: 'いつでも一時停止、再開、終了が可能'
+        description: '一度設定すれば、毎月自動で請求できます。顧問料やサブスクリプションなど、継続的な業務の請求に最適です。'
+        headline: '定期請求書を自動化'
+    rest_api_access:
+        bullets:
+            1: '充実した REST API（JSON-LD、HAL、JSON、XML）'
+            2: '取り消し可能な API トークン'
+            3: 'Zapier、n8n、独自のコードと連携'
+        description: 'SolidInvoice を既存のシステムに組み込めます。取引先の同期、請求書の登録、請求業務の自動化をどこからでも行えます。'
+        headline: 'REST API による連携'
+    team_seats:
+        bullets:
+            1: '複数のシートとロールに基づくアクセス権限'
+            2: '取引先と請求書の履歴を共有'
+            3: 'ユーザーごとの操作履歴'
+        description: 'チームのメンバーを SolidInvoice に招待すれば、見積もり、請求、その後の対応を一人で抱え込まずに済みます。'
+        headline: 'チームを招待'
+    total_clients:
+        bullets:
+            1: '取引先数の上限を引き上げ（または無制限）'
+            2: '使い方はそのまま、移行作業も不要'
+            3: 'いつでもプランを変更可能'
+        description: '複数のアカウントを使い分けることなく、より多くの取引先を管理できます。アップグレードして、事業の成長に合わせて取引先を増やしましょう。'
+        headline: '取引先数の上限に達しました'
+    trial_move_up: 'トライアルに %plan% を追加'
+    trial_start_short: '%plan% を無料で試す'
+    upgrade_required: 'この機能を利用するにはアップグレードが必要です'
+    upgrade_to: '%plan% にアップグレード'
+    view_all_plans: 'すべてのプランを表示'
+flash:
+    company_deleted: '会社を削除しました。'
+    template_already_unlocked: 'このテンプレートはすでに購入済みです。'
+forgot_password:
+    check_email:
+        content: "メールを送信しました。メール内のリンクをクリックして、パスワードを再設定してください。\n\nメールが届かない場合は、迷惑メールフォルダを確認するか、もう一度お試しください。\n"
+        expiry: 'このリンクの有効期間は %tokenLifetime%です。'
+        heading: 'メールをご確認ください'
+        title: 'メール送信完了'
+    request:
+        back_to_login: 'ログイン画面に戻る'
+        description: 'パスワードを再設定するには、メールアドレスを入力してください。'
+        heading: 'パスワードをお忘れですか？'
+        submit: 'パスワードを再設定'
+        title: 'パスワードをお忘れですか？'
+        username: 'メールアドレス'
+    reset:
+        heading: 'パスワードの再設定'
+        title: 'パスワードの再設定'
+form:
+    address: '住所'
+    placeholder:
+        address_line: '建物名、部屋番号など'
+        choose: '選択...'
+        choose_currency: '通貨を選択'
+        city: '市区町村'
+        postal_code: '郵便番号'
+        state_province: '都道府県'
+        street: '丸の内 1-2-3'
+        vat_example: '例: GB123456789'
+    validate: '確認'
+    validate_vat: 'VAT 番号を確認（EU 加盟国のみ）'
+installation:
+    already_installed: 'アプリケーションはすでにインストールされています'
+    database:
+        choose:
+            message: 'どのデータベースを使用すればよいかわからない場合は、%sqlite% をおすすめします。追加の設定は必要なく、中小規模の事業であれば問題なく動作します。'
+            title: 'データベース接続の選択'
+        driver: 'ドライバー'
+        drivers:
+            sqlite: '組み込みデータベース（SQLite）'
+        host: 'ホスト'
+        name: 'データベース名'
+        password: 'パスワード'
+        port: 'ポート'
+        recommended: '推奨'
+        select_driver: 'データベースドライバーを選択'
+        type: 'データベースの種類'
+        user: 'ユーザー名'
+    finish_page:
+        add_clients:
+            description: 'まずは取引先と連絡先を登録しましょう'
+            title: '取引先を追加'
+        all_set: '準備が整いました。さっそく請求書の管理を始めましょう。'
+        configure_settings:
+            description: '会社情報や各種設定をカスタマイズできます'
+            title: '設定を変更'
+        create_invoice:
+            description: '最初の請求書をすぐに作成できます'
+            title: '請求書を作成'
+        launch: 'SolidInvoice を起動'
+        subtitle: 'SolidInvoice のインストールと設定が正常に完了しました。'
+        summary:
+            admin: '管理者アカウントを利用できます'
+            database: 'データベースの作成と設定が完了しました'
+            migrations: '必要なマイグレーションをすべて適用しました'
+            secret: '固有のシークレットキーでアプリケーションを保護しました'
+            title: 'インストールの概要'
+        title: 'インストールが完了しました'
+        whats_next: '次のステップ'
+    flow:
+        database_config: 'データベース設定'
+        finish: '完了'
+        install: 'インストール'
+        review: '確認'
+        start: '開始'
+        system_requirements: 'システム要件'
+        user_account: 'ユーザーアカウント'
+    label: 'インストール'
+    process:
+        step:
+            admin_user: '管理者ユーザーを作成しています'
+            build_id: 'ビルド ID を生成しています'
+            createdb: 'データベースを作成しています'
+            migrations: 'データベーススキーマを作成しています'
+            secret: 'シークレットキーを生成しています'
+        title:
+            busy: 'インストールしています...'
+            complete: 'インストール完了'
+    process_page:
+        connection_lost: '接続が切断されたか、処理を完了できませんでした'
+        error: 'エラー: %message%'
+        hide_logs: 'ログを非表示'
+        retry: '再試行'
+        view_logs: 'ログを表示'
+    progress_complete: '%progress%% 完了'
+    progress_log:
+        admin_user_created: '管理者ユーザーを作成しました'
+        admin_user_exists: '管理者ユーザーがすでに存在するため、作成をスキップしました'
+        build_id_generated: 'ビルド ID を生成しました: %build_id%'
+        database_created: 'データベース「%database%」を作成しました'
+        schema_up_to_date: 'データベーススキーマはすでに最新です。'
+    requirements:
+        all_met: 'すべてのシステム要件を満たしています'
+        all_met_message: 'インストールを続行できます。'
+        mandatory: '必須'
+        message: '続行する前に、システムが最小要件を満たしていることを確認してください。'
+        not_met: '一部の要件を満たしていません'
+        optional: '推奨'
+    requirements_check:
+        gd:
+            help: 'PHP の GD 拡張機能をインストールしてください'
+            test: '請求書と見積書の PDF を生成するには、GD 拡張機能が必要です'
+        mbstring:
+            help: 'PHP の mbstring 拡張機能をインストールしてください'
+            test: '請求書と見積書の PDF を生成するには、mbstring 拡張機能が必要です'
+        openssl:
+            help: '<strong>OpenSSL</strong> 拡張機能をインストールして有効にしてください。'
+            test: 'openssl が読み込まれている必要があります'
+        php_version:
+            help: '現在の PHP のバージョンは <strong>%installed%</strong> ですが、SolidInvoice の実行には PHP <strong>%required%</strong> 以上が必要です。SolidInvoice を使用する前に、PHP をアップグレードしてください（最新バージョンを推奨）。'
+            test: 'PHP のバージョンは %required% 以上である必要があります（現在のバージョン: %installed%）'
+        writable_dir:
+            help: 'ディレクトリ「%dir%」に、Web サーバーのユーザーの書き込み権限を付与してください。'
+            test: 'ディレクトリ「%dir%」が書き込み可能である必要があります'
+    requirements_page:
+        cache_directory: 'キャッシュディレクトリ'
+        config_directory: '設定ディレクトリ'
+        current_user: '現在のユーザー'
+        edit_config_hint: 'PHP の設定を変更するには、このファイルを編集してください'
+        log_directory: 'ログディレクトリ'
+        max_execution_time: '最大実行時間'
+        memory_limit: 'メモリ上限'
+        operating_system: 'オペレーティングシステム'
+        php_config_file: 'PHP 設定ファイル'
+        php_version: 'PHP のバージョン'
+        recommended: '推奨'
+        required: '必須'
+        status:
+            failed: '不合格'
+            passed: '合格'
+            warning: '警告'
+        system_information: 'システム情報'
+        upload_max_size: 'アップロードの最大サイズ'
+        web_server: 'Web サーバー'
+    review:
+        admin_account: '管理者アカウント'
+        disabled: '無効'
+        enabled: '有効'
+        language: '言語'
+        message: '以下の内容をご確認ください。続行すると、この設定でインストールが始まります。'
+        telemetry: '利用統計'
+        title: 'インストール設定の確認'
+    start:
+        begin: 'インストールを開始'
+        feature:
+            clients:
+                description: '取引先、担当者、やり取りの履歴をまとめて管理'
+                title: '取引先の管理'
+            insights:
+                description: '入金と経費を記録し、詳細な財務レポートを表示'
+                title: '財務状況の把握'
+            invoicing:
+                description: '美しくカスタマイズされた請求書と見積書をすぐに作成'
+                title: 'プロフェッショナルな請求書'
+            payments:
+                description: '複数の決済サービスと連携し、オンラインで支払いを受け付け'
+                title: 'オンライン決済'
+        intro: 'これから、事業のお金の管理をスムーズにする、高機能なオープンソースの請求プラットフォームをセットアップします。'
+        ready: '始める準備はできましたか？'
+        screenshot_placeholder: '[スクリーンショット - ダッシュボードのプレビュー]'
+        setup:
+            line1: 'このインストールウィザードの案内に沿って、セットアップを進めてください。'
+            line2: 'データベースの設定とアカウントの作成は数分で完了し、すぐに SolidInvoice を使い始められます。'
+            title: 'かんたんセットアップ'
+        tagline: '請求業務をまとめて管理できるソリューション'
+        thank_you: 'SolidInvoice をお選びいただき、ありがとうございます。'
+        welcome: 'ようこそ'
+    step:
+        database_configuration: 'データベース設定'
+    telemetry:
+        details_toggle: '収集する情報について'
+        never_sent:
+            heading: '送信しない情報:'
+            items:
+                1: '請求書、見積書、取引先、支払金額などの業務データ'
+                2: '名前、メールアドレス、IP アドレスなどの個人を特定できる情報'
+        sent:
+            heading: '送信する情報（匿名の集計データ）:'
+            items:
+                1: 'ランダムなインストール ID（個人やデータとは紐付けられません）'
+                2: 'SolidInvoice のバージョンとインストールの種類（手動、Docker など）'
+                3: 'PHP のバージョン、オペレーティングシステムとそのバージョン'
+                4: 'データベースの種類とバージョン、設定されているロケール'
+                5: '匿名の機能イベント（例: 「請求書が作成された」）。内容は一切含みません'
+    title: '%app_name% のインストール'
+    user_account:
+        application_url: 'アプリケーションの URL'
+        application_url_help: 'この SolidInvoice にアクセスするための URL です。プロトコル（http:// または https://）も含めてください。'
+        email_address: 'メールアドレス'
+        first_name: '名'
+        last_name: '姓'
+        locale: '言語'
+        locale_help: '現在利用できるロケールは「en」のみです。別のロケールを選択するには、「intl」拡張機能をインストールしてください'
+        locale_label: 'ロケール'
+        locale_placeholder: 'ロケールを選択してください'
+        name: '名前'
+        password: 'パスワード'
+        telemetry: '匿名の利用統計を送信する'
+        telemetry_help: '匿名の利用データを共有して、SolidInvoice の改善にご協力ください。個人情報や業務情報は一切収集しません。'
+invoice:
+    action:
+        create: '請求書を作成'
+        create_recurring: '定期請求書を作成'
+        edit: '請求書を編集'
+        pay_now: '今すぐ支払う'
+        pdf: PDF
+        print: '印刷'
+    amount_payable: 'お支払金額'
+    balance: '請求残高'
+    balance_due: '請求残高'
+    client:
+        choose: '取引先を選択'
+        create: '今すぐ追加してください'
+        create_new: '新しい取引先の情報'
+        empty: '取引先はまだ登録されていません。'
+        inline:
+            currency_note: 'この取引先には、システムのデフォルト通貨が使用されます。'
+    clone:
+        success: '請求書を複製しました'
+    create:
+        new: '請求書を作成'
+        subtitle: '取引先に送る請求書を作成します'
+        success: '請求書を作成しました'
+        title: '請求書を作成'
+    custom_fields: 'カスタム項目'
+    date: '請求日'
+    edit:
+        paid: '入金済みの請求書は編集できません'
+        success: '請求書を更新しました'
+        title: '請求書を編集'
+    email:
+        send_failed: '請求書のメールを送信できませんでした。設定画面でメールの設定をご確認ください。'
+    external:
+        footer:
+            cta: '無料で請求書を送信してみる'
+            description: 'フリーランスと小規模事業者のための請求書サービス'
+            powered_by: 'Powered by'
+        tagline: 'プロフェッショナルな請求書を、もっと簡単に'
+    from: '発行元'
+    grid:
+        balance: '残高'
+        invoice_number: '請求書番号'
+        next_run_date: '次回作成日'
+        payable: '支払金額'
+    id:
+        cancel: '請求書番号の編集をキャンセル'
+        edit: '請求書番号を編集'
+        save: '請求書番号を保存'
+    invoice_status:
+        overdue: '期限超過'
+    invoice_taxes:
+        add: '請求書の税を追加'
+        heading:
+            direction: '区分'
+            note: '備考'
+        informational: '参考表示'
+        remove: '請求書の税を削除'
+        subtitle: '源泉徴収税や定額の追加料金など、請求書全体に適用する税を追加します。'
+    item:
+        add: '品目を追加'
+        description:
+            add: '説明を追加'
+            label: '品目の説明'
+            placeholder: 'サービスや商品の説明を入力...'
+        heading:
+            name: '品目'
+            price: '単価'
+            qty: '数量'
+        name:
+            label: '品目名'
+            placeholder: '例: Web サイト制作'
+        remove: '品目を削除'
+        reorder: '品目の並べ替え: ドラッグするか、上下の矢印キーで移動します'
+        reordered: '品目を %total% 件中 %position% 番目に移動しました'
+        tax:
+            add: '+ 税を追加'
+            remove: '税を削除'
+    items:
+        empty:
+            description: '最初の品目を追加してください'
+            title: '品目はまだありません'
+        title: '明細'
+    label: '請求書番号'
+    line_tax: '明細の税'
+    list:
+        recurring_title: '定期請求書'
+        title: '請求書'
+    manual_reminder:
+        error:
+            invalid_csrf: 'CSRF トークンが無効です'
+            no_contacts: 'リマインダーを送信できません。請求書に担当者が設定されていません'
+            send_failed: '支払いリマインダーを送信できませんでした'
+        success: '支払いリマインダーを送信しました'
+    menu:
+        list: '請求書一覧'
+        main: '請求書'
+        recurring:
+            create: '定期請求書を作成'
+            list: '定期請求書一覧'
+            main: '定期請求書'
+    modal:
+        send_paid:
+            confirm: '請求書を送信'
+            heading: '入金済みの請求書を送信しますか？'
+            message: '請求書 %invoice_id% のメールを、以下の担当者に再送信します。'
+            recipients: 'メールの送信先:'
+            title: '入金済みの請求書を送信'
+        send_reminder:
+            confirm: 'リマインダーを送信'
+            heading: '支払いリマインダーを送信しますか？'
+            message: '請求書 %invoice_id% の支払いリマインダーを、以下の担当者にメールで送信します。'
+            recipients: 'メールの送信先:'
+            title: '支払いリマインダーを送信'
+    notes: 'メモ'
+    number_prefix: 'No.'
+    paid_date: '入金日'
+    payment:
+        label: '入金'
+    payment_terms:
+        due_help: '支払条件に基づいて計算されます。日付を指定するには「カスタム」を選択してください。'
+        label: '支払条件'
+        recurring_help: '作成される各請求書の支払期限は、発行日を起点にこの条件で計算されます。'
+    pdf:
+        due_today: '本日が支払期限'
+        payment_description: 'ボタンをクリックするか、下記の URL にアクセスすると、オンラインで安全にお支払いいただけます。'
+        payment_title: 'オンラインでのお支払い'
+        payment_url_label: 'お支払い用 URL'
+        title: '請求書'
+    recurring:
+        activate_start: '有効にして開始'
+        create:
+            subtitle: '請求書の自動作成を設定します'
+            title: '定期請求書を作成'
+        date_start: '開始日'
+        day_of_month:
+            label: '作成日'
+            placeholder: '日を選択'
+        days:
+            friday: '金曜日'
+            monday: '月曜日'
+            saturday: '土曜日'
+            sunday: '日曜日'
+            thursday: '木曜日'
+            tuesday: '火曜日'
+            wednesday: '水曜日'
+        days_of_month: '作成日'
+        edit:
+            title: '定期請求書を編集'
+        end_after_occurrences: '終了までの回数'
+        end_date: '終了日'
+        end_occurrence_placeholder: '請求書の件数'
+        end_type: '終了条件'
+        end_type_option:
+            after: '指定した回数の後'
+            never: '終了しない'
+            'on': '指定した日付'
+        frequency: '頻度'
+        frequency_summary:
+            daily: '毎日'
+            list_last_separator: '、'
+            list_separator: '、'
+            monthly: '毎月%days%日'
+            weekly: '毎週%days%'
+            yearly: '毎年%months%'
+        generated: '作成された請求書'
+        months:
+            april: '4月'
+            august: '8月'
+            december: '12月'
+            february: '2月'
+            january: '1月'
+            july: '7月'
+            june: '6月'
+            march: '3月'
+            may: '5月'
+            november: '11月'
+            october: '10月'
+            september: '9月'
+        pause: '一時停止'
+        repeats_in_months: '繰り返す月'
+        repeats_on: '繰り返す曜日'
+        resume: '再開'
+        schedule:
+            description: '請求書を自動で作成するタイミングを設定します'
+            title: '定期スケジュール'
+        start_date: '開始日'
+        total_generated: '作成件数の合計'
+        type:
+            daily: '毎日'
+            label: '繰り返しの種類'
+            monthly: '毎月'
+            placeholder: '繰り返しの種類を選択'
+            weekly: '毎週'
+            yearly: '毎年'
+        upcoming: '今後の作成予定'
+        variables:
+            day: '請求書の日（例: 「15」）'
+            day_name: '曜日（例: 「水曜日」）'
+            example_input: '{month}分の利用料'
+            example_label: '例'
+            example_output: '%month%分の利用料'
+            help_button: '説明で使用できる変数'
+            month: '月の名前（例: 「1月」）'
+            text: '品目の説明には以下のプレースホルダーを使用できます。請求書の作成時に実際の値に置き換えられます。'
+            year: '年（例: 「2026」）'
+    save:
+        draft: '下書きとして保存'
+        publish: '発行'
+        publish_only: '送信せずに発行'
+        send: '取引先に送信'
+        update: '変更を保存'
+    send:
+        invalid_csrf: 'CSRF トークンが無効です'
+        no_recipients: 'この請求書の送信先がありません。請求書を編集して、メールアドレスが登録されている担当者を選択してください。'
+        resend_link: '新しいリンクを送信'
+        verify_hint: '請求書を送信するには、メールアドレスの確認を完了してください。メールが見つからない場合は、迷惑メールフォルダをご確認ください。'
+    send_to: '請求書の送信先:'
+    stats:
+        active_recurring: '有効な定期請求書'
+        outstanding_balance: '未入金'
+        pending_invoices: '対応待ち'
+        status_breakdown: 'ステータスの内訳'
+        status_format: '有効 %active% 件、下書き %draft% 件、一時停止中 %paused% 件'
+        total_generated: '作成件数の合計'
+        total_income: '収入合計'
+        total_invoices: '請求書の合計'
+        upcoming_7_days: '7 日以内の予定'
+    subtotal: '小計'
+    summary: '請求書の概要'
+    tabs:
+        active: '有効'
+        archived: 'アーカイブ済み'
+        label: '請求書一覧のナビゲーション'
+        recurring_active: '有効'
+        recurring_archived: 'アーカイブ済み'
+        recurring_completed: '完了'
+    template:
+        compact:
+            label: '請求書'
+        default:
+            contact_email: 'メール: %email%'
+            from: '発行元:'
+            payment: '入金:'
+            to: '請求先:'
+        editorial:
+            heading: 'ご請求書'
+            signoff: '心より感謝申し上げます。'
+        friendly:
+            greeting: '%name%様'
+            intro: 'いつもお世話になっております。今回のご依頼分の請求書をお送りします。ご不明な点がございましたら、お気軽にお知らせください。'
+            signoff: '今後ともよろしくお願いいたします。'
+        modern:
+            label: 'ご請求書'
+        photographer:
+            client_label: '請求先'
+            intro_title: 'このたびはご一緒できましたことに感謝いたします'
+            signoff: 'またご一緒できる日を楽しみにしております。'
+            studio_label: '撮影スタジオ'
+            subtitle: '写真撮影・ビジュアルストーリーテリング'
+        studio:
+            client: 'クライアント'
+            deliverable: '成果物'
+            engagement: '%client%様 ご依頼案件'
+            project_label: 'プロジェクト'
+            studio: 'スタジオ'
+    terms: '取引条件'
+    terms_notes:
+        title: '取引条件とメモ'
+        toggle: '取引条件とメモの表示を切り替え'
+    test_copy:
+        button: '自分宛てにテスト送信'
+        sent: 'テストメールを送信しました。受信トレイで開いてメールアドレスの確認を完了すると、請求書を送信できるようになります。'
+        too_many: 'テスト送信の上限回数に達しました。お送りしたリンクからメールアドレスの確認を完了すると、請求書を送信できるようになります。'
+    title: '請求書 #%id%'
+    to: '請求先'
+    total_due: 'ご請求金額'
+    totals:
+        title: '概要'
+    transition:
+        action:
+            accept: '請求書が承諾されました'
+            archive: '請求書をアーカイブしました'
+            cancel: '請求書をキャンセルしました'
+            edit: '請求書を下書きに戻しました'
+            new: '請求書を下書きにしました'
+            overdue: '請求書が期限超過になりました'
+            pay: '請求書を入金済みにしました'
+            reopen: '請求書を再開しました'
+            sent: '請求書を送信しました'
+        exception:
+            accept: '請求書を承諾できません'
+            archive: '請求書をアーカイブできません'
+            cancel: '請求書をキャンセルできません'
+            pay: '請求書を入金済みにできません'
+            reopen: '請求書を再開できません'
+            sent: '請求書を送信できません'
+        recurring:
+            action:
+                activate: '定期請求書を有効にしました'
+                archive: '定期請求書をアーカイブしました'
+                cancel: '定期請求書をキャンセルしました'
+                complete: '定期請求書のスケジュールが完了しました'
+                edit: '定期請求書を下書きに戻しました'
+                new: '定期請求書を下書きにしました'
+                pause: '定期請求書を一時停止しました'
+                resume: '定期請求書を再開しました'
+    view:
+        online: 'この請求書をオンラインで表示: %url%'
+        payments: '入金'
+        related_quote: '関連する見積書'
+        toolbar:
+            cancel: 'キャンセル'
+            clone: '複製'
+            copy_link: '取引先用リンクをコピー'
+            link_copied: 'リンクをコピーしました'
+            more_actions: 'その他の操作'
+            pay_now: '今すぐ支払う'
+            reopen: '再開'
+            send: '送信'
+            send_reminder: 'リマインダーを送信'
+            toggle_dropdown: 'メニューを開閉'
+            view_quote: '見積書を表示'
+    withholding: '源泉徴収'
+label:
+    client: '取引先'
+    created: '作成日'
+    description: '説明'
+    email_address: 'メールアドレス'
+    invoice: '請求書'
+    loading: '読み込み中...'
+    name: '名前'
+    'no': 'いいえ'
+    optional: '任意'
+    options: 'オプション'
+    quote: '見積書'
+    required: '必須'
+    search: '検索'
+    status: 'ステータス'
+    'yes': 'はい'
+layout:
+    add_company: '会社を追加'
+    api_keys: 'API キー'
+    aria:
+        logo: Tabler
+        open_create_menu: '作成メニューを開く'
+        open_user_menu: 'ユーザーメニューを開く'
+    data_export: 'データのエクスポート'
+    documentation: 'ドキュメント'
+    feedback: 'ご意見・ご感想を送る'
+    powered_by: 'Powered by'
+    profile: 'プロフィール'
+    sponsor: 'スポンサーになる'
+    unsplash_credit: 'Julian Zett による、自由に使える高解像度写真を無料でダウンロード'
+licensing:
+    product:
+        remove_branding:
+            description: '請求書、見積書、メール、取引先向けポータルから SolidInvoice のブランド表示を削除します。'
+            label: 'ブランド表示の削除'
+        template:
+            description: '1 つの会社で、1 種類のデザインテンプレートを無期限で利用できるようになります。'
+            label: '請求書テンプレート'
+mcp:
+    connected_apps:
+        empty: '接続されている AI エージェントはまだありません。'
+        last_used: '最終使用日時'
+        never_used: '未使用'
+        revoke: '取り消す'
+        scopes: 'スコープ'
+        title: '接続済みアプリ'
+    consent:
+        authorize: '許可する'
+        company: '会社'
+        heading: '%client%が SolidInvoice アカウントへのアクセスを求めています'
+        permissions: '求められている権限'
+        redirect: 'コールバック: %uri%'
+        remember: 'このアプリと会社の組み合わせでは、今後確認しない'
+        revoke_hint: 'このアプリの許可は、次のページからいつでも取り消せます:'
+        revoke_hint_link: '接続済みアプリ'
+        scope:
+            read: '請求書、見積書、取引先、入金、税、商品、分析データの読み取り'
+            write: '請求書、見積書、取引先、入金、税、商品の作成と変更'
+        title: 'アプリケーションの許可'
+    error:
+        title: '認可エラー'
+    upgrade:
+        contact_admin: 'プランをアップグレードして MCP アクセスを有効にするには、管理者にお問い合わせください。'
+        description: '現在のプランには MCP アクセスが含まれていません。AI エージェントやツールを許可するには、サブスクリプションをアップグレードしてください。'
+        title: 'MCP アクセスを利用できません'
+menu:
+    addons: 'アドオン'
+    products: '商品'
+    top:
+        api: 'API トークン'
+        custom_fields: 'カスタム項目'
+        integrations: '連携'
+        logout: 'ログアウト'
+        profile: 'プロフィール'
+        settings: '設定'
+        system: 'システム'
+        tax: '税率'
+        users: 'ユーザー'
+notification:
+    flash:
+        added: '連携を追加しました'
+        deleted: '連携を削除しました'
+        no_delete_permission: 'この連携を削除する権限がありません'
+        not_exist: '連携が存在しません'
+        updated: '連携を更新しました'
+        validation_errors: '入力内容のエラーを修正してください'
+    integration:
+        add: '%type%連携を追加'
+        configure_credentials: '通知の連携に使用する認証情報を設定します'
+        delete: '連携を削除'
+        delete_confirm: '%name%を削除しますか？'
+        delete_title: '連携を削除'
+        delete_undone: 'この操作は取り消せません'
+        delete_warning: '通知の連携が削除されます。この操作は取り消せません。'
+        save: '連携を保存'
+        save_button: '連携を保存'
+    marketplace:
+        all_providers: 'すべてのプロバイダー'
+        browse: '連携を探す'
+        clear_search: '検索をクリア'
+        close_esc: '閉じる（Esc）'
+        configure: '設定'
+        configured: '設定済み'
+        configured_title: '設定済みの連携'
+        edit: '%name%を編集'
+        empty_subtitle: '最初の通知連携を設定すると、SMS やチャットで通知を送信できるようになります。'
+        empty_title: '設定済みの連携はありません'
+        featured_providers: 'おすすめのプロバイダー'
+        heading: '通知の連携'
+        modal_title: '通知の連携を設定'
+        no_results: '検索条件に一致する連携が見つかりません'
+        search_aria: '通知の連携を検索'
+        search_placeholder: '連携を検索...'
+        subtitle: 'SMS やチャットで通知を送信します'
+        title: 'マーケットプレイス'
+    provider:
+        amazon_sns: 'Amazon SNS で SMS とプッシュ通知を送信'
+        discord: 'Discord サーバーにメッセージを送信'
+        fake_chat: '開発環境でチャット通知をテスト'
+        fake_sms: '実際には送信せずに SMS 通知をテスト'
+        generic: '%name% で%type%通知を送信'
+        google_chat: 'Google Chat のスペースに通知を送信'
+        mattermost: 'セルフホスト型のチームコミュニケーション'
+        message_bird: '世界中に対応した SMS 配信プラットフォーム'
+        microsoft_teams: 'Microsoft Teams のチャネルにメッセージを投稿'
+        rocket_chat: 'オープンソースのチームチャット'
+        sinch: 'クラウド型の SMS 配信サービス'
+        slack: 'Slack のチャンネルに通知を送信'
+        telegram: 'Telegram ボットで通知を送信'
+        twilio: 'Twilio で SMS 通知を送信'
+        type_chat: 'チャット'
+        vonage: 'Vonage（旧 Nexmo）による信頼性の高い SMS 配信'
+    send_failed: '通知を送信できませんでした。設定画面でメールの設定をご確認ください。'
+    type:
+        chat: 'チャット'
+        sms: SMS
+        unknown: '不明'
+notifications:
+    categories:
+        client: '取引先に関する通知'
+        invoice: '請求書に関する通知'
+        other: 'その他の通知'
+        payment: '入金に関する通知'
+        quote: '見積書に関する通知'
+    email_always_available: 'メール通知はいつでも利用できます。その他のチャネルで通知を受け取るには、連携を追加してください。'
+    email_channel: 'メール'
+    empty:
+        description: '通知の対象となるイベントが利用可能になると、ここに表示されます'
+        title: '利用できる通知はありません'
+    events:
+        client_created:
+            description: '新しい取引先がアカウントに追加されたとき'
+            title: '取引先の作成'
+        invoice_overdue:
+            description: '請求書が未入金のまま支払期限を過ぎたとき'
+            title: '請求書の期限超過'
+        invoice_reminder:
+            description: '支払期限が近い、または期限を過ぎた請求書について取引先に送信されるリマインダー'
+            title: '請求書の支払いリマインダー'
+        invoice_reminder_stopped:
+            description: '期限を過ぎた請求書について、最後の自動リマインダーが送信されたとき'
+            title: '手動での対応が必要な請求書'
+        invoice_status_changed:
+            description: '請求書のステータス（下書き、送信済み、入金済みなど）が変わったとき'
+            title: '請求書のステータス変更'
+        payment_received:
+            description: '請求書に対する入金があったとき'
+            title: '入金'
+        quote_status_changed:
+            description: '見積書のステータス（下書き、送信済み、承諾済みなど）が変わったとき'
+            title: '見積書のステータス変更'
+        recurring_invoice_created:
+            description: '定期請求書から請求書が自動で作成されたとき'
+            title: '定期請求書からの作成'
+    flash:
+        saved: '通知設定を保存しました。'
+    manage_integrations: '連携を管理'
+    notification_channels: '通知チャネル'
+    save_preferences: '通知設定を保存'
+    subtitle: '通知を受け取るイベントと受け取り方法を選択してください'
+    title: '通知設定'
+onboarding:
+    company:
+        description: '事業名と通貨を入力してください。次に、最初の請求書を作成して送信します。'
+        fields:
+            currency:
+                help: '請求書と見積書に使用する通貨です'
+                label: '通貨'
+            heard_about:
+                choices:
+                    ai_assistant: 'ChatGPT / Claude / AI アシスタント'
+                    colleague: '同僚や取引先'
+                    github: 'GitHub / セルフホスト版'
+                    google: 'Google 検索'
+                    invoice_received: '受け取った請求書'
+                    launch: 'Product Hunt / Hacker News'
+                    other: 'その他'
+                    review_site: 'レビューサイト（G2、Capterra）'
+                label: 'SolidInvoice をどこで知りましたか？（任意）'
+                other_placeholder: 'どこで知ったかをご記入ください'
+                placeholder: '1 つ選択'
+            name:
+                help: '請求書と見積書に表示される名称です'
+                label: '会社名'
+                placeholder: '株式会社サンプル'
+        submit: '最初の請求書へ進む'
+        title: '請求書の発行元を教えてください'
+        welcome: '%app_name% へようこそ'
+    flash:
+        first_invoice: '会社の設定が完了しました。最後に、取引先を追加して最初の請求書を送信しましょう。'
+    page_title: 'はじめに - %app_name%'
+payment:
+    action:
+        pay: '今すぐ支払う'
+    amount:
+        help: 'お支払いになる金額を入力してください'
+        label: 'お支払金額'
+    balance_remaining: '残高'
+    capture_online:
+        help: '有効にすると、決済サービスの画面に移動して支払いを完了します'
+        label: 'オンラインで決済する'
+    create:
+        credit: '預り金:'
+        exception:
+            amount_exceeds_balance: '金額が請求残高を超えています'
+            invoice_cannot_be_paid: 'この請求書はお支払いいただけません'
+            no_payment_methods: '現在利用できる支払い方法がありません'
+            not_enough_credit: '預り金の残高が不足しています'
+        invoice_date: '請求日'
+        payment_label: 'お支払い'
+        subtitle: '安全にお支払いいただけます'
+        title: '請求書 #%id% のお支払い'
+    details: 'お支払いの詳細'
+    flash:
+        status:
+            authorized: 'お支払いが承認されました'
+            cancelled: 'お支払いがキャンセルされました'
+            credit: 'このお支払いは預り金に振り替えられました。'
+            expired: 'お支払いの有効期限が切れました'
+            failed: 'お支払いに失敗しました'
+            new: '新しいお支払いを作成しました'
+            pending: 'お支払いは処理待ちです'
+            refunded: 'お支払いが返金されました'
+            success: 'お支払いが完了しました'
+            suspended: 'お支払いが停止されました'
+            unconfirmed: 'お支払いをまだ確認できていません。しばらくしてからもう一度確認するか、決済サービスにお問い合わせください。'
+            unknown: '不明なエラーが発生しました'
+    form:
+        help:
+            internal: 'オンにすると、この支払い方法は社内でのみ使用できます。取引先が支払い時に選択することはできません。'
+        label:
+            internal: '社内用のみ'
+        payment_method:
+            placeholder: '支払い方法を選択'
+    gateway:
+        _fallback:
+            tagline: 'この決済サービスで支払いを受け付けます。'
+        about:
+            title: 'この決済サービスについて'
+        authorize_net_aim:
+            display_name: 'Authorize.Net (AIM)'
+            tagline: '旧式の Authorize.Net AIM 連携です。'
+        badge:
+            advanced: '上級者向け'
+            recommended: '推奨'
+        bank_transfer:
+            display_name: '銀行振込'
+            overview: '取引先からの銀行振込による入金を記録します。振込先がわかるように請求書に口座情報を記載し、入金を確認したら請求書を入金済みにしてください。'
+            tagline: '銀行振込による入金を記録します。'
+        be2bill_direct:
+            display_name: 'Be2Bill Direct'
+            tagline: '旧式の Be2Bill ダイレクト連携です。'
+        be2bill_offsite:
+            display_name: 'Be2Bill Offsite'
+            tagline: '旧式の Be2Bill ホスト型連携です。'
+        card_terminal:
+            display_name: 'カード決済端末'
+            overview: 'お手持ちのカード決済端末で、対面で受け付けたカード決済を記録します。SolidInvoice からカードに請求することはありません。端末で決済が承認されたら、請求書を入金済みにしてください。'
+            tagline: 'お手持ちの端末で受け付けたカード決済を記録します。'
+        cash:
+            display_name: '現金'
+            overview: '取引先から受け取った現金を記録します。オンラインでの決済は行われません。現金を受け取ったら、請求書を入金済みにしてください。'
+            tagline: '対面で受け取った現金を記録します。'
+        cheque:
+            display_name: '小切手'
+            overview: '取引先から受け取った小切手を記録します。オンラインでの決済は行われません。小切手が決済されたら、請求書を入金済みにしてください。'
+            tagline: '小切手による入金を記録します。'
+        compare:
+            title: 'どちらを選べばよいか迷ったら'
+        custom:
+            display_name: 'カスタム'
+            overview: '地域の電子ウォレットや、SolidInvoice の一覧にない決済サービスなど、独自の支払い方法を設定します。入金は手動で記録します。'
+            tagline: '手動で記録する独自の支払い方法を作成します。'
+        field:
+            enabled:
+                help: 'オンにすると、この支払い方法を利用できるようになります。設定が終わるまではオフにしておいてください。'
+                label: '有効'
+            name:
+                help: 'SolidInvoice 内でこの支払い方法を見分けるための名前です。取引先には表示されません。例: 「Stripe - メインアカウント」'
+                label: '表示名'
+                placeholder: '例: Stripe - メインアカウント'
+            paypal:
+                partner:
+                    help: 'Payflow のパートナー名です。通常は「PayPal」です。'
+                    label: 'パートナー'
+                password:
+                    help: '同じ PayPal API 認証情報の画面に表示されています。編集時に空欄のままにすると、保存済みの値が維持されます。'
+                    label: 'API パスワード'
+                signature:
+                    help: 'PayPal API 認証情報に表示されている長い署名文字列です。'
+                    label: 'API 署名'
+                username:
+                    help: 'PayPal アカウントの「アカウント設定」>「API アクセス」>「NVP/SOAP API 認証情報」で確認できます。'
+                    label: 'API ユーザー名'
+                vendor:
+                    help: 'Payflow のマーチャントログイン（ベンダー）ID です。'
+                    label: 'ベンダー / マーチャントログイン'
+            sandbox:
+                help: 'テスト用の認証情報を使って、決済サービスのテスト環境を利用します。実際の支払いは発生しません。本番の支払いを受け付けるには、オフにしてください。'
+                label: 'テスト（サンドボックス）モード'
+            stripe:
+                publishable_key:
+                    help: '「pk_」で始まるキーです。ブラウザで Stripe アカウントを識別するためだけに使用されるため、公開しても問題ありません。'
+                    label: '公開可能キー'
+                secret_key:
+                    help: '「sk_」で始まるキーです。アカウントでの請求を承認するために使用されるため、厳重に管理し、決して共有しないでください。'
+                    label: 'シークレットキー'
+        klarna_checkout:
+            display_name: 'Klarna Checkout'
+            tagline: '旧式の Klarna Checkout 連携です。'
+        klarna_invoice:
+            display_name: 'Klarna Invoice'
+            tagline: '旧式の Klarna Invoice 連携です。'
+        marketplace:
+            subtitle: '取引先からの支払いの受け付け方法、またはオフラインで受け取った入金の記録方法を選択してください。'
+        offline:
+            display_name: 'オフライン入金'
+            overview: '小切手や対面でのカード決済など、アプリの外で受け取った入金を記録します。自動で決済が行われることはなく、請求書を入金済みにするだけです。'
+            tagline: 'SolidInvoice の外で受け取った入金を記録します。'
+        payex:
+            display_name: PayEx
+            tagline: '旧式の PayEx 連携です。'
+        paypal:
+            comparison: 'PayPal Express Checkout（推奨）: 標準の PayPal ビジネスアカウントで利用でき、ほとんどの方に適しています。PayPal Pro（Payflow）: お客様が別のサイトに移動せずに支払えますが、有料の PayPal Payments Pro または Payflow アカウントが必要です。PayPal で Pro の契約をしている場合にのみ選択してください。'
+            setup_label: 'PayPal API 認証情報を取得'
+        paypal_express_checkout:
+            display_name: 'PayPal Express Checkout'
+            overview: 'PayPal Express Checkout では、取引先は PayPal の画面で支払いを承認した後、SolidInvoice に戻ります。PayPal 残高、クレジットカード、デビットカードで支払えます。カード払いの場合、PayPal アカウントは必要ありません。'
+            tagline: '取引先が PayPal アカウントまたはカードで支払えるようにします。'
+        paypal_pro_checkout:
+            display_name: 'PayPal Pro (Payflow)'
+            overview: 'PayPal Pro（Payflow）では、お客様が PayPal の画面に移動することなくカード決済を処理できます。有料の PayPal Payments Pro または Payflow アカウントが必要です。お持ちでない場合は、PayPal Express Checkout をご利用ください。'
+            tagline: 'サイト内でカード決済を受け付けます（PayPal Pro アカウントが必要）。'
+        section:
+            credentials:
+                subtitle: 'アカウントを接続します。必要なキーは、決済サービスの管理画面で確認できます。'
+                title: '認証情報'
+            details:
+                subtitle: 'SolidInvoice 内でこの支払い方法を識別するための情報です。'
+                title: '詳細'
+            more:
+                subtitle: 'その他の決済サービスと旧式の連携です。すでにアカウントをお持ちの場合にのみご利用ください。'
+                title: 'その他の決済サービス'
+            offline:
+                subtitle: '現金や銀行振込など、SolidInvoice の外で受け取った入金を記録します。'
+                title: 'オフライン・手動の支払い方法'
+            online:
+                subtitle: '自動でカード決済を行います。取引先は安全な決済画面から支払います。'
+                title: 'オンライン決済サービス'
+        setup:
+            default_label: 'API キーの取得方法'
+        stripe:
+            comparison: 'Stripe Checkout（推奨）: Stripe が決済ページをホストします。設定が最も簡単で安全性も高く、コンプライアンス対応の追加作業も不要です。Stripe.js: カードの入力欄を SolidInvoice に直接埋め込むため、画面の移動がなく自然な見た目になりますが、PCI 準拠に関する責任が大きくなります。迷った場合は Stripe Checkout を選択してください。'
+            setup_label: 'Stripe の API キーを取得'
+        stripe_checkout:
+            display_name: 'Stripe Checkout'
+            overview: '取引先は、Stripe がホストする安全な決済ページに移動し、支払いが完了すると元の画面に戻ります。機密性の高いカード情報はすべて Stripe が処理するため、カード決済を最も手早く安全に受け付けられます。'
+            tagline: 'Stripe がホストする安全なページでカード決済を受け付けます。'
+        stripe_js:
+            display_name: Stripe.js
+            overview: 'Stripe.js では、Stripe のページに移動する代わりに、カードの入力欄を SolidInvoice に直接埋め込みます。支払いの流れはよりスムーズになりますが、PCI 準拠に関する責任が大きくなります。ほとんどの場合は、Stripe Checkout のご利用をおすすめします。'
+            tagline: 'カードの入力欄を SolidInvoice に直接埋め込みます（上級者向け）。'
+    history:
+        title: '入金履歴'
+    invoice_details: '請求書の詳細'
+    invoice_summary: '請求書の概要'
+    line_items: '明細'
+    list:
+        grid:
+            amount: '金額'
+            completed_date: '完了日'
+            invoice: '請求書'
+            invoice_number: '請求書番号'
+            message: 'メッセージ'
+            method: '支払い方法'
+        title: '入金'
+    marketplace:
+        action:
+            configure: '設定'
+        active:
+            title: '有効な支払い方法'
+        badge:
+            configured: '設定済み'
+            disabled: '無効'
+            enabled: '有効'
+            test_mode: 'テストモード'
+        edit_aria: '%name%を編集'
+        empty:
+            browse: '決済サービスを探す'
+            no_gateways: '検索条件に一致する決済サービスが見つかりません'
+            no_methods: '設定済みの支払い方法はありません'
+            no_methods_hint: 'まずは左側のマーケットプレイスから決済サービスを選択してください。'
+        gateways:
+            title: '決済サービス'
+        modal:
+            close_title: '閉じる（Esc）'
+            title: '決済サービスを設定'
+        search:
+            aria: '決済サービスを検索'
+            clear: '検索をクリア'
+            placeholder: '決済サービスを検索...'
+        tab:
+            active: '有効'
+            marketplace: 'マーケットプレイス'
+    menu:
+        main: '入金'
+        methods: '支払い方法'
+        receipts: '領収書'
+    method:
+        add: '支払い方法を追加'
+        credit: '預り金'
+        delete_has_payments: 'この支払い方法に関連する入金があるため、削除できません'
+        deleted: '支払い方法を削除しました'
+        invalid_gateway_name: '決済サービス名の形式が無効です'
+        label: '支払い方法'
+        not_found: '支払い方法が存在しません'
+        offline: 'オフライン'
+        online: 'オンライン'
+        updated: '支払い方法を更新しました。'
+        validation_errors: '入力内容のエラーを修正してください'
+    method_settings:
+        choice:
+            placeholder: '選択してください'
+    methods:
+        available: '利用できる支払い方法'
+        title: '支払い方法'
+    notes:
+        help: 'このメモは社内でのみ使用されます'
+        label: 'メモ'
+        placeholder: 'この入金に関するメモを追加...'
+    receipt:
+        action:
+            download: '領収書をダウンロード'
+            send: '領収書を送信'
+            view: '領収書を表示'
+        amount_paid: '領収金額'
+        balance: '残高'
+        confirm_send: '選択した各入金の領収書を、請求書に設定されている担当者にメールで送信しますか？'
+        description: '請求書 #%invoice% の代金として'
+        empty:
+            description: '入金があると、それぞれの領収書がここに表示されます。'
+            title: '領収書はまだありません'
+        flash:
+            no_contacts: '請求書に、領収書の送信先となる担当者が設定されていません。'
+            send_failed: '領収書を送信できませんでした。もう一度お試しください。'
+            sent: '領収書を送信しました。'
+        form:
+            send:
+                help: '請求書に設定されている担当者に、この入金の領収書をメールで送信します'
+                label: '領収書をメールで送信'
+        invoice_total: '請求金額'
+        list:
+            title: '領収書'
+        modal:
+            recipients: 'PDF を添付した領収書メールの送信先:'
+        never_sent: '未送信'
+        number: '領収書番号'
+        payment_date: '入金日'
+        pdf:
+            title: '領収書'
+        received_from: '宛名'
+        sent_at: '領収書の最終送信日時'
+        thank_you: 'お支払いいただき、誠にありがとうございます。'
+    record:
+        error:
+            amount_invalid: '金額は「150.00」のような数値で指定してください。'
+            amount_not_positive: '金額は 0 より大きい値にしてください。'
+            amount_too_large: '金額が大きすぎます。'
+            amount_too_precise: '金額の小数点以下の桁数が、%currency% で使用できる桁数を超えています。'
+            currency_mismatch: '入金の通貨（%currency%）が請求書の通貨（%invoice_currency%）と一致しません。'
+            invoice_not_issued: 'この請求書はまだ発行されていないため、入金を記録できません。'
+            invoice_not_payable: 'ステータスが「%status%」の請求書には入金を記録できません。'
+            method_unavailable: '支払い方法「%method%」は、存在しないか、無効になっているか、オンライン決済サービスです。'
+            no_client: '請求書に取引先が設定されていません。'
+            no_method: '有効なオフラインの支払い方法が設定されていません。'
+            paid_at_future: '入金日に未来の日付は指定できません。'
+            paid_at_too_old: '入金日に、請求日より 1 年以上前の日付は指定できません。'
+    reference:
+        help: 'この支払いの参照番号（任意）'
+        label: '参照番号'
+        placeholder: '例: 取引 ID、小切手番号'
+    settings:
+        delete_aria: '支払い方法を削除'
+        delete_modal:
+            confirm: '%name%を削除しますか？'
+            subtitle: 'この操作は取り消せません'
+            title: '支払い方法を削除'
+            warning: '支払い方法が削除されます。この操作は取り消せません。'
+        save: '支払い方法を保存'
+        save_aria: '支払い方法を保存'
+    stats:
+        failed: '失敗'
+        pending: '対応待ち'
+        this_month: '今月'
+        total_received: '入金合計'
+    view:
+        title: '%amount% の入金'
+    void:
+        error:
+            credit_spent: 'この入金で追加された預り金はすでに使用されているため、無効にできません。'
+            not_captured: '無効にできるのは、完了した入金のみです。'
+            not_manual: '無効にできるのは、手動で記録した入金のみです。オンライン決済の場合は、決済サービスから返金してください。'
+            too_old: '入金を無効にできるのは、入金日から %days% 日以内です。'
+payment_terms:
+    custom: 'カスタム'
+    due_on_receipt: '受領後すぐ'
+    end_of_month: '当月末'
+    end_of_next_month: '翌月末'
+    net_14: '14 日以内'
+    net_15: '15 日以内'
+    net_30: '30 日以内'
+    net_45: '45 日以内'
+    net_60: '60 日以内'
+    net_7: '7 日以内'
+    net_90: '90 日以内'
+pdf:
+    additional_information: '補足情報'
+    page: '%page% / %total% ページ'
+product:
+    add: '商品を追加'
+    details: '商品の詳細'
+    edit: '商品を編集'
+    flash:
+        saved: '商品を保存しました'
+    form:
+        description: '商品の名前、説明、価格、デフォルトの税を設定します'
+        no_tax: '税なし'
+        price: '価格'
+        quantity: '数量'
+        subtitle: '商品を登録しておくと、ワンクリックで請求書や見積書に追加できます'
+        tax: '税'
+    grid:
+        create: '商品を追加'
+        delete_confirm: '選択した商品を削除しますか？すでに使用されている請求書や見積書には影響しません。'
+        price: '価格'
+        quantity: '数量'
+        tax: '税'
+    picker:
+        manage: '商品を管理'
+        no_results: '商品が見つかりません'
+        placeholder: '+ 商品を追加…'
+        upgrade: '+ 商品を追加'
+    title: '商品'
+profile:
+    api:
+        create: 'トークンを作成'
+        doc_link: 'API ドキュメント'
+        doc_notice: 'API の詳細については、%link% をご覧ください。'
+        flash:
+            created: 'API トークンを作成しました'
+            revoked: 'API トークンを取り消しました'
+        form:
+            description_placeholder: 'このトークンの説明（任意）...'
+            title: 'API トークンを作成'
+            title_created: 'API トークンを作成しました'
+            title_new: '新しい API トークンを作成'
+            token_confirmed: 'トークンをコピーしました'
+            token_copied: 'コピーしました'
+            token_copy: 'コピー'
+            token_copy_warning: 'このトークンを今すぐコピーしてください。セキュリティ上の理由から、再表示することはできません。'
+            token_important: '重要'
+            token_name: 'トークン名'
+            token_usage: 'API リクエストの X-API-TOKEN ヘッダーにこのトークンを指定してください。'
+            token_value: 'トークンの値'
+        grid:
+            last_used: '最終使用日時'
+            usage_count: '使用回数'
+        history:
+            description: 'このトークンで行われた API リクエストを表示しています。'
+            list:
+                date: '日時'
+                endpoint: 'エンドポイント'
+                ip: 'IP アドレス'
+                method: 'メソッド'
+                user_agent: 'ユーザーエージェント'
+            modal_title: 'API リクエスト履歴 - %name%'
+            status_code:
+                client_error: '4xx クライアントエラー'
+                redirect: '3xx リダイレクト'
+                server_error: '5xx サーバーエラー'
+                success: '2xx 成功'
+        stats:
+            active_tokens: '有効なトークン'
+            calls_month: '今月の API 呼び出し数'
+            last_activity: '最終アクティビティ'
+            most_used: '最もよく使われたトークン'
+        title: 'API トークン'
+        tokens:
+            history: '履歴を表示'
+            revoke: '取り消す'
+            used:
+                never: '未使用'
+    edit:
+        section:
+            personal:
+                description: '名前と連絡先'
+                title: '個人情報'
+        subtitle: '個人情報と連絡先を更新します'
+        success: 'プロフィールを更新しました'
+        title: 'プロフィールを更新'
+    nav:
+        api_keys: 'API キー'
+        change_password: 'パスワードを変更'
+        connected_apps: '接続済みアプリ'
+        data_export: 'データのエクスポート'
+        notifications: '通知'
+        preferences: '個人設定'
+        profile: 'プロフィール'
+        refer_and_earn: '紹介プログラム'
+        two_factor: '2 要素認証'
+    password_change:
+        success: 'パスワードを変更しました'
+    show:
+        email: 'メール'
+        first_name: '名'
+        last_login: '最終ログイン'
+        last_name: '姓'
+        mobile: '携帯電話番号'
+        personal:
+            description: '連絡先とアカウント情報'
+            title: '基本情報'
+        security:
+            2fa_enabled: '2 要素認証は有効です'
+            description: 'アカウントのセキュリティ設定を管理します'
+            enable: '有効にする'
+            google:
+                badge: '連携済み'
+                link: 'Google アカウントと連携すると、簡単にログインできます'
+                linked: 'アカウントは Google と連携済みです'
+                sign_in: 'Google でログイン'
+                title: 'Google アカウント'
+            manage: '管理'
+            password:
+                description: 'アカウントを安全に保つため、パスワードを変更できます'
+                title: 'パスワード'
+            title: 'セキュリティ'
+        title: 'プロフィール - %username%'
+        update_profile: 'プロフィールを更新'
+quote:
+    action:
+        create:
+            success: '見積書を作成しました'
+        edit:
+            success: '見積書を更新しました'
+        pdf: PDF
+        print: '印刷'
+    amount_payable: 'お支払金額'
+    client:
+        choose: '取引先を選択'
+        create: '今すぐ追加してください'
+        create_new: '新しい取引先の情報'
+        empty: '取引先はまだ登録されていません。'
+        inline:
+            currency_note: 'この取引先には、システムのデフォルト通貨が使用されます。'
+    clone:
+        success: '見積書を複製しました'
+    create:
+        new: '見積書を作成'
+        subtitle: '取引先に送る見積書を作成します'
+        title: '見積書を作成'
+    custom_fields:
+        title: 'カスタム項目'
+    edit:
+        title: '見積書を編集'
+    email:
+        send_failed: '見積書のメールを送信できませんでした。設定画面でメールの設定をご確認ください。'
+    external:
+        footer:
+            cta: '無料で請求書を送信してみる'
+            description: 'フリーランスと小規模事業者のための請求書サービス'
+            powered_by: 'Powered by'
+        tagline: 'プロフェッショナルな請求書を、もっと簡単に'
+    from: '発行元'
+    grid:
+        quote_number: '見積書番号'
+    id:
+        cancel: '見積書番号の編集をキャンセル'
+        edit: '見積書番号を編集'
+        save: '見積書番号を保存'
+    invoice_taxes:
+        add: '税を追加'
+        heading:
+            direction: '区分'
+            note: '備考'
+        informational: '参考表示'
+        remove: '税を削除'
+        subtitle: '源泉徴収税や定額の追加料金など、見積書全体に適用する税を追加します。'
+    item:
+        add: '品目を追加'
+        description:
+            add: '説明を追加'
+            label: '品目の説明'
+            placeholder: 'サービスや商品の説明を入力...'
+        heading:
+            name: '品目'
+            price: '単価'
+            qty: '数量'
+        name:
+            label: '品目名'
+            placeholder: '例: Web サイト制作'
+        remove: '品目を削除'
+        reorder: '品目の並べ替え: ドラッグするか、上下の矢印キーで移動します'
+        reordered: '品目を %total% 件中 %position% 番目に移動しました'
+        tax:
+            add: '+ 税を追加'
+            remove: '税を削除'
+    items:
+        empty:
+            description: '最初の品目を追加してください'
+            title: '品目はまだありません'
+        title: '明細'
+    label: '見積書番号'
+    line_tax: '明細の税'
+    list:
+        title: '見積書'
+    menu:
+        list: '見積書一覧'
+        main: '見積書'
+    notes: 'メモ'
+    pdf:
+        date: '見積日'
+        expired: '有効期限切れ'
+        expires_today: '本日が有効期限'
+        prepared_for: '宛先'
+        title: '見積書'
+        total: '見積金額'
+        valid_until: '有効期限'
+    save:
+        draft: '下書きとして保存'
+        publish: '発行'
+        send: '保存して送信'
+        update: '更新'
+    send:
+        verify_hint: '見積書を送信するには、メールアドレスの確認を完了してください。メールが見つからない場合は、迷惑メールフォルダをご確認ください。'
+    send_to: '見積書の送信先:'
+    stats:
+        accepted_quotes: '承諾済み'
+        declined_quotes: '辞退'
+        pending_quotes: '対応待ち'
+        total_quotes: '見積書の合計'
+    subtotal: '小計'
+    summary: '見積書の概要'
+    tabs:
+        active: '有効'
+        archived: 'アーカイブ済み'
+        label: '見積書一覧のナビゲーション'
+    template:
+        friendly:
+            greeting: '%name%様'
+            intro: 'このたびはお問い合わせいただき、ありがとうございます。ご依頼内容の見積書をお送りします。ご不明な点がございましたら、お気軽にお知らせください。'
+            signoff: '今後ともよろしくお願いいたします。'
+    terms: '取引条件'
+    terms_notes:
+        title: '取引条件とメモ'
+        toggle: '取引条件とメモの表示を切り替え'
+    title: '見積書 #%id%'
+    to: '宛先'
+    totals:
+        title: '概要'
+    transition:
+        action:
+            accept: '見積書が承諾され、請求書が作成されました'
+            archive: '見積書をアーカイブしました'
+            cancel: '見積書をキャンセルしました'
+            decline: '見積書が辞退されました'
+            expire: '見積書の有効期限が切れました'
+            new: '見積書を下書きにしました'
+            publish: '見積書を発行しました'
+            reopen: '見積書を再開しました'
+            send: '見積書を送信しました'
+            sent: '見積書を送信しました'
+        exception:
+            accept: '見積書を承諾できません'
+            archive: '見積書をアーカイブできません'
+    valid_until: '有効期限'
+    validity:
+        date_help: '有効期間に基づいて設定されます。日付を指定するには「日付を指定」を選択してください。'
+        label: '有効期間'
+        period:
+            14_days: '14 日間'
+            30_days: '30 日間'
+            60_days: '60 日間'
+            7_days: '7 日間'
+            90_days: '90 日間'
+            custom: '日付を指定'
+            none: '無期限'
+    view:
+        related_invoice: '関連する請求書'
+        toolbar:
+            accept: '承諾'
+            cancel: 'キャンセル'
+            clone: '複製'
+            decline: '辞退'
+            more_actions: 'その他の操作'
+            publish_and_send: '発行して送信'
+            reopen: '再開'
+            send: '送信'
+            toggle_dropdown: 'メニューを開閉'
+            view_invoice: '請求書を表示'
+    withholding: '源泉徴収'
+saas:
+    action:
+        back: '戻る'
+        contact_support: 'サポートに問い合わせ'
+        contact_support_short: 'サポートに問い合わせ'
+    cancelled:
+        changed_mind: 'もう一度ご利用になりますか？'
+        data_safe: 'またのご利用をお待ちしております。データは安全に保管されており、サブスクリプションを再開するとすぐにご利用いただけます。'
+        feature_clients: '取引先と担当者の管理'
+        feature_history: '入金履歴とレポートの表示'
+        feature_invoices: '新しい請求書と見積書の作成'
+        feature_payments: '取引先からのオンライン決済の受け付け'
+        feature_recurring: '定期請求書とサブスクリプション'
+        features_heading: '再開すると利用できる機能:'
+        reactivate: 'サブスクリプションを再開'
+        subtitle: 'サブスクリプションは解約されました。月額 %price% で、いつでもご利用を再開いただけます。'
+        title: 'ご利用ありがとうございました'
+    change:
+        description: '別のプランを選択してください。アップグレードはすぐに適用されます。無料プランへのダウングレードは、現在の請求期間の終了時に適用されます。'
+        heading: 'プランの変更'
+        title: 'プランの変更'
+    company:
+        access_other: '他の会社にもアクセスできます。'
+        switch_to: '%company%に切り替え'
+    confirm:
+        feature: '機能'
+        free_notice: '有料プランは現在の請求期間の終了まで引き続き利用でき、その後自動的に無料プランに切り替わります。'
+        heading: '%plan% へのダウングレードの確認'
+        paid_notice: 'プランはすぐに %plan% に切り替わります。変更は決済サービスで処理され、日割り計算による差額は次回の請求に反映されます。'
+        title: 'ダウングレードの確認'
+        what_changes: '変更される内容'
+    feature:
+        approaching_limit: 'プランの上限に近づいています'
+        available_on_plan: 'この機能は %plan% プランで利用できます。'
+        remaining: '残り %remaining% / %total%'
+        upgrade_required: 'アップグレードが必要です'
+        upgrade_to: '%plan% にアップグレード'
+    flash:
+        checkout_failed: 'お支払い手続きを開始できませんでした。しばらくしてからもう一度お試しください。'
+        downgrade_cancel_failed: '予定されている変更を取り消せませんでした: %error%'
+        downgrade_cancelled: '予定されていたプランの変更を取り消しました。'
+        downgrade_scheduled: '現在の請求期間の終了時に、プランがダウングレードされます。'
+        free_plan_active: '無料プランが有効になりました。'
+        invalid_plan: '選択したプランは無効です。'
+        invalid_token: 'セキュリティトークンが無効です。もう一度お試しください。'
+        no_plans_available: '利用できるサブスクリプションプランがありません。'
+        no_subscription: 'サブスクリプションが見つかりません。'
+        no_subscription_short: 'サブスクリプションが見つかりません'
+        plan_changed: 'プランを変更しました。'
+        plan_update_failed: 'プランを更新できませんでした: %error%'
+        plan_updated: 'プランを更新しました。'
+        subscription_activated: 'サブスクリプションが有効になりました。'
+        trial_ended_on_free: 'トライアルが終了し、Free プランに切り替わりました。これまでに作成したデータはすべてそのまま残っています。'
+        trial_started: '%plan% を%date%までご利用いただけます。カードの登録は不要です。'
+        trial_upgraded: 'トライアルで %plan% を利用できるようになりました。終了日は%date%のままです。'
+    menu:
+        billing: 'サブスクリプション'
+    overview:
+        cancel_change: '変更を取り消す'
+        change_plan: 'プランを変更'
+        choose_to_continue: '続行するにはプランを選択してください。'
+        current_plan: '現在のプラン'
+        free: 無料
+        manage_payment_method: 'お支払い方法を管理'
+        next_renewal: '次回更新日'
+        past_due_message: 'サブスクリプションを継続するには、お支払い情報を更新してください。'
+        past_due_title: 'お支払いの期限が過ぎています'
+        paused_message: 'サブスクリプションは現在一時停止中です。'
+        pending_change_message: '%date%に %plan% プランに切り替わります。'
+        pending_change_title: 'プランの変更が予定されています'
+        plan_features: 'プランの機能'
+        renewal: '更新日'
+        renewal_none: —
+        started: '開始日'
+        status:
+            active: '有効'
+            cancelled: '解約済み'
+            expired: '期限切れ'
+            inactive: '無効'
+            past_due: '支払い遅延'
+            paused: '一時停止中'
+            pending: '手続き中'
+            trial: 'トライアル'
+            unpaid: '未払い'
+        title: 'サブスクリプション'
+        trial_ended: 'トライアルは終了しました。'
+        trial_ends: 'トライアル終了日'
+        trial_keep_features: 'トライアル終了後もすべての機能を利用するには、サブスクリプションをお申し込みください。'
+    paused:
+        feature_clients: '取引先と担当者の管理'
+        feature_invoices: '請求書と見積書を無制限に作成'
+        feature_payments: 'プロフェッショナルな決済処理'
+        feature_recurring: '定期請求書とサブスクリプション'
+        feature_reports: '財務レポートと分析'
+        features_heading: '再開すると利用できる機能:'
+        resume: 'サブスクリプションを再開'
+        subtitle: '一時停止中は料金がかかりません。月額 %price% でいつでも再開でき、すべての機能を再びご利用いただけます。'
+        title: 'サブスクリプションは一時停止中です'
+        while_paused: '一時停止中について'
+        while_paused_message: 'データは安全に保管されています。一時停止中は料金がかかりませんが、再開するまで機能はご利用いただけません。'
+    pending:
+        activate: '始める'
+        already_activated: 'すでにお申し込み済みですか？'
+        just_completed_message: 'お支払い手続きが完了した直後は、サブスクリプションが有効になるまで少し時間がかかることがあります。このページを再読み込みするか、数秒お待ちください。'
+        just_completed_title: 'お支払い手続きを終えたばかりですか？'
+        need_help: 'お困りですか？'
+        secure_checkout: '安全な決済 · いつでも解約可能 · 追加費用なし'
+        secure_checkout_paid_trial: '安全な決済 · トライアル中いつでも解約可能 · 追加費用なし'
+        subtitle: 'プランを選択すると、請求書の作成、オンライン決済、レポートを利用できます。変更や解約はいつでも可能です。'
+        subtitle_paid_trial: 'プランを選択し、お支払い情報を登録して始めましょう。いつでも解約できます。'
+        switch_company: '別の会社に切り替え'
+        title: 'SolidInvoice のすべての機能を利用'
+        title_paid_trial: 'プランを選択'
+    plan:
+        choose: 'プランを選択'
+        continue_free: 'Free プランで続ける'
+        current: '現在のプラン'
+        included: '含まれる'
+        just_getting_started: 'まずは試してみたい方へ'
+        no_credit_card: 'クレジットカード不要'
+        not_included: '含まれない'
+        per_month: ' / 月'
+        recommended: 'おすすめ'
+        subscribe: '申し込む'
+        subscribe_to: '%plan% に申し込む'
+        unlimited: '無制限'
+        your_current_plan: '現在ご利用中のプラン'
+    pricing:
+        subtitle: 'ニーズに合ったプランをお選びください。後から変更できます。'
+        title: 'プランを選択'
+    recurring:
+        feature_blocked: '現在のプランでは、定期請求書を利用できません。'
+        feature_blocked_upgrade: '現在のプランでは、定期請求書を利用できません。この定期請求書を有効にするには、%plan% にアップグレードしてください。'
+    trial_banner:
+        cancelled:
+            cta: 'サブスクリプションを更新'
+            message: 'サブスクリプションは解約されました。%date%以降はご利用いただけなくなります。'
+            title: 'サブスクリプション解約済み'
+        coupon:
+            cta: '%plan% を継続'
+            message: 'トライアルは%date%に終了します。コード %code% を使うと、最初の 3 か月間 %percent%% オフで %plan% を継続できます。'
+            title: '%plan% が %percent%% オフ'
+        ending:
+            cta: '%plan% を継続'
+            message: 'お試しいただいているすべての機能を引き続き利用するには、%plan% を継続してください。'
+            title: '%plan% のトライアルは%date%に終了します'
+    trial_expired:
+        activate: 'サブスクリプションを有効にする'
+        activate_save: '%percent%% オフで有効にする'
+        feature_clients: '取引先と担当者の管理'
+        feature_invoices: '請求書と見積書を無制限に作成'
+        feature_payments: 'プロフェッショナルな決済処理'
+        feature_recurring: '定期請求書とサブスクリプション'
+        feature_reports: '財務レポートと分析'
+        features_heading: '引き続きご利用いただける機能:'
+        promo_code: 'プロモーションコード'
+        promo_heading: '今なら %percent%% オフでご利用いただけます'
+        promo_message: '今すぐサブスクリプションを有効にして、お支払い手続きでコード <strong>%code%</strong> を入力すると、<strong>最初の 3 か月間が %percent%% オフ</strong>になります。請求業務を止めずに、そのままお使いいただけます。'
+        title: 'トライアルは終了しました'
+    trial_start:
+        after: 'トライアル終了後は %plan% に戻りますが、データはすべて残ります。'
+        button: '%plan% のトライアルを開始'
+        move_up:
+            body: 'トライアルが %plan% に切り替わります。終了日は%date%のままです。カードの登録は不要です。'
+            button: 'トライアルを %plan% に切り替え'
+            heading: 'トライアルに %plan% を追加'
+        no_card: 'カードの登録は不要です。'
+        title: '%plan% を試す'
+    welcome:
+        cancel_anytime: 'いつでも解約可能'
+        cancel_anytime_detail: 'トライアル終了前に解約すれば、料金は一切かかりません。'
+        cta_caption: 'トライアルが終了するまで料金はかかりません。'
+        cta_no_trial: 'すべての機能を利用する'
+        included_heading: '含まれる機能'
+        just_completed_message: 'お支払い情報を入力した直後は、確認に数秒かかることがあります。ページを再読み込みするか、自動で更新されるまでそのままお待ちください。'
+        just_completed_title: 'お支払い手続きを終えたばかりですか？'
+        need_help: '始める前にご質問はありますか？'
+        no_charge: '今日の請求はありません'
+        no_charge_detail: '料金が発生するのは、無料トライアルの終了後です。'
+        plan_label: '選択中のプラン'
+        plan_then: 'その後は月額 %price%'
+        secure_checkout: '安全な決済'
+        secure_checkout_detail: 'カード情報は暗号化され、決済サービスが処理します。'
+        subtitle_no_trial: 'お支払い情報を登録してサブスクリプションを有効にすると、請求書の送信、入金の管理、代金の受け取りをすべて一か所で行えます。'
+        title: 'ようこそ、%name%さん'
+        title_no_name: 'ようこそ'
+        title_no_trial: 'あと一歩ですべての機能を利用できます'
+search:
+    at_least: '以上'
+    at_most: '以下'
+    available_qualifiers: '使用できる修飾子'
+    between_range: '範囲内'
+    comparison_operators: '比較演算子'
+    description: '説明'
+    error: '検索に失敗しました。もう一度お試しください。'
+    exact_match: '完全一致'
+    example_overdue: '全セクションの期限超過の項目'
+    example_paid: '金額が 500 を超える入金済みの請求書'
+    example_payments: '金額の高い順に並べ替えた入金'
+    example_pending: 'Acme Corp に関連する対応待ちの項目'
+    example_queries: '検索例'
+    example_quotes: '2024年1月1日より後に作成された見積書'
+    filter_amount: '金額で絞り込み'
+    filter_client: '取引先名で絞り込み'
+    filter_created: '作成日で絞り込み'
+    filter_status: 'ステータスで絞り込み'
+    greater_than: 'より大きい'
+    groups:
+        clients: '取引先'
+        contacts: '担当者'
+        invoices: '請求書'
+        payments: '入金'
+        quotes: '見積書'
+        recurring_invoices: '定期請求書'
+    guide: '検索ガイド'
+    guide_title: '検索ガイド'
+    intro: '入力すると、すべてのセクションを検索できます。修飾子を使うと結果を絞り込めます。1 回の検索で複数の修飾子を組み合わせることもできます。'
+    less_than: 'より小さい'
+    limit_section: '特定のセクションのみを検索'
+    no_results: '該当する結果がありません'
+    operators_apply_to: '%amount% と %created% で使用できます'
+    placeholder: '検索...'
+    qualifier: '修飾子'
+    qualifiers:
+        amount: '金額'
+        client: '取引先'
+        created: '作成日'
+        in: '検索範囲'
+        sort: '並べ替え'
+        status: 'ステータス'
+    remove_filter: '解除'
+    searching: '検索しています...'
+    sort_results: '結果を並べ替え'
+    supports_operators: '比較演算子と範囲指定に対応しています（下記参照）'
+    values_syntax: '値 / 構文'
+security:
+    login:
+        login: 'ログイン'
+        login_with_google: 'Google でログイン'
+        no_account: 'アカウントをお持ちでない場合'
+        or: 'または'
+        register_now: '新規登録'
+    register:
+        cta: '無料アカウントを作成'
+        features:
+            clients:
+                description: '取引先の情報を一か所にまとめて管理'
+                title: '取引先の管理'
+            invoices:
+                description: '美しくカスタマイズできる請求書をすぐに作成'
+                title: 'プロフェッショナルな請求書'
+            payments:
+                description: 'オンラインで支払いを受け付け、すべての取引を記録'
+                title: '入金管理'
+            subtitle: '何千人ものフリーランスや小規模事業者が SolidInvoice でお金の管理をしています'
+            tax:
+                description: '税額の自動計算と詳細なレポート'
+                title: '税の管理'
+            title: '数分で請求業務を開始'
+        heading: '無料アカウントを作成'
+        links:
+            google: 'Google で登録'
+            login: 'すでにアカウントをお持ちですか？'
+            signin: 'ログイン'
+        password: 'パスワード'
+        placeholders:
+            email: your@email.com
+            password: '推測されにくいパスワードを設定'
+        show_password: 'パスワードを表示'
+        subheading: '今日から SolidInvoice を始めましょう'
+        terms_agreement: '利用規約とプライバシーポリシーに同意します'
+        terms_agreement_html: '<a href="https://solidinvoice.co/terms-of-service" target="_blank" class="link-primary" rel="external noreferrer noopener">利用規約</a>と<a href="https://solidinvoice.co/privacy-policy" target="_blank" class="link-primary" rel="external noreferrer noopener">プライバシーポリシー</a>に同意します'
+        title: '新規登録'
+        trust:
+            control: 'データはご自身で管理'
+            encryption: '銀行水準の暗号化'
+            opensource: 'オープンソース'
+    two_factor:
+        code_aria_label: '6 桁の確認コードを入力'
+        code_placeholder: '000000'
+        email:
+            check_inbox: '受信トレイと迷惑メールフォルダをご確認ください'
+            description: '6 桁の確認コードをメールでお送りしました'
+            expires: 'コードの有効期間は 10 分です'
+            no_code: 'コードが届きませんか？'
+            resend: 'コードを再送信'
+            title: 'メールによる確認'
+        lost_authenticator: '認証アプリを使用できない場合は、代わりに%link_start%バックアップコード%link_end%を使用してください。'
+        security_notice: 'アカウントを保護するための追加の確認です'
+        settings:
+            backup:
+                description: '認証用のデバイスを使えなくなったときに使用するコードです'
+                download: 'ダウンロード'
+                download_text: 'テキストファイルでダウンロード'
+                important: '重要:'
+                regenerate: 'コードを再生成'
+                save_notice: 'コードは安全な場所に保管してください。各コードは 1 回しか使えません。'
+                store_safely: '安全な場所に保管してください。各コードは 1 回しか使えません'
+                title: 'バックアップコード'
+                view: 'コードを表示'
+            disable: '無効にする'
+            email:
+                codes_sent_to: 'コードの送信先:'
+                description: 'ログイン時に確認コードをメールで受け取ります'
+                title: 'メール認証'
+            enable: '有効にする'
+            modal:
+                enter_code: 'アプリに表示された 6 桁のコードを入力してください'
+                manual_entry: 'スキャンできない場合は手動で入力'
+                manual_instruction: '認証アプリに次のコードを入力してください:'
+                qr_alt: 'QR コード'
+                scan_instruction: '認証アプリでこの QR コードをスキャンしてください'
+                scan_qr: 'QR コードをスキャン'
+                setup_title: '認証アプリのセットアップ'
+                verify_code: 'コードを確認'
+                verify_enable: '確認して有効にする'
+            set_up: 'セットアップ'
+            status:
+                disabled: '無効'
+                enabled: '有効'
+            totp:
+                configured: '認証アプリは設定済みで、すぐに使用できます'
+                description: 'Google Authenticator や Authy などのアプリで確認コードを生成します'
+                not_configured: '認証アプリを設定して、セキュリティを強化できます'
+                title: '認証アプリ'
+            trusted:
+                badge: '信頼済み'
+                description: 'このデバイスは信頼されているため、2 要素認証は求められません'
+                note: 'このデバイスでは確認コードの入力を求められません'
+                revoke: '信頼を取り消す'
+                title: '信頼できるデバイス'
+        subtitle: 'アカウントのセキュリティを強化します'
+        title: '2 要素認証'
+        totp:
+            description: '認証アプリに表示された確認コードを入力してください'
+        trust_device: 'このデバイスを 30 日間信頼する'
+        try_another_method: '別の確認方法を試す'
+        use_email: 'メールを使用'
+        use_totp: '認証アプリを使用'
+        verification_code: '確認コード'
+        verify_continue: '確認して続行'
+settings:
+    address:
+        city: '市区町村'
+        city_placeholder: '市区町村'
+        country: '国'
+        state: '都道府県'
+        state_placeholder: '都道府県'
+        street1: '住所 1'
+        street1_placeholder: '町名、番地'
+        street2: '住所 2'
+        street2_placeholder: '建物名、部屋番号など（任意）'
+        zip: '郵便番号'
+        zip_placeholder: '郵便番号'
+    bcc_address:
+        help: '%type%のメールを送信するたびに、BCC でコピーを受け取ります。'
+    description:
+        design:
+            template: 'PDF、メール、取引先向けポータルなど、取引先が目にするすべての請求書と見積書に使用するデザインテンプレートです。'
+        invoice:
+            bcc_address: '請求書のコピーを BCC でこのアドレスに送信します'
+            email_subject: '件名に請求書番号を含めるには、番号を入れたい位置にプレースホルダー {id} を追加してください'
+            id_generation:
+                id_prefix: '例: INV-'
+                id_suffix: '例: -INV'
+            payment_terms: '新しい請求書に適用されるデフォルトの支払条件です。取引先ごとに変更できます。'
+            reminder:
+                enabled: '請求書の支払いリマインダーを自動で送信します'
+                pre_due_days: '期限前のリマインダーを支払期限の何日前に送信するか（0 で無効）'
+                pre_due_enabled: '請求書の支払期限前にリマインダーを送信します'
+            watermark: '請求書にステータスの透かしを表示します'
+        payment:
+            receipt:
+                auto_send: '入金があるたびに、取引先に領収書をメールで送信します'
+        quote:
+            bcc_address: '見積書のコピーを BCC でこのアドレスに送信します'
+            email_subject: '件名に見積書番号を含めるには、番号を入れたい位置にプレースホルダー {id} を追加してください'
+            id_generation:
+                id_prefix: '例: QUOT-'
+                id_suffix: '例: -QUOT'
+            watermark: '見積書にステータスの透かしを表示します'
+        system:
+            domain:
+                custom_domain: 'この会社の独自ドメインです（デフォルトの URL を使用する場合は空欄にしてください）。'
+    email_subject:
+        help: '{id} を使用すると、%type%の番号が挿入されます。例: 「%type%送付のご案内 - #{id}」'
+        placeholder: '%type%送付のご案内 - #{id}'
+    logo:
+        help: '推奨: 200x200px 以上の正方形の画像。PNG または JPG 形式。'
+    mail_transport:
+        provider:
+            label: 'メールプロバイダー'
+            placeholder: 'メールプロバイダーを選択'
+    numbering:
+        description: '%type%番号の生成方法を設定します。'
+    numbering_strategy:
+        help: '%type%番号の生成方法を選択してください。'
+    page:
+        company:
+            business_address: '会社の住所'
+            business_details: '会社情報'
+            contact_details: '連絡先'
+            contact_email: '連絡先メールアドレス'
+            contact_email_placeholder: contact@yourcompany.com
+            contact_help: 'この情報は請求書と見積書に表示されます。'
+            currency: 'デフォルトの通貨'
+            currency_help: '新しい請求書と見積書に使用されるデフォルトの通貨です。すでに発行した請求書と見積書の通貨は変わりません。'
+            logo: '会社のロゴ'
+            name: '会社名'
+            name_placeholder: '会社名を入力'
+            phone: '電話番号'
+            phone_placeholder: '03-1234-5678'
+            profile: '会社のプロフィール'
+        danger:
+            delete: '会社を削除'
+            delete_help: '会社と関連するすべてのデータを完全に削除します。この操作は取り消せません。'
+            modal:
+                company_name_aria: '入力する会社名'
+                confirm_prompt: '削除を確定するには、以下に表示されている会社名を正確に入力してください:'
+                input_placeholder: '確認のため会社名を入力'
+                title: '会社の削除の確認'
+                warning: '警告'
+                warning_help: 'この操作を行うと、会社と、請求書、見積書、取引先、入金などの関連データがすべて完全に削除されます。この操作は取り消せません。'
+            title: '危険な操作'
+        design:
+            template:
+                available: '利用できるテンプレート'
+                default: 'デフォルト'
+                more: 'その他のテンプレート'
+                more_help: 'テンプレートは、この会社専用の買い切りです。購入すると使用できるようになります。'
+                preview_full: '全体のプレビューを開く'
+                preview_title: 'テンプレートのプレビュー'
+                subtitle: 'PDF、メール、取引先向けポータルなど、取引先が目にするすべての請求書と見積書に使用するデザインを選択してください。'
+                title: '請求書と見積書のテンプレート'
+                unlock: '購入'
+                unlock_continue: 'お支払い手続きへ進む'
+                unlock_price: '%price%（買い切り）'
+                unlock_scope: 'このテンプレートを%company%でのみ利用できるようになります。今後のアップデートも含まれます。他の会社で使用するには、別途ライセンスが必要です。'
+                unlock_title: '%company%用にテンプレート「%template%」を購入'
+        display:
+            title: '表示設定'
+            watermark: 'ステータスの透かしを表示'
+        domain:
+            custom_domain: '独自ドメイン'
+            dns_footer: 'CNAME が反映されると、独自ドメインで SolidInvoice に自動的に接続されます。その他の作業は必要ありません。'
+            dns_help: '保存した後、ドメインが SolidInvoice を指すように、DNS プロバイダーで CNAME レコードを追加してください。DNS の変更が反映されるまで、最大 24 時間かかることがあります。'
+            dns_name: '名前 / ホスト'
+            dns_title: 'DNS の設定が必要です'
+            dns_type: 'タイプ'
+            dns_value: '値 / ターゲット'
+            subtitle: 'デフォルトの URL ではなく、独自ドメイン（例: invoices.yourcompany.com）で SolidInvoice を公開します。'
+            title: 'ドメイン'
+        email:
+            bcc: 'BCC メールアドレス'
+            delivery:
+                subtitle: 'メール配信サービスを選択して設定します。'
+                title: 'メール配信'
+            notifications: 'メール通知'
+            sender:
+                from_address: '送信元メールアドレス'
+                from_address_help: '返信はこのアドレスに届きます。'
+                from_name: '送信者名'
+                from_name_help: 'メールの「差出人」に表示される名前です。'
+                from_name_placeholder: '会社名を入力'
+                subtitle: '受信者に表示されるメールの差出人を設定します。'
+                title: '送信者情報'
+            subject: 'メールの件名'
+        general:
+            title: '全般設定'
+        numbering:
+            example: '例:'
+            prefix: '番号の接頭辞'
+            prefix_help: '番号の前に追加されます。例: 「INV-」の場合は INV-001'
+            strategy: '採番方式'
+            suffix: '番号の接尾辞'
+            suffix_help: '番号の後に追加されます。例: 「-2024」の場合は 001-2024'
+            title: '採番ルール'
+        payment_terms:
+            help: '新しい請求書にはこの条件が適用されます。取引先ごとに別の条件を設定することもできます。「カスタム」の場合は、支払期限を手動で入力します。'
+            label: 'デフォルトの支払条件'
+            title: '支払条件'
+        receipt:
+            auto_send: '領収書を自動で送信'
+            auto_send_help: 'オンライン決済、アプリでの記録、API 経由を問わず、入金があるたびに、PDF を添付した領収書を請求書の担当者にメールで送信します。入金をご自身で記録する場合は、その都度変更できます。'
+            title: '領収書'
+        reminder:
+            enable: '自動リマインダーを有効にする'
+            enable_help: '有効にすると、以下のスケジュールに沿って支払いリマインダーが自動で送信されます。'
+            how_help: 'リマインダーは毎日午前 9:00 に送信されます。自動リマインダーは、請求書 1 件につき最大 4 回（期限前 1 回、期限超過後 3 回）です。最後のリマインダーの後は、請求書に手動で対応していただくための通知が届きます。入金済みの請求書にはリマインダーは送信されません。'
+            how_label: '仕組み:'
+            overdue:
+                subtitle: '支払期限を過ぎてから 1 日後、7 日後、14 日後にリマインダーが自動で送信されます。最後（14 日後）のリマインダーの後は、手動での対応を促す通知が社内ユーザーに送信されます。'
+                title: '期限超過リマインダーのスケジュール'
+                tone_help: 'リマインダーの文面は、1 日後は丁寧に、7 日後ははっきりと、14 日後は緊急性を伝える内容に、段階的に変わります。'
+                tone_label: '段階的な文面:'
+            pre_due:
+                days: '支払期限までの日数'
+                days_help: '支払期限の何日前にリマインダーを送信するかを指定します（0 の場合は期限当日に送信）。'
+                enable: '期限前リマインダーを有効にする'
+                subtitle: '支払期限の前にお知らせを送り、期限内の支払いを促します。'
+                title: '期限前リマインダー'
+            subtitle: '未入金の請求書について、取引先に支払いリマインダーを自動で送信します。リマインダーは、支払期限の前と、期限を過ぎた後に一定の間隔で送信されます。'
+            title: '支払いリマインダー'
+        save: '設定を保存'
+        tab:
+            design: 'デザイン'
+            email: 'メール'
+            invoice: '請求書'
+            payment: '入金'
+            quote: '見積書'
+            system: '会社'
+    save: '保存'
+    saved:
+        success: '設定を保存しました。'
+    upgrade:
+        activate: 'サブスクリプションを有効にする'
+        activate_tooltip: 'この機能を利用するには、サブスクリプションを有効にしてください'
+        label: 'プランをアップグレード'
+        label_plan: '%plan% にアップグレード'
+        tooltip: 'この機能を利用するには、プランをアップグレードしてください'
+        tooltip_plan: 'この機能を利用するには、%plan% にアップグレードしてください'
+    watermark:
+        help: '%type%に、ステータス（入金済み、下書きなど）の透かしを表示します。'
+status:
+    accepted: '承諾済み'
+    active: '有効'
+    archived: 'アーカイブ済み'
+    authorized: '承認済み'
+    cancelled: 'キャンセル済み'
+    captured: '決済完了'
+    complete: '完了'
+    completed: '完了'
+    credit: '預り金'
+    declined: '辞退'
+    disabled: '無効'
+    draft: '下書き'
+    expired: '期限切れ'
+    failed: '失敗'
+    inactive: '無効'
+    issued: '発行済み'
+    new: '新規'
+    overdue: '期限超過'
+    paid: '入金済み'
+    paused: '一時停止中'
+    pending: '対応待ち'
+    processing: '処理中'
+    refunded: '返金済み'
+    suspended: '停止中'
+    unknown: '不明'
+tax:
+    category:
+        exempt: '非課税'
+        out_of_scope: '不課税'
+        reverse_charge: 'リバースチャージ'
+        standard: '標準'
+        zero_rated: 'ゼロ税率'
+    company_identifiers:
+        add: '税務登録番号を追加'
+        description: '自社の税務登録番号（適格請求書発行事業者の登録番号、VAT、GST、TIN、ABN など）を追加してください。発行する請求書と見積書に表示されます。'
+        empty: '税務登録番号が設定されていません。請求書に表示するには、番号を追加してください。'
+        label: '種類'
+        other: 'その他'
+        primary: 'メイン'
+        remove: '税務登録番号を削除'
+        save: '税務登録番号を保存'
+        title: '会社の税務登録番号'
+        value: '番号'
+    default_rate:
+        gst: 'GST %rate%%'
+        vat: 'VAT %rate%%'
+    direction:
+        additive: '加算'
+        deductive: '控除'
+        informational: '参考表示'
+    exclusive: '外税'
+    flat_rate: '定額'
+    grid:
+        category: '区分'
+        delete_confirm: "選択した税率を削除しますか？\n\n税率を削除すると、その税率を使用しているすべての請求書と見積書から取り除かれ、合計金額が変わります。"
+        rate: '税率'
+        type: '種類'
+    inclusive: '内税'
+    invoice_tax:
+        note:
+            label: '備考'
+            placeholder: '備考（任意。例: リバースチャージ方式の適用に関する注記）'
+        tax:
+            placeholder: '税を選択'
+    line_tax:
+        tax:
+            placeholder: '税なし'
+    rates:
+        add: '税率を追加'
+        details: '税の詳細'
+        edit: '税率を編集'
+        explanation: "<b>内税</b>: 品目の価格に税が含まれています<br />\n<b>外税</b>: 品目の価格に税を加算します<br />\n<b>定額</b>: 品目の価格にかかわらず、一定の金額を加算します<br />\n"
+        flash:
+            saved: '税率を保存しました'
+        form:
+            description: '税率の詳細と計算方法を設定します'
+            subtitle: '請求書と見積書に使用する税率を設定します'
+        title: '税率'
+        type:
+            select: '選択'
+users:
+    empty:
+        description: '最初のメンバーを招待して、共同作業を始めましょう。'
+        title: 'ユーザーはまだいません'
+    grid:
+        invitation:
+            actions:
+                resend: '招待を再送信'
+            batch_delete_confirm: '選択した招待を削除しますか？'
+            delete_confirm: 'この招待を削除しますか？'
+            expires: '有効期限'
+            invited: '招待日'
+            invited_by: '招待者'
+        joined: '参加日'
+        never_logged_in: 'なし'
+    invitation:
+        accept:
+            success: '招待を承諾しました。ログインできます。'
+        already_member: 'このユーザーはすでに会社にアクセスできます。'
+        delete:
+            success: '招待を削除しました。'
+        success: '招待を送信しました。'
+    invitations:
+        empty:
+            description: 'すべての招待が承諾済みか、招待がまだ送信されていません。'
+            title: '未承諾の招待はありません'
+    invite:
+        details:
+            description: '招待する方のメールアドレスを入力してください'
+            title: '招待の詳細'
+        email:
+            help: 'アカウントの設定方法を記載した招待メールが届きます'
+            label: 'メールアドレス'
+        info: '招待されたユーザーには、招待を承諾してアカウントを設定するためのリンクがメールで届きます。招待リンクの有効期間は 7 日間です。'
+        send: '招待を送信'
+        subtitle: '新しいユーザーに、組織への招待を送信します'
+        title: 'ユーザーを招待'
+    invite_user: 'ユーザーを招待'
+    stats:
+        active_users: '有効なユーザー'
+        pending_invitations: '未承諾の招待'
+        recently_joined: '最近の参加者（30 日間）'
+    tabs:
+        active_users: '有効なユーザー'
+        pending_invitations: '未承諾の招待'
+    title: 'ユーザー'

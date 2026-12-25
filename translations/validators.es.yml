@@ -1,0 +1,125 @@
+client:
+    constraint:
+        contacts:
+            min: 'Debe añadir al menos un contacto a este cliente'
+        plan_limit: 'Ha alcanzado el número máximo de clientes que permite su plan actual.'
+        unique_name: 'Ya existe un cliente con el nombre «{{ value }}».'
+core:
+    company:
+        name:
+            max_length: 'El nombre de la empresa no puede tener más de {{ limit }} caracteres.'
+            min_length: 'El nombre de la empresa debe tener al menos {{ limit }} caracteres.'
+            no_url: 'El nombre de la empresa no puede contener la dirección de un sitio web.'
+            not_blank: 'Introduzca el nombre de la empresa.'
+            too_many_digits: 'El nombre de la empresa no puede contener más de 5 cifras.'
+    constraint:
+        application_url_host: 'Este dominio está reservado para la URL predeterminada de la aplicación.'
+    custom_field:
+        field_key: 'La clave del campo debe empezar por una letra minúscula y contener solo letras minúsculas, cifras y guiones bajos.'
+        options_required: 'Los campos de selección necesitan al menos una opción.'
+        similar_label: 'Ya existe un campo personalizado con una etiqueta similar para el destino seleccionado.'
+        unique_label: 'Ya existe un campo personalizado con esta etiqueta para el destino seleccionado.'
+        visibility_not_supported: 'La visibilidad solo se aplica a los campos personalizados de facturas y presupuestos.'
+        visibility_required: 'La visibilidad es obligatoria en los campos personalizados de facturas y presupuestos.'
+    image_upload:
+        invalid_image: 'El archivo subido no es una imagen válida.'
+        invalid_mime_type: 'El archivo subido debe ser una imagen JPEG, PNG, GIF o WebP.'
+document:
+    mark_sent:
+        channel_email: 'Para enviar un documento por correo electrónico, use el endpoint de envío.'
+    send:
+        no_recipients: 'Este documento no tiene destinatarios. Añada un contacto que tenga dirección de correo electrónico.'
+        unknown_contact: 'Este contacto no pertenece al cliente al que va dirigido el documento.'
+install:
+    database:
+        driver:
+            not_blank: 'Seleccione un controlador de base de datos.'
+    requirements:
+        not_met: 'Su sistema no cumple los requisitos mínimos para ejecutar SolidInvoice. Corrija los problemas que se indican a continuación.'
+    user_account:
+        email:
+            not_blank: 'Introduzca una dirección de correo electrónico'
+        first_name:
+            not_blank: 'Introduzca un nombre'
+        last_name:
+            not_blank: 'Introduzca los apellidos'
+        locale:
+            not_blank: 'Seleccione un idioma'
+        password:
+            not_blank: 'Debe introducir una contraseña segura'
+invoice:
+    invoice_id:
+        unique: 'Este número de factura ya está en uso.'
+    lines:
+        min: 'Debe añadir al menos 1 concepto a la factura'
+    plan_limit: 'Ha alcanzado el número máximo de facturas que permite su plan actual este mes.'
+    users:
+        min: 'Elija quién recibe esta factura. Si el cliente todavía no tiene contactos, añada uno con dirección de correo electrónico.'
+notification:
+    constraint:
+        transport_setting:
+            unique_name: 'El nombre ya está en uso'
+payment:
+    amount:
+        greater_than_zero: 'Este valor debe ser mayor que {{ compared_value }}.'
+product:
+    price:
+        negative: 'El precio no puede ser negativo.'
+        too_large: 'El precio es demasiado alto. Puede tener como máximo 13 cifras en la parte entera.'
+        too_many_decimals: 'El precio puede tener como máximo 6 decimales.'
+    quantity:
+        not_positive: 'La cantidad debe ser mayor que cero.'
+        too_large: 'La cantidad es demasiado alta. Puede tener como máximo 14 cifras en la parte entera.'
+quote:
+    lines:
+        min: 'Debe añadir al menos 1 concepto al presupuesto'
+    quote_id:
+        unique: 'Este número de presupuesto ya está en uso.'
+    users:
+        min: 'Elija quién recibe este presupuesto. Si el cliente todavía no tiene contactos, añada uno con dirección de correo electrónico.'
+    validity:
+        date_required: 'Elija la fecha hasta la que es válido este presupuesto.'
+recurring_invoice:
+    end_date:
+        future: 'La fecha de fin debe ser futura'
+    lines:
+        min: 'Debe añadir al menos 1 concepto a la factura'
+    schedule:
+        days:
+            monthly_required: 'Debe seleccionar al menos un día para la repetición mensual'
+            weekly_required: 'Debe seleccionar al menos un día para la repetición semanal'
+            yearly_required: 'Debe seleccionar al menos un mes para la repetición anual'
+        end_date:
+            required: 'Debe indicar una fecha de fin'
+        end_occurrence:
+            required: 'Debe indicar el número de repeticiones'
+        end_type:
+            required: 'Debe seleccionar un tipo de finalización'
+        type:
+            required: 'Debe seleccionar un tipo de repetición'
+    users:
+        min: 'Debe seleccionar al menos 1 destinatario para la factura'
+tax:
+    constraint:
+        exactly_one_document: 'Un InvoiceTax debe tener asignado exactamente uno de estos documentos: factura, presupuesto o factura recurrente.'
+        exactly_one_line: 'Un LineTax debe tener asignado exactamente uno de estos valores: invoiceLine o quoteLine.'
+        incompatible:
+            flat_rate_compound: 'Un impuesto de importe fijo no puede ser compuesto.'
+            inclusive_compound: 'Un impuesto no puede ser a la vez incluido y compuesto.'
+        same_company_as_client: 'El cliente de la identificación fiscal debe pertenecer a la misma empresa.'
+user:
+    email:
+        throwaway: 'No se admiten direcciones de correo electrónico temporales o desechables. Use una dirección permanente.'
+    invitation:
+        exists: 'Ya existe una invitación para esta dirección de correo electrónico'
+    password:
+        compromised: 'Esta contraseña ha aparecido en una filtración de datos. Use otra contraseña.'
+        min_length: 'La contraseña debe tener al menos {{ limit }} caracteres'
+        min_length_long: 'La contraseña debe tener al menos {{ limit }} caracteres'
+        mismatch: 'Las contraseñas no coinciden.'
+        not_blank: 'Introduzca una contraseña'
+        weak: 'La contraseña es demasiado débil. Use una más segura que combine letras, números y símbolos.'
+    register:
+        accept_terms: 'Debe aceptar los términos y condiciones para registrarse'
+    turnstile:
+        failed: 'La verificación del captcha ha fallado. Inténtelo de nuevo.'

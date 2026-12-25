@@ -1,0 +1,153 @@
+client:
+    constraint:
+        contacts:
+            min: 'इस क्लाइंट में कम से कम एक संपर्क जोड़ें'
+        plan_limit: 'आपके मौजूदा प्लान में क्लाइंट की अधिकतम संख्या पूरी हो चुकी है।'
+        unique_name: '"{{ value }}" नाम का क्लाइंट पहले से मौजूद है।'
+core:
+    company:
+        name:
+            max_length: 'कंपनी का नाम {{ limit }} कैरेक्टर से ज़्यादा लंबा नहीं हो सकता।'
+            min_length: 'कंपनी के नाम में कम से कम {{ limit }} कैरेक्टर होने चाहिए।'
+            no_url: 'कंपनी के नाम में वेबसाइट का पता नहीं हो सकता।'
+            not_blank: 'कंपनी का नाम डालें।'
+            too_many_digits: 'कंपनी के नाम में 5 से ज़्यादा अंक नहीं हो सकते।'
+    constraint:
+        application_url_host: 'यह डोमेन ऐप्लिकेशन के डिफ़ॉल्ट यूआरएल के लिए आरक्षित है।'
+    custom_field:
+        field_key: 'फ़ील्ड की key अंग्रेज़ी के छोटे अक्षर से शुरू होनी चाहिए। इसमें सिर्फ़ अंग्रेज़ी के छोटे अक्षर, अंक और अंडरस्कोर हो सकते हैं।'
+        options_required: 'सूची वाले फ़ील्ड में कम से कम एक विकल्प ज़रूरी है।'
+        similar_label: 'चुनी गई जगह के लिए इससे मिलते-जुलते लेबल वाला कस्टम फ़ील्ड पहले से मौजूद है।'
+        unique_label: 'चुनी गई जगह के लिए इस लेबल वाला कस्टम फ़ील्ड पहले से मौजूद है।'
+        visibility_not_supported: '"किसे दिखेगा" सिर्फ़ इनवॉइस और कोटेशन के कस्टम फ़ील्ड पर लागू होता है।'
+        visibility_required: 'इनवॉइस और कोटेशन के कस्टम फ़ील्ड के लिए "किसे दिखेगा" चुनना ज़रूरी है।'
+    image_upload:
+        invalid_image: 'अपलोड की गई फ़ाइल मान्य इमेज नहीं है।'
+        invalid_mime_type: 'अपलोड की गई फ़ाइल JPEG, PNG, GIF या WebP इमेज होनी चाहिए।'
+document:
+    mark_sent:
+        channel_email: 'दस्तावेज़ को ईमेल करने के लिए send एंडपॉइंट इस्तेमाल करें।'
+    send:
+        no_recipients: 'इसे भेजने के लिए कोई संपर्क नहीं है। ईमेल पते वाला संपर्क जोड़ें।'
+        unknown_contact: 'यह संपर्क उस क्लाइंट का नहीं है जिसके लिए यह दस्तावेज़ है।'
+install:
+    database:
+        driver:
+            not_blank: 'डेटाबेस ड्राइवर चुनें।'
+    requirements:
+        not_met: 'आपका सिस्टम SolidInvoice चलाने की न्यूनतम ज़रूरतें पूरी नहीं करता। नीचे दी गई समस्याएं ठीक करें।'
+    user_account:
+        email:
+            not_blank: 'ईमेल पता डालें'
+        first_name:
+            not_blank: 'नाम डालें'
+        last_name:
+            not_blank: 'उपनाम डालें'
+        locale:
+            not_blank: 'लोकेल चुनें'
+        password:
+            not_blank: 'सुरक्षित पासवर्ड डालें'
+invoice:
+    invoice_id:
+        unique: 'यह इनवॉइस नंबर पहले से इस्तेमाल में है।'
+    lines:
+        min: 'इनवॉइस में कम से कम 1 आइटम जोड़ें'
+    plan_limit: 'आपके मौजूदा प्लान में इस महीने के इनवॉइस की अधिकतम संख्या पूरी हो चुकी है।'
+    users:
+        min: 'चुनें कि यह इनवॉइस किसे भेजना है। अगर क्लाइंट का अभी कोई संपर्क नहीं है, तो ईमेल पते वाला संपर्क जोड़ें।'
+notification:
+    constraint:
+        transport_setting:
+            unique_name: 'यह नाम पहले से इस्तेमाल में है'
+payment:
+    amount:
+        greater_than_zero: 'यह वैल्यू {{ compared_value }} से ज़्यादा होनी चाहिए।'
+product:
+    price:
+        negative: 'कीमत शून्य से कम नहीं हो सकती।'
+        too_large: 'कीमत बहुत बड़ी है। दशमलव से पहले ज़्यादा से ज़्यादा 13 अंक हो सकते हैं।'
+        too_many_decimals: 'कीमत में दशमलव के बाद ज़्यादा से ज़्यादा 6 अंक हो सकते हैं।'
+    quantity:
+        not_positive: 'मात्रा शून्य से ज़्यादा होनी चाहिए।'
+        too_large: 'मात्रा बहुत बड़ी है। दशमलव से पहले ज़्यादा से ज़्यादा 14 अंक हो सकते हैं।'
+quote:
+    lines:
+        min: 'कोटेशन में कम से कम 1 आइटम जोड़ें'
+    quote_id:
+        unique: 'यह कोटेशन नंबर पहले से इस्तेमाल में है।'
+    users:
+        min: 'चुनें कि यह कोटेशन किसे भेजना है। अगर क्लाइंट का अभी कोई संपर्क नहीं है, तो ईमेल पते वाला संपर्क जोड़ें।'
+    validity:
+        date_required: 'चुनें कि यह कोटेशन किस तारीख तक मान्य है।'
+recurring_invoice:
+    end_date:
+        future: 'खत्म होने की तारीख आज के बाद की होनी चाहिए'
+    lines:
+        min: 'इनवॉइस में कम से कम 1 आइटम जोड़ें'
+    schedule:
+        days:
+            monthly_required: 'हर महीने दोहराने के लिए कम से कम एक दिन चुनें'
+            weekly_required: 'हर हफ़्ते दोहराने के लिए कम से कम एक दिन चुनें'
+            yearly_required: 'हर साल दोहराने के लिए कम से कम एक महीना चुनें'
+        end_date:
+            required: 'खत्म होने की तारीख डालें'
+        end_occurrence:
+            required: 'डालें कि कितने इनवॉइस के बाद खत्म हो'
+        end_type:
+            required: 'चुनें कि यह कब खत्म हो'
+        type:
+            required: 'चुनें कि इसे कब दोहराना है'
+    users:
+        min: 'इनवॉइस के लिए कम से कम 1 संपर्क चुनें'
+tax:
+    constraint:
+        exactly_one_document: 'InvoiceTax में इनवॉइस, कोटेशन या रिकरिंग इनवॉइस में से ठीक एक सेट होना चाहिए।'
+        exactly_one_line: 'LineTax में invoiceLine या quoteLine में से ठीक एक सेट होना चाहिए।'
+        incompatible:
+            flat_rate_compound: 'तय राशि वाला टैक्स कंपाउंड नहीं हो सकता।'
+            inclusive_compound: 'कीमत में शामिल टैक्स कंपाउंड नहीं हो सकता।'
+        same_company_as_client: 'टैक्स आईडी का क्लाइंट उसी कंपनी का होना चाहिए।'
+user:
+    email:
+        throwaway: 'कुछ समय के लिए बनाए गए (डिस्पोज़ेबल) ईमेल पते इस्तेमाल नहीं किए जा सकते। अपना स्थायी ईमेल पता डालें।'
+    invitation:
+        exists: 'इस ईमेल पते के लिए पहले से एक आमंत्रण मौजूद है'
+    password:
+        compromised: 'यह पासवर्ड किसी डेटा लीक में सामने आ चुका है। कोई दूसरा पासवर्ड चुनें।'
+        min_length: 'पासवर्ड में कम से कम {{ limit }} कैरेक्टर होने चाहिए'
+        min_length_long: 'पासवर्ड में कम से कम {{ limit }} कैरेक्टर होने चाहिए'
+        mismatch: 'दोनों पासवर्ड एक जैसे नहीं हैं।'
+        not_blank: 'पासवर्ड डालें'
+        weak: 'आपका पासवर्ड बहुत कमज़ोर है। अक्षरों, अंकों और चिह्नों वाला ज़्यादा मज़बूत पासवर्ड इस्तेमाल करें।'
+    register:
+        accept_terms: 'साइन अप करने के लिए नियम और शर्तें स्वीकार करना ज़रूरी है'
+    turnstile:
+        failed: 'कैप्चा की जांच पूरी नहीं हो सकी। फिर से कोशिश करें।'
+
+# Symfony's own messages, which it does not have in this language.
+'Please choose a valid date interval.': 'मान्य समय अवधि चुनें।'
+'Please enter a number.': 'कोई संख्या डालें।'
+'Please enter a percentage value.': 'प्रतिशत में वैल्यू डालें।'
+'Please enter a valid URL.': 'मान्य यूआरएल डालें।'
+'Please enter a valid date and time.': 'मान्य तारीख और समय डालें।'
+'Please enter a valid date.': 'मान्य तारीख डालें।'
+'Please enter a valid money amount.': 'सही राशि डालें।'
+'Please enter an integer.': 'पूर्ण संख्या डालें।'
+'Please select a valid currency.': 'मान्य मुद्रा चुनें।'
+'Please select a valid file.': 'मान्य फ़ाइल चुनें।'
+'Please select a valid option.': 'मान्य विकल्प चुनें।'
+'The checkbox has an invalid value.': 'चेकबॉक्स की वैल्यू अमान्य है।'
+'The uploaded file was too large. Please try to upload a smaller file.': 'अपलोड की गई फ़ाइल बहुत बड़ी है। छोटी फ़ाइल अपलोड करके देखें।'
+'The value you selected is not a valid choice.': 'चुना गया विकल्प मान्य नहीं है।'
+'This collection should contain {{ limit }} element or more.|This collection should contain {{ limit }} elements or more.': 'कम से कम {{ limit }} आइटम होना चाहिए।|कम से कम {{ limit }} आइटम होने चाहिए।'
+'This value is already used.': 'यह वैल्यू पहले से इस्तेमाल में है।'
+'This value is not a valid URL.': 'यह मान्य यूआरएल नहीं है।'
+'This value is not a valid country.': 'यह मान्य देश नहीं है।'
+'This value is not a valid currency.': 'यह मान्य मुद्रा नहीं है।'
+'This value is not a valid date.': 'यह मान्य तारीख नहीं है।'
+'This value is not a valid datetime.': 'यह मान्य तारीख और समय नहीं है।'
+'This value is not a valid hostname.': 'यह मान्य होस्टनेम नहीं है।'
+'This value is too short. It should have {{ limit }} character or more.|This value is too short. It should have {{ limit }} characters or more.': 'यह वैल्यू बहुत छोटी है। इसमें कम से कम {{ limit }} कैरेक्टर होना चाहिए।|यह वैल्यू बहुत छोटी है। इसमें कम से कम {{ limit }} कैरेक्टर होने चाहिए।'
+'This value should be of type {{ type }}.': 'इस वैल्यू का टाइप {{ type }} होना चाहिए।'
+'This value should be true.': 'यह वैल्यू true होनी चाहिए।'
+'This value should not be null.': 'यह फ़ील्ड खाली नहीं छोड़ा जा सकता।'

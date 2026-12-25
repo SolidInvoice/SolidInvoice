@@ -1,0 +1,64 @@
+client:
+    stats:
+        paid_count: '{count, plural, other {결제 완료 #건}}'
+        pending_count: '{count, plural, other {대기 중 #건}}'
+company:
+    create:
+        trial_duration: '{years, plural, =0 {} other {#년 }}{months, plural, =0 {} other {#개월 }}{days, plural, =0 {} other {#일}}'
+custom_field:
+    delete_confirm: '{count, plural, =0 {{label} 필드를 삭제하시겠습니까?} other {{label} 필드를 삭제하시겠습니까? 이 필드에 값이 있는 항목이 #개 있으며, 해당 값은 영구적으로 삭제됩니다.}}'
+    form:
+        type:
+            locked: '{count, plural, other {이 필드에 값이 #개 있어 유형을 변경할 수 없습니다. 유형을 변경하려면 필드를 삭제하고 다시 만드세요.}}'
+    values: '{count, plural, other {값 #개}}'
+dashboard:
+    charts:
+        revenue_subtitle: '{count, plural, other {최근 #개월}}'
+    checklist:
+        tasks_remaining: '{count, plural, other {#단계 남았습니다. 시간 날 때 진행하세요}}'
+    hero:
+        currency_breakdown: '{count, plural, =1 {통화 1개} other {통화별로 한 줄씩 표시}}'
+datagrid:
+    selected: '{count, plural, other {개 선택됨}}'
+feature:
+    trial_start: '{count, plural, other {{plan} 요금제 #일 무료 체험}}'
+invoice:
+    pdf:
+        due_in_days: '{days, plural, other {결제 기한 #일 남음}}'
+        overdue_by: '{days, plural, other {#일 연체}}'
+    recurring:
+        schedule_summary:
+            after: '{frequency}, {start}부터 {end}까지({count, plural, other {총 #회}})'
+            never: '{frequency}, {start}부터'
+            'on': '{frequency}, {start}부터 {end}까지'
+        view_all: '{count, plural, =1 {청구서 1건 보기} other {청구서 #건 모두 보기}}'
+    reminder_email:
+        overdue_14: '{days, plural, other {청구서 {invoice}의 결제 기한이 #일 지났으나 아직 결제되지 않았습니다.}} 이 메일은 마지막 자동 알림입니다. 서비스가 중단되지 않도록 즉시 결제해 주시기 바랍니다. 결제 방법에 대한 협의가 필요하시면 연락해 주세요.'
+        overdue_7: '{days, plural, other {청구서 {invoice}의 결제 기한이 #일 지났습니다.}} 가능한 한 빨리 결제해 주시기 바랍니다. 결제에 어려움이 있으시면 해결을 도와드릴 수 있도록 연락해 주세요.'
+        pre_due: '{days, plural, other {청구서 {invoice}의 결제 기한이 #일 남았습니다.}} 여유 있게 결제를 준비하실 수 있도록 미리 안내해 드립니다.'
+        stopped_days_overdue: '{days, plural, other {청구서 {invoice}에 대한 마지막 자동 결제 알림이 발송되었습니다. 이 청구서는 현재 #일 연체된 상태입니다.}} 예약된 알림이 모두 발송되었습니다. 미결제 금액을 해결하려면 고객에게 직접 연락하는 것이 좋습니다.'
+    stats:
+        overdue: '{count, plural, other {연체 #건}}'
+notifications:
+    integrations_count: '{count, plural, other {설정된 연동이 #개 있습니다}}'
+quote:
+    pdf:
+        valid_for_days: '{days, plural, other {유효 기간 #일 남음}}'
+saas:
+    overview:
+        trial_days_left: '{count, plural, other {체험 기간이 #일 남았습니다}}'
+    plan:
+        start_trial: '{count, plural, other {#일 체험 시작}}'
+    trial_expired:
+        subtitle: '{days}일 체험이 {date}에 종료되었습니다. SolidInvoice를 계속 사용하려면 월 {price}에 구독을 활성화하세요.'
+    welcome:
+        cta_trial: '{count, plural, other {#일 무료 체험 시작}}'
+        plan_free_for: '{count, plural, other {#일간 무료}}'
+        subtitle: '{count, plural, other {카드를 등록하고 SolidInvoice의 모든 기능을 #일 동안 무료로 사용하세요. 체험이 끝날 때까지 요금이 청구되지 않으며, 그 전에 언제든지 해지할 수 있습니다.}}'
+security:
+    two_factor:
+        settings:
+            backup:
+                available: '{count, plural, other {사용 가능한 코드 #개}}'
+tax:
+    choice_label: '{name} ({rate}{compound, select, yes {, 복합세} other {}}){category, select, Exempt { [면세]} OutOfScope { [과세 대상 아님]} ZeroRated { [영세율]} ReverseCharge { [대리납부]} other {}}'

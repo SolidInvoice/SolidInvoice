@@ -1,0 +1,125 @@
+client:
+    constraint:
+        contacts:
+            min: 'Voeg minimaal één contactpersoon toe aan deze klant'
+        plan_limit: 'Je hebt het maximale aantal klanten van je huidige abonnement bereikt.'
+        unique_name: 'Er bestaat al een klant met de naam ‘{{ value }}’.'
+core:
+    company:
+        name:
+            max_length: 'De bedrijfsnaam mag maximaal {{ limit }} tekens lang zijn.'
+            min_length: 'De bedrijfsnaam moet minimaal {{ limit }} tekens lang zijn.'
+            no_url: 'De bedrijfsnaam mag geen websiteadres bevatten.'
+            not_blank: 'Vul een bedrijfsnaam in.'
+            too_many_digits: 'De bedrijfsnaam mag niet meer dan 5 cijfers bevatten.'
+    constraint:
+        application_url_host: 'Dit domein is gereserveerd voor de standaard-URL van de applicatie.'
+    custom_field:
+        field_key: 'De veldsleutel moet met een kleine letter beginnen en mag alleen kleine letters, cijfers en underscores bevatten.'
+        options_required: 'Een keuzeveld heeft minimaal één optie nodig.'
+        similar_label: 'Voor dit onderdeel bestaat al een aangepast veld met een vergelijkbaar label.'
+        unique_label: 'Voor dit onderdeel bestaat al een aangepast veld met dit label.'
+        visibility_not_supported: 'Zichtbaarheid geldt alleen voor aangepaste velden van facturen en offertes.'
+        visibility_required: 'Zichtbaarheid is verplicht voor aangepaste velden van facturen en offertes.'
+    image_upload:
+        invalid_image: 'Het geüploade bestand is geen geldige afbeelding.'
+        invalid_mime_type: 'Het geüploade bestand moet een JPEG-, PNG-, GIF- of WebP-afbeelding zijn.'
+document:
+    mark_sent:
+        channel_email: 'Gebruik het send-endpoint om een document te mailen.'
+    send:
+        no_recipients: 'Er is niemand om dit naartoe te sturen. Voeg een contactpersoon met een e-mailadres toe.'
+        unknown_contact: 'Deze contactpersoon hoort niet bij de klant van dit document.'
+install:
+    database:
+        driver:
+            not_blank: 'Kies een databasedriver.'
+    requirements:
+        not_met: 'Je systeem voldoet niet aan de minimumvereisten voor SolidInvoice. Los de onderstaande problemen op.'
+    user_account:
+        email:
+            not_blank: 'Vul een e-mailadres in'
+        first_name:
+            not_blank: 'Vul een voornaam in'
+        last_name:
+            not_blank: 'Vul een achternaam in'
+        locale:
+            not_blank: 'Kies een taal en regio'
+        password:
+            not_blank: 'Vul een veilig wachtwoord in'
+invoice:
+    invoice_id:
+        unique: 'Dit factuurnummer is al in gebruik.'
+    lines:
+        min: 'Voeg minimaal 1 regel toe aan de factuur'
+    plan_limit: 'Je hebt het maximale aantal facturen van je huidige abonnement voor deze maand bereikt.'
+    users:
+        min: 'Kies wie deze factuur ontvangt. Heeft de klant nog geen contactpersonen? Voeg er dan een met een e-mailadres toe.'
+notification:
+    constraint:
+        transport_setting:
+            unique_name: 'Deze naam is al in gebruik'
+payment:
+    amount:
+        greater_than_zero: 'Deze waarde moet hoger zijn dan {{ compared_value }}.'
+product:
+    price:
+        negative: 'De prijs mag niet negatief zijn.'
+        too_large: 'De prijs is te hoog. Er mogen maximaal 13 cijfers voor het decimaalteken staan.'
+        too_many_decimals: 'De prijs mag maximaal 6 decimalen hebben.'
+    quantity:
+        not_positive: 'Het aantal moet hoger zijn dan nul.'
+        too_large: 'Het aantal is te hoog. Er mogen maximaal 14 cijfers voor het decimaalteken staan.'
+quote:
+    lines:
+        min: 'Voeg minimaal 1 regel toe aan de offerte'
+    quote_id:
+        unique: 'Dit offertenummer is al in gebruik.'
+    users:
+        min: 'Kies wie deze offerte ontvangt. Heeft de klant nog geen contactpersonen? Voeg er dan een met een e-mailadres toe.'
+    validity:
+        date_required: 'Kies tot welke datum deze offerte geldig is.'
+recurring_invoice:
+    end_date:
+        future: 'De einddatum moet in de toekomst liggen'
+    lines:
+        min: 'Voeg minimaal 1 regel toe aan de factuur'
+    schedule:
+        days:
+            monthly_required: 'Kies minimaal één dag voor de maandelijkse herhaling'
+            weekly_required: 'Kies minimaal één dag voor de wekelijkse herhaling'
+            yearly_required: 'Kies minimaal één maand voor de jaarlijkse herhaling'
+        end_date:
+            required: 'Vul een einddatum in'
+        end_occurrence:
+            required: 'Vul in hoe vaak de factuur wordt herhaald'
+        end_type:
+            required: 'Kies wanneer de herhaling eindigt'
+        type:
+            required: 'Kies een type herhaling'
+    users:
+        min: 'Kies minimaal 1 ontvanger voor de factuur'
+tax:
+    constraint:
+        exactly_one_document: 'Op een InvoiceTax moet precies één van deze zijn ingesteld: factuur, offerte of terugkerende factuur.'
+        exactly_one_line: 'Op een LineTax moet precies één van deze zijn ingesteld: invoiceLine of quoteLine.'
+        incompatible:
+            flat_rate_compound: 'Een belasting met een vast bedrag kan niet samengesteld zijn.'
+            inclusive_compound: 'Een belasting kan niet tegelijk inclusief en samengesteld zijn.'
+        same_company_as_client: 'De klant van het fiscale nummer moet bij hetzelfde bedrijf horen.'
+user:
+    email:
+        throwaway: 'Tijdelijke e-mailadressen en wegwerpadressen zijn niet toegestaan. Gebruik een permanent e-mailadres.'
+    invitation:
+        exists: 'Er is al een uitnodiging voor dit e-mailadres'
+    password:
+        compromised: 'Dit wachtwoord is bij een datalek uitgelekt. Gebruik een ander wachtwoord.'
+        min_length: 'Je wachtwoord moet minimaal {{ limit }} tekens lang zijn'
+        min_length_long: 'Je wachtwoord moet minimaal {{ limit }} tekens lang zijn'
+        mismatch: 'De wachtwoorden komen niet overeen.'
+        not_blank: 'Vul een wachtwoord in'
+        weak: 'Je wachtwoord is te zwak. Kies een sterker wachtwoord met een combinatie van letters, cijfers en symbolen.'
+    register:
+        accept_terms: 'Je moet akkoord gaan met de algemene voorwaarden om je te registreren'
+    turnstile:
+        failed: 'De captchacontrole is mislukt. Probeer het opnieuw.'

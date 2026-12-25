@@ -1,0 +1,2672 @@
+action:
+    activate: Attiva
+    archive: Archivia
+    back: Indietro
+    cancel: Annulla
+    change: Cambia
+    close: Chiudi
+    confirm: Conferma
+    create: Crea
+    delete: Elimina
+    edit: Modifica
+    reactivate: Riattiva
+    save: Salva
+    view: Visualizza
+affiliate:
+    card:
+        text: "Guadagna fino a %earnings% all'anno per ogni cliente che ci presenti."
+        title: 'Invita e guadagna'
+    footer_link: 'Invita e guadagna'
+    page:
+        details:
+            commission:
+                text: "Guadagni il %commission% di ogni pagamento che un cliente presentato da te effettua a SolidInvoice Cloud, non solo del primo. Con il piano Business sono fino a %earnings% all'anno per cliente. Le iscrizioni che non portano a un pagamento non contano."
+                title: 'Quanto guadagni'
+            payout:
+                text: 'Lemon Squeezy gestisce il programma per noi: tiene traccia dei clienti che ci presenti, mostra i tuoi guadagni nella dashboard degli affiliati e ti paga le commissioni.'
+                title: 'Come ricevi i tuoi guadagni'
+            terms:
+                link: 'Leggi le condizioni del programma di affiliazione'
+            title: 'Come funziona il programma'
+            who:
+                text: 'Chiunque, sia che usi SolidInvoice Cloud, sia che ospiti SolidInvoice sul proprio server.'
+                title: 'Chi può partecipare'
+    pitch:
+        cta: 'Partecipa al programma di affiliazione'
+        lead: 'Presenta nuovi clienti a SolidInvoice Cloud e guadagna il %commission% di ogni loro pagamento, mese dopo mese. Può partecipare anche chi ospita SolidInvoice sul proprio server.'
+        steps:
+            earn: 'Guadagna il %commission% di ogni loro pagamento'
+            join: 'Partecipa al programma di affiliazione'
+            share: 'Condividi il tuo link di invito'
+        title: "Guadagna fino a %earnings% all'anno per ogni cliente che ci presenti"
+    prompt:
+        not_now: 'Non ora'
+billing:
+    discount: Sconto
+    due_date: 'Data di scadenza'
+    notes_help: 'Le note non saranno visibili al cliente'
+    subtotal: Subtotale
+    tax: Imposta
+    total: Totale
+    withholding: 'Ritenute e rettifiche'
+change_password:
+    form:
+        confirm_password: 'Ripeti la nuova password'
+        current_password: 'Password attuale'
+        new_password: 'Nuova password'
+    requirements:
+        breach: 'Evita le password comparse in violazioni di dati'
+        length: 'Almeno 8 caratteri'
+        mix: 'Combina lettere, numeri e simboli per una maggiore sicurezza'
+        title: 'Requisiti della password'
+    section:
+        description: 'Inserisci la password attuale e scegline una nuova'
+        title: 'Aggiorna la tua password'
+    subtitle: 'Aggiorna la password per proteggere il tuo account'
+client:
+    address:
+        add: 'Aggiungi indirizzo'
+        city: Città
+        country:
+            label: Paese
+            select: 'Seleziona un Paese'
+        delete: 'Elimina indirizzo'
+        delete_confirm: 'Vuoi eliminare questo indirizzo?'
+        delete_confirm_inline: "Vuoi eliminare l'indirizzo?"
+        edit: 'Modifica indirizzo'
+        empty_hint: 'Non ci sono ancora indirizzi. Usa il pulsante qui sotto per aggiungerne uno.'
+        info: 'Dati indirizzo'
+        label: Indirizzo
+        state: Provincia
+        street1: 'Indirizzo (riga 1)'
+        street2: 'Indirizzo (riga 2)'
+        view_map: 'Apri mappa'
+        zip: CAP
+    addresses:
+        empty:
+            description: 'Aggiungi un indirizzo di fatturazione o di spedizione per questo cliente.'
+            title: 'Ancora nessun indirizzo'
+    contact:
+        add: 'Aggiungi contatto'
+        delete: 'Elimina contatto'
+        delete_confirm: 'Vuoi eliminare questo contatto?'
+        delete_confirm_inline: 'Vuoi eliminare il contatto?'
+        details:
+            email: Email
+        edit: 'Modifica contatto'
+        email:
+            label: Email
+        empty_hint: 'Usa il pulsante qui sotto per aggiungere il primo contatto'
+        first_name:
+            label: Nome
+            placeholder: Mario
+        info: 'Dati contatto'
+        label: Contatto
+        last_name:
+            label: Cognome
+            placeholder: Rossi
+    contacts:
+        empty:
+            description: 'Aggiungi dei contatti per inviare fatture e preventivi a questo cliente.'
+            title: 'Ancora nessun contatto'
+        info:
+            list: 'Seleziona i contatti a cui inviare il documento (%type%)'
+    create:
+        success: 'Cliente salvato.'
+    custom_fields: 'Campi personalizzati'
+    delete:
+        confirm:
+            message: "Il cliente e tutti i dati associati, compresi fatture, preventivi e pagamenti, verranno eliminati definitivamente. L'operazione non può essere annullata."
+            title: 'Eliminare %name%?'
+    delete_invalid_csrf: 'Token CSRF non valido'
+    delete_success: 'Il cliente è stato eliminato'
+    form:
+        address_description: 'Aggiungi gli indirizzi di fatturazione o di spedizione di questo cliente'
+        contact_description: 'Aggiungi almeno una persona di contatto per questo cliente'
+        currency:
+            empty_value: 'Predefinita di sistema'
+        currency_code:
+            label: 'Codice valuta'
+        feature_gated:
+            generic: 'Questa funzionalità richiede un piano superiore. Cambia piano per sbloccarla.'
+            upgrade: 'Cambia piano'
+            with_plan: 'Questa funzionalità è disponibile con il piano %plan%. Cambia piano per sbloccarla.'
+        info_description: "Informazioni di base sull'attività del cliente"
+        name:
+            label: Nome
+            placeholder: 'Acme S.r.l.'
+        payment_terms:
+            help: 'Determinano la data di scadenza delle nuove fatture per questo cliente.'
+            label: 'Termini di pagamento'
+            placeholder: "Predefiniti dell'azienda (%terms%)"
+        subtitle: 'Aggiungi un nuovo cliente per iniziare a creare fatture e preventivi'
+        tax_identifiers_description: 'Gli identificativi fiscali del cliente (partita IVA, GSTIN, TIN, ABN ecc.). Compaiono sulle fatture e sui preventivi a lui intestati.'
+        title:
+            add: 'Aggiungi cliente'
+            edit: 'Modifica cliente - %client%'
+        website:
+            label: 'Sito web'
+    grid:
+        create: 'Crea cliente'
+        currency: Valuta
+        outstanding_balance: 'Da incassare'
+        total_balance: 'Saldo totale'
+        website: 'Sito web'
+    heading:
+        addresses: Indirizzi
+        contacts: Contatti
+    info: 'Dati cliente'
+    invoices:
+        empty:
+            description: 'Crea una fattura quando è il momento di fatturare a questo cliente.'
+            title: 'Ancora nessuna fattura'
+    menu:
+        add: 'Aggiungi cliente'
+        create:
+            invoice: 'Crea fattura'
+            quote: 'Crea preventivo'
+        list: 'Elenco clienti'
+        main: Clienti
+    modal:
+        add_contact: 'Aggiungi contatto'
+        add_credit: 'Aggiungi credito'
+        credit:
+            amount: Importo
+            tip: "<strong>Suggerimento:</strong> per sottrarre un importo, anteponi il segno '-', ad esempio <code>%amount%</code>"
+    name: 'Nome cliente'
+    quotes:
+        empty:
+            description: 'Crea un preventivo per proporre i tuoi prezzi a questo cliente.'
+            title: 'Ancora nessun preventivo'
+    save: 'Salva cliente'
+    stats:
+        active_clients: 'Clienti attivi'
+        archived_clients: 'Clienti archiviati'
+        credit: 'Credito disponibile'
+        income: 'Totale incassato'
+        invoices: Fatture
+        outstanding: 'Da incassare'
+        outstanding_balance: 'Da incassare'
+        quotes: Preventivi
+        tooltip:
+            total_outstanding: 'Numero totale di fatture da incassare per questo cliente'
+            total_paid: 'Numero totale di fatture pagate da questo cliente'
+        total_contacts: 'Totale contatti'
+    tabs:
+        active: Attivi
+        archived: Archiviati
+    tax_identifiers:
+        add: 'Aggiungi identificativo fiscale'
+        info: 'Identificativi fiscali'
+    view:
+        actions:
+            add_contact: 'Aggiungi contatto'
+            add_credit: 'Aggiungi credito'
+            create_invoice: 'Crea fattura'
+            create_quote: 'Crea preventivo'
+        more_actions: 'Altre azioni'
+        tabs:
+            info: Info
+            invoices: Fatture
+            payments: Pagamenti
+            quotes: Preventivi
+            receipts: Ricevute
+company:
+    country:
+        help: 'Dove ha sede la tua attività.'
+        label: Paese
+        placeholder: 'Seleziona un Paese'
+    create:
+        back: Indietro
+        cancel_anytime: 'Disdici quando vuoi'
+        checkout_after_create: "Dopo aver creato l'azienda sceglierai un piano e passerai al pagamento."
+        create_button: 'Crea azienda'
+        currency_help: 'Tutte le fatture e i pagamenti useranno questa valuta'
+        free_title: 'Gratis per sempre. Nessuna carta di credito.'
+        name_help: 'Comparirà sulle fatture e sui preventivi'
+        name_placeholder: 'es. Acme S.r.l.'
+        need_help: 'Ti serve aiuto?'
+        payment_after_create: 'Per creare questa azienda è richiesto un pagamento.'
+        payment_required_title: 'Pagamento richiesto'
+        self_hosted_text: 'Crea tutte le aziende che vuoi senza costi aggiuntivi. I tuoi dati restano sotto il tuo controllo.'
+        self_hosted_title: 'La libertà del self-hosting'
+        subtitle: 'Configura la tua area di lavoro e inizia a gestire la tua attività in pochi minuti'
+        then: Poi
+        then_per_month: 'Poi %price%/mese'
+        title: 'Crea la tua azienda'
+        trial_text: 'Accesso completo per %duration%, del tutto gratis. Nessuna carta di credito richiesta.'
+        trial_text_paid: 'Accesso completo per %duration%. Per iniziare ti chiederemo i dati di pagamento: se disdici prima della fine della prova, non ti verrà addebitato nulla.'
+        trial_title: 'Inizia la prova gratuita'
+        trial_title_paid: 'Inizia la prova'
+        trial_used: 'Hai già usufruito della prova gratuita.'
+        view_docs: 'Consulta la documentazione'
+    select:
+        click_to_access: 'Fai clic per accedere'
+        create_button: 'Crea azienda'
+        create_new: 'Crea nuova azienda'
+        create_new_help: "Configura un'altra area di lavoro per gestire un'attività diversa"
+        subtitle: "Seleziona un'azienda per continuare"
+        welcome_back: 'Ciao di nuovo, %name%'
+contact:
+    email: Email
+custom_field:
+    add: 'Aggiungi campo'
+    badge:
+        client_visible: 'Visibile al cliente'
+        internal: Interno
+    empty: 'Non ci sono ancora campi personalizzati. Usa "Aggiungi campo" per crearne uno.'
+    flash:
+        created: 'Campo personalizzato creato.'
+        deleted: 'Campo personalizzato eliminato.'
+        invalid_csrf: 'Token CSRF non valido. Riprova.'
+        updated: 'Campo personalizzato aggiornato.'
+    form:
+        default_value:
+            help: 'Facoltativo. Viene inserito in automatico nei nuovi record. Lascia vuoto per non impostarlo.'
+            label: 'Valore predefinito'
+            placeholder: 'Nessun valore predefinito'
+        field_label:
+            label: Etichetta
+        option:
+            add: 'Aggiungi opzione'
+            delete: 'Elimina opzione'
+            hint: '(per la selezione singola o multipla)'
+            placeholder: "Etichetta dell'opzione"
+        target:
+            help: 'Scegli dove mostrare questo campo.'
+            label: 'Si applica a'
+        type:
+            label: Tipo
+        visibility:
+            help: 'I campi interni compaiono solo nelle pagine di gestione. Quelli visibili al cliente compaiono anche nei PDF e nelle pagine online.'
+            label: Visibilità
+    page:
+        edit_title: 'Modifica campo personalizzato'
+        new_title: 'Nuovo campo personalizzato'
+    reorder:
+        handle: 'Trascina per riordinare'
+        hint: 'Per riordinare i campi, trascina la maniglia a sinistra di ogni riga.'
+    tab:
+        client: 'Campi cliente'
+        contact: 'Campi contatto'
+        invoice: 'Campi fattura'
+        quote: 'Campi preventivo'
+    target:
+        client: Cliente
+        contact: Contatto
+        invoice: Fattura
+        quote: Preventivo
+    title: 'Campi personalizzati'
+    type:
+        checkbox: 'Casella di controllo'
+        date: Data
+        email: Email
+        multi_select: 'Selezione multipla'
+        number: Numero
+        select: 'Selezione singola'
+        text: Testo
+        textarea: 'Testo lungo'
+        url: URL
+    visibility:
+        client_visible: 'Visibile al cliente'
+        internal: 'Solo uso interno'
+custom_fields:
+    label: 'Campi personalizzati'
+dashboard:
+    actions:
+        add_client: 'Aggiungi cliente'
+        create_invoice: 'Nuova fattura'
+        create_quote: 'Nuovo preventivo'
+        title: 'Azioni rapide'
+        view_payments: Pagamenti
+    activity:
+        generated_from_recurring: '%invoice% generata automaticamente'
+        label:
+            invoice: Fattura
+            payment: Pagamento
+            quote: Preventivo
+            recurring: Ricorrente
+        no_activity: 'Nessuna attività recente'
+        payment_for_invoice: 'ricevuto per %invoice%'
+        sent_to_client: '%invoice% inviata al cliente'
+        title: 'Attività recenti'
+        view_all: 'Mostra tutto'
+        was_accepted: '%quote% accettato'
+        was_created: '%invoice% creata'
+        was_declined: '%quote% rifiutato'
+    attention:
+        draft_invoices: 'Fatture in bozza'
+        draft_label: Bozza
+        expiring_quotes: 'Preventivi in scadenza'
+        no_items: 'Tutto in ordine! Non c''è nulla che richieda la tua attenzione.'
+        overdue_invoices: 'Fatture scadute'
+        pending_quotes: 'Preventivi in sospeso'
+        showing: '%shown% di %total%'
+        title: 'Da controllare'
+        upcoming_recurring: 'Prossime fatture ricorrenti'
+        valid_until: 'Scade: %date%'
+        view_all: 'Mostra tutto'
+    charts:
+        distribution_title: 'Stato delle fatture'
+        invoices: Fatture
+        no_data: 'Ancora nessun incasso'
+        no_data_hint: 'I pagamenti compariranno qui appena li riceverai'
+        no_invoices: 'Ancora nessuna fattura'
+        revenue_title: 'Andamento degli incassi'
+    checklist:
+        activate_subscription:
+            description: 'Scegli un piano per mantenere attivo il tuo account'
+            name: "Attiva l'abbonamento"
+        add_product:
+            description: 'Aggiungi un prodotto o servizio da riutilizzare in fatture e preventivi'
+            name: 'Aggiungi un prodotto'
+        add_tax_rate:
+            description: 'Configura le aliquote per le tue fatture'
+            name: "Aggiungi un'aliquota"
+        banner_description: "Questi passaggi servono a configurare dati dell'azienda, logo, aliquote e metodi di pagamento. Puoi saltarne uno qualsiasi e riprenderlo più tardi."
+        banner_title: 'Qualcosa da configurare'
+        complete: Completa
+        completed: Completati
+        configure_payment_gateway:
+            description: 'Accetta pagamenti online dai clienti'
+            name: 'Configura un gateway di pagamento'
+        create_client:
+            description: 'Aggiungi un cliente per iniziare a fatturare'
+            name: 'Crea il primo cliente'
+        create_company:
+            description: 'I dati della tua attività sono salvati'
+            name: 'Crea la tua azienda'
+        customize_settings:
+            description: 'Imposta i dati e le preferenze della tua attività'
+            name: "Personalizza le impostazioni dell'azienda"
+        dismiss: 'Nascondi elenco'
+        dismiss_confirm: "L'elenco verrà nascosto definitivamente e non comparirà più. Le pagine di configurazione restano disponibili nelle impostazioni, se ti serviranno più avanti."
+        dismiss_confirm_title: "Nascondere l'elenco di configurazione?"
+        dismissed_message: 'Elenco di configurazione nascosto.'
+        items_title: 'Attività di configurazione'
+        percent_complete: 'Completato al %percentage% per cento'
+        remaining: Rimanenti
+        send_invoice:
+            description: 'Crea una fattura e inviala a un cliente'
+            name: 'Invia la prima fattura'
+        status:
+            completed: Completato
+            not_started: 'Da iniziare'
+        subtitle: 'Attività completate: %completed% di %total%'
+        success_message: 'La configurazione è completa e i tuoi dati sono salvati: da qui in poi devi solo fatturare.'
+        success_title: 'Tutto pronto'
+        title: 'Inizia a usare SolidInvoice'
+        upload_logo:
+            description: 'Aggiungi il tuo logo a fatture e preventivi'
+            name: "Carica il logo dell'azienda"
+        view_checklist: "Mostra l'elenco di configurazione"
+        view_progress: 'Mostra i progressi della configurazione'
+    create:
+        client: Cliente
+        invoice: Fattura
+        quote: Preventivo
+    distribution:
+        status:
+            cancelled: Annullata
+            draft: Bozza
+            overdue: Scaduta
+            paid: Pagata
+            pending: 'In sospeso'
+    error:
+        body: 'Non è stato possibile caricare questi dati, quindi i numeri mostrati qui non sono completi. Le tue fatture e i tuoi pagamenti sono al sicuro. Riprova tra poco; se il problema continua, trovi i dettagli nei log del server.'
+        retry: Riprova
+        title: 'Caricamento non riuscito'
+    hero:
+        outstanding: 'Da incassare'
+        overdue: Scaduto
+        this_month: 'Questo mese'
+        total_revenue: 'Totale incassato'
+    title: Dashboard
+datagrid:
+    actions: Azioni
+    all: Tutti
+    apply: Applica
+    bulk_actions: 'Azioni di gruppo'
+    clear: Cancella
+    clear_selection: 'Annulla selezione'
+    columns:
+        label: Colonne
+        reset: 'Ripristina predefinite'
+        toggle: 'Mostra/nascondi colonne'
+    confirm:
+        batch: 'Vuoi eseguire questa azione sugli elementi selezionati?'
+        single: 'Vuoi eseguire questa azione?'
+    currency:
+        system_default: 'Predefinita di sistema (%currency%)'
+    current_page: '(pagina corrente)'
+    empty:
+        client:
+            description: 'Aggiungi le persone e le aziende a cui fatturi. Bastano poi pochi secondi per inviare loro una fattura o un preventivo.'
+            title: 'Ancora nessun cliente'
+        invoice:
+            description: 'Crea la prima fattura e inviala in meno di un minuto. Se attivi i pagamenti online, i clienti possono pagarti direttamente dalla fattura.'
+            title: 'Ancora nessuna fattura'
+        payment:
+            create: 'Crea una fattura'
+            description: 'I pagamenti compaiono qui quando un cliente paga una fattura. Inviane una per iniziare a incassare.'
+            title: 'Ancora nessun pagamento'
+        product:
+            description: 'Salva una volta sola quello che vendi, poi aggiungilo a fatture e preventivi con un clic.'
+            title: 'Ancora nessun prodotto'
+        quote:
+            description: 'Invia un preventivo curato per aggiudicarti il lavoro. Quando il cliente lo accetta, diventa una fattura con un clic.'
+            title: 'Ancora nessun preventivo'
+    expand: Espandi
+    expand_row: 'Espandi riga'
+    export:
+        format:
+            csv:
+                hint: 'Ideale per i fogli di calcolo'
+                label: CSV
+            json:
+                hint: 'Leggibile dalle applicazioni'
+                label: JSON
+            xml:
+                hint: 'Markup strutturato'
+                label: XML
+        label: Esporta
+        subtitle: 'Scegli il formato in cui scaricare i risultati filtrati.'
+    filter:
+        choose: 'Scegli un valore'
+        date_range:
+            end: 'Data di fine'
+            from: 'Dal: %date%'
+            start: 'Data di inizio'
+            to: 'Al: %date%'
+        remove: 'Fai clic per rimuovere'
+    filters: Filtri
+    flash:
+        not_found: 'Azione non trovata.'
+        not_implemented: 'Azione non implementata.'
+        select_one: 'Seleziona almeno un elemento.'
+        success: 'Operazione riuscita'
+    footer:
+        showing: 'Risultati %start%-%end% di %total%'
+    items_per_page: 'Elementi per pagina'
+    more_actions: 'Altre azioni'
+    no_results:
+        empty: 'Per iniziare, crea il primo elemento.'
+        filtered: 'Prova a modificare la ricerca o i filtri per trovare quello che cerchi.'
+        label: 'Nessun risultato trovato'
+    per_page: Mostra
+    search:
+        label: Cerca
+        placeholder: Cerca…
+    select_all: 'Seleziona tutto'
+    select_row: 'Seleziona riga'
+email_verification:
+    banner:
+        message: "Alcune funzionalità (invio delle fatture, attivazione delle fatture ricorrenti) restano disattivate finché non verifichi il tuo indirizzo email. Trovi il link di verifica nella tua posta in arrivo."
+        title: 'Verifica il tuo indirizzo email'
+    blocked:
+        activate_recurring_invoice: 'Verifica il tuo indirizzo email prima di attivare questa fattura ricorrente.'
+    flash:
+        send_invoice: 'Verifica il tuo indirizzo email prima di inviare fatture. Trovi il link di verifica nella tua posta in arrivo.'
+        send_quote: 'Verifica il tuo indirizzo email prima di inviare preventivi. Trovi il link di verifica nella tua posta in arrivo.'
+        send_receipt: 'Verifica il tuo indirizzo email prima di inviare ricevute. Trovi il link di verifica nella tua posta in arrivo.'
+        send_reminder: 'Verifica il tuo indirizzo email prima di inviare promemoria di pagamento. Trovi il link di verifica nella tua posta in arrivo.'
+    tooltip:
+        send_invoice: 'Verifica il tuo indirizzo email prima di inviare questa fattura.'
+exception:
+    403:
+        text: 'Non hai i permessi per visualizzare questa pagina.'
+        title: 'Accesso negato'
+    404:
+        text: 'Non abbiamo trovato la pagina che cerchi.'
+        title: 'Pagina non trovata'
+    500:
+        text: 'Si è verificato un problema nei nostri sistemi. Riprova tra poco.'
+        title: 'Errore interno del server'
+    action:
+        dashboard: 'Vai alla dashboard'
+        sign_in: Accedi
+    generic:
+        text: 'Si è verificato un errore imprevisto. Riprova.'
+        title: 'Qualcosa è andato storto'
+export:
+    actions: Azioni
+    completed: Completata
+    download: Scarica
+    email:
+        archive_size: "Dimensioni dell'archivio"
+        archive_size_value: '%size% MB'
+        auth_note: "Per usare questo link devi accedere con l'account che ha richiesto l'esportazione."
+        details: Dettagli
+        download_export: 'Scarica esportazione'
+        download_link: 'Scarica i dati esportati'
+        ready: "L'esportazione dei dati è pronta"
+        ready_body: "L'esportazione completa dei dati che hai richiesto è terminata. L'archivio contiene un file per ogni tipo di dato e un manifest che ne descrive il contenuto."
+        ready_heading: 'Esportazione pronta per il download'
+        requested: 'Richiesta il'
+    empty: 'Non hai ancora richiesto nessuna esportazione.'
+    failed_generic: "Esportazione non riuscita. Riprova o contatta l'assistenza se il problema persiste."
+    format: Formato
+    history_title: 'Cronologia delle esportazioni'
+    request_button: 'Richiedi esportazione'
+    request_help: "Le esportazioni vengono eseguite in background. Riceverai un'email con il link per scaricare l'archivio appena sarà pronto."
+    request_title: 'Richiedi una nuova esportazione'
+    requested: 'Richiesta il'
+    size: Dimensioni
+    title: 'Esportazione dati'
+feature:
+    automated_reminders:
+        bullets:
+            1: 'Frequenza dei promemoria configurabile'
+            2: 'Testo delle email personalizzato per ogni fase'
+            3: 'Si interrompono da soli a pagamento avvenuto'
+        description: 'Smetti di rincorrere i pagamenti a mano. SolidInvoice scrive ai clienti secondo la pianificazione che scegli tu, finché non pagano.'
+        headline: 'Promemoria di pagamento automatici'
+    available_on_plan: 'Disponibile dal piano %plan% in su.'
+    contact_admin: "Contatta l'amministratore per attivare questa funzionalità."
+    custom_branding:
+        bullets:
+            1: 'Il tuo logo su preventivi, fatture ed email'
+            2: 'Nascondi "Realizzato con SolidInvoice"'
+            3: 'Portale clienti con il tuo marchio'
+        description: 'Sostituisci il marchio SolidInvoice nel portale clienti, nei PDF e nelle email, così tutto ciò che i clienti vedono parla di te.'
+        headline: 'Metti in primo piano il tuo marchio'
+    custom_domain:
+        bullets:
+            1: 'Collega con un CNAME qualsiasi dominio di tua proprietà'
+            2: 'Certificati TLS automatici'
+            3: 'Link al portale e nelle email con il tuo dominio'
+        description: 'Offri il portale clienti da billing.yourcompany.com anziché da un sottodominio di SolidInvoice: un tocco professionale che i clienti notano.'
+        headline: 'Usa il tuo dominio'
+    custom_fields:
+        bullets:
+            1: 'Campi personalizzati per clienti, contatti, fatture e preventivi'
+            2: 'Solo interni o visibili al cliente nei PDF'
+            3: 'Copiati in automatico nelle fatture ricorrenti e nella conversione da preventivo a fattura'
+        description: "Aggiungi i tuoi campi a clienti, contatti, fatture e preventivi per registrare codici progetto, numeri d'ordine o qualsiasi dato specifico del tuo modo di fatturare."
+        headline: 'Registra i dati che contano per te'
+    custom_templates:
+        bullets:
+            1: 'Una raccolta di modelli di design in continua crescita'
+            2: "Un'unica scelta vale per fatture e preventivi"
+            3: 'Lo stesso aspetto in PDF, email e pagine web'
+        description: 'Scegli un modello dal design professionale per fatture e preventivi: verrà usato ovunque i clienti li vedano, cioè nei PDF, nelle email e nel portale clienti.'
+        headline: 'Distinguiti con modelli di design'
+    invoices_per_month:
+        bullets:
+            1: 'Più fatture al mese, o senza limiti'
+            2: 'Nessun blocco a fine mese'
+            3: 'Le fatture ricorrenti continuano a partire'
+        description: 'Continua a fatturare senza interruzioni. I piani superiori aumentano il limite mensile, così i tuoi incassi non devono mai aspettare.'
+        headline: 'Limite mensile di fatture raggiunto'
+    mcp_access:
+        bullets:
+            1: 'Server Model Context Protocol nativo'
+            2: 'Accesso degli agenti limitato da scope in stile OAuth'
+            3: 'Compatibile con Claude, Cursor, Cline e altri'
+        description: 'Dai a Claude, Cursor o a qualsiasi agente compatibile con MCP un accesso sicuro ai tuoi dati di SolidInvoice, perché possa creare preventivi, fatture e report per tuo conto.'
+        headline: 'Fai lavorare gli agenti AI per te'
+    multi_currency:
+        bullets:
+            1: 'Valuta personalizzabile per ogni cliente'
+            2: 'Calcoli precisi, senza errori di arrotondamento da virgola mobile'
+            3: 'Report convertiti nella tua valuta di base'
+        description: 'Emetti preventivi e fatture nella valuta che ogni cliente si aspetta, con importi gestiti correttamente dal primo all''ultimo passaggio.'
+        headline: 'Fattura ai clienti nella loro valuta'
+    online_payments:
+        bullets:
+            1: 'Stripe, PayPal e altri gateway Payum'
+            2: 'Usi le tue chiavi di pagamento'
+            3: "Le fatture risultano pagate in automatico all'accredito"
+        description: 'Aggiungi un pulsante "Paga ora" a ogni fattura usando le tue chiavi Stripe o PayPal: il rapporto con il fornitore di servizi di pagamento resta tuo.'
+        headline: 'Fatti pagare online'
+    products:
+        bullets:
+            1: 'Salva una volta sola nomi, descrizioni e prezzi'
+            2: 'Aggiungili a fatture e preventivi con un clic'
+            3: 'Modifica un prodotto senza toccare i documenti passati'
+        description: 'Salva quello che vendi e aggiungilo a fatture e preventivi con un clic, invece di riscrivere ogni volta le stesse righe.'
+        headline: 'Fattura più in fretta con i prodotti salvati'
+    quotes:
+        bullets:
+            1: 'Preventivi in PDF con il tuo marchio'
+            2: 'Conversione in fattura con un clic'
+            3: 'Vedi quali sono stati inviati, visualizzati e accettati'
+        description: 'Aggiudicati più lavori con preventivi curati e con il tuo marchio, che diventano fatture appena vengono accettati.'
+        headline: 'Invia preventivi professionali'
+    recurring_invoices:
+        bullets:
+            1: 'Cadenza giornaliera, settimanale, mensile o personalizzata'
+            2: 'Invio automatico il giorno in cui vengono generate'
+            3: 'Sospendi, riprendi o termina quando vuoi'
+        description: 'Imposti tutto una volta e incassi ogni mese. La fatturazione ricorrente è ideale per canoni, abbonamenti e qualsiasi lavoro che si ripete.'
+        headline: 'Fatture ricorrenti con il pilota automatico'
+    rest_api_access:
+        bullets:
+            1: 'API REST completa (JSON-LD, HAL, JSON, XML)'
+            2: 'Token API revocabili'
+            3: 'Integrazioni: Zapier, n8n, il tuo codice'
+        description: 'Collega SolidInvoice ai tuoi strumenti: sincronizza i clienti, invia fatture e automatizza la fatturazione da qualsiasi sistema.'
+        headline: 'Accesso programmatico tramite API REST'
+    team_seats:
+        bullets:
+            1: 'Più posti con accesso basato sui ruoli'
+            2: 'Storico di clienti e fatture condiviso'
+            3: 'Registro delle attività di ogni utente'
+        description: 'Porta i tuoi collaboratori in SolidInvoice, così preventivi, fatture e solleciti non ricadono più su una sola persona.'
+        headline: 'Invita il tuo team'
+    total_clients:
+        bullets:
+            1: 'Più clienti, o senza limiti'
+            2: 'Lavori come prima, senza migrazioni'
+            3: 'Cambia piano quando vuoi'
+        description: 'Gestisci più clienti senza destreggiarti tra account separati. Passa a un piano superiore per continuare a crescere.'
+        headline: 'Limite di clienti raggiunto'
+    trial_move_up: 'Aggiungi %plan% alla prova'
+    trial_start_short: 'Prova %plan% gratis'
+    upgrade_required: 'Questa funzionalità richiede un piano superiore'
+    upgrade_to: 'Passa a %plan%'
+    view_all_plans: 'Mostra tutti i piani'
+flash:
+    company_deleted: "L'azienda è stata eliminata."
+    template_already_unlocked: 'Questo modello è già sbloccato.'
+forgot_password:
+    check_email:
+        content: "Ti abbiamo inviato un'email con un link per reimpostare la password.\n\nSe non la ricevi, controlla la cartella dello spam o riprova.\n"
+        expiry: 'Questo link scade tra %tokenLifetime%'
+        heading: 'Controlla la tua email'
+        title: 'Email inviata'
+    request:
+        back_to_login: "Torna all'accesso"
+        description: 'Hai dimenticato la password? Inserisci la tua email per reimpostarla.'
+        heading: 'Hai dimenticato la password?'
+        submit: 'Reimposta password'
+        title: 'Hai dimenticato la password?'
+        username: 'Indirizzo email'
+    reset:
+        heading: 'Reimposta la tua password'
+        title: 'Reimposta password'
+form:
+    address: Indirizzo
+    placeholder:
+        address_line: 'Scala, piano, interno ecc.'
+        choose: Scegli…
+        choose_currency: 'Scegli una valuta'
+        city: Città
+        postal_code: CAP
+        state_province: Provincia
+        street: 'Via Roma 1'
+        vat_example: 'es. IT12345678901'
+    validate: Verifica
+    validate_vat: 'Verifica la partita IVA (solo Paesi UE)'
+installation:
+    already_installed: "L'applicazione è già installata"
+    database:
+        choose:
+            message: 'Se non sai quale database usare, nella maggior parte dei casi consigliamo %sqlite%: non richiede alcuna configurazione aggiuntiva ed è perfetto per le piccole e medie imprese.'
+            title: 'Scegli la connessione al database'
+        driver: Driver
+        drivers:
+            sqlite: 'Database integrato (SQLite)'
+        host: Host
+        name: 'Nome del database'
+        password: Password
+        port: Porta
+        recommended: Consigliato
+        select_driver: 'Seleziona il driver del database'
+        type: 'Tipo di database'
+        user: 'Nome utente'
+    finish_page:
+        add_clients:
+            description: 'Inizia ad aggiungere i tuoi clienti e i loro recapiti'
+            title: 'Aggiungi i clienti'
+        all_set: 'È tutto pronto! Iniziamo a gestire le tue fatture?'
+        configure_settings:
+            description: "Personalizza i dati e le preferenze dell'azienda"
+            title: 'Configura le impostazioni'
+        create_invoice:
+            description: 'Genera in pochi secondi la tua prima fattura professionale'
+            title: 'Crea una fattura'
+        launch: 'Avvia SolidInvoice'
+        subtitle: 'Complimenti! SolidInvoice è installato e configurato.'
+        summary:
+            admin: "L'account amministratore è pronto all'uso"
+            database: 'Il database è stato creato e configurato'
+            migrations: 'Tutte le migrazioni necessarie sono state applicate'
+            secret: "L'applicazione è protetta da una chiave segreta univoca"
+            title: "Riepilogo dell'installazione"
+        title: 'Installazione completata!'
+        whats_next: 'E adesso?'
+    flow:
+        database_config: Database
+        finish: Fine
+        install: Installazione
+        review: Riepilogo
+        start: Inizio
+        system_requirements: 'Requisiti di sistema'
+        user_account: 'Account utente'
+    label: Installazione
+    process:
+        step:
+            admin_user: "Creazione dell'utente amministratore"
+            build_id: "Generazione dell'ID di build"
+            createdb: 'Creazione del database'
+            migrations: 'Creazione dello schema del database'
+            secret: 'Generazione della chiave segreta'
+        title:
+            busy: 'Installazione in corso…'
+            complete: 'Installazione completata'
+    process_page:
+        connection_lost: 'Connessione interrotta o passaggio non completato'
+        error: 'Errore: %message%'
+        hide_logs: 'Nascondi log'
+        retry: Riprova
+        view_logs: 'Mostra log'
+    progress_complete: 'Completato al %progress%%'
+    progress_log:
+        admin_user_created: 'Utente amministratore creato'
+        admin_user_exists: "L'utente amministratore esiste già, creazione saltata"
+        build_id_generated: 'ID di build generato: %build_id%'
+        database_created: 'Database "%database%" creato'
+        schema_up_to_date: 'Lo schema del database è già aggiornato.'
+    requirements:
+        all_met: 'Tutti i requisiti di sistema sono soddisfatti'
+        all_met_message: "Puoi procedere con l'installazione."
+        mandatory: Obbligatorio
+        message: 'Prima di procedere, assicurati che il sistema soddisfi i requisiti minimi.'
+        not_met: 'Alcuni requisiti non sono soddisfatti'
+        optional: Consigliato
+    requirements_check:
+        gd:
+            help: "Installa l'estensione PHP GD"
+            test: "L'estensione GD è necessaria per generare fatture e preventivi in PDF"
+        mbstring:
+            help: "Installa l'estensione PHP mbstring"
+            test: "L'estensione mbstring è necessaria per generare fatture e preventivi in PDF"
+        openssl:
+            help: "Installa e attiva l'estensione <strong>Openssl</strong>."
+            test: 'openssl deve essere caricata'
+        php_version:
+            help: 'La versione di PHP in uso è "<strong>%installed%</strong>", ma SolidInvoice richiede almeno PHP "<strong>%required%</strong>". Prima di usare SolidInvoice, aggiorna PHP, preferibilmente all''ultima versione.'
+            test: 'La versione di PHP deve essere almeno la %required% (installata: %installed%)'
+        writable_dir:
+            help: "Rendi la directory \"%dir%\" scrivibile dall'utente del server web."
+            test: 'La directory "%dir%" deve essere scrivibile'
+    requirements_page:
+        cache_directory: 'Directory della cache'
+        config_directory: 'Directory di configurazione'
+        current_user: 'Utente corrente'
+        edit_config_hint: 'Modifica questo file per cambiare le impostazioni di PHP'
+        log_directory: 'Directory dei log'
+        max_execution_time: 'Tempo massimo di esecuzione'
+        memory_limit: 'Limite di memoria'
+        operating_system: 'Sistema operativo'
+        php_config_file: 'File di configurazione PHP'
+        php_version: 'Versione di PHP'
+        recommended: Consigliato
+        required: Obbligatorio
+        status:
+            failed: 'Non superato'
+            passed: Superato
+            warning: Avviso
+        system_information: 'Informazioni di sistema'
+        upload_max_size: 'Dimensione massima dei file caricati'
+        web_server: 'Server web'
+    review:
+        admin_account: 'Account amministratore'
+        disabled: Disattivate
+        enabled: Attivate
+        language: Lingua
+        message: "Controlla le informazioni qui sotto. Se prosegui, l'installazione inizierà con queste impostazioni."
+        telemetry: 'Statistiche di utilizzo'
+        title: "Controlla la configurazione dell'installazione"
+    start:
+        begin: 'Inizia installazione'
+        feature:
+            clients:
+                description: 'Tieni traccia di clienti, contatti e comunicazioni'
+                title: 'Gestione dei clienti'
+            insights:
+                description: 'Tieni sotto controllo pagamenti e spese con report finanziari dettagliati'
+                title: 'Analisi finanziarie'
+            invoicing:
+                description: 'Crea in pochi secondi fatture e preventivi eleganti e personalizzati'
+                title: 'Fatturazione professionale'
+            payments:
+                description: 'Accetta pagamenti online grazie a diversi gateway di pagamento'
+                title: 'Pagamenti online'
+        intro: 'Stai per configurare una piattaforma di fatturazione open source completa, che ti aiuterà a gestire con facilità le finanze della tua attività.'
+        ready: 'Iniziamo?'
+        screenshot_placeholder: '[Segnaposto screenshot - Anteprima della dashboard]'
+        setup:
+            line1: 'Questa procedura guidata ti accompagnerà nella configurazione.'
+            line2: "Bastano pochi minuti per configurare il database, creare il tuo account e iniziare a usare SolidInvoice."
+            title: 'Configurazione semplice e veloce'
+        tagline: 'La soluzione completa per fatture e incassi'
+        thank_you: 'Grazie per aver scelto SolidInvoice!'
+        welcome: 'Benvenuti in'
+    step:
+        database_configuration: 'Configurazione del database'
+    telemetry:
+        details_toggle: 'Quali dati raccogliamo?'
+        never_sent:
+            heading: 'Cosa non inviamo mai:'
+            items:
+                1: 'Fatture, preventivi, clienti, importi dei pagamenti o altri dati aziendali'
+                2: 'Nomi, indirizzi email, indirizzi IP o altri dati che permettano di identificare una persona'
+        sent:
+            heading: 'Cosa inviamo (dati anonimi e aggregati):'
+            items:
+                1: 'Un ID di installazione casuale (non collegato a te o ai tuoi dati)'
+                2: 'Versione di SolidInvoice e tipo di installazione (manuale, Docker ecc.)'
+                3: 'Versione di PHP, sistema operativo e relativa versione'
+                4: 'Tipo e versione del database, lingua configurata'
+                5: 'Eventi anonimi sull''uso delle funzionalità (ad esempio "è stata creata una fattura"), mai il loro contenuto'
+    title: 'Installazione di %app_name%'
+    user_account:
+        application_url: "URL dell'applicazione"
+        application_url_help: "L'URL a cui è raggiungibile questa istanza di SolidInvoice. Includi il protocollo (http:// o https://)."
+        email_address: 'Indirizzo email'
+        first_name: Nome
+        last_name: Cognome
+        locale: Lingua
+        locale_help: "Al momento l'unica lingua supportata è \"en\". Per sceglierne un'altra, installa l'estensione 'intl'"
+        locale_label: 'Lingua e area geografica'
+        locale_placeholder: 'Seleziona una lingua'
+        name: Nome
+        password: Password
+        telemetry: 'Invia statistiche di utilizzo anonime'
+        telemetry_help: 'Aiutaci a migliorare SolidInvoice condividendo dati di utilizzo anonimi. Non raccogliamo mai informazioni personali o aziendali.'
+invoice:
+    action:
+        create: 'Crea fattura'
+        create_recurring: 'Crea fattura ricorrente'
+        edit: 'Modifica fattura'
+        pay_now: 'Paga ora'
+        pdf: PDF
+        print: Stampa
+    amount_payable: 'Netto a pagare'
+    balance: 'Saldo residuo'
+    balance_due: 'Saldo dovuto'
+    client:
+        choose: 'Scegli un cliente'
+        create: 'Aggiungine uno adesso'
+        create_new: 'Dati del nuovo cliente'
+        empty: 'Non hai ancora creato nessun cliente.'
+        inline:
+            currency_note: 'Per questo cliente verrà usata la valuta predefinita di sistema.'
+    clone:
+        success: 'Fattura duplicata'
+    create:
+        new: 'Crea fattura'
+        subtitle: 'Crea fatture professionali per i tuoi clienti'
+        success: 'Fattura creata'
+        title: 'Crea fattura'
+    custom_fields: 'Campi personalizzati'
+    date: 'Data fattura'
+    edit:
+        paid: 'Non puoi modificare una fattura già pagata'
+        success: 'Fattura aggiornata'
+        title: 'Modifica fattura'
+    email:
+        send_failed: "Non è stato possibile inviare l'email con la fattura. Controlla la configurazione email nelle impostazioni."
+    external:
+        footer:
+            cta: 'Invia le tue fatture gratis'
+            description: 'Fatturazione per freelance e piccole imprese'
+            powered_by: 'Realizzato con'
+        tagline: 'La fatturazione professionale diventa semplice'
+    from: Emittente
+    grid:
+        balance: Saldo
+        invoice_number: 'Fattura n.'
+        next_run_date: 'Prossima emissione'
+        payable: 'Netto a pagare'
+    id:
+        cancel: 'Annulla la modifica del numero di fattura'
+        edit: 'Modifica il numero di fattura'
+        save: 'Salva il numero di fattura'
+    invoice_status:
+        overdue: Scaduta
+    invoice_taxes:
+        add: 'Aggiungi imposta alla fattura'
+        heading:
+            direction: Applicazione
+            note: Nota
+        informational: 'A titolo informativo'
+        remove: 'Rimuovi imposta dalla fattura'
+        subtitle: "Aggiungi le imposte applicate all'intera fattura, come la ritenuta d'acconto o supplementi fissi."
+    item:
+        add: 'Aggiungi voce'
+        description:
+            add: 'Aggiungi descrizione'
+            label: 'Descrizione della voce'
+            placeholder: 'Descrivi il servizio o il prodotto…'
+        heading:
+            name: Voce
+            price: Prezzo
+            qty: Q.tà
+        name:
+            label: 'Nome della voce'
+            placeholder: 'es. Progettazione sito web'
+        remove: 'Rimuovi voce'
+        reorder: 'Riordina la voce: trascinala o spostala con i tasti freccia su e giù'
+        reordered: 'Voce spostata in posizione %position% di %total%'
+        tax:
+            add: '+ Aggiungi imposta'
+            remove: 'Rimuovi imposta'
+    items:
+        empty:
+            description: 'Per iniziare, aggiungi la prima voce'
+            title: 'Ancora nessuna voce'
+        title: Voci
+    label: 'Fattura n.'
+    line_tax: 'Imposte sulle voci'
+    list:
+        recurring_title: 'Fatture ricorrenti'
+        title: Fatture
+    manual_reminder:
+        error:
+            invalid_csrf: 'Token CSRF non valido'
+            no_contacts: 'Impossibile inviare il promemoria: la fattura non ha contatti'
+            send_failed: 'Non è stato possibile inviare il promemoria di pagamento'
+        success: 'Promemoria di pagamento inviato'
+    menu:
+        list: 'Elenco fatture'
+        main: Fatture
+        recurring:
+            create: 'Crea fattura ricorrente'
+            list: 'Elenco fatture ricorrenti'
+            main: 'Fatture ricorrenti'
+    modal:
+        send_paid:
+            confirm: 'Invia fattura'
+            heading: 'Inviare la fattura pagata?'
+            message: "L'email della fattura %invoice_id% verrà inviata di nuovo ai contatti elencati qui sotto."
+            recipients: "L'email verrà inviata a:"
+            title: 'Invia fattura pagata'
+        send_reminder:
+            confirm: 'Invia promemoria'
+            heading: 'Inviare il promemoria di pagamento?'
+            message: 'Un promemoria di pagamento per la fattura %invoice_id% verrà inviato via email ai contatti elencati qui sotto.'
+            recipients: "L'email verrà inviata a:"
+            title: 'Invia promemoria di pagamento'
+    notes: Note
+    number_prefix: N.
+    paid_date: 'Data di pagamento'
+    payment:
+        label: Pagamento
+    payment_terms:
+        due_help: 'Calcolata in base ai termini di pagamento. Scegli "Personalizzati" per indicare una data a tua scelta.'
+        label: 'Termini di pagamento'
+        recurring_help: 'La scadenza di ogni fattura generata segue questi termini, a partire dal giorno di emissione.'
+    pdf:
+        due_today: 'SCADE OGGI'
+        payment_description: "Il pulsante o l'URL qui sotto permettono di pagare online in tutta sicurezza."
+        payment_title: 'Pagamento online della fattura'
+        payment_url_label: 'URL di pagamento'
+        title: FATTURA
+    recurring:
+        activate_start: 'Attiva e avvia'
+        create:
+            subtitle: 'Imposta la generazione automatica delle fatture'
+            title: 'Crea fattura ricorrente'
+        date_start: 'Data di inizio'
+        day_of_month:
+            label: 'Giorno del mese'
+            placeholder: 'Seleziona un giorno'
+        days:
+            friday: venerdì
+            monday: lunedì
+            saturday: sabato
+            sunday: domenica
+            thursday: giovedì
+            tuesday: martedì
+            wednesday: mercoledì
+        days_of_month: 'Giorni del mese'
+        edit:
+            title: 'Modifica fattura ricorrente'
+        end_after_occurrences: 'Termina dopo un numero di ricorrenze'
+        end_date: 'Data di fine'
+        end_occurrence_placeholder: 'Numero di fatture'
+        end_type: 'Fine della ricorrenza'
+        end_type_option:
+            after: 'Dopo x ricorrenze'
+            never: Mai
+            'on': 'Alla data seguente'
+        frequency: Frequenza
+        frequency_summary:
+            daily: 'Ogni giorno'
+            list_last_separator: ' e '
+            list_separator: ', '
+            monthly: 'Ogni %days% giorno del mese'
+            weekly: 'Ogni %days%'
+            yearly: 'Ogni anno in %months%'
+        generated: 'Fatture generate'
+        months:
+            april: aprile
+            august: agosto
+            december: dicembre
+            february: febbraio
+            january: gennaio
+            july: luglio
+            june: giugno
+            march: marzo
+            may: maggio
+            november: novembre
+            october: ottobre
+            september: settembre
+        pause: 'Metti in pausa'
+        repeats_in_months: 'Si ripete nei mesi'
+        repeats_on: 'Si ripete il'
+        resume: Riprendi
+        schedule:
+            description: 'Configura quando le fatture vengono generate automaticamente'
+            title: 'Pianificazione della ricorrenza'
+        start_date: 'Data di inizio'
+        total_generated: 'Totale generate'
+        type:
+            daily: Giornaliera
+            label: 'Tipo di ricorrenza'
+            monthly: Mensile
+            placeholder: 'Seleziona un tipo di ricorrenza'
+            weekly: Settimanale
+            yearly: Annuale
+        upcoming: 'Prossime ricorrenze'
+        variables:
+            day: 'Il giorno della fattura (ad esempio "15")'
+            day_name: 'Il giorno della settimana (ad esempio "mercoledì")'
+            example_input: 'Abbonamento di {month}'
+            example_label: Esempio
+            example_output: 'Abbonamento di %month%'
+            help_button: 'Variabili disponibili per le descrizioni'
+            month: 'Il nome del mese (ad esempio "gennaio")'
+            text: 'Nelle descrizioni delle voci puoi usare i segnaposto seguenti, che vengono sostituiti quando le fatture vengono generate:'
+            year: 'L''anno (ad esempio "2026")'
+    save:
+        draft: 'Salva come bozza'
+        publish: Emetti
+        publish_only: 'Emetti senza inviare'
+        send: 'Invia al cliente'
+        update: 'Salva modifiche'
+    send:
+        invalid_csrf: 'Token CSRF non valido'
+        no_recipients: 'Non c''è nessun destinatario per questa fattura. Modificala e scegli un contatto con un indirizzo email.'
+        resend_link: 'richiedi un nuovo link'
+        verify_hint: "Conferma il tuo indirizzo email per inviare fatture. Non trovi l'email? Controlla lo spam oppure"
+    send_to: 'Invia fattura a:'
+    stats:
+        active_recurring: 'Ricorrenti attive'
+        outstanding_balance: 'Da incassare'
+        pending_invoices: 'In sospeso'
+        status_breakdown: 'Suddivisione per stato'
+        status_format: '%active% attive, %draft% in bozza, %paused% in pausa'
+        total_generated: 'Totale generate'
+        total_income: 'Totale incassato'
+        total_invoices: 'Totale fatture'
+        upcoming_7_days: 'Nei prossimi 7 giorni'
+    subtotal: Subtotale
+    summary: 'Riepilogo della fattura'
+    tabs:
+        active: Attive
+        archived: Archiviate
+        label: "Navigazione dell'elenco fatture"
+        recurring_active: Attive
+        recurring_archived: Archiviate
+        recurring_completed: Completate
+    template:
+        compact:
+            label: FATTURA
+        default:
+            contact_email: 'Email: %email%'
+            from: 'Emittente:'
+            payment: 'Pagamento:'
+            to: 'Destinatario:'
+        editorial:
+            heading: 'Estratto conto'
+            signoff: 'Con gratitudine,'
+        friendly:
+            greeting: 'Buongiorno %name%,'
+            intro: 'Grazie ancora per la collaborazione. Ecco la fattura relativa al lavoro svolto: per qualsiasi dubbio, siamo a disposizione.'
+            signoff: 'Un cordiale saluto e a presto.'
+        modern:
+            label: 'Estratto conto'
+        photographer:
+            client_label: Per
+            intro_title: 'Grazie per la collaborazione'
+            signoff: 'In attesa del prossimo capitolo insieme,'
+            studio_label: 'Dallo studio di'
+            subtitle: 'Fotografia e racconto visivo'
+        studio:
+            client: Cliente
+            deliverable: Prestazione
+            engagement: 'Progetto per %client%'
+            project_label: Progetto
+            studio: Studio
+    terms: 'Termini e condizioni'
+    terms_notes:
+        title: 'Termini e note'
+        toggle: 'Mostra o nascondi termini e note'
+    test_copy:
+        button: 'Inviami una copia di prova'
+        sent: 'Copia di prova inviata. Aprila nella tua posta in arrivo e conferma il tuo indirizzo email per iniziare a inviare fatture.'
+        too_many: 'Hai esaurito le copie di prova. Per iniziare a inviare fatture, conferma il tuo indirizzo email dal link che ti abbiamo inviato.'
+    title: 'Fattura n. %id%'
+    to: Destinatario
+    total_due: 'Totale dovuto'
+    totals:
+        title: Riepilogo
+    transition:
+        action:
+            accept: 'La fattura è stata accettata'
+            archive: 'La fattura è stata archiviata'
+            cancel: 'La fattura è stata annullata'
+            edit: 'La fattura è tornata in bozza'
+            new: 'La fattura è ora una bozza'
+            overdue: 'La fattura è scaduta'
+            pay: 'La fattura è stata pagata'
+            reopen: 'La fattura è stata riaperta'
+            sent: 'La fattura è stata inviata'
+        exception:
+            accept: 'Non è possibile accettare la fattura'
+            archive: 'Non è possibile archiviare la fattura'
+            cancel: 'Non è possibile annullare la fattura'
+            pay: 'Non è possibile pagare la fattura'
+            reopen: 'Non è possibile riaprire la fattura'
+            sent: 'Non è possibile inviare la fattura'
+        recurring:
+            action:
+                activate: 'La fattura ricorrente è ora attiva'
+                archive: 'La fattura ricorrente è stata archiviata'
+                cancel: 'La fattura ricorrente è stata annullata'
+                complete: 'La fattura ricorrente ha completato la sua pianificazione'
+                edit: 'La fattura ricorrente è tornata in bozza'
+                new: 'La fattura ricorrente è ora una bozza'
+                pause: 'La fattura ricorrente è stata messa in pausa'
+                resume: 'La fattura ricorrente è stata riattivata'
+    view:
+        online: 'Fattura consultabile online: %url%'
+        payments: Pagamenti
+        related_quote: 'Preventivo collegato'
+        toolbar:
+            cancel: Annulla
+            clone: Duplica
+            copy_link: 'Copia link per il cliente'
+            link_copied: 'Link copiato'
+            more_actions: 'Altre azioni'
+            pay_now: 'Paga ora'
+            reopen: Riapri
+            send: Invia
+            send_reminder: 'Invia promemoria'
+            toggle_dropdown: 'Apri o chiudi il menu'
+            view_quote: 'Visualizza preventivo'
+    withholding: Ritenute
+label:
+    client: Cliente
+    created: 'Data di creazione'
+    description: Descrizione
+    email_address: 'Indirizzo email'
+    invoice: Fattura
+    loading: Caricamento…
+    name: Nome
+    'no': 'No'
+    optional: Facoltativo
+    options: Opzioni
+    quote: Preventivo
+    required: Obbligatorio
+    search: Cerca
+    status: Stato
+    'yes': 'Sì'
+layout:
+    add_company: 'Aggiungi azienda'
+    api_keys: 'Chiavi API'
+    aria:
+        logo: Tabler
+        open_create_menu: 'Apri il menu di creazione'
+        open_user_menu: 'Apri il menu utente'
+    data_export: 'Esportazione dati'
+    documentation: 'Documentazione'
+    feedback: 'Invia feedback'
+    powered_by: 'Realizzato con'
+    profile: Profilo
+    sponsor: 'Sostienici'
+    unsplash_credit: 'Scarica gratis e usa come vuoi le foto ad alta risoluzione di Julian Zett'
+licensing:
+    product:
+        remove_branding:
+            description: 'Rimuovi il marchio SolidInvoice da fatture, preventivi, email e portale clienti.'
+            label: 'Rimozione del marchio'
+        template:
+            description: "Sblocca un modello di design per un'azienda, per sempre."
+            label: 'Modello di fattura'
+mcp:
+    connected_apps:
+        empty: 'Non hai ancora collegato nessun agente AI.'
+        last_used: 'Ultimo utilizzo'
+        never_used: 'Mai utilizzata'
+        revoke: Revoca
+        scopes: Scope
+        title: 'App collegate'
+    consent:
+        authorize: Autorizza
+        company: Azienda
+        heading: '%client% vuole accedere al tuo account SolidInvoice'
+        permissions: 'Autorizzazioni richieste'
+        redirect: 'Callback: %uri%'
+        remember: 'Non chiedermelo più per questa combinazione di app e azienda'
+        revoke_hint: "Puoi revocare l'accesso di questa app in qualsiasi momento da"
+        revoke_hint_link: 'App collegate'
+        scope:
+            read: 'Leggere fatture, preventivi, clienti, pagamenti, imposte, prodotti e analisi'
+            write: 'Creare e modificare fatture, preventivi, clienti, pagamenti, imposte e prodotti'
+        title: 'Autorizza applicazione'
+    error:
+        title: 'Errore di autorizzazione'
+    upgrade:
+        contact_admin: "Contatta l'amministratore per passare a un piano superiore e attivare l'accesso MCP."
+        description: "Il tuo piano attuale non include l'accesso MCP. Passa a un piano superiore per autorizzare agenti e strumenti AI."
+        title: 'Accesso MCP non disponibile'
+menu:
+    addons: 'Componenti aggiuntivi'
+    products: Prodotti
+    top:
+        api: 'Token API'
+        custom_fields: 'Campi personalizzati'
+        integrations: Integrazioni
+        logout: Esci
+        profile: Profilo
+        settings: Impostazioni
+        system: Sistema
+        tax: Aliquote
+        users: Utenti
+notification:
+    flash:
+        added: 'Integrazione aggiunta'
+        deleted: 'Integrazione eliminata'
+        no_delete_permission: 'Non hai i permessi per eliminare questa integrazione'
+        not_exist: "L'integrazione non esiste"
+        updated: 'Integrazione aggiornata'
+        validation_errors: 'Correggi gli errori segnalati'
+    integration:
+        add: 'Aggiungi integrazione %type%'
+        configure_credentials: "Configura le credenziali dell'integrazione per le notifiche"
+        delete: 'Elimina integrazione'
+        delete_confirm: 'Vuoi eliminare %name%?'
+        delete_title: 'Elimina integrazione'
+        delete_undone: 'Questa operazione non può essere annullata'
+        delete_warning: "L'integrazione per le notifiche verrà rimossa definitivamente."
+        save: 'Salva integrazione'
+        save_button: 'Salva integrazione'
+    marketplace:
+        all_providers: 'Tutti i fornitori'
+        browse: 'Sfoglia integrazioni'
+        clear_search: 'Cancella ricerca'
+        close_esc: 'Chiudi (Esc)'
+        configure: Configura
+        configured: Configurata
+        configured_title: 'Integrazioni configurate'
+        edit: 'Modifica %name%'
+        empty_subtitle: 'Configura la prima integrazione per iniziare a inviare notifiche via SMS o chat.'
+        empty_title: 'Nessuna integrazione configurata'
+        featured_providers: 'Fornitori in evidenza'
+        heading: 'Integrazioni per le notifiche'
+        modal_title: 'Configura integrazione per le notifiche'
+        no_results: 'Nessuna integrazione corrisponde alla ricerca'
+        search_aria: 'Cerca integrazioni per le notifiche'
+        search_placeholder: 'Cerca integrazioni…'
+        subtitle: 'Invia notifiche tramite SMS o piattaforme di chat'
+        title: Marketplace
+    provider:
+        amazon_sns: 'Invia SMS e notifiche push con Amazon SNS'
+        discord: 'Invia messaggi ai server Discord'
+        fake_chat: 'Prova le notifiche in chat durante lo sviluppo'
+        fake_sms: 'Prova le notifiche SMS senza inviare messaggi reali'
+        generic: 'Invia notifiche %type% tramite %name%'
+        google_chat: 'Invia notifiche agli spazi di Google Chat'
+        mattermost: 'Comunicazione di team in self-hosting'
+        message_bird: 'Piattaforma SMS globale'
+        microsoft_teams: 'Pubblica messaggi nei canali di Microsoft Teams'
+        rocket_chat: 'Piattaforma di chat open source per i team'
+        sinch: 'Comunicazioni cloud per l''invio di SMS'
+        slack: 'Invia notifiche ai canali Slack'
+        telegram: 'Invia notifiche tramite bot di Telegram'
+        twilio: 'Invia notifiche SMS con Twilio'
+        type_chat: chat
+        vonage: 'Invio affidabile di SMS tramite Vonage (ex Nexmo)'
+    send_failed: 'Non è stato possibile inviare la notifica. Controlla la configurazione email nelle impostazioni.'
+    type:
+        chat: Chat
+        sms: SMS
+        unknown: Sconosciuto
+notifications:
+    categories:
+        client: 'Notifiche sui clienti'
+        invoice: 'Notifiche sulle fatture'
+        other: 'Altre notifiche'
+        payment: 'Notifiche sui pagamenti'
+        quote: 'Notifiche sui preventivi'
+    email_always_available: 'Le notifiche via email sono sempre disponibili. Aggiungi delle integrazioni per riceverle anche su altri canali.'
+    email_channel: Email
+    empty:
+        description: 'Gli eventi di notifica compariranno qui quando saranno disponibili nel sistema'
+        title: 'Nessuna notifica disponibile'
+    events:
+        client_created:
+            description: 'Quando viene aggiunto un nuovo cliente al tuo account'
+            title: 'Cliente creato'
+        invoice_overdue:
+            description: 'Quando una fattura in sospeso supera la data di scadenza'
+            title: 'Fattura scaduta'
+        invoice_reminder:
+            description: 'Promemoria inviato ai clienti per le fatture in scadenza o scadute'
+            title: 'Promemoria di pagamento'
+        invoice_reminder_stopped:
+            description: "Quando viene inviato l'ultimo promemoria automatico per una fattura scaduta"
+            title: 'Fattura da sollecitare manualmente'
+        invoice_status_changed:
+            description: 'Quando cambia lo stato di una fattura (bozza, inviata, pagata ecc.)'
+            title: 'Stato della fattura modificato'
+        payment_received:
+            description: 'Quando ricevi un pagamento per una fattura'
+            title: 'Pagamento ricevuto'
+        quote_status_changed:
+            description: 'Quando cambia lo stato di un preventivo (bozza, inviato, accettato ecc.)'
+            title: 'Stato del preventivo modificato'
+        recurring_invoice_created:
+            description: 'Quando una fattura viene creata automaticamente da una fattura ricorrente'
+            title: 'Fattura ricorrente creata'
+    flash:
+        saved: 'Preferenze di notifica salvate.'
+    manage_integrations: 'Gestisci integrazioni'
+    notification_channels: 'Canali di notifica'
+    save_preferences: 'Salva preferenze'
+    subtitle: 'Scegli per quali eventi ricevere notifiche e su quali canali'
+    title: 'Preferenze di notifica'
+onboarding:
+    company:
+        description: 'Aggiungi il nome e la valuta della tua attività. Subito dopo compilerai e invierai la prima fattura.'
+        fields:
+            currency:
+                help: 'La valuta che userai per fatture e preventivi'
+                label: Valuta
+            heard_about:
+                choices:
+                    ai_assistant: 'ChatGPT / Claude / assistente AI'
+                    colleague: 'Un collega o un cliente'
+                    github: 'GitHub / self-hosting'
+                    google: 'Ricerca su Google'
+                    invoice_received: 'Una fattura che ho ricevuto'
+                    launch: 'Product Hunt / Hacker News'
+                    other: Altro
+                    review_site: 'Sito di recensioni (G2, Capterra)'
+                label: 'Come hai conosciuto SolidInvoice? (facoltativo)'
+                other_placeholder: 'Dove hai sentito parlare di noi?'
+                placeholder: "Scegli un'opzione"
+            name:
+                help: 'Così comparirà la tua attività su fatture e preventivi'
+                label: "Nome dell'azienda"
+                placeholder: 'Acme S.r.l.'
+        submit: 'Continua con la prima fattura'
+        title: 'Chi invia la fattura?'
+        welcome: 'Ti diamo il benvenuto in %app_name%!'
+    flash:
+        first_invoice: 'La tua azienda è configurata. Ultimo passaggio: aggiungi il cliente e invia la prima fattura.'
+    page_title: 'Per iniziare - %app_name%'
+payment:
+    action:
+        pay: 'Paga ora'
+    amount:
+        help: "Inserire l'importo da pagare"
+        label: 'Importo del pagamento'
+    balance_remaining: 'Saldo residuo'
+    capture_online:
+        help: 'Con questa opzione il pagamento viene completato sul sito del gateway di pagamento'
+        label: 'Elabora il pagamento online'
+    create:
+        credit: 'Credito:'
+        exception:
+            amount_exceeds_balance: "L'importo da incassare supera il saldo residuo"
+            invoice_cannot_be_paid: 'Questa fattura non può essere pagata'
+            no_payment_methods: 'Al momento non è disponibile nessun metodo di pagamento'
+            not_enough_credit: 'Credito disponibile insufficiente'
+        invoice_date: 'Data fattura'
+        payment_label: Pagamento
+        subtitle: 'Pagamento in tutta sicurezza'
+        title: 'Paga fattura n. %id%'
+    details: 'Dettagli del pagamento'
+    flash:
+        status:
+            authorized: 'Il pagamento è stato autorizzato'
+            cancelled: 'Il pagamento è stato annullato'
+            credit: 'Il pagamento è stato convertito in credito del cliente.'
+            expired: 'Il pagamento è scaduto'
+            failed: 'Pagamento non riuscito'
+            new: 'Nuovo pagamento creato'
+            pending: 'Il pagamento è in sospeso'
+            refunded: 'Il pagamento è stato rimborsato'
+            success: 'Il pagamento è stato completato'
+            suspended: 'Il pagamento è stato sospeso'
+            unconfirmed: 'Non è ancora stato possibile confermare questo pagamento. Ricontrollare tra poco o contattare il fornitore di servizi di pagamento.'
+            unknown: 'Si è verificato un errore sconosciuto'
+    form:
+        help:
+            internal: "Se selezioni questa opzione, il metodo di pagamento sarà disponibile solo per uso interno e i clienti non potranno sceglierlo per pagare."
+        label:
+            internal: 'Solo uso interno'
+        payment_method:
+            placeholder: 'Metodo di pagamento'
+    gateway:
+        _fallback:
+            tagline: 'Accetta pagamenti tramite questo gateway.'
+        about:
+            title: 'Informazioni su questo gateway'
+        authorize_net_aim:
+            display_name: 'Authorize.Net (AIM)'
+            tagline: 'Integrazione legacy con Authorize.Net AIM.'
+        badge:
+            advanced: Avanzato
+            recommended: Consigliato
+        bank_transfer:
+            display_name: 'Bonifico bancario'
+            overview: 'Registra i pagamenti che i clienti effettuano con bonifico. Indica le tue coordinate bancarie sulle fatture, così i clienti sanno dove pagare, poi segna la fattura come pagata quando ricevi l''accredito.'
+            tagline: 'Registra i pagamenti ricevuti con bonifico bancario.'
+        be2bill_direct:
+            display_name: 'Be2Bill Direct'
+            tagline: 'Integrazione legacy diretta con Be2Bill.'
+        be2bill_offsite:
+            display_name: 'Be2Bill Offsite'
+            tagline: 'Integrazione legacy con Be2Bill su pagina esterna.'
+        card_terminal:
+            display_name: 'Terminale POS'
+            overview: 'Registra i pagamenti con carta che ricevi di persona sul tuo POS. SolidInvoice non effettua addebiti sulla carta: segni tu la fattura come pagata dopo che il POS ha approvato il pagamento.'
+            tagline: 'Registra i pagamenti con carta ricevuti sul tuo POS.'
+        cash:
+            display_name: Contanti
+            overview: 'Registra i contanti che ricevi dai clienti. Non viene addebitato nulla online: segni tu la fattura come pagata quando hai ricevuto il denaro.'
+            tagline: 'Registra i pagamenti in contanti ricevuti di persona.'
+        cheque:
+            display_name: Assegno
+            overview: "Registra gli assegni che ricevi dai clienti. Non viene addebitato nulla online: segni tu la fattura come pagata quando l'assegno è stato incassato."
+            tagline: 'Registra i pagamenti ricevuti con assegno.'
+        compare:
+            title: 'Non sai quale scegliere?'
+        custom:
+            display_name: 'Metodo personalizzato'
+            overview: 'Configura un tuo metodo di pagamento, ad esempio un portafoglio digitale locale o un gateway che SolidInvoice non elenca. I pagamenti vengono registrati manualmente.'
+            tagline: 'Crea un tuo metodo di pagamento con registrazione manuale.'
+        field:
+            enabled:
+                help: 'Attivalo per rendere disponibile il metodo di pagamento. Lascialo disattivato finché non hai finito di configurarlo.'
+                label: Attivo
+            name:
+                help: 'Un''etichetta per riconoscere questo metodo in SolidInvoice: la vedi solo tu, non i clienti. Ad esempio "Stripe - account principale".'
+                label: 'Nome visualizzato'
+                placeholder: 'es. Stripe - account principale'
+            paypal:
+                partner:
+                    help: 'Il tuo partner Payflow, di solito "PayPal".'
+                    label: Partner
+                password:
+                    help: 'Si trova nella stessa schermata delle credenziali API di PayPal. In fase di modifica, lascia vuoto per mantenere il valore salvato.'
+                    label: 'Password API'
+                signature:
+                    help: 'La lunga stringa di firma riportata tra le credenziali API di PayPal.'
+                    label: 'Firma API'
+                username:
+                    help: "Si trova nel tuo conto PayPal, in Impostazioni conto > Accesso API > Credenziali API NVP/SOAP."
+                    label: 'Nome utente API'
+                vendor:
+                    help: "L'ID di accesso del commerciante (vendor) di Payflow."
+                    label: 'Vendor / accesso commerciante'
+            sandbox:
+                help: "Usa l'ambiente di test del gateway con credenziali di prova: non viene trasferito denaro reale. Disattiva questa opzione per accettare pagamenti reali."
+                label: 'Modalità di test (sandbox)'
+            stripe:
+                publishable_key:
+                    help: 'Inizia con "pk_". Puoi condividere questa chiave senza rischi: serve solo a identificare il tuo account Stripe nel browser.'
+                    label: 'Chiave pubblicabile'
+                secret_key:
+                    help: 'Inizia con "sk_". Tienila riservata: autorizza gli addebiti sul tuo account. Non condividerla mai.'
+                    label: 'Chiave privata'
+        klarna_checkout:
+            display_name: 'Klarna Checkout'
+            tagline: 'Integrazione legacy con Klarna Checkout.'
+        klarna_invoice:
+            display_name: 'Klarna Invoice'
+            tagline: 'Integrazione legacy con Klarna Invoice.'
+        marketplace:
+            subtitle: 'Scegli come accettare i pagamenti dei clienti o registra quelli che ricevi offline.'
+        offline:
+            display_name: 'Pagamento offline'
+            overview: "Usa questo metodo per registrare i pagamenti che ricevi fuori dall'app: un assegno, una carta accettata di persona o qualsiasi altro mezzo. Non viene addebitato nulla in automatico: devi solo segnare la fattura come pagata."
+            tagline: 'Registra un pagamento effettuato fuori da SolidInvoice.'
+        payex:
+            display_name: PayEx
+            tagline: 'Integrazione legacy con PayEx.'
+        paypal:
+            comparison: 'PayPal Express Checkout (consigliato): funziona con un normale conto PayPal Business ed è la scelta giusta quasi per tutti. PayPal Pro (Payflow): i clienti restano sul tuo sito, ma serve un conto PayPal Payments Pro / Payflow a pagamento. Scegli Pro solo se è stato PayPal ad attivartelo.'
+            setup_label: 'Recupera le tue credenziali API di PayPal'
+        paypal_express_checkout:
+            display_name: 'PayPal Express Checkout'
+            overview: 'PayPal Express Checkout porta il cliente su PayPal per approvare il pagamento, poi lo riporta su SolidInvoice. Può pagare con il saldo PayPal o con una carta di credito o di debito: per i pagamenti con carta non serve un conto PayPal.'
+            tagline: 'I clienti pagano con il loro conto PayPal o con una carta.'
+        paypal_pro_checkout:
+            display_name: 'PayPal Pro (Payflow)'
+            overview: 'PayPal Pro (Payflow) elabora i pagamenti con carta senza portare i clienti su PayPal. Richiede un conto PayPal Payments Pro o Payflow a pagamento. Se non ne hai uno, usa PayPal Express Checkout.'
+            tagline: 'Accetta carte direttamente sul sito (serve un conto PayPal Pro).'
+        section:
+            credentials:
+                subtitle: 'Collega il tuo account. Trovi queste chiavi nella dashboard del tuo fornitore.'
+                title: Credenziali
+            details:
+                subtitle: 'Come viene identificato questo metodo di pagamento in SolidInvoice.'
+                title: Dettagli
+            more:
+                subtitle: 'Altri gateway, anche legacy. Usali solo se hai già un account presso di loro.'
+                title: 'Altri gateway'
+            offline:
+                subtitle: 'Registra i pagamenti che ricevi fuori da SolidInvoice, come contanti o bonifici.'
+                title: 'Metodi offline e manuali'
+            online:
+                subtitle: 'Addebita le carte in automatico: il cliente paga in una pagina sicura.'
+                title: 'Gateway di pagamento online'
+        setup:
+            default_label: 'Come ottenere le chiavi API'
+        stripe:
+            comparison: "Stripe Checkout (consigliato): la pagina di pagamento è ospitata da Stripe. È la soluzione più semplice da configurare e la più sicura, senza ulteriori adempimenti da parte tua. Stripe.js: i campi della carta sono integrati direttamente in SolidInvoice per un aspetto più uniforme, ma con maggiori responsabilità sulla conformità PCI. Se hai dubbi, scegli Stripe Checkout."
+            setup_label: 'Recupera le tue chiavi API di Stripe'
+        stripe_checkout:
+            display_name: 'Stripe Checkout'
+            overview: 'Il cliente viene reindirizzato a una pagina di pagamento sicura ospitata da Stripe e torna indietro dopo aver pagato. È il modo più rapido e sicuro per accettare carte, perché tutti i dati sensibili sono gestiti da Stripe.'
+            tagline: 'Accetta carte su una pagina di pagamento sicura ospitata da Stripe.'
+        stripe_js:
+            display_name: Stripe.js
+            overview: 'Con Stripe.js i campi della carta sono integrati direttamente in SolidInvoice, senza reindirizzamento a Stripe. Il pagamento è più fluido, ma hai maggiori responsabilità sulla conformità PCI. Nella maggior parte dei casi conviene usare Stripe Checkout.'
+            tagline: 'Integra i campi della carta direttamente in SolidInvoice (avanzato).'
+    history:
+        title: 'Cronologia dei pagamenti'
+    invoice_details: 'Dettagli della fattura'
+    invoice_summary: 'Riepilogo della fattura'
+    line_items: Voci
+    list:
+        grid:
+            amount: Importo
+            completed_date: 'Data di completamento'
+            invoice: Fattura
+            invoice_number: 'Fattura n.'
+            message: Messaggio
+            method: 'Metodo di pagamento'
+        title: Pagamenti
+    marketplace:
+        action:
+            configure: Configura
+        active:
+            title: 'Metodi di pagamento attivi'
+        badge:
+            configured: Configurato
+            disabled: Disattivato
+            enabled: Attivo
+            test_mode: 'Modalità di test'
+        edit_aria: 'Modifica %name%'
+        empty:
+            browse: 'Sfoglia gateway di pagamento'
+            no_gateways: 'Nessun gateway corrisponde alla ricerca'
+            no_methods: 'Nessun metodo di pagamento configurato'
+            no_methods_hint: 'Per iniziare, seleziona un gateway dal marketplace a sinistra.'
+        gateways:
+            title: 'Gateway di pagamento'
+        modal:
+            close_title: 'Chiudi (Esc)'
+            title: 'Configura gateway di pagamento'
+        search:
+            aria: 'Cerca gateway di pagamento'
+            clear: 'Cancella ricerca'
+            placeholder: 'Cerca gateway…'
+        tab:
+            active: Attivi
+            marketplace: Marketplace
+    menu:
+        main: Pagamenti
+        methods: 'Metodi di pagamento'
+        receipts: Ricevute
+    method:
+        add: 'Aggiungi metodo di pagamento'
+        credit: Credito
+        delete_has_payments: 'Impossibile eliminare il metodo di pagamento perché ci sono pagamenti associati'
+        deleted: 'Metodo di pagamento eliminato'
+        invalid_gateway_name: 'Formato del nome del gateway non valido'
+        label: 'Metodo di pagamento'
+        not_found: 'Il metodo di pagamento non esiste'
+        offline: Offline
+        online: Online
+        updated: 'Metodo di pagamento aggiornato.'
+        validation_errors: 'Correggi gli errori segnalati'
+    method_settings:
+        choice:
+            placeholder: "Scegli un'opzione"
+    methods:
+        available: 'Metodi di pagamento disponibili'
+        title: 'Metodi di pagamento'
+    notes:
+        help: 'Queste note sono solo per uso interno'
+        label: Note
+        placeholder: 'Aggiungi eventuali note su questo pagamento…'
+    receipt:
+        action:
+            download: 'Scarica ricevuta'
+            send: 'Invia ricevuta'
+            view: 'Visualizza ricevuta'
+        amount_paid: 'Importo pagato'
+        balance: 'Saldo residuo'
+        confirm_send: 'Vuoi inviare via email la ricevuta di ogni pagamento selezionato ai contatti della relativa fattura?'
+        description: 'Pagamento della fattura n. %invoice%'
+        empty:
+            description: 'È disponibile una ricevuta per ogni pagamento ricevuto.'
+            title: 'Ancora nessuna ricevuta'
+        flash:
+            no_contacts: 'La fattura non ha contatti a cui inviare la ricevuta.'
+            send_failed: 'Non è stato possibile inviare la ricevuta. Riprova.'
+            sent: 'La ricevuta è stata inviata.'
+        form:
+            send:
+                help: 'Invia via email una ricevuta di questo pagamento ai contatti della fattura'
+                label: 'Invia una ricevuta digitale'
+        invoice_total: 'Totale fattura'
+        list:
+            title: Ricevute
+        modal:
+            recipients: 'La ricevuta verrà inviata via email, con una copia PDF allegata, a:'
+        never_sent: 'Non ancora inviata'
+        number: 'Ricevuta n.'
+        payment_date: 'Data di pagamento'
+        pdf:
+            title: Ricevuta
+        received_from: 'Ricevuto da'
+        sent_at: 'Ultimo invio della ricevuta'
+        thank_you: 'Grazie per il pagamento.'
+    record:
+        error:
+            amount_invalid: "L'importo deve essere un numero decimale, ad esempio \"150.00\"."
+            amount_not_positive: "L'importo deve essere maggiore di zero."
+            amount_too_large: "L'importo è troppo elevato."
+            amount_too_precise: "L'importo ha più decimali di quelli previsti per %currency%."
+            currency_mismatch: 'La valuta del pagamento (%currency%) non corrisponde a quella della fattura (%invoice_currency%).'
+            invoice_not_issued: 'La fattura non è ancora stata emessa, quindi non può ricevere pagamenti.'
+            invoice_not_payable: 'Una fattura con stato "%status%" non può ricevere pagamenti.'
+            method_unavailable: 'Il metodo di pagamento "%method%" non esiste, è disattivato o è un gateway online.'
+            no_client: 'La fattura non ha un cliente.'
+            no_method: 'Non è configurato nessun metodo di pagamento offline attivo.'
+            paid_at_future: 'La data di pagamento non può essere nel futuro.'
+            paid_at_too_old: 'La data di pagamento non può precedere di oltre un anno la data della fattura.'
+    reference:
+        help: 'Numero di riferimento facoltativo per questo pagamento'
+        label: Riferimento
+        placeholder: "es. ID transazione, numero dell'assegno"
+    settings:
+        delete_aria: 'Elimina metodo di pagamento'
+        delete_modal:
+            confirm: 'Vuoi eliminare %name%?'
+            subtitle: 'Questa operazione non può essere annullata'
+            title: 'Elimina metodo di pagamento'
+            warning: 'Il metodo di pagamento verrà rimosso definitivamente.'
+        save: 'Salva metodo di pagamento'
+        save_aria: 'Salva metodo di pagamento'
+    stats:
+        failed: 'Non riusciti'
+        pending: 'In sospeso'
+        this_month: 'Questo mese'
+        total_received: 'Totale ricevuto'
+    view:
+        title: 'Pagamento di %amount%'
+    void:
+        error:
+            credit_spent: 'Il cliente ha già usato il credito aggiunto da questo pagamento, quindi non è possibile annullarlo.'
+            not_captured: 'È possibile annullare solo un pagamento completato.'
+            not_manual: 'È possibile annullare solo un pagamento registrato manualmente. Rimborsa i pagamenti online tramite il relativo gateway.'
+            too_old: 'Un pagamento può essere annullato solo entro %days% giorni dalla data in cui è stato effettuato.'
+payment_terms:
+    custom: Personalizzati
+    due_on_receipt: 'Alla ricezione della fattura'
+    end_of_month: 'Fine mese'
+    end_of_next_month: 'Fine mese successivo'
+    net_14: '14 giorni data fattura'
+    net_15: '15 giorni data fattura'
+    net_30: '30 giorni data fattura'
+    net_45: '45 giorni data fattura'
+    net_60: '60 giorni data fattura'
+    net_7: '7 giorni data fattura'
+    net_90: '90 giorni data fattura'
+pdf:
+    additional_information: 'Informazioni aggiuntive'
+    page: 'Pagina %page% di %total%'
+product:
+    add: 'Aggiungi prodotto'
+    details: 'Dettagli del prodotto'
+    edit: 'Modifica prodotto'
+    flash:
+        saved: 'Prodotto salvato'
+    form:
+        description: "Definisci nome, descrizione, prezzo e imposta predefinita di questo prodotto"
+        no_tax: 'Nessuna imposta'
+        price: Prezzo
+        quantity: Quantità
+        subtitle: 'Salva un prodotto per aggiungerlo a fatture e preventivi con un clic'
+        tax: Imposta
+    grid:
+        create: 'Aggiungi prodotto'
+        delete_confirm: 'Vuoi eliminare i prodotti selezionati? Le fatture e i preventivi che già li usano non cambieranno.'
+        price: Prezzo
+        quantity: Quantità
+        tax: Imposta
+    picker:
+        manage: 'Gestisci prodotti'
+        no_results: 'Nessun prodotto trovato'
+        placeholder: '+ Aggiungi prodotto…'
+        upgrade: '+ Aggiungi prodotto'
+    title: Prodotti
+profile:
+    api:
+        create: 'Crea token'
+        doc_link: 'Documentazione API'
+        doc_notice: 'Per consultare la documentazione, visita la pagina %link%.'
+        flash:
+            created: 'Token API creato'
+            revoked: 'Token API revocato'
+        form:
+            description_placeholder: 'Descrizione facoltativa del token…'
+            title: 'Crea token API'
+            title_created: 'Token API creato'
+            title_new: 'Crea nuovo token API'
+            token_confirmed: 'Ho copiato il token'
+            token_copied: Copiato!
+            token_copy: Copia
+            token_copy_warning: 'Copia subito questo token. Per motivi di sicurezza non verrà più mostrato.'
+            token_important: Importante!
+            token_name: 'Nome del token'
+            token_usage: "Usa questo token nell'header X-API-TOKEN delle richieste API."
+            token_value: 'Valore del token'
+        grid:
+            last_used: 'Ultimo utilizzo'
+            usage_count: 'Numero di utilizzi'
+        history:
+            description: 'Richieste API effettuate con questo token.'
+            list:
+                date: Data
+                endpoint: Endpoint
+                ip: 'Indirizzo IP'
+                method: Metodo
+                user_agent: 'User agent'
+            modal_title: 'Cronologia delle richieste API - %name%'
+            status_code:
+                client_error: '4xx Errore del client'
+                redirect: '3xx Reindirizzamento'
+                server_error: '5xx Errore del server'
+                success: '2xx Operazione riuscita'
+        stats:
+            active_tokens: 'Token attivi'
+            calls_month: 'Chiamate API questo mese'
+            last_activity: 'Ultima attività'
+            most_used: 'Token più usato'
+        title: 'Token API'
+        tokens:
+            history: 'Mostra cronologia'
+            revoke: Revoca
+            used:
+                never: Mai
+    edit:
+        section:
+            personal:
+                description: 'Il tuo nome e i tuoi recapiti'
+                title: 'Dati personali'
+        subtitle: 'Aggiorna i tuoi dati personali e i tuoi recapiti'
+        success: 'Il tuo profilo è stato aggiornato'
+        title: 'Modifica profilo'
+    nav:
+        api_keys: 'Chiavi API'
+        change_password: 'Cambia password'
+        connected_apps: 'App collegate'
+        data_export: 'Esportazione dati'
+        notifications: Notifiche
+        preferences: Preferenze
+        profile: Profilo
+        refer_and_earn: 'Invita e guadagna'
+        two_factor: 'Autenticazione a due fattori'
+    password_change:
+        success: 'La tua password è stata cambiata'
+    show:
+        email: Email
+        first_name: Nome
+        last_login: 'Ultimo accesso'
+        last_name: Cognome
+        mobile: Cellulare
+        personal:
+            description: "I tuoi recapiti e le informazioni sull'account"
+            title: 'Informazioni personali'
+        security:
+            2fa_enabled: "L'autenticazione a due fattori è attiva"
+            description: 'Gestisci le impostazioni di sicurezza del tuo account'
+            enable: Attiva
+            google:
+                badge: Collegato
+                link: 'Collega il tuo account a Google per accedere più facilmente'
+                linked: 'Il tuo account è collegato a Google'
+                sign_in: 'Accedi con Google'
+                title: 'Account Google'
+            manage: Gestisci
+            password:
+                description: 'Cambia la password per proteggere il tuo account'
+                title: Password
+            title: Sicurezza
+        title: 'Profilo - %username%'
+        update_profile: 'Modifica profilo'
+quote:
+    action:
+        create:
+            success: 'Preventivo creato'
+        edit:
+            success: 'Preventivo aggiornato'
+        pdf: PDF
+        print: Stampa
+    amount_payable: 'Netto a pagare'
+    client:
+        choose: 'Scegli un cliente'
+        create: 'Aggiungine uno adesso'
+        create_new: 'Dati del nuovo cliente'
+        empty: 'Non hai ancora creato nessun cliente.'
+        inline:
+            currency_note: 'Per questo cliente verrà usata la valuta predefinita di sistema.'
+    clone:
+        success: 'Preventivo duplicato'
+    create:
+        new: 'Crea preventivo'
+        subtitle: 'Crea preventivi professionali per i tuoi clienti'
+        title: 'Crea preventivo'
+    custom_fields:
+        title: 'Campi personalizzati'
+    edit:
+        title: 'Modifica preventivo'
+    email:
+        send_failed: "Non è stato possibile inviare l'email con il preventivo. Controlla la configurazione email nelle impostazioni."
+    external:
+        footer:
+            cta: 'Invia le tue fatture gratis'
+            description: 'Fatturazione per freelance e piccole imprese'
+            powered_by: 'Realizzato con'
+        tagline: 'La fatturazione professionale diventa semplice'
+    from: Emittente
+    grid:
+        quote_number: 'Preventivo n.'
+    id:
+        cancel: 'Annulla la modifica del numero di preventivo'
+        edit: 'Modifica il numero di preventivo'
+        save: 'Salva il numero di preventivo'
+    invoice_taxes:
+        add: 'Aggiungi imposta'
+        heading:
+            direction: Applicazione
+            note: Nota
+        informational: 'A titolo informativo'
+        remove: 'Rimuovi imposta'
+        subtitle: "Aggiungi le imposte applicate all'intero documento, come la ritenuta d'acconto o supplementi fissi."
+    item:
+        add: 'Aggiungi voce'
+        description:
+            add: 'Aggiungi descrizione'
+            label: 'Descrizione della voce'
+            placeholder: 'Descrivi il servizio o il prodotto…'
+        heading:
+            name: Voce
+            price: Prezzo
+            qty: Q.tà
+        name:
+            label: 'Nome della voce'
+            placeholder: 'es. Progettazione sito web'
+        remove: 'Rimuovi voce'
+        reorder: 'Riordina la voce: trascinala o spostala con i tasti freccia su e giù'
+        reordered: 'Voce spostata in posizione %position% di %total%'
+        tax:
+            add: '+ Aggiungi imposta'
+            remove: 'Rimuovi imposta'
+    items:
+        empty:
+            description: 'Per iniziare, aggiungi la prima voce'
+            title: 'Ancora nessuna voce'
+        title: Voci
+    label: 'Preventivo n.'
+    line_tax: 'Imposte sulle voci'
+    list:
+        title: Preventivi
+    menu:
+        list: 'Elenco preventivi'
+        main: Preventivi
+    notes: Note
+    pdf:
+        date: 'Data preventivo'
+        expired: SCADUTO
+        expires_today: 'SCADE OGGI'
+        prepared_for: 'Preparato per'
+        title: PREVENTIVO
+        total: 'Totale preventivo'
+        valid_until: 'Valido fino al'
+    save:
+        draft: 'Salva come bozza'
+        publish: Emetti
+        send: 'Salva e invia'
+        update: Aggiorna
+    send:
+        verify_hint: "Conferma il tuo indirizzo email per inviare preventivi. Non trovi l'email? Controlla lo spam oppure"
+    send_to: 'Invia preventivo a:'
+    stats:
+        accepted_quotes: Accettati
+        declined_quotes: Rifiutati
+        pending_quotes: 'In sospeso'
+        total_quotes: 'Totale preventivi'
+    subtotal: Subtotale
+    summary: 'Riepilogo del preventivo'
+    tabs:
+        active: Attivi
+        archived: Archiviati
+        label: "Navigazione dell'elenco preventivi"
+    template:
+        friendly:
+            greeting: 'Buongiorno %name%,'
+            intro: "Grazie ancora per l'interesse a lavorare insieme. Ecco il preventivo per il lavoro richiesto: per qualsiasi dubbio, siamo a disposizione."
+            signoff: 'Un cordiale saluto e a presto.'
+    terms: Termini
+    terms_notes:
+        title: 'Termini e note'
+        toggle: 'Mostra o nascondi termini e note'
+    title: 'Preventivo n. %id%'
+    to: Destinatario
+    totals:
+        title: Riepilogo
+    transition:
+        action:
+            accept: 'Il preventivo è stato accettato ed è stata creata una fattura'
+            archive: 'Il preventivo è stato archiviato'
+            cancel: 'Il preventivo è stato annullato'
+            decline: 'Il preventivo è stato rifiutato'
+            expire: 'Il preventivo è scaduto'
+            new: 'Il preventivo è ora una bozza'
+            publish: 'Il preventivo è stato emesso'
+            reopen: 'Il preventivo è stato riaperto'
+            send: 'Il preventivo è stato inviato'
+            sent: 'Il preventivo è stato inviato'
+        exception:
+            accept: 'Non è possibile accettare il preventivo'
+            archive: 'Non è possibile archiviare il preventivo'
+    valid_until: 'Valido fino al'
+    validity:
+        date_help: 'Calcolata in base al periodo di validità. Scegli "Data personalizzata" per indicarne una a tua scelta.'
+        label: 'Valido per'
+        period:
+            14_days: '14 giorni'
+            30_days: '30 giorni'
+            60_days: '60 giorni'
+            7_days: '7 giorni'
+            90_days: '90 giorni'
+            custom: 'Data personalizzata'
+            none: 'Nessuna scadenza'
+    view:
+        related_invoice: 'Fattura collegata'
+        toolbar:
+            accept: Accetta
+            cancel: Annulla
+            clone: Duplica
+            decline: Rifiuta
+            more_actions: 'Altre azioni'
+            publish_and_send: 'Emetti e invia'
+            reopen: Riapri
+            send: Invia
+            toggle_dropdown: 'Apri o chiudi il menu'
+            view_invoice: 'Visualizza fattura'
+    withholding: Ritenute
+saas:
+    action:
+        back: Indietro
+        contact_support: "Contatta l'assistenza"
+        contact_support_short: "Contatta l'assistenza"
+    cancelled:
+        changed_mind: 'Hai cambiato idea?'
+        data_safe: 'Ci farebbe piacere riaverti con noi! I tuoi dati sono al sicuro e li ritroverai quando riattiverai l''abbonamento.'
+        feature_clients: 'Gestione di clienti e contatti'
+        feature_history: 'Accesso alla cronologia dei pagamenti e ai report'
+        feature_invoices: 'Creazione di nuove fatture e nuovi preventivi'
+        feature_payments: 'Pagamenti online dai clienti'
+        feature_recurring: 'Fatture ricorrenti e abbonamenti'
+        features_heading: 'Funzionalità che richiedono la riattivazione:'
+        reactivate: 'Riattiva abbonamento'
+        subtitle: 'Il tuo abbonamento è stato disdetto. Se vuoi tornare, puoi riattivarlo quando preferisci a %price%/mese.'
+        title: 'Ci dispiace che tu vada via'
+    change:
+        description: 'Scegli un altro piano. Il passaggio a un piano superiore è immediato. Il passaggio al piano gratuito ha effetto alla fine del periodo di fatturazione in corso.'
+        heading: 'Cambia il tuo piano'
+        title: 'Cambia piano'
+    company:
+        access_other: 'Hai accesso ad altre aziende.'
+        switch_to: 'Passa a %company%'
+    confirm:
+        feature: Funzionalità
+        free_notice: 'Il tuo piano a pagamento resta attivo fino alla fine del periodo di fatturazione in corso, poi passerai automaticamente al piano gratuito.'
+        heading: 'Conferma il passaggio a %plan%'
+        paid_notice: 'Il passaggio al piano %plan% è immediato. La modifica viene elaborata dal nostro fornitore di servizi di pagamento e l''eventuale conguaglio verrà applicato alla prossima fattura.'
+        title: 'Conferma il cambio di piano'
+        what_changes: 'Cosa cambia'
+    feature:
+        approaching_limit: 'Limite del piano quasi raggiunto'
+        available_on_plan: 'Questa funzionalità è disponibile con il piano %plan%.'
+        remaining: 'Rimanenti: %remaining% su %total%.'
+        upgrade_required: 'Serve un piano superiore'
+        upgrade_to: 'Passa a %plan%'
+    flash:
+        checkout_failed: 'Non è stato possibile avviare il pagamento. Riprova più tardi.'
+        downgrade_cancel_failed: 'Non è stato possibile annullare la modifica programmata: %error%'
+        downgrade_cancelled: 'La modifica programmata del piano è stata annullata.'
+        downgrade_scheduled: 'Passerai al piano inferiore alla fine del periodo di fatturazione in corso.'
+        free_plan_active: 'Il piano gratuito è ora attivo.'
+        invalid_plan: 'Il piano selezionato non è valido.'
+        invalid_token: 'Token di sicurezza non valido. Riprova.'
+        no_plans_available: 'Non ci sono piani di abbonamento disponibili.'
+        no_subscription: 'Nessun abbonamento trovato.'
+        no_subscription_short: 'Nessun abbonamento trovato'
+        plan_changed: 'Il tuo piano è stato cambiato.'
+        plan_update_failed: 'Non è stato possibile aggiornare il piano: %error%'
+        plan_updated: 'Il tuo piano è stato aggiornato.'
+        subscription_activated: 'Il tuo abbonamento è stato attivato.'
+        trial_ended_on_free: 'La prova è terminata e il tuo account è passato al piano Free. Tutto ciò che hai creato è ancora qui.'
+        trial_started: 'La prova di %plan% è attiva. Termina il giorno %date%. Nessuna carta richiesta.'
+        trial_upgraded: 'La prova include ora %plan%. La data di fine resta la stessa: %date%.'
+    menu:
+        billing: Abbonamento
+    overview:
+        cancel_change: 'Annulla modifica'
+        change_plan: 'Cambia piano'
+        choose_to_continue: 'Scegli un piano per continuare.'
+        current_plan: 'Piano attuale'
+        free: Gratis
+        manage_payment_method: 'Gestisci metodo di pagamento'
+        next_renewal: 'Prossimo rinnovo'
+        past_due_message: "Aggiorna i dati di pagamento per mantenere attivo l'abbonamento."
+        past_due_title: 'Pagamento scaduto'
+        paused_message: 'Il tuo abbonamento è in pausa.'
+        pending_change_message: 'Passerai al piano %plan% il giorno %date%.'
+        pending_change_title: 'Cambio di piano programmato'
+        plan_features: 'Funzionalità del piano'
+        renewal: Rinnovo
+        renewal_none: —
+        started: Inizio
+        status:
+            active: Attivo
+            cancelled: Disdetto
+            expired: Scaduto
+            inactive: 'Non attivo'
+            past_due: 'Pagamento scaduto'
+            paused: 'In pausa'
+            pending: 'In sospeso'
+            trial: 'In prova'
+            unpaid: 'Non pagato'
+        title: Abbonamento
+        trial_ended: 'La prova è terminata.'
+        trial_ends: 'Fine della prova'
+        trial_keep_features: 'Abbonati per continuare a usare tutte le funzionalità dopo la prova.'
+    paused:
+        feature_clients: 'Gestione di clienti e contatti'
+        feature_invoices: 'Fatture e preventivi illimitati'
+        feature_payments: 'Gestione professionale dei pagamenti'
+        feature_recurring: 'Fatture ricorrenti e abbonamenti'
+        feature_reports: 'Report e analisi finanziarie'
+        features_heading: "Riprendi l'abbonamento per accedere a queste funzionalità:"
+        resume: 'Riprendi abbonamento'
+        subtitle: "Finché l'abbonamento è in pausa non ti verrà addebitato nulla. Riprendilo quando vuoi a %price%/mese per accedere di nuovo a tutte le funzionalità."
+        title: 'Il tuo abbonamento è in pausa'
+        while_paused: 'Durante la pausa'
+        while_paused_message: "I tuoi dati sono al sicuro e li ritroverai al tuo ritorno. In questo periodo non ti verrà addebitato nulla, ma non potrai usare le funzionalità finché non riprendi l'abbonamento."
+    pending:
+        activate: Inizia
+        already_activated: 'Hai già attivato il piano?'
+        just_completed_message: "Se hai appena completato il pagamento, l'attivazione dell'abbonamento può richiedere qualche istante. Aggiorna la pagina o attendi alcuni secondi."
+        just_completed_title: 'Hai appena pagato?'
+        need_help: 'Ti serve una mano?'
+        secure_checkout: 'Pagamento sicuro · Disdici quando vuoi · Nessun costo nascosto'
+        secure_checkout_paid_trial: 'Pagamento sicuro · Disdici quando vuoi durante la prova · Nessun costo nascosto'
+        subtitle: 'Scegli un piano per sbloccare fatturazione, pagamenti online e report, e manda avanti la tua attività. Puoi cambiare o disdire quando vuoi.'
+        subtitle_paid_trial: 'Per iniziare, scegli un piano e aggiungi i dati di pagamento. Puoi disdire quando vuoi.'
+        switch_company: "Passa a un'altra azienda"
+        title: "Ottieni l'accesso completo a SolidInvoice"
+        title_paid_trial: 'Scegli il tuo piano'
+    plan:
+        choose: 'Scegli piano'
+        continue_free: 'Continua con Free'
+        current: 'Piano attuale'
+        included: Incluso
+        just_getting_started: 'Stai iniziando adesso?'
+        no_credit_card: 'Nessuna carta di credito richiesta'
+        not_included: 'Non incluso'
+        per_month: /mese
+        recommended: Consigliato
+        subscribe: Abbonati
+        subscribe_to: 'Abbonati a %plan%'
+        unlimited: Illimitato
+        your_current_plan: 'Il tuo piano attuale'
+    pricing:
+        subtitle: 'Scegli il piano adatto alle tue esigenze. Potrai cambiarlo in seguito.'
+        title: 'Scegli il tuo piano'
+    recurring:
+        feature_blocked: 'Le fatture ricorrenti non sono disponibili nel tuo piano attuale.'
+        feature_blocked_upgrade: 'Le fatture ricorrenti non sono disponibili nel tuo piano attuale. Passa a %plan% per attivare questa fattura ricorrente.'
+    trial_banner:
+        cancelled:
+            cta: 'Rinnova abbonamento'
+            message: "Il tuo abbonamento è stato disdetto. L'accesso verrà revocato il giorno %date%."
+            title: 'Abbonamento disdetto'
+        coupon:
+            cta: 'Mantieni %plan%'
+            message: 'La prova termina il giorno %date%. Mantieni %plan% e ottieni il %percent%% di sconto sui primi 3 mesi con il codice %code%.'
+            title: '%percent%% di sconto su %plan%'
+        ending:
+            cta: 'Mantieni %plan%'
+            message: 'Mantieni %plan% per continuare a usare tutto ciò che hai provato finora.'
+            title: 'Fine della prova di %plan%: %date%'
+    trial_expired:
+        activate: 'Attiva abbonamento'
+        activate_save: 'Attiva e risparmia il %percent%%'
+        feature_clients: 'Gestione di clienti e contatti'
+        feature_invoices: 'Fatture e preventivi illimitati'
+        feature_payments: 'Gestione professionale dei pagamenti'
+        feature_recurring: 'Fatture ricorrenti e abbonamenti'
+        feature_reports: 'Report e analisi finanziarie'
+        features_heading: 'Continua a usare queste funzionalità:'
+        promo_code: 'Codice promozionale'
+        promo_heading: 'Prima di andare: per te il %percent%% di sconto'
+        promo_message: "Attiva ora l'abbonamento e usa il codice <strong>%code%</strong> al momento del pagamento per avere il <strong>%percent%% di sconto sui primi 3 mesi</strong>. Continuerai a fatturare senza interruzioni."
+        title: 'La prova è terminata'
+    trial_start:
+        after: 'Al termine torni a %plan% e non perdi nulla.'
+        button: 'Inizia la prova di %plan%'
+        move_up:
+            body: 'La prova passa a %plan% e la data di fine resta la stessa: %date%. Nessuna carta richiesta.'
+            button: 'Passa alla prova di %plan%'
+            heading: 'Aggiungi %plan% alla prova'
+        no_card: 'Nessuna carta richiesta.'
+        title: 'Prova %plan%'
+    welcome:
+        cancel_anytime: 'Disdici quando vuoi'
+        cancel_anytime_detail: 'Se cambi idea prima della fine della prova, non paghi nulla.'
+        cta_caption: 'Non ti verrà addebitato nulla fino alla fine della prova.'
+        cta_no_trial: "Sblocca l'accesso completo"
+        included_heading: "Cosa è incluso"
+        just_completed_message: 'Se hai appena inserito i dati di pagamento, la conferma può richiedere qualche secondo. Aggiorna la pagina oppure attendi: si aggiornerà da sola.'
+        just_completed_title: 'Hai appena completato il pagamento?'
+        need_help: 'Hai una domanda prima di iniziare?'
+        no_charge: 'Oggi non paghi nulla'
+        no_charge_detail: 'Il primo addebito avverrà solo alla fine della prova gratuita.'
+        plan_label: 'Il tuo piano'
+        plan_then: 'poi %price%/mese'
+        secure_checkout: 'Pagamento sicuro'
+        secure_checkout_detail: 'I dati della tua carta sono crittografati e gestiti dal nostro fornitore di servizi di pagamento.'
+        subtitle_no_trial: "Aggiungi i dati di pagamento per attivare l'abbonamento e iniziare a inviare fatture, seguire i pagamenti e incassare, tutto da un unico posto."
+        title: 'Ti diamo il benvenuto, %name%'
+        title_no_name: 'Ti diamo il benvenuto'
+        title_no_trial: "Ti manca un solo passaggio per l'accesso completo"
+search:
+    at_least: 'almeno'
+    at_most: 'al massimo'
+    available_qualifiers: 'Qualificatori disponibili'
+    between_range: 'compreso in un intervallo'
+    comparison_operators: 'Operatori di confronto'
+    description: Descrizione
+    error: 'Ricerca non riuscita. Riprova.'
+    exact_match: 'corrispondenza esatta'
+    example_overdue: 'Tutti gli elementi scaduti in ogni sezione'
+    example_paid: 'Fatture pagate con importo superiore a 500'
+    example_payments: "Pagamenti ordinati dall'importo più alto al più basso"
+    example_pending: 'Elementi in sospeso collegati ad Acme Corp'
+    example_queries: 'Esempi di ricerca'
+    example_quotes: 'Preventivi creati dopo il 1º gennaio 2024'
+    filter_amount: 'Filtra per importo'
+    filter_client: 'Filtra per nome del cliente'
+    filter_created: 'Filtra per data di creazione'
+    filter_status: 'Filtra per stato'
+    greater_than: 'maggiore di'
+    groups:
+        clients: Clienti
+        contacts: Contatti
+        invoices: Fatture
+        payments: Pagamenti
+        quotes: Preventivi
+        recurring_invoices: 'Fatture ricorrenti'
+    guide: 'Guida alla ricerca'
+    guide_title: 'Guida alla ricerca'
+    intro: "Scrivi per cercare in tutte le sezioni. Usa i qualificatori per restringere e filtrare i risultati: puoi combinarne più di uno nella stessa ricerca."
+    less_than: 'minore di'
+    limit_section: 'Limita la ricerca a una sezione specifica'
+    no_results: 'Nessun risultato trovato'
+    operators_apply_to: 'Si applicano a %amount% e %created%'
+    placeholder: Cerca…
+    qualifier: Qualificatore
+    qualifiers:
+        amount: Importo
+        client: Cliente
+        created: 'Data di creazione'
+        in: Ambito
+        sort: Ordinamento
+        status: Stato
+    remove_filter: Rimuovi
+    searching: 'Ricerca in corso…'
+    sort_results: 'Ordina i risultati'
+    supports_operators: 'Accetta operatori di confronto e intervalli (vedi sotto)'
+    values_syntax: 'Valori / sintassi'
+security:
+    login:
+        login: Accedi
+        login_with_google: 'Accedi con Google'
+        no_account: 'Non hai ancora un account?'
+        or: oppure
+        register_now: 'Registrati ora'
+    register:
+        cta: 'Crea il tuo account gratuito'
+        features:
+            clients:
+                description: 'Tieni tutte le informazioni sui clienti ordinate in un unico posto'
+                title: 'Gestione dei clienti'
+            invoices:
+                description: 'Crea in pochi secondi fatture eleganti e personalizzabili'
+                title: 'Fatture professionali'
+            payments:
+                description: 'Accetta pagamenti online e tieni traccia di ogni transazione'
+                title: 'Monitoraggio dei pagamenti'
+            subtitle: 'Unisciti alle migliaia di freelance e piccole imprese che gestiscono le proprie finanze con SolidInvoice'
+            tax:
+                description: 'Calcolo automatico delle imposte e report dettagliati'
+                title: 'Gestione delle imposte'
+            title: 'Inizia a fatturare in pochi minuti'
+        heading: 'Crea il tuo account gratuito'
+        links:
+            google: 'Registrati con Google'
+            login: 'Hai già un account?'
+            signin: Accedi
+        password: Password
+        placeholders:
+            email: your@email.com
+            password: 'Crea una password sicura'
+        show_password: 'Mostra password'
+        subheading: 'Inizia oggi a usare SolidInvoice'
+        terms_agreement: "Accetto i Termini e condizioni e l'Informativa sulla privacy"
+        terms_agreement_html: 'Accetto i <a href="https://solidinvoice.co/terms-of-service" target="_blank" class="link-primary" rel="external noreferrer noopener">Termini e condizioni</a> e l''<a href="https://solidinvoice.co/privacy-policy" target="_blank" class="link-primary" rel="external noreferrer noopener">Informativa sulla privacy</a>'
+        title: Registrati
+        trust:
+            control: 'I tuoi dati, sotto il tuo controllo'
+            encryption: 'Crittografia di livello bancario'
+            opensource: 'Open source'
+    two_factor:
+        code_aria_label: 'Inserisci il codice di verifica a 6 cifre'
+        code_placeholder: '000000'
+        email:
+            check_inbox: 'Controlla la posta in arrivo e la cartella dello spam'
+            description: 'Abbiamo inviato un codice di verifica a 6 cifre al tuo indirizzo email'
+            expires: 'Il codice scade tra 10 minuti'
+            no_code: 'Non hai ricevuto il codice?'
+            resend: 'Invia di nuovo il codice'
+            title: 'Verifica via email'
+        lost_authenticator: "Non hai più accesso all'app di autenticazione? Usa un %link_start%codice di backup%link_end%."
+        security_notice: 'Questo passaggio aggiuntivo serve a proteggere il tuo account'
+        settings:
+            backup:
+                description: "Usa questi codici se perdi l'accesso al tuo dispositivo di autenticazione"
+                download: Scarica
+                download_text: 'Scarica come file di testo'
+                important: 'Importante:'
+                regenerate: 'Genera nuovi codici'
+                save_notice: 'Conserva questi codici in un luogo sicuro. Ogni codice può essere usato una sola volta.'
+                store_safely: 'Conservali in un luogo sicuro: ognuno può essere usato una sola volta'
+                title: 'Codici di backup'
+                view: 'Mostra codici'
+            disable: Disattiva
+            email:
+                codes_sent_to: 'I codici verranno inviati a'
+                description: 'Ricevi un codice di verifica via email quando accedi'
+                title: 'Autenticazione via email'
+            enable: Attiva
+            modal:
+                enter_code: "Inserisci il codice a 6 cifre mostrato dall'app"
+                manual_entry: 'Non riesci a scansionarlo? Inserisci la chiave manualmente'
+                manual_instruction: "Inserisci questo codice nell'app di autenticazione:"
+                qr_alt: 'Codice QR'
+                scan_instruction: "Scansiona questo codice QR con l'app di autenticazione"
+                scan_qr: 'Scansiona il codice QR'
+                setup_title: "Configura l'app di autenticazione"
+                verify_code: 'Verifica il codice'
+                verify_enable: 'Verifica e attiva'
+            set_up: Configura
+            status:
+                disabled: Disattivata
+                enabled: Attivata
+            totp:
+                configured: "La tua app di autenticazione è configurata e pronta all'uso"
+                description: 'Usa Google Authenticator, Authy o app simili per la verifica'
+                not_configured: "Configura un'app di autenticazione per una maggiore sicurezza"
+                title: 'App di autenticazione'
+            trusted:
+                badge: 'Dispositivo attendibile'
+                description: 'Questo dispositivo è attendibile e non richiede la verifica in due passaggi'
+                note: 'Su questo dispositivo non ti verranno chiesti codici di verifica'
+                revoke: 'Revoca autorizzazione'
+                title: 'Dispositivo attendibile'
+        subtitle: 'Aggiungi un ulteriore livello di sicurezza al tuo account'
+        title: 'Autenticazione a due fattori'
+        totp:
+            description: "Inserisci il codice di verifica generato dall'app di autenticazione"
+        trust_device: 'Considera attendibile questo dispositivo per 30 giorni'
+        try_another_method: 'Prova un altro metodo di verifica'
+        use_email: "Usa l'email"
+        use_totp: "Usa l'app di autenticazione"
+        verification_code: 'Codice di verifica'
+        verify_continue: 'Verifica e continua'
+settings:
+    address:
+        city: Città
+        city_placeholder: Città
+        country: Paese
+        state: Provincia
+        state_placeholder: 'Provincia o regione'
+        street1: Indirizzo
+        street1_placeholder: 'Via e numero civico'
+        street2: 'Indirizzo (riga 2)'
+        street2_placeholder: 'Scala, piano, interno ecc. (facoltativo)'
+        zip: CAP
+        zip_placeholder: 'CAP / codice postale'
+    bcc_address:
+        help: 'Ricevi in copia nascosta ogni email inviata per i documenti di tipo "%type%".'
+    description:
+        design:
+            template: 'Modello di design usato per fatture e preventivi ovunque i clienti li vedano: PDF, email e portale clienti.'
+        invoice:
+            bcc_address: 'Invia una copia nascosta (Ccn) della fattura a questo indirizzo'
+            email_subject: "Per includere il numero della fattura nell'oggetto, inserisci il segnaposto {id} nel punto desiderato"
+            id_generation:
+                id_prefix: 'Esempio: FATT-'
+                id_suffix: 'Esempio: -FATT'
+            payment_terms: 'Termini di pagamento predefiniti per le nuove fatture. Puoi impostarne di diversi per i singoli clienti.'
+            reminder:
+                enabled: 'Attiva i promemoria automatici di pagamento delle fatture'
+                pre_due_days: 'Giorni di anticipo rispetto alla scadenza con cui inviare il promemoria (0 per disattivarlo)'
+                pre_due_enabled: 'Invia un promemoria prima della scadenza della fattura'
+            watermark: 'Mostra sulla fattura una filigrana con lo stato'
+        payment:
+            receipt:
+                auto_send: 'Invia una ricevuta via email al cliente per ogni pagamento ricevuto'
+        quote:
+            bcc_address: 'Invia una copia nascosta (Ccn) del preventivo a questo indirizzo'
+            email_subject: "Per includere il numero del preventivo nell'oggetto, inserisci il segnaposto {id} nel punto desiderato"
+            id_generation:
+                id_prefix: 'Esempio: PREV-'
+                id_suffix: 'Esempio: -PREV'
+            watermark: 'Mostra sul preventivo una filigrana con lo stato'
+        system:
+            domain:
+                custom_domain: "Dominio personalizzato per questa azienda (lascia vuoto per usare l'URL predefinito)."
+    email_subject:
+        help: 'Usa {id} per includere il numero del documento. Esempio: "%type% n. {id}"'
+        placeholder: '%type% n. {id}'
+    logo:
+        help: 'Consigliato: immagine quadrata di almeno 200x200 px, in formato PNG o JPG.'
+    mail_transport:
+        provider:
+            label: 'Servizio di posta'
+            placeholder: 'Scegli un servizio di posta'
+    numbering:
+        description: 'Configura la generazione dei numeri per i documenti di tipo "%type%".'
+    numbering_strategy:
+        help: 'Scegli come generare i numeri dei documenti di tipo "%type%".'
+    page:
+        company:
+            business_address: "Sede dell'attività"
+            business_details: "Dati dell'attività"
+            contact_details: Recapiti
+            contact_email: 'Email di contatto'
+            contact_email_placeholder: contact@yourcompany.com
+            contact_help: 'Queste informazioni compariranno su fatture e preventivi.'
+            currency: 'Valuta predefinita'
+            currency_help: 'La valuta predefinita per le nuove fatture e i nuovi preventivi. I documenti già emessi mantengono la valuta con cui sono stati emessi.'
+            logo: "Logo dell'azienda"
+            name: "Nome dell'azienda"
+            name_placeholder: 'Il nome della tua azienda'
+            phone: 'Numero di telefono'
+            phone_placeholder: '+39 02 1234 5678'
+            profile: "Profilo dell'azienda"
+        danger:
+            delete: 'Elimina azienda'
+            delete_help: "Elimina definitivamente la tua azienda e tutti i dati associati. L'operazione non può essere annullata."
+            modal:
+                company_name_aria: "Nome dell'azienda da digitare"
+                confirm_prompt: "Per confermare l'eliminazione, digita il nome dell'azienda esattamente come riportato qui sotto:"
+                input_placeholder: "Inserisci il nome dell'azienda per confermare"
+                title: "Conferma l'eliminazione dell'azienda"
+                warning: Attenzione!
+                warning_help: "La tua azienda e tutti i dati associati, compresi fatture, preventivi, clienti e pagamenti, verranno eliminati definitivamente. L'operazione non può essere annullata."
+            title: 'Zona pericolosa'
+        design:
+            template:
+                available: 'I tuoi modelli'
+                default: Predefinito
+                more: 'Altri modelli'
+                more_help: "Ogni modello richiede un acquisto una tantum per questa azienda. Sbloccane uno per usarlo."
+                preview_full: "Apri l'anteprima completa"
+                preview_title: 'Anteprima del modello'
+                subtitle: 'Scegli il design di fatture e preventivi ovunque i clienti li vedano: PDF, email e portale clienti.'
+                title: 'Modello di fatture e preventivi'
+                unlock: Sblocca
+                unlock_continue: 'Continua con il pagamento'
+                unlock_price: '%price%, una tantum.'
+                unlock_scope: 'Sblocca questo modello solo per %company%, aggiornamenti futuri compresi. Le altre aziende hanno bisogno di una propria licenza.'
+                unlock_title: 'Sblocca "%template%" per %company%'
+        display:
+            title: 'Impostazioni di visualizzazione'
+            watermark: 'Mostra la filigrana con lo stato'
+        domain:
+            custom_domain: 'Dominio personalizzato'
+            dns_footer: 'Una volta attivo il record CNAME, il tuo dominio personalizzato punterà automaticamente a SolidInvoice. Non dovrai fare altro.'
+            dns_help: 'Dopo aver salvato, aggiungi un record CNAME presso il tuo provider DNS per far puntare il dominio a SolidInvoice. La propagazione delle modifiche DNS può richiedere fino a 24 ore.'
+            dns_name: 'Nome / host'
+            dns_title: 'Configurazione DNS necessaria'
+            dns_type: Tipo
+            dns_value: 'Valore / destinazione'
+            subtitle: "Usa SolidInvoice dal tuo dominio (ad esempio invoices.yourcompany.com) anziché dall'URL predefinito."
+            title: Dominio
+        email:
+            bcc: 'Indirizzo email in Ccn'
+            delivery:
+                subtitle: "Scegli e configura il servizio per l'invio delle email."
+                title: 'Invio delle email'
+            notifications: 'Notifiche via email'
+            sender:
+                from_address: 'Indirizzo email del mittente'
+                from_address_help: 'Le risposte arriveranno a questo indirizzo.'
+                from_name: 'Nome del mittente'
+                from_name_help: 'Il nome che compare nel campo "Da".'
+                from_name_placeholder: 'Il nome della tua azienda'
+                subtitle: 'Configura come i destinatari vedono le tue email.'
+                title: 'Informazioni sul mittente'
+            subject: "Oggetto dell'email"
+        general:
+            title: 'Impostazioni generali'
+        numbering:
+            example: 'Esempio:'
+            prefix: 'Prefisso del numero'
+            prefix_help: 'Aggiunto prima del numero. Ad esempio, con "FATT-" ottieni FATT-001'
+            strategy: 'Metodo di numerazione'
+            suffix: 'Suffisso del numero'
+            suffix_help: 'Aggiunto dopo il numero. Ad esempio, con "-2024" ottieni 001-2024'
+            title: 'Schema di numerazione'
+        payment_terms:
+            help: 'Le nuove fatture partono da questi termini. Ogni cliente può averne di propri. Con "Personalizzati" indichi tu la data di scadenza.'
+            label: 'Termini di pagamento predefiniti'
+            title: 'Termini di pagamento'
+        receipt:
+            auto_send: 'Invia le ricevute automaticamente'
+            auto_send_help: "Invia via email una ricevuta, con una copia PDF, ai contatti della fattura per ogni pagamento ricevuto: online, registrato nell'app o tramite API. Quando registri tu un pagamento, puoi comunque scegliere diversamente."
+            title: 'Ricevute di pagamento'
+        reminder:
+            enable: 'Attiva i promemoria automatici'
+            enable_help: 'Quando questa opzione è attiva, i promemoria di pagamento vengono inviati automaticamente secondo la pianificazione qui sotto.'
+            how_help: "I promemoria vengono inviati ogni giorno alle 9:00. Per ogni fattura vengono inviati al massimo 4 promemoria automatici (1 prima della scadenza e 3 dopo). Dopo l'ultimo riceverai una notifica che ti invita a gestire la fattura manualmente. Per le fatture pagate non viene inviato nessun promemoria."
+            how_label: 'Come funziona:'
+            overdue:
+                subtitle: "I promemoria automatici vengono inviati 1, 7 e 14 giorni dopo la scadenza della fattura. Dopo l'ultimo (14 giorni), gli utenti interni ricevono una notifica per il sollecito manuale."
+                title: 'Pianificazione dei promemoria dopo la scadenza'
+                tone_help: 'I messaggi diventano via via più pressanti: cortesi dopo 1 giorno, decisi dopo 7 e urgenti dopo 14 giorni di ritardo.'
+                tone_label: 'Tono progressivo:'
+            pre_due:
+                days: 'Giorni prima della scadenza'
+                days_help: 'Con quanti giorni di anticipo sulla scadenza inviare il promemoria (0 per inviarlo il giorno stesso).'
+                enable: 'Attiva i promemoria prima della scadenza'
+                subtitle: 'Invia un promemoria cordiale prima della scadenza della fattura per aiutare i clienti a pagare puntualmente.'
+                title: 'Promemoria prima della scadenza'
+            subtitle: 'Invia automaticamente ai clienti promemoria di pagamento per le fatture in sospeso, prima della scadenza e più volte dopo che è trascorsa.'
+            title: 'Promemoria di pagamento'
+        save: 'Salva impostazioni'
+        tab:
+            design: Design
+            email: Email
+            invoice: Fatture
+            payment: Pagamenti
+            quote: Preventivi
+            system: Azienda
+    save: Salva
+    saved:
+        success: 'Impostazioni salvate.'
+    upgrade:
+        activate: 'Attiva abbonamento'
+        activate_tooltip: "Attiva l'abbonamento per sbloccare questa funzionalità"
+        label: 'Cambia piano'
+        label_plan: 'Passa a %plan%'
+        tooltip: 'Passa a un piano superiore per sbloccare questa funzionalità'
+        tooltip_plan: 'Passa a %plan% per sbloccare questa funzionalità'
+    watermark:
+        help: 'Mostra una filigrana con lo stato (ad esempio BOZZA) sui documenti di tipo "%type%".'
+status:
+    accepted: Accettato
+    active: Attivo
+    archived: 'In archivio'
+    authorized: Autorizzato
+    cancelled: Annullato
+    captured: Incassato
+    complete: Completata
+    completed: Completato
+    credit: Credito
+    declined: Rifiutato
+    disabled: Disattivato
+    draft: Bozza
+    expired: Scaduto
+    failed: 'Non riuscito'
+    inactive: 'Non attivo'
+    issued: Emessa
+    new: Nuovo
+    overdue: Scaduta
+    paid: Pagata
+    paused: 'In pausa'
+    pending: 'In sospeso'
+    processing: 'In elaborazione'
+    refunded: Rimborsato
+    suspended: Sospeso
+    unknown: Sconosciuto
+tax:
+    category:
+        exempt: Esente
+        out_of_scope: 'Fuori campo di applicazione'
+        reverse_charge: 'Inversione contabile'
+        standard: Ordinaria
+        zero_rated: 'Aliquota zero'
+    company_identifiers:
+        add: 'Aggiungi identificativo fiscale'
+        description: 'Aggiungi gli identificativi fiscali (partita IVA, GST, TIN, ABN ecc.) della tua attività: compariranno sulle fatture e sui preventivi che emetti.'
+        empty: 'Nessun identificativo fiscale configurato. Aggiungine uno per mostrarlo sulle fatture.'
+        label: Tipo
+        other: Altro
+        primary: Principale
+        remove: 'Rimuovi identificativo fiscale'
+        save: 'Salva identificativi fiscali'
+        title: "Identificativi fiscali dell'azienda"
+        value: Numero
+    default_rate:
+        gst: 'GST %rate%%'
+        vat: 'IVA %rate%%'
+    direction:
+        additive: 'In aggiunta'
+        deductive: 'In detrazione'
+        informational: 'A titolo informativo'
+    exclusive: Esclusa
+    flat_rate: 'Importo fisso'
+    grid:
+        category: Categoria
+        delete_confirm: "Vuoi eliminare le aliquote selezionate?\n\nAttenzione: eliminando un'aliquota la rimuovi da tutte le fatture e da tutti i preventivi che la usano, modificandone i totali."
+        rate: Aliquota
+        type: Tipo
+    inclusive: Inclusa
+    invoice_tax:
+        note:
+            label: Nota
+            placeholder: "Nota facoltativa (es. dicitura per l'inversione contabile)"
+        tax:
+            placeholder: "Seleziona un'imposta"
+    line_tax:
+        tax:
+            placeholder: 'Nessuna imposta'
+    rates:
+        add: 'Aggiungi aliquota'
+        details: "Dettagli dell'imposta"
+        edit: 'Modifica aliquota'
+        explanation: "<b>Inclusa</b>: l'imposta è già compresa nel prezzo della voce<br />\n<b>Esclusa</b>: l'imposta viene calcolata in aggiunta al prezzo della voce<br />\n<b>Importo fisso</b>: viene applicato un importo fisso, indipendente dal prezzo della voce<br />\n"
+        flash:
+            saved: 'Aliquota salvata'
+        form:
+            description: "Imposta i dettagli dell'aliquota e il metodo di calcolo"
+            subtitle: 'Configura le aliquote per fatture e preventivi'
+        title: Aliquote
+        type:
+            select: Seleziona
+users:
+    empty:
+        description: 'Per iniziare a collaborare, invita la prima persona del tuo team.'
+        title: 'Ancora nessun utente'
+    grid:
+        invitation:
+            actions:
+                resend: "Invia di nuovo l'invito"
+            batch_delete_confirm: 'Vuoi eliminare gli inviti selezionati?'
+            delete_confirm: 'Vuoi eliminare questo invito?'
+            expires: 'Scade il'
+            invited: 'Data di invito'
+            invited_by: 'Invitato da'
+        joined: 'Data di iscrizione'
+        never_logged_in: Mai
+    invitation:
+        accept:
+            success: 'Invito accettato. Ora puoi accedere.'
+        already_member: "L'utente ha già accesso all'azienda."
+        delete:
+            success: 'Invito eliminato.'
+        success: 'Invito inviato.'
+    invitations:
+        empty:
+            description: 'Tutti gli inviti sono stati accettati oppure non ce ne sono in sospeso.'
+            title: 'Nessun invito in sospeso'
+    invite:
+        details:
+            description: "Inserisci l'indirizzo email della persona che vuoi invitare"
+            title: "Dettagli dell'invito"
+        email:
+            help: "La persona riceverà un'email di invito con le istruzioni per configurare il proprio account"
+            label: 'Indirizzo email'
+        info: "La persona invitata riceverà un'email con un link per accettare l'invito e configurare il proprio account. Il link scade dopo 7 giorni."
+        send: 'Invia invito'
+        subtitle: 'Invita una nuova persona a unirsi alla tua organizzazione'
+        title: 'Invita utente'
+    invite_user: 'Invita utente'
+    stats:
+        active_users: 'Utenti attivi'
+        pending_invitations: 'Inviti in sospeso'
+        recently_joined: 'Nuovi utenti (30 gg)'
+    tabs:
+        active_users: 'Utenti attivi'
+        pending_invitations: 'Inviti in sospeso'
+    title: Utenti

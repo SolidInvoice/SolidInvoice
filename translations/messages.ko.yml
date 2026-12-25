@@ -1,0 +1,2672 @@
+action:
+    activate: 활성화
+    archive: 보관
+    back: 뒤로
+    cancel: 취소
+    change: 변경
+    close: 닫기
+    confirm: 확인
+    create: 만들기
+    delete: 삭제
+    edit: 수정
+    reactivate: '다시 활성화'
+    save: 저장
+    view: 보기
+affiliate:
+    card:
+        text: '추천한 고객 한 명당 연간 최대 %earnings%의 수익을 받으세요.'
+        title: '추천하고 수익 받기'
+    footer_link: '추천하고 수익 받기'
+    page:
+        details:
+            commission:
+                text: '추천한 고객이 SolidInvoice Cloud에 결제할 때마다 결제 금액의 %commission%가 수익으로 적립됩니다. 첫 결제에만 해당하는 것이 아닙니다. Business 요금제 기준으로 고객 한 명당 연간 최대 %earnings%입니다. 가입만 하고 결제하지 않은 고객은 포함되지 않습니다.'
+                title: '받을 수 있는 수익'
+            payout:
+                text: '프로그램은 Lemon Squeezy에서 운영합니다. Lemon Squeezy가 추천 실적을 집계하고 제휴 대시보드에 수익을 표시하며 정산 금액을 지급합니다.'
+                title: '정산 방법'
+            terms:
+                link: '제휴 약관 보기'
+            title: '프로그램 운영 방식'
+            who:
+                text: 'SolidInvoice Cloud 사용자는 물론 SolidInvoice를 직접 호스팅하는 사용자까지 누구나 참여할 수 있습니다.'
+                title: '참여 대상'
+    pitch:
+        cta: '제휴 프로그램 참여'
+        lead: 'SolidInvoice Cloud에 새 고객을 추천하면 고객이 결제할 때마다 매월 결제 금액의 %commission%를 받습니다. 직접 호스팅하는 사용자도 참여할 수 있습니다.'
+        steps:
+            earn: '고객이 결제할 때마다 %commission% 수익 받기'
+            join: '제휴 프로그램 참여하기'
+            share: '추천 링크 공유하기'
+        title: '추천한 고객 한 명당 연간 최대 %earnings%의 수익을 받으세요'
+    prompt:
+        not_now: '나중에'
+billing:
+    discount: 할인
+    due_date: '결제 기한'
+    notes_help: '메모는 고객에게 표시되지 않습니다'
+    subtotal: 소계
+    tax: 세금
+    total: 합계
+    withholding: '원천징수 및 조정'
+change_password:
+    form:
+        confirm_password: '새 비밀번호 확인'
+        current_password: '현재 비밀번호'
+        new_password: '새 비밀번호'
+    requirements:
+        breach: '데이터 유출 사례에 포함된 비밀번호는 사용하지 마세요'
+        length: '8자 이상'
+        mix: '문자, 숫자, 기호를 조합하면 더 안전합니다'
+        title: '비밀번호 요구사항'
+    section:
+        description: '현재 비밀번호를 입력하고 새 비밀번호를 설정하세요'
+        title: '비밀번호 변경'
+    subtitle: '계정을 안전하게 보호하려면 비밀번호를 변경하세요'
+client:
+    address:
+        add: '주소 추가'
+        city: 시/군/구
+        country:
+            label: 국가
+            select: '국가 선택'
+        delete: '주소 삭제'
+        delete_confirm: '이 주소를 삭제하시겠습니까?'
+        delete_confirm_inline: '주소를 삭제하시겠습니까?'
+        edit: '주소 수정'
+        empty_hint: '아직 추가된 주소가 없습니다. 아래 버튼을 클릭하여 추가하세요.'
+        info: '주소 정보'
+        label: 주소
+        state: 시/도
+        street1: '주소'
+        street2: '상세 주소'
+        view_map: '지도 보기'
+        zip: 우편번호
+    addresses:
+        empty:
+            description: '이 고객의 청구지 또는 배송지 주소를 추가하세요.'
+            title: '아직 주소가 없습니다'
+    contact:
+        add: '연락처 추가'
+        delete: '연락처 삭제'
+        delete_confirm: '이 연락처를 삭제하시겠습니까?'
+        delete_confirm_inline: '연락처를 삭제하시겠습니까?'
+        details:
+            email: 이메일
+        edit: '연락처 수정'
+        email:
+            label: 이메일
+        empty_hint: '아래 버튼을 클릭하여 첫 연락처를 추가하세요'
+        first_name:
+            label: '이름'
+            placeholder: 길동
+        info: '연락처 정보'
+        label: 연락처
+        last_name:
+            label: '성'
+            placeholder: 홍
+    contacts:
+        empty:
+            description: '연락처를 추가하면 이 고객에게 청구서와 견적서를 보낼 수 있습니다.'
+            title: '아직 연락처가 없습니다'
+        info:
+            list: '%type% 받을 연락처를 선택하세요'
+    create:
+        success: '고객이 저장되었습니다.'
+    custom_fields: '사용자 지정 필드'
+    delete:
+        confirm:
+            message: '이 고객과 함께 청구서, 견적서, 결제 등 관련된 모든 데이터가 영구적으로 삭제됩니다. 이 작업은 실행 취소할 수 없습니다.'
+            title: '%name% 고객을 삭제하시겠습니까?'
+    delete_invalid_csrf: 'CSRF 토큰이 올바르지 않습니다'
+    delete_success: '고객이 삭제되었습니다'
+    form:
+        address_description: '이 고객의 청구지 또는 배송지 주소를 추가하세요'
+        contact_description: '이 고객의 담당자를 한 명 이상 추가하세요'
+        currency:
+            empty_value: '시스템 기본값'
+        currency_code:
+            label: '통화 코드'
+        feature_gated:
+            generic: '상위 요금제에서 사용할 수 있는 기능입니다. 지금 업그레이드하세요.'
+            upgrade: '지금 업그레이드'
+            with_plan: '%plan% 요금제에서 사용할 수 있는 기능입니다. 사용하려면 업그레이드하세요.'
+        info_description: '고객사에 대한 기본 정보'
+        name:
+            label: 이름
+            placeholder: '가나상사'
+        payment_terms:
+            help: '이 고객에게 발행하는 새 청구서의 결제 기한이 이 조건에 따라 설정됩니다.'
+            label: '결제 조건'
+            placeholder: '회사 기본값(%terms%)'
+        subtitle: '새 고객을 추가하고 청구서와 견적서를 만들어 보세요'
+        tax_identifiers_description: '고객의 세금 관련 등록 번호(VAT, GSTIN, TIN, ABN 등)입니다. 이 고객에게 발행하는 청구서와 견적서에 표시됩니다.'
+        title:
+            add: '고객 추가'
+            edit: '고객 수정 - %client%'
+        website:
+            label: 웹사이트
+    grid:
+        create: '고객 추가'
+        currency: 통화
+        outstanding_balance: '미결제 잔액'
+        total_balance: '총 잔액'
+        website: 웹사이트
+    heading:
+        addresses: 주소
+        contacts: 연락처
+    info: '고객 정보'
+    invoices:
+        empty:
+            description: '이 고객에게 대금을 청구할 준비가 되면 청구서를 만드세요.'
+            title: '아직 청구서가 없습니다'
+    menu:
+        add: '고객 추가'
+        create:
+            invoice: '청구서 만들기'
+            quote: '견적서 만들기'
+        list: '고객 목록'
+        main: 고객
+    modal:
+        add_contact: '연락처 추가'
+        add_credit: '크레딧 추가'
+        credit:
+            amount: 금액
+            tip: "<strong>도움말:</strong> 금액을 차감하려면 금액 앞에 '-'를 붙이세요. 예: <code>%amount%</code>"
+    name: '고객 이름'
+    quotes:
+        empty:
+            description: '견적서를 만들어 이 고객에게 가격을 제안하세요.'
+            title: '아직 견적서가 없습니다'
+    save: '고객 저장'
+    stats:
+        active_clients: '활성 고객'
+        archived_clients: '보관된 고객'
+        credit: '크레딧 잔액'
+        income: '총수입'
+        invoices: 청구서
+        outstanding: 미결제
+        outstanding_balance: '미결제 잔액'
+        quotes: 견적서
+        tooltip:
+            total_outstanding: '이 고객의 미결제 청구서 수'
+            total_paid: '이 고객의 결제 완료된 청구서 수'
+        total_contacts: '총 연락처'
+    tabs:
+        active: 활성
+        archived: 보관됨
+    tax_identifiers:
+        add: '납세자 번호 추가'
+        info: '납세자 번호'
+    view:
+        actions:
+            add_contact: '연락처 추가'
+            add_credit: '크레딧 추가'
+            create_invoice: '청구서 만들기'
+            create_quote: '견적서 만들기'
+        more_actions: '더보기'
+        tabs:
+            info: 정보
+            invoices: 청구서
+            payments: 결제
+            quotes: 견적서
+            receipts: 영수증
+company:
+    country:
+        help: '사업장이 있는 국가입니다.'
+        label: 국가
+        placeholder: '국가 선택'
+    create:
+        back: 뒤로
+        cancel_anytime: '언제든지 해지 가능'
+        checkout_after_create: '회사를 만든 후 요금제를 선택하고 결제를 진행합니다.'
+        create_button: '회사 만들기'
+        currency_help: '모든 청구서와 결제에 이 통화가 사용됩니다'
+        free_title: '평생 무료. 신용카드 불필요.'
+        name_help: '청구서와 견적서에 표시되는 이름입니다'
+        name_placeholder: '예: 우리회사'
+        need_help: '도움이 필요하신가요?'
+        payment_after_create: '이 회사를 만들려면 결제가 필요합니다.'
+        payment_required_title: '결제 필요'
+        self_hosted_text: '추가 비용 없이 회사를 무제한으로 만들 수 있습니다. 데이터는 직접 관리합니다.'
+        self_hosted_title: '직접 호스팅으로 자유롭게'
+        subtitle: '몇 분이면 워크스페이스를 설정하고 업무를 시작할 수 있습니다'
+        then: 이후
+        then_per_month: '이후 월 %price%'
+        title: '회사 만들기'
+        trial_text: '%duration% 동안 모든 기능을 무료로 사용하세요. 신용카드는 필요하지 않습니다.'
+        trial_text_paid: '%duration% 동안 모든 기능을 사용하세요. 시작할 때 결제 정보를 입력해야 하지만, 체험 기간이 끝나기 전에 해지하면 요금이 청구되지 않습니다.'
+        trial_title: '무료 체험 시작'
+        trial_title_paid: '체험 시작'
+        trial_used: '이미 무료 체험을 사용했습니다.'
+        view_docs: '문서 보기'
+    select:
+        click_to_access: '클릭하여 들어가기'
+        create_button: '회사 만들기'
+        create_new: '새 회사 만들기'
+        create_new_help: '다른 사업을 관리할 워크스페이스를 추가로 설정합니다'
+        subtitle: '계속하려면 회사를 선택하세요'
+        welcome_back: '%name%님, 다시 오신 것을 환영합니다'
+contact:
+    email: 이메일
+custom_field:
+    add: '필드 추가'
+    badge:
+        client_visible: 고객에게 표시
+        internal: 내부용
+    empty: '아직 사용자 지정 필드가 없습니다. 필드 추가를 클릭하여 만드세요.'
+    flash:
+        created: '사용자 지정 필드가 생성되었습니다.'
+        deleted: '사용자 지정 필드가 삭제되었습니다.'
+        invalid_csrf: 'CSRF 토큰이 올바르지 않습니다. 다시 시도하세요.'
+        updated: '사용자 지정 필드가 수정되었습니다.'
+    form:
+        default_value:
+            help: '선택사항입니다. 새 항목을 만들 때 미리 채워집니다. 기본값을 사용하지 않으려면 비워 두세요.'
+            label: '기본값'
+            placeholder: '기본값 없음'
+        field_label:
+            label: 필드 이름
+        option:
+            add: '옵션 추가'
+            delete: '옵션 삭제'
+            hint: '(단일 선택 및 다중 선택에 사용)'
+            placeholder: '옵션 이름'
+        target:
+            help: '이 필드를 표시할 위치를 선택하세요.'
+            label: '적용 대상'
+        type:
+            label: 유형
+        visibility:
+            help: '내부용 필드는 관리 화면에만 표시됩니다. 고객에게 표시되는 필드는 PDF와 온라인 화면에도 나타납니다.'
+            label: 표시 범위
+    page:
+        edit_title: '사용자 지정 필드 수정'
+        new_title: '새 사용자 지정 필드'
+    reorder:
+        handle: '드래그하여 순서 변경'
+        hint: '각 행 왼쪽의 핸들을 드래그하여 필드 순서를 변경하세요.'
+    tab:
+        client: '고객 필드'
+        contact: '연락처 필드'
+        invoice: '청구서 필드'
+        quote: '견적서 필드'
+    target:
+        client: 고객
+        contact: 연락처
+        invoice: 청구서
+        quote: 견적서
+    title: '사용자 지정 필드'
+    type:
+        checkbox: 체크박스
+        date: 날짜
+        email: 이메일
+        multi_select: 다중 선택
+        number: 숫자
+        select: 단일 선택
+        text: 텍스트
+        textarea: '긴 텍스트'
+        url: URL
+    visibility:
+        client_visible: '고객에게 표시'
+        internal: '내부 전용'
+custom_fields:
+    label: '사용자 지정 필드'
+dashboard:
+    actions:
+        add_client: '고객 추가'
+        create_invoice: '새 청구서'
+        create_quote: '새 견적서'
+        title: '빠른 작업'
+        view_payments: 결제
+    activity:
+        generated_from_recurring: '%invoice% 자동 생성됨'
+        label:
+            invoice: 청구서
+            payment: 결제
+            quote: 견적서
+            recurring: 정기
+        no_activity: '최근 활동이 없습니다'
+        payment_for_invoice: '%invoice% 대금 수령됨'
+        sent_to_client: '%invoice% 고객에게 발송됨'
+        title: '최근 활동'
+        view_all: '모두 보기'
+        was_accepted: '%quote% 수락됨'
+        was_created: '%invoice% 생성됨'
+        was_declined: '%quote% 거절됨'
+    attention:
+        draft_invoices: '청구서 초안'
+        draft_label: 초안
+        expiring_quotes: '만료 예정 견적서'
+        no_items: '모두 처리했습니다. 확인이 필요한 항목이 없습니다.'
+        overdue_invoices: '연체된 청구서'
+        pending_quotes: '대기 중인 견적서'
+        showing: '%total%개 중 %shown%개'
+        title: '확인 필요'
+        upcoming_recurring: '예정된 정기 청구서'
+        valid_until: '%date%까지'
+        view_all: '모두 보기'
+    charts:
+        distribution_title: '청구서 상태'
+        invoices: 청구서
+        no_data: '아직 매출 데이터가 없습니다'
+        no_data_hint: '결제를 받으면 여기에 표시됩니다'
+        no_invoices: '아직 청구서가 없습니다'
+        revenue_title: '매출 추이'
+    checklist:
+        activate_subscription:
+            description: '계정을 계속 사용하려면 요금제를 선택하세요'
+            name: '구독 활성화'
+        add_product:
+            description: '청구서와 견적서에 반복해서 사용할 상품이나 서비스를 추가하세요'
+            name: '상품 추가'
+        add_tax_rate:
+            description: '청구서에 적용할 세율을 설정하세요'
+            name: '세율 추가'
+        banner_description: '회사 정보, 로고, 세율, 결제 수단을 설정하는 단계입니다. 건너뛰었다가 나중에 다시 진행해도 됩니다.'
+        banner_title: '몇 가지 설정이 남았습니다'
+        complete: 완료
+        completed: 완료
+        configure_payment_gateway:
+            description: '고객에게 온라인으로 결제를 받으세요'
+            name: '결제 게이트웨이 설정'
+        create_client:
+            description: '고객을 추가하고 청구를 시작하세요'
+            name: '첫 고객 추가'
+        create_company:
+            description: '사업자 정보가 저장되었습니다'
+            name: '회사 만들기'
+        customize_settings:
+            description: '사업자 정보와 환경설정을 지정하세요'
+            name: '회사 설정 변경'
+        dismiss: '체크리스트 숨기기'
+        dismiss_confirm: '체크리스트가 영구적으로 숨겨지며 다시 표시되지 않습니다. 각 설정 페이지는 나중에도 설정 메뉴에서 열 수 있습니다.'
+        dismiss_confirm_title: '설정 체크리스트를 숨기시겠습니까?'
+        dismissed_message: '설정 체크리스트를 숨겼습니다.'
+        items_title: '설정할 항목'
+        percent_complete: '%percentage%퍼센트 완료'
+        remaining: 남은 항목
+        send_invoice:
+            description: '청구서를 만들어 고객에게 보내세요'
+            name: '첫 청구서 보내기'
+        status:
+            completed: 완료
+            not_started: '시작 전'
+        subtitle: '%total%개 중 %completed%개 완료'
+        success_message: '모든 설정을 마쳤습니다. 정보가 저장되었으니 이제 청구서만 보내면 됩니다.'
+        success_title: '준비가 끝났습니다'
+        title: 'SolidInvoice 시작하기'
+        upload_logo:
+            description: '청구서와 견적서에 로고를 넣으세요'
+            name: '회사 로고 업로드'
+        view_checklist: '설정 체크리스트 보기'
+        view_progress: '설정 진행 상황 보기'
+    create:
+        client: 고객
+        invoice: 청구서
+        quote: 견적서
+    distribution:
+        status:
+            cancelled: 취소됨
+            draft: 초안
+            overdue: 연체
+            paid: 결제 완료
+            pending: 대기 중
+    error:
+        body: '데이터를 불러오지 못해 여기에 표시된 수치가 정확하지 않습니다. 청구서와 결제 데이터는 안전합니다. 잠시 후 다시 시도하세요. 문제가 계속되면 서버 로그에서 자세한 내용을 확인할 수 있습니다.'
+        retry: '다시 시도'
+        title: '불러오지 못했습니다'
+    hero:
+        outstanding: 미결제
+        overdue: 연체
+        this_month: '이번 달'
+        total_revenue: '총매출'
+    title: 대시보드
+datagrid:
+    actions: 작업
+    all: 전체
+    apply: 적용
+    bulk_actions: '일괄 작업'
+    clear: 지우기
+    clear_selection: '선택 해제'
+    columns:
+        label: 열
+        reset: '기본값으로 재설정'
+        toggle: '열 표시/숨기기'
+    confirm:
+        batch: '선택한 항목에 이 작업을 실행하시겠습니까?'
+        single: '이 작업을 실행하시겠습니까?'
+    currency:
+        system_default: '시스템 기본값(%currency%)'
+    current_page: '(현재 페이지)'
+    empty:
+        client:
+            description: '대금을 청구할 개인이나 회사를 추가하세요. 고객을 등록해 두면 청구서나 견적서를 몇 초 만에 보낼 수 있습니다.'
+            title: '아직 고객이 없습니다'
+        invoice:
+            description: '1분이면 첫 청구서를 만들어 보낼 수 있습니다. 온라인 결제를 사용 설정하면 고객이 청구서에서 바로 결제할 수 있습니다.'
+            title: '아직 청구서가 없습니다'
+        payment:
+            create: '청구서 만들기'
+            description: '고객이 청구서를 결제하면 여기에 표시됩니다. 청구서를 보내고 결제를 받아 보세요.'
+            title: '아직 결제 내역이 없습니다'
+        product:
+            description: '판매하는 상품이나 서비스를 한 번 저장해 두면 클릭 한 번으로 청구서와 견적서에 추가할 수 있습니다.'
+            title: '아직 상품이 없습니다'
+        quote:
+            description: '깔끔한 견적서로 일을 따내세요. 고객이 수락하면 클릭 한 번으로 청구서로 전환됩니다.'
+            title: '아직 견적서가 없습니다'
+    expand: 펼치기
+    expand_row: '행 펼치기'
+    export:
+        format:
+            csv:
+                hint: 스프레드시트용
+                label: CSV
+            json:
+                hint: 프로그램 처리용
+                label: JSON
+            xml:
+                hint: '구조화된 마크업'
+                label: XML
+        label: 내보내기
+        subtitle: '필터링된 결과를 다운로드할 형식을 선택하세요.'
+    filter:
+        choose: '값 선택'
+        date_range:
+            end: '종료일'
+            from: '시작: %date%'
+            start: '시작일'
+            to: '종료: %date%'
+        remove: '클릭하여 제거'
+    filters: 필터
+    flash:
+        not_found: '작업을 찾을 수 없습니다.'
+        not_implemented: '아직 지원되지 않는 작업입니다.'
+        select_one: '항목을 하나 이상 선택하세요.'
+        success: 완료되었습니다
+    footer:
+        showing: '총 %total%개 중 %start%~%end%'
+    items_per_page: '페이지당 항목 수'
+    more_actions: '더보기'
+    no_results:
+        empty: '첫 항목을 만들어 시작하세요.'
+        filtered: '검색어나 필터를 변경해 보세요.'
+        label: '검색 결과 없음'
+    per_page: 표시 개수
+    search:
+        label: 검색
+        placeholder: 검색...
+    select_all: '모두 선택'
+    select_row: '행 선택'
+email_verification:
+    banner:
+        message: '이메일 주소를 인증할 때까지 일부 기능(청구서 보내기, 정기 청구서 활성화)을 사용할 수 없습니다. 받은편지함에서 인증 링크를 확인하세요.'
+        title: '이메일 인증 필요'
+    blocked:
+        activate_recurring_invoice: '이 정기 청구서를 활성화하려면 먼저 이메일 주소를 인증하세요.'
+    flash:
+        send_invoice: '청구서를 보내려면 먼저 이메일 주소를 인증하세요. 받은편지함에서 인증 링크를 확인하세요.'
+        send_quote: '견적서를 보내려면 먼저 이메일 주소를 인증하세요. 받은편지함에서 인증 링크를 확인하세요.'
+        send_receipt: '영수증을 보내려면 먼저 이메일 주소를 인증하세요. 받은편지함에서 인증 링크를 확인하세요.'
+        send_reminder: '결제 알림을 보내려면 먼저 이메일 주소를 인증하세요. 받은편지함에서 인증 링크를 확인하세요.'
+    tooltip:
+        send_invoice: '이 청구서를 보내려면 먼저 이메일 주소를 인증하세요.'
+exception:
+    403:
+        text: '이 페이지를 볼 권한이 없습니다.'
+        title: '액세스 거부됨'
+    404:
+        text: '요청하신 페이지를 찾을 수 없습니다.'
+        title: '페이지를 찾을 수 없음'
+    500:
+        text: '서버에 문제가 발생했습니다. 잠시 후 다시 시도하세요.'
+        title: '내부 서버 오류'
+    action:
+        dashboard: '대시보드로 이동'
+        sign_in: '로그인'
+    generic:
+        text: '예기치 않은 오류가 발생했습니다. 다시 시도하세요.'
+        title: '문제가 발생했습니다'
+export:
+    actions: 작업
+    completed: 완료
+    download: 다운로드
+    email:
+        archive_size: '압축 파일 크기'
+        archive_size_value: '%size%MB'
+        auth_note: '이 다운로드 링크를 사용하려면 내보내기를 요청한 사용자로 로그인해야 합니다.'
+        details: 상세 정보
+        download_export: '내보낸 파일 다운로드'
+        download_link: '내보낸 파일 다운로드'
+        ready: '데이터 내보내기가 완료되었습니다'
+        ready_body: '요청하신 전체 데이터 내보내기가 완료되었습니다. 압축 파일에는 데이터 유형별 파일과 내용을 설명하는 매니페스트 파일이 들어 있습니다.'
+        ready_heading: '내보낸 파일을 다운로드할 수 있습니다'
+        requested: 요청일
+    empty: '아직 요청한 내보내기가 없습니다.'
+    failed_generic: '내보내지 못했습니다. 다시 시도하세요. 문제가 계속되면 고객지원팀에 문의하세요.'
+    format: 형식
+    history_title: '내보내기 내역'
+    request_button: '내보내기 요청'
+    request_help: '내보내기는 백그라운드에서 진행됩니다. 압축 파일이 준비되면 다운로드 링크를 이메일로 보내드립니다.'
+    request_title: '새 내보내기 요청'
+    requested: 요청일
+    size: 크기
+    title: '데이터 내보내기'
+feature:
+    automated_reminders:
+        bullets:
+            1: '알림 주기 직접 설정'
+            2: '단계별 맞춤 이메일 문구'
+            3: '결제되면 자동 중단'
+        description: '이제 결제를 일일이 재촉하지 않아도 됩니다. 고객이 결제할 때까지 지정한 일정에 맞춰 SolidInvoice가 알림을 보냅니다.'
+        headline: '자동 결제 알림'
+    available_on_plan: '%plan% 이상 요금제에서 사용할 수 있습니다.'
+    contact_admin: '이 기능을 사용하려면 관리자에게 문의하세요.'
+    custom_branding:
+        bullets:
+            1: '견적서, 청구서, 이메일에 내 로고 사용'
+            2: '"Powered by SolidInvoice" 숨기기'
+            3: '내 브랜드로 꾸민 고객 포털'
+        description: '고객 포털, PDF, 이메일의 SolidInvoice 브랜딩을 내 브랜드로 바꿔 고객이 보는 모든 화면을 일관되게 꾸미세요.'
+        headline: '내 브랜드로 꾸미기'
+    custom_domain:
+        bullets:
+            1: '보유한 도메인을 CNAME으로 연결'
+            2: 'TLS 인증서 자동 발급'
+            3: '포털 및 이메일 링크에 내 도메인 사용'
+        description: '고객 포털을 SolidInvoice 하위 도메인 대신 billing.yourcompany.com 같은 주소로 제공하세요. 고객에게 한층 더 신뢰감을 줍니다.'
+        headline: '내 도메인 사용'
+    custom_fields:
+        bullets:
+            1: '고객, 연락처, 청구서, 견적서에 사용자 지정 필드 추가'
+            2: 'PDF에서 내부용 또는 고객 표시용으로 구분'
+            3: '정기 청구서 생성 및 견적서→청구서 전환 시 자동 복사'
+        description: '고객, 연락처, 청구서, 견적서에 원하는 필드를 추가하세요. 프로젝트 코드, 발주 번호 등 업무에 필요한 정보를 관리할 수 있습니다.'
+        headline: '필요한 정보를 빠짐없이 기록하세요'
+    custom_templates:
+        bullets:
+            1: '계속 추가되는 디자이너 템플릿'
+            2: '한 번 선택하면 청구서와 견적서에 모두 적용'
+            3: 'PDF, 이메일, 웹에서 일관된 디자인'
+        description: '전문 디자이너가 만든 청구서 및 견적서 템플릿을 선택하세요. PDF, 이메일, 고객 포털 등 고객이 보는 모든 곳에 적용됩니다.'
+        headline: '디자이너 템플릿으로 돋보이세요'
+    invoices_per_month:
+        bullets:
+            1: '더 많은(또는 무제한) 월간 청구서'
+            2: '월말에도 제한 없이 발행'
+            3: '정기 청구서도 중단 없이 발행'
+        description: '중단 없이 계속 청구하세요. 상위 요금제에서는 월간 한도가 늘어나 현금 흐름이 끊기지 않습니다.'
+        headline: '월간 청구서 한도에 도달했습니다'
+    mcp_access:
+        bullets:
+            1: '기본 제공 Model Context Protocol 서버'
+            2: 'OAuth 방식의 범위별 에이전트 액세스'
+            3: 'Claude, Cursor, Cline 등과 연동'
+        description: 'Claude, Cursor 등 MCP를 지원하는 에이전트가 SolidInvoice 데이터에 안전하게 액세스하도록 허용하고 견적, 청구, 보고 업무를 맡기세요.'
+        headline: 'AI 에이전트에게 업무를 맡기세요'
+    multi_currency:
+        bullets:
+            1: '고객별 통화 지정'
+            2: '부동 소수점 오차 없는 정확한 금액 계산'
+            3: '기준 통화로 환산된 보고서'
+        description: '고객마다 원하는 통화로 견적서와 청구서를 보내세요. 모든 단계에서 금액이 정확하게 처리됩니다.'
+        headline: '고객의 통화로 청구하세요'
+    online_payments:
+        bullets:
+            1: 'Stripe, PayPal 등 다양한 Payum 게이트웨이'
+            2: '내 결제 키 사용'
+            3: '결제가 완료되면 청구서를 결제 완료로 자동 표시'
+        description: '보유한 Stripe 또는 PayPal 키로 모든 청구서에 결제 버튼을 추가하세요. 결제 대금은 내 가맹점 계정으로 직접 받습니다.'
+        headline: '온라인으로 결제받으세요'
+    products:
+        bullets:
+            1: '이름, 설명, 가격을 한 번만 저장'
+            2: '클릭 한 번으로 청구서와 견적서에 추가'
+            3: '상품을 수정해도 기존 문서는 그대로 유지'
+        description: '판매하는 상품이나 서비스를 저장해 두고 클릭 한 번으로 청구서와 견적서에 추가하세요. 매번 같은 내용을 다시 입력할 필요가 없습니다.'
+        headline: '저장된 상품으로 더 빠르게 청구하세요'
+    quotes:
+        bullets:
+            1: '내 브랜드를 적용한 PDF 견적서'
+            2: '클릭 한 번으로 청구서 전환'
+            3: '발송, 열람, 수락 여부 추적'
+        description: '내 브랜드가 담긴 깔끔한 견적서로 더 많은 일을 따내세요. 고객이 수락하는 즉시 청구서로 전환됩니다.'
+        headline: '전문적인 견적서를 보내세요'
+    recurring_invoices:
+        bullets:
+            1: '매일, 매주, 매월 또는 원하는 일정'
+            2: '생성 당일 자동 발송'
+            3: '언제든지 일시중지, 재개, 종료 가능'
+        description: '한 번만 설정하면 매달 결제를 받을 수 있습니다. 월정액 계약, 구독 등 반복되는 업무의 청구를 자동으로 처리하세요.'
+        headline: '정기 청구서 자동 발행'
+    rest_api_access:
+        bullets:
+            1: '전체 REST API(JSON-LD, HAL, JSON, XML)'
+            2: '취소할 수 있는 API 토큰'
+            3: '연동: Zapier, n8n, 자체 코드'
+        description: 'SolidInvoice를 사용 중인 시스템과 연결하세요. 고객 동기화, 청구서 등록, 청구 자동화를 어디서나 처리할 수 있습니다.'
+        headline: 'REST API로 직접 연동하세요'
+    team_seats:
+        bullets:
+            1: '역할별 권한으로 여러 시트 이용'
+            2: '고객 및 청구서 내역 공유'
+            3: '사용자별 활동 기록'
+        description: '팀원을 SolidInvoice에 초대해 견적, 청구, 후속 관리를 함께 처리하세요.'
+        headline: '팀원을 초대하세요'
+    total_clients:
+        bullets:
+            1: '더 많은(또는 무제한) 고객 등록'
+            2: '데이터 이전 없이 기존 방식 그대로 사용'
+            3: '언제든지 업그레이드 또는 다운그레이드'
+        description: '계정을 나누지 않고도 더 많은 고객을 관리하세요. 업그레이드하면 사업이 성장하는 만큼 고객을 계속 추가할 수 있습니다.'
+        headline: '고객 한도에 도달했습니다'
+    trial_move_up: '%plan% 요금제 체험 추가'
+    trial_start_short: '%plan% 무료 체험'
+    upgrade_required: '업그레이드가 필요한 기능입니다'
+    upgrade_to: '%plan% 요금제로 업그레이드'
+    view_all_plans: '모든 요금제 보기'
+flash:
+    company_deleted: '회사가 삭제되었습니다.'
+    template_already_unlocked: '이미 잠금 해제된 템플릿입니다.'
+forgot_password:
+    check_email:
+        content: "이메일을 보냈습니다. 이메일에 있는 링크를 클릭하여 비밀번호를 재설정하세요.\n\n이메일을 받지 못했다면 스팸함을 확인하거나 다시 시도하세요.\n"
+        expiry: '이 링크는 %tokenLifetime% 후에 만료됩니다.'
+        heading: '이메일을 확인하세요'
+        title: '이메일 전송됨'
+    request:
+        back_to_login: '로그인으로 돌아가기'
+        description: '비밀번호를 잊으셨나요? 비밀번호를 재설정하려면 이메일을 입력하세요.'
+        heading: '비밀번호를 잊으셨나요?'
+        submit: '비밀번호 재설정'
+        title: '비밀번호를 잊으셨나요?'
+        username: '이메일 주소'
+    reset:
+        heading: '비밀번호 재설정'
+        title: '비밀번호 재설정'
+form:
+    address: 주소
+    placeholder:
+        address_line: '아파트, 동, 호수 등'
+        choose: 선택...
+        choose_currency: '통화 선택'
+        city: 시/군/구
+        postal_code: '우편번호'
+        state_province: 시/도
+        street: '테헤란로 123'
+        vat_example: '예: GB123456789'
+    validate: 확인
+    validate_vat: 'VAT 번호 확인(EU 국가만 해당)'
+installation:
+    already_installed: '애플리케이션이 이미 설치되어 있습니다'
+    database:
+        choose:
+            message: '어떤 데이터베이스를 사용해야 할지 잘 모르겠다면 %sqlite% 사용을 권장합니다. 별도의 설정이 필요 없으며 중소 규모 사업에 충분합니다.'
+            title: '데이터베이스 연결 선택'
+        driver: 드라이버
+        drivers:
+            sqlite: '내장 데이터베이스(SQLite)'
+        host: 호스트
+        name: '데이터베이스 이름'
+        password: 비밀번호
+        port: 포트
+        recommended: 권장
+        select_driver: '데이터베이스 드라이버 선택'
+        type: '데이터베이스 유형'
+        user: 사용자 이름
+    finish_page:
+        add_clients:
+            description: '먼저 고객과 연락처 정보를 추가하세요'
+            title: '고객 추가'
+        all_set: '모든 준비가 끝났습니다. 이제 청구서 관리를 시작해 보세요.'
+        configure_settings:
+            description: '회사 정보와 환경설정을 지정하세요'
+            title: '설정 변경'
+        create_invoice:
+            description: '몇 초 만에 전문적인 첫 청구서를 만들어 보세요'
+            title: '청구서 만들기'
+        launch: 'SolidInvoice 시작'
+        subtitle: '축하합니다! SolidInvoice 설치와 설정이 완료되었습니다.'
+        summary:
+            admin: '관리자 계정을 사용할 수 있습니다'
+            database: '데이터베이스가 생성되고 설정되었습니다'
+            migrations: '필요한 마이그레이션이 모두 적용되었습니다'
+            secret: '고유한 비밀 키로 애플리케이션이 보호됩니다'
+            title: '설치 요약'
+        title: '설치가 완료되었습니다'
+        whats_next: '다음 단계'
+    flow:
+        database_config: '데이터베이스 설정'
+        finish: 완료
+        install: 설치
+        review: 검토
+        start: 시작
+        system_requirements: '시스템 요구사항'
+        user_account: '사용자 계정'
+    label: 설치
+    process:
+        step:
+            admin_user: '관리자 계정 생성 중'
+            build_id: '빌드 ID 생성 중'
+            createdb: '데이터베이스 생성 중'
+            migrations: '데이터베이스 스키마 생성 중'
+            secret: '비밀 키 생성 중'
+        title:
+            busy: 설치 중...
+            complete: '설치 완료'
+    process_page:
+        connection_lost: '연결이 끊어졌거나 단계를 완료하지 못했습니다'
+        error: '오류: %message%'
+        hide_logs: '로그 숨기기'
+        retry: 다시 시도
+        view_logs: '로그 보기'
+    progress_complete: '%progress%% 완료'
+    progress_log:
+        admin_user_created: '관리자 계정이 생성되었습니다'
+        admin_user_exists: '관리자 계정이 이미 있어 생성을 건너뜁니다'
+        build_id_generated: '빌드 ID 생성됨: %build_id%'
+        database_created: '데이터베이스 "%database%" 생성됨'
+        schema_up_to_date: '데이터베이스 스키마가 이미 최신 상태입니다.'
+    requirements:
+        all_met: '모든 시스템 요구사항을 충족합니다'
+        all_met_message: '설치를 진행할 수 있습니다.'
+        mandatory: 필수
+        message: '계속하기 전에 시스템이 최소 요구사항을 충족하는지 확인하세요.'
+        not_met: '일부 요구사항을 충족하지 않습니다'
+        optional: 권장
+    requirements_check:
+        gd:
+            help: 'PHP GD 확장 프로그램을 설치하세요'
+            test: 'PDF 청구서와 견적서를 생성하려면 GD 확장 프로그램이 필요합니다'
+        mbstring:
+            help: 'PHP mbstring 확장 프로그램을 설치하세요'
+            test: 'PDF 청구서와 견적서를 생성하려면 mbstring 확장 프로그램이 필요합니다'
+        openssl:
+            help: '<strong>Openssl</strong> 확장 프로그램을 설치하고 사용 설정하세요.'
+            test: 'openssl이 로드되어 있어야 합니다'
+        php_version:
+            help: '현재 PHP 버전은 "<strong>%installed%</strong>"이지만 SolidInvoice를 실행하려면 PHP "<strong>%required%</strong>" 이상이 필요합니다. SolidInvoice를 사용하기 전에 PHP를 업그레이드하세요. 최신 버전을 권장합니다.'
+            test: 'PHP 버전이 %required% 이상이어야 합니다(현재 %installed%)'
+        writable_dir:
+            help: '웹 서버 사용자가 "%dir%" 디렉터리에 쓸 수 있도록 설정하세요.'
+            test: '"%dir%" 디렉터리에 쓰기 권한이 있어야 합니다'
+    requirements_page:
+        cache_directory: '캐시 디렉터리'
+        config_directory: '설정 디렉터리'
+        current_user: '현재 사용자'
+        edit_config_hint: 'PHP 설정을 변경하려면 이 파일을 수정하세요'
+        log_directory: '로그 디렉터리'
+        max_execution_time: '최대 실행 시간'
+        memory_limit: '메모리 한도'
+        operating_system: '운영체제'
+        php_config_file: 'PHP 설정 파일'
+        php_version: 'PHP 버전'
+        recommended: 권장
+        required: 필수
+        status:
+            failed: 실패
+            passed: 통과
+            warning: 경고
+        system_information: '시스템 정보'
+        upload_max_size: '최대 업로드 크기'
+        web_server: '웹 서버'
+    review:
+        admin_account: '관리자 계정'
+        disabled: 사용 안 함
+        enabled: 사용 중
+        language: 언어
+        message: '아래 정보를 확인하세요. 계속하면 이 설정으로 설치가 시작됩니다.'
+        telemetry: '사용 통계'
+        title: '설치 설정 검토'
+    start:
+        begin: '설치 시작'
+        feature:
+            clients:
+                description: '고객, 연락처, 커뮤니케이션 내역을 한곳에서 관리하세요'
+                title: '고객 관리'
+            insights:
+                description: '결제와 비용을 추적하고 상세한 재무 보고서를 확인하세요'
+                title: '재무 현황'
+            invoicing:
+                description: '보기 좋은 맞춤 청구서와 견적서를 몇 초 만에 만드세요'
+                title: '전문적인 청구서'
+            payments:
+                description: '다양한 결제 게이트웨이와 연동하여 온라인으로 결제를 받으세요'
+                title: '온라인 결제'
+        intro: '사업 재무를 손쉽게 관리할 수 있는 강력한 오픈소스 청구 플랫폼을 설정합니다.'
+        ready: '시작할 준비가 되셨나요?'
+        screenshot_placeholder: '[스크린샷 자리 - 대시보드 미리보기]'
+        setup:
+            line1: '설치 마법사가 설정 과정을 안내합니다.'
+            line2: '몇 분이면 데이터베이스와 계정을 설정하고 SolidInvoice를 시작할 수 있습니다.'
+            title: '빠르고 간편한 설정'
+        tagline: '견적부터 청구, 결제까지 한 번에'
+        thank_you: 'SolidInvoice를 선택해 주셔서 감사합니다!'
+        welcome: '환영합니다'
+    step:
+        database_configuration: '데이터베이스 설정'
+    telemetry:
+        details_toggle: '어떤 정보를 수집하나요?'
+        never_sent:
+            heading: '절대 전송하지 않는 정보:'
+            items:
+                1: '청구서, 견적서, 고객, 결제 금액을 비롯한 모든 업무 데이터'
+                2: '이름, 이메일 주소, IP 주소를 비롯한 모든 개인 식별 정보'
+        sent:
+            heading: '전송하는 정보(익명 집계):'
+            items:
+                1: '무작위 설치 ID(사용자나 데이터와 연결되지 않음)'
+                2: 'SolidInvoice 버전 및 설치 유형(수동, Docker 등)'
+                3: 'PHP 버전, 운영체제 및 OS 버전'
+                4: '데이터베이스 유형과 버전, 설정된 언어'
+                5: '익명 기능 이벤트(예: "청구서 생성됨"). 내용은 전송하지 않습니다'
+    title: '%app_name% 설치'
+    user_account:
+        application_url: '애플리케이션 URL'
+        application_url_help: '이 SolidInvoice에 접속하는 URL입니다. 프로토콜(http:// 또는 https://)을 포함하세요.'
+        email_address: '이메일 주소'
+        first_name: '이름'
+        last_name: '성'
+        locale: 언어
+        locale_help: '현재 지원되는 언어는 "en"뿐입니다. 다른 언어를 선택하려면 ''intl'' 확장 프로그램을 설치하세요'
+        locale_label: 언어
+        locale_placeholder: '언어 선택'
+        name: 이름
+        password: 비밀번호
+        telemetry: '익명 사용 통계 보내기'
+        telemetry_help: '익명 사용 데이터를 공유하여 SolidInvoice 개선에 참여해 주세요. 개인 정보나 업무 정보는 수집하지 않습니다.'
+invoice:
+    action:
+        create: '청구서 만들기'
+        create_recurring: '정기 청구서 만들기'
+        edit: '청구서 수정'
+        pay_now: '지금 결제'
+        pdf: PDF
+        print: 인쇄
+    amount_payable: '결제할 금액'
+    balance: '미결제 잔액'
+    balance_due: '미결제 잔액'
+    client:
+        choose: '고객 선택'
+        create: '지금 추가하세요'
+        create_new: '새 고객 정보'
+        empty: '아직 추가한 고객이 없습니다.'
+        inline:
+            currency_note: '이 고객에게는 시스템 기본 통화가 사용됩니다.'
+    clone:
+        success: '청구서가 복제되었습니다'
+    create:
+        new: '청구서 만들기'
+        subtitle: '고객에게 보낼 전문적인 청구서를 작성하세요'
+        success: '청구서가 생성되었습니다'
+        title: '청구서 만들기'
+    custom_fields: '사용자 지정 필드'
+    date: '청구일'
+    edit:
+        paid: '이미 결제된 청구서는 수정할 수 없습니다'
+        success: '청구서가 수정되었습니다'
+        title: '청구서 수정'
+    email:
+        send_failed: '청구서 이메일을 보내지 못했습니다. 설정에서 이메일 구성을 확인하세요.'
+    external:
+        footer:
+            cta: '무료로 내 청구서 보내기'
+            description: '프리랜서와 소규모 사업자를 위한 청구 서비스'
+            powered_by: 'Powered by'
+        tagline: '전문적인 청구를 더 간편하게'
+    from: 공급자
+    grid:
+        balance: 잔액
+        invoice_number: '청구서 번호'
+        next_run_date: '다음 발행일'
+        payable: 결제할 금액
+    id:
+        cancel: '청구서 ID 수정 취소'
+        edit: '청구서 ID 수정'
+        save: '청구서 ID 저장'
+    invoice_status:
+        overdue: 연체
+    invoice_taxes:
+        add: '청구서 세금 추가'
+        heading:
+            direction: 적용 방식
+            note: 메모
+        informational: 참고용
+        remove: '청구서 세금 제거'
+        subtitle: '원천징수세(TDS)나 정액 추가 요금처럼 청구서 전체에 적용되는 세금을 추가하세요.'
+    item:
+        add: '항목 추가'
+        description:
+            add: '설명 추가'
+            label: '항목 설명'
+            placeholder: '서비스나 상품에 대한 설명을 입력하세요...'
+        heading:
+            name: 항목
+            price: 단가
+            qty: 수량
+        name:
+            label: '항목 이름'
+            placeholder: '예: 웹사이트 디자인'
+        remove: '항목 제거'
+        reorder: '항목 순서 변경: 드래그하거나 위쪽/아래쪽 화살표 키로 이동하세요'
+        reordered: '항목을 %total%개 중 %position%번째 위치로 이동했습니다'
+        tax:
+            add: '+ 세금 추가'
+            remove: '세금 제거'
+    items:
+        empty:
+            description: '첫 항목을 추가하세요'
+            title: '아직 항목이 없습니다'
+        title: '청구 항목'
+    label: '청구서 번호'
+    line_tax: '항목별 세금'
+    list:
+        recurring_title: '정기 청구서'
+        title: 청구서
+    manual_reminder:
+        error:
+            invalid_csrf: 'CSRF 토큰이 올바르지 않습니다'
+            no_contacts: '청구서에 연락처가 없어 알림을 보낼 수 없습니다'
+            send_failed: '결제 알림을 보내지 못했습니다'
+        success: '결제 알림을 보냈습니다'
+    menu:
+        list: '청구서 목록'
+        main: 청구서
+        recurring:
+            create: '정기 청구서 만들기'
+            list: '정기 청구서 목록'
+            main: '정기 청구서'
+    modal:
+        send_paid:
+            confirm: '청구서 보내기'
+            heading: '결제 완료된 청구서를 보내시겠습니까?'
+            message: '아래 연락처로 청구서 %invoice_id% 이메일을 다시 보냅니다.'
+            recipients: '이메일을 받을 사람:'
+            title: '결제 완료된 청구서 보내기'
+        send_reminder:
+            confirm: '알림 보내기'
+            heading: '결제 알림을 보내시겠습니까?'
+            message: '아래 연락처로 청구서 %invoice_id%의 결제 알림 이메일을 보냅니다.'
+            recipients: '이메일을 받을 사람:'
+            title: '결제 알림 보내기'
+    notes: 메모
+    number_prefix: No.
+    paid_date: '결제일'
+    payment:
+        label: 결제
+    payment_terms:
+        due_help: '결제 조건에 따라 계산됩니다. 날짜를 직접 선택하려면 ''직접 지정''을 선택하세요.'
+        label: '결제 조건'
+        recurring_help: '생성되는 각 청구서의 결제 기한은 발행일을 기준으로 이 조건에 따라 정해집니다.'
+    pdf:
+        due_today: '오늘까지 결제'
+        payment_description: '버튼을 클릭하거나 아래 URL을 열어 안전하게 온라인으로 결제하세요.'
+        payment_title: '온라인으로 청구서 결제'
+        payment_url_label: '결제 URL'
+        title: 청구서
+    recurring:
+        activate_start: '활성화 및 시작'
+        create:
+            subtitle: '청구서가 자동으로 생성되도록 설정하세요'
+            title: '정기 청구서 만들기'
+        date_start: '시작일'
+        day_of_month:
+            label: '날짜'
+            placeholder: '날짜 선택'
+        days:
+            friday: 금요일
+            monday: 월요일
+            saturday: 토요일
+            sunday: 일요일
+            thursday: 목요일
+            tuesday: 화요일
+            wednesday: 수요일
+        days_of_month: '매월 반복할 날짜'
+        edit:
+            title: '정기 청구서 수정'
+        end_after_occurrences: '반복 횟수'
+        end_date: '종료일'
+        end_occurrence_placeholder: '청구서 수'
+        end_type: '반복 종료'
+        end_type_option:
+            after: '지정한 횟수 반복 후 종료'
+            never: 종료 안 함
+            'on': '지정한 날짜에 종료'
+        frequency: 반복 주기
+        frequency_summary:
+            daily: '매일'
+            list_last_separator: ', '
+            list_separator: ', '
+            monthly: '매월 %days%일'
+            weekly: '매주 %days%'
+            yearly: '매년 %months%'
+        generated: '생성된 청구서'
+        months:
+            april: 4월
+            august: 8월
+            december: 12월
+            february: 2월
+            january: 1월
+            july: 7월
+            june: 6월
+            march: 3월
+            may: 5월
+            november: 11월
+            october: 10월
+            september: 9월
+        pause: 일시중지
+        repeats_in_months: '반복할 달'
+        repeats_on: '반복 요일'
+        resume: 재개
+        schedule:
+            description: '청구서를 자동으로 생성할 시기를 설정하세요'
+            title: '반복 일정'
+        start_date: '시작일'
+        total_generated: '총 생성 수'
+        type:
+            daily: 매일
+            label: '반복 유형'
+            monthly: 매월
+            placeholder: '반복 유형 선택'
+            weekly: 매주
+            yearly: 매년
+        upcoming: '예정된 발행'
+        variables:
+            day: '청구서 날짜의 일(예: "15")'
+            day_name: '요일 이름(예: "수요일")'
+            example_input: '{month} 구독료'
+            example_label: 예시
+            example_output: '%month% 구독료'
+            help_button: '설명에 사용할 수 있는 변수'
+            month: '월 이름(예: "1월")'
+            text: '항목 설명에 다음 변수를 넣으면 청구서가 생성될 때 해당 값으로 바뀝니다.'
+            year: '연도(예: "2026")'
+    save:
+        draft: '초안으로 저장'
+        publish: 발행
+        publish_only: '보내지 않고 발행'
+        send: '고객에게 보내기'
+        update: '변경사항 저장'
+    send:
+        invalid_csrf: 'CSRF 토큰이 올바르지 않습니다'
+        no_recipients: '이 청구서를 받을 사람이 없습니다. 청구서를 수정하여 이메일 주소가 있는 연락처를 선택하세요.'
+        resend_link: '새 링크를 요청하세요'
+        verify_hint: '청구서를 보내려면 이메일 주소를 인증하세요. 이메일이 보이지 않으면 스팸함을 확인하거나'
+    send_to: '청구서를 받을 사람:'
+    stats:
+        active_recurring: '활성 정기 청구서'
+        outstanding_balance: 미결제
+        pending_invoices: 대기 중
+        status_breakdown: '상태별 현황'
+        status_format: '활성 %active%, 초안 %draft%, 일시중지됨 %paused%'
+        total_generated: '총 생성 수'
+        total_income: '총수입'
+        total_invoices: '총 청구서'
+        upcoming_7_days: '7일 이내 예정'
+    subtotal: 소계
+    summary: '청구서 요약'
+    tabs:
+        active: 활성
+        archived: 보관됨
+        label: '청구서 목록 탐색'
+        recurring_active: 활성
+        recurring_archived: 보관됨
+        recurring_completed: 완료
+    template:
+        compact:
+            label: 청구서
+        default:
+            contact_email: '이메일: %email%'
+            from: '공급자:'
+            payment: '결제:'
+            to: '공급받는 자:'
+        editorial:
+            heading: '청구 내역서'
+            signoff: '감사합니다.'
+        friendly:
+            greeting: '%name%님, 안녕하세요.'
+            intro: '함께 일할 수 있어 감사했습니다. 이번 작업에 대한 청구서를 보내드립니다. 확인이 필요한 부분이 있으면 편하게 말씀해 주세요.'
+            signoff: '감사합니다. 곧 다시 연락드리겠습니다.'
+        modern:
+            label: 청구 내역
+        photographer:
+            client_label: 고객
+            intro_title: '함께해 주셔서 감사합니다'
+            signoff: '다음 작업에서도 함께하기를 기대합니다.'
+            studio_label: '스튜디오'
+            subtitle: '사진 & 비주얼 스토리텔링'
+        studio:
+            client: 고객
+            deliverable: 작업 내역
+            engagement: '%client% 의뢰 건'
+            project_label: 프로젝트
+            studio: 스튜디오
+    terms: '거래 조건'
+    terms_notes:
+        title: '거래 조건 및 메모'
+        toggle: '거래 조건 및 메모 섹션 펼치기/접기'
+    test_copy:
+        button: '나에게 테스트 사본 보내기'
+        sent: '테스트 사본을 보냈습니다. 받은편지함에서 확인하고 이메일을 인증하면 청구서를 보낼 수 있습니다.'
+        too_many: '테스트 사본을 모두 사용했습니다. 보내드린 링크로 이메일을 인증하면 청구서를 보낼 수 있습니다.'
+    title: '청구서 #%id%'
+    to: 공급받는 자
+    total_due: '총 결제 금액'
+    totals:
+        title: 요약
+    transition:
+        action:
+            accept: '청구서가 수락되었습니다'
+            archive: '청구서가 보관되었습니다'
+            cancel: '청구서가 취소되었습니다'
+            edit: '청구서가 초안으로 돌아갔습니다'
+            new: '청구서가 초안 상태입니다'
+            overdue: '청구서가 연체되었습니다'
+            pay: '청구서가 결제되었습니다'
+            reopen: '청구서를 다시 열었습니다'
+            sent: '청구서를 보냈습니다'
+        exception:
+            accept: '청구서를 수락할 수 없습니다'
+            archive: '청구서를 보관할 수 없습니다'
+            cancel: '청구서를 취소할 수 없습니다'
+            pay: '청구서를 결제할 수 없습니다'
+            reopen: '청구서를 다시 열 수 없습니다'
+            sent: '청구서를 보낼 수 없습니다'
+        recurring:
+            action:
+                activate: '정기 청구서가 활성화되었습니다'
+                archive: '정기 청구서가 보관되었습니다'
+                cancel: '정기 청구서가 취소되었습니다'
+                complete: '정기 청구서의 일정이 모두 완료되었습니다'
+                edit: '정기 청구서가 초안으로 돌아갔습니다'
+                new: '정기 청구서가 초안 상태입니다'
+                pause: '정기 청구서가 일시중지되었습니다'
+                resume: '정기 청구서가 재개되었습니다'
+    view:
+        online: '온라인에서 청구서 보기: %url%'
+        payments: 결제
+        related_quote: '관련 견적서'
+        toolbar:
+            cancel: 취소
+            clone: 복제
+            copy_link: '고객용 링크 복사'
+            link_copied: '링크 복사됨'
+            more_actions: '더보기'
+            pay_now: '지금 결제'
+            reopen: 다시 열기
+            send: 보내기
+            send_reminder: '알림 보내기'
+            toggle_dropdown: '드롭다운 열기/닫기'
+            view_quote: '견적서 보기'
+    withholding: 원천징수
+label:
+    client: 고객
+    created: 생성일
+    description: 설명
+    email_address: '이메일 주소'
+    invoice: 청구서
+    loading: 로드 중...
+    name: 이름
+    'no': '아니요'
+    optional: 선택사항
+    options: 옵션
+    quote: 견적서
+    required: 필수
+    search: 검색
+    status: 상태
+    'yes': '예'
+layout:
+    add_company: '회사 추가'
+    api_keys: 'API 키'
+    aria:
+        logo: Tabler
+        open_create_menu: '만들기 메뉴 열기'
+        open_user_menu: '사용자 메뉴 열기'
+    data_export: '데이터 내보내기'
+    documentation: '문서'
+    feedback: '의견 보내기'
+    powered_by: 'Powered by'
+    profile: 프로필
+    sponsor: '후원'
+    unsplash_credit: 'Julian Zett의 고해상도 사진을 무료로 다운로드하여 자유롭게 사용하세요'
+licensing:
+    product:
+        remove_branding:
+            description: '청구서, 견적서, 이메일, 고객 포털에서 SolidInvoice 브랜딩을 제거합니다.'
+            label: '브랜딩 제거'
+        template:
+            description: '회사 한 곳에서 디자인 템플릿 하나를 기간 제한 없이 사용할 수 있습니다.'
+            label: '청구서 템플릿'
+mcp:
+    connected_apps:
+        empty: '아직 연결된 AI 에이전트가 없습니다.'
+        last_used: '마지막 사용'
+        never_used: '사용한 적 없음'
+        revoke: '액세스 취소'
+        scopes: 권한 범위
+        title: '연결된 앱'
+    consent:
+        authorize: 승인
+        company: 회사
+        heading: '%client% 앱이 SolidInvoice 계정에 액세스하려고 합니다'
+        permissions: '요청된 권한'
+        redirect: '콜백: %uri%'
+        remember: '이 앱과 회사에 대해 다시 묻지 않기'
+        revoke_hint: '이 앱의 액세스 권한은 언제든지 다음 페이지에서 취소할 수 있습니다:'
+        revoke_hint_link: '연결된 앱'
+        scope:
+            read: '청구서, 견적서, 고객, 결제, 세금, 상품, 통계 읽기'
+            write: '청구서, 견적서, 고객, 결제, 세금, 상품 생성 및 수정'
+        title: '애플리케이션 승인'
+    error:
+        title: '승인 오류'
+    upgrade:
+        contact_admin: '요금제를 업그레이드하고 MCP 액세스를 사용하려면 관리자에게 문의하세요.'
+        description: '현재 요금제에는 MCP 액세스가 포함되어 있지 않습니다. AI 에이전트와 도구를 승인하려면 구독을 업그레이드하세요.'
+        title: 'MCP 액세스를 사용할 수 없음'
+menu:
+    addons: 부가기능
+    products: 상품
+    top:
+        api: 'API 토큰'
+        custom_fields: '사용자 지정 필드'
+        integrations: 연동
+        logout: 로그아웃
+        profile: 프로필
+        settings: 설정
+        system: 시스템
+        tax: '세율'
+        users: 사용자
+notification:
+    flash:
+        added: '연동이 추가되었습니다'
+        deleted: '연동이 삭제되었습니다'
+        no_delete_permission: '이 연동을 삭제할 권한이 없습니다'
+        not_exist: '존재하지 않는 연동입니다'
+        updated: '연동이 수정되었습니다'
+        validation_errors: '입력 오류를 수정하세요'
+    integration:
+        add: '%type% 연동 추가'
+        configure_credentials: '알림 연동에 사용할 인증 정보를 설정하세요'
+        delete: '연동 삭제'
+        delete_confirm: '%name% 연동을 삭제하시겠습니까?'
+        delete_title: '연동 삭제'
+        delete_undone: '이 작업은 실행 취소할 수 없습니다'
+        delete_warning: '알림 연동이 제거되며 되돌릴 수 없습니다.'
+        save: '연동 저장'
+        save_button: '연동 저장'
+    marketplace:
+        all_providers: '전체 서비스'
+        browse: '연동 둘러보기'
+        clear_search: '검색어 지우기'
+        close_esc: '닫기(Esc)'
+        configure: 설정
+        configured: 설정됨
+        configured_title: '설정된 연동'
+        edit: '%name% 수정'
+        empty_subtitle: 'SMS나 채팅으로 알림을 보내려면 첫 알림 연동을 설정하세요.'
+        empty_title: '설정된 연동이 없습니다'
+        featured_providers: '추천 서비스'
+        heading: '알림 연동'
+        modal_title: '알림 연동 설정'
+        no_results: '검색어와 일치하는 연동이 없습니다'
+        search_aria: '알림 연동 검색'
+        search_placeholder: '연동 검색...'
+        subtitle: 'SMS 또는 채팅 플랫폼으로 알림을 보내세요'
+        title: 마켓플레이스
+    provider:
+        amazon_sns: 'Amazon SNS로 SMS 및 푸시 알림 보내기'
+        discord: 'Discord 서버로 메시지 보내기'
+        fake_chat: '개발 환경에서 채팅 알림 테스트'
+        fake_sms: '실제 메시지를 보내지 않고 SMS 알림 테스트'
+        generic: '%name% 서비스로 %type% 알림 보내기'
+        google_chat: 'Google Chat 스페이스로 알림 보내기'
+        mattermost: '직접 호스팅하는 팀 커뮤니케이션 도구'
+        message_bird: '글로벌 SMS 메시징 플랫폼'
+        microsoft_teams: 'Microsoft Teams 채널에 메시지 게시'
+        rocket_chat: '오픈소스 팀 채팅 플랫폼'
+        sinch: 'SMS 전송용 클라우드 커뮤니케이션 서비스'
+        slack: 'Slack 채널로 알림 보내기'
+        telegram: 'Telegram 봇으로 알림 보내기'
+        twilio: 'Twilio로 SMS 알림 보내기'
+        type_chat: 채팅
+        vonage: 'Vonage(이전 Nexmo)를 통한 안정적인 SMS 전송'
+    send_failed: '알림을 보내지 못했습니다. 설정에서 이메일 구성을 확인하세요.'
+    type:
+        chat: 채팅
+        sms: SMS
+        unknown: 알 수 없음
+notifications:
+    categories:
+        client: '고객 알림'
+        invoice: '청구서 알림'
+        other: '기타 알림'
+        payment: '결제 알림'
+        quote: '견적서 알림'
+    email_always_available: '이메일 알림은 항상 사용할 수 있습니다. 다른 채널로도 알림을 받으려면 연동을 추가하세요.'
+    email_channel: 이메일
+    empty:
+        description: '시스템에서 사용할 수 있는 알림 이벤트가 생기면 여기에 표시됩니다'
+        title: '사용 가능한 알림 없음'
+    events:
+        client_created:
+            description: '계정에 새 고객이 추가되었을 때'
+            title: '고객 추가'
+        invoice_overdue:
+            description: '청구서가 연체되었을 때(결제 기한이 지났지만 아직 대기 중인 경우)'
+            title: '청구서 연체'
+        invoice_reminder:
+            description: '결제 기한이 다가오거나 연체된 청구서에 대해 고객에게 보내는 알림'
+            title: '청구서 결제 알림'
+        invoice_reminder_stopped:
+            description: '연체된 청구서에 대한 마지막 자동 알림이 발송된 후 사용자에게 알림'
+            title: '직접 확인이 필요한 청구서'
+        invoice_status_changed:
+            description: '청구서 상태가 변경되었을 때(초안, 발송, 결제 완료 등)'
+            title: '청구서 상태 변경'
+        payment_received:
+            description: '청구서에 대한 결제를 받았을 때'
+            title: '결제 수령'
+        quote_status_changed:
+            description: '견적서 상태가 변경되었을 때(초안, 발송, 수락 등)'
+            title: '견적서 상태 변경'
+        recurring_invoice_created:
+            description: '정기 청구서에서 새 청구서가 자동으로 생성되었을 때'
+            title: '정기 청구서 생성'
+    flash:
+        saved: '알림 설정이 저장되었습니다.'
+    manage_integrations: '연동 관리'
+    notification_channels: '알림 채널'
+    save_preferences: '환경설정 저장'
+    subtitle: '알림을 받을 이벤트와 채널을 선택하세요'
+    title: '알림 환경설정'
+onboarding:
+    company:
+        description: '상호와 통화를 입력하세요. 다음 단계에서 첫 청구서를 작성하여 보냅니다.'
+        fields:
+            currency:
+                help: '청구서와 견적서에 사용할 통화입니다'
+                label: 통화
+            heard_about:
+                choices:
+                    ai_assistant: 'ChatGPT / Claude / AI 어시스턴트'
+                    colleague: '동료 또는 고객'
+                    github: 'GitHub / 직접 호스팅'
+                    google: 'Google 검색'
+                    invoice_received: '받은 청구서를 통해'
+                    launch: 'Product Hunt / Hacker News'
+                    other: 기타
+                    review_site: '리뷰 사이트(G2, Capterra)'
+                label: 'SolidInvoice를 어떻게 알게 되셨나요? (선택사항)'
+                other_placeholder: '어디에서 알게 되셨나요?'
+                placeholder: '하나를 선택하세요'
+            name:
+                help: '청구서와 견적서에 표시되는 상호입니다'
+                label: '회사 이름'
+                placeholder: '우리회사'
+        submit: '첫 청구서 작성하기'
+        title: '청구서를 보내는 회사는 어디인가요?'
+        welcome: '%app_name%에 오신 것을 환영합니다!'
+    flash:
+        first_invoice: '회사 설정이 완료되었습니다. 이제 마지막으로 고객을 추가하고 첫 청구서를 보내세요.'
+    page_title: '시작하기 - %app_name%'
+payment:
+    action:
+        pay: '지금 결제'
+    amount:
+        help: '결제할 금액을 입력하세요'
+        label: '결제 금액'
+    balance_remaining: '남은 금액'
+    capture_online:
+        help: '사용 설정하면 결제를 완료할 수 있도록 결제 게이트웨이로 이동합니다'
+        label: '온라인으로 결제 처리'
+    create:
+        credit: '크레딧:'
+        exception:
+            amount_exceeds_balance: '결제 금액이 미결제 잔액을 초과합니다'
+            invoice_cannot_be_paid: '이 청구서는 결제할 수 없습니다'
+            no_payment_methods: '현재 사용할 수 있는 결제 수단이 없습니다'
+            not_enough_credit: '사용 가능한 크레딧이 부족합니다'
+        invoice_date: '청구일'
+        payment_label: 결제
+        subtitle: '안전하게 결제를 완료하세요'
+        title: '청구서 #%id% 결제'
+    details: '결제 정보'
+    flash:
+        status:
+            authorized: '결제가 승인되었습니다'
+            cancelled: '결제가 취소되었습니다'
+            credit: '이 결제 금액이 계정 크레딧으로 전환되었습니다.'
+            expired: '결제가 만료되었습니다'
+            failed: '결제하지 못했습니다'
+            new: '새 결제가 생성되었습니다'
+            pending: '결제가 대기 중입니다'
+            refunded: '결제가 환불되었습니다'
+            success: '결제가 완료되었습니다'
+            suspended: '결제가 정지되었습니다'
+            unconfirmed: '아직 이 결제를 확인하지 못했습니다. 잠시 후 다시 확인하거나 결제 서비스 업체에 문의하세요.'
+            unknown: '알 수 없는 오류가 발생했습니다'
+    form:
+        help:
+            internal: '이 옵션을 선택하면 해당 결제 수단은 내부에서만 사용할 수 있습니다. 고객은 결제할 때 이 수단을 선택할 수 없습니다.'
+        label:
+            internal: '내부 전용'
+        payment_method:
+            placeholder: '결제 수단 선택'
+    gateway:
+        _fallback:
+            tagline: '이 게이트웨이로 결제를 받습니다.'
+        about:
+            title: '게이트웨이 정보'
+        authorize_net_aim:
+            display_name: 'Authorize.Net (AIM)'
+            tagline: '레거시 Authorize.Net AIM 연동입니다.'
+        badge:
+            advanced: 고급
+            recommended: 권장
+        bank_transfer:
+            display_name: '계좌 이체'
+            overview: '고객이 계좌 이체로 보낸 대금을 기록합니다. 고객이 어디로 입금할지 알 수 있도록 청구서에 계좌 정보를 기재하고, 입금이 확인되면 청구서를 결제 완료로 표시하세요.'
+            tagline: '계좌 이체로 받은 결제를 기록합니다.'
+        be2bill_direct:
+            display_name: 'Be2Bill Direct'
+            tagline: '레거시 Be2Bill 직접 연동입니다.'
+        be2bill_offsite:
+            display_name: 'Be2Bill Offsite'
+            tagline: '레거시 Be2Bill 호스팅 결제 페이지 연동입니다.'
+        card_terminal:
+            display_name: '카드 단말기'
+            overview: '보유한 카드 단말기로 직접 받은 결제를 기록합니다. SolidInvoice에서는 카드 결제가 이루어지지 않습니다. 단말기에서 결제가 승인되면 청구서를 결제 완료로 표시하세요.'
+            tagline: '보유한 단말기로 받은 카드 결제를 기록합니다.'
+        cash:
+            display_name: 현금
+            overview: '고객에게 받은 현금을 기록합니다. 온라인으로 청구되는 금액은 없으며, 현금을 받은 후 청구서를 결제 완료로 표시하면 됩니다.'
+            tagline: '직접 받은 현금 결제를 기록합니다.'
+        cheque:
+            display_name: 수표
+            overview: '고객에게 받은 수표를 기록합니다. 온라인으로 청구되는 금액은 없으며, 수표가 결제되면 청구서를 결제 완료로 표시하면 됩니다.'
+            tagline: '수표로 받은 결제를 기록합니다.'
+        compare:
+            title: '무엇을 선택해야 할지 모르시겠나요?'
+        custom:
+            display_name: '사용자 지정 결제 수단'
+            overview: '현지 전자지갑이나 SolidInvoice 목록에 없는 게이트웨이 등 원하는 결제 수단을 직접 설정합니다. 결제는 수동으로 기록합니다.'
+            tagline: '수동으로 기록하는 결제 수단을 직접 만듭니다.'
+        field:
+            enabled:
+                help: '이 결제 수단을 사용하려면 켜세요. 설정이 끝날 때까지는 꺼 두는 것이 좋습니다.'
+                label: 사용
+            name:
+                help: 'SolidInvoice에서 이 결제 수단을 구분하기 위한 이름입니다. 고객에게는 표시되지 않습니다. 예: "Stripe - 기본 계정"'
+                label: '표시 이름'
+                placeholder: '예: Stripe - 기본 계정'
+            paypal:
+                partner:
+                    help: 'Payflow 파트너입니다. 보통 "PayPal"입니다.'
+                    label: 파트너
+                password:
+                    help: 'PayPal API 인증 정보 화면에서 확인할 수 있습니다. 수정할 때 비워 두면 저장된 값이 유지됩니다.'
+                    label: 'API 비밀번호'
+                signature:
+                    help: 'PayPal API 인증 정보에 함께 표시된 긴 서명 문자열입니다.'
+                    label: 'API 서명'
+                username:
+                    help: 'PayPal 계정의 Account Settings > API access > NVP/SOAP API credentials에서 확인할 수 있습니다.'
+                    label: 'API 사용자 이름'
+                vendor:
+                    help: 'Payflow 가맹점 로그인(vendor) ID입니다.'
+                    label: '벤더/가맹점 로그인'
+            sandbox:
+                help: '테스트 인증 정보로 게이트웨이의 테스트 환경을 사용합니다. 실제 결제는 이루어지지 않습니다. 실제 결제를 받으려면 끄세요.'
+                label: '테스트(샌드박스) 모드'
+            stripe:
+                publishable_key:
+                    help: '"pk_"로 시작합니다. 브라우저에서 Stripe 계정을 식별하는 용도로만 쓰이므로 공개해도 안전합니다.'
+                    label: '게시 가능 키'
+                secret_key:
+                    help: '"sk_"로 시작합니다. 계정의 결제를 승인하는 키이므로 비공개로 유지하고 절대 공유하지 마세요.'
+                    label: '비밀 키'
+        klarna_checkout:
+            display_name: 'Klarna Checkout'
+            tagline: '레거시 Klarna 결제 연동입니다.'
+        klarna_invoice:
+            display_name: 'Klarna Invoice'
+            tagline: '레거시 Klarna 청구서 연동입니다.'
+        marketplace:
+            subtitle: '고객에게 결제받을 방법을 선택하거나 오프라인으로 받은 결제를 기록하세요.'
+        offline:
+            display_name: '오프라인 결제'
+            overview: '수표, 대면 카드 결제 등 앱 외부에서 받은 결제를 기록할 때 사용합니다. 자동으로 청구되는 금액은 없으며, 청구서를 결제 완료로 표시하기만 하면 됩니다.'
+            tagline: 'SolidInvoice 외부에서 받은 결제를 기록합니다.'
+        payex:
+            display_name: PayEx
+            tagline: '레거시 PayEx 연동입니다.'
+        paypal:
+            comparison: 'PayPal Express Checkout(권장): 일반 PayPal Business 계정으로 사용할 수 있으며 대부분의 경우에 적합합니다. PayPal Pro(Payflow): 고객이 사이트를 벗어나지 않고 결제할 수 있지만 유료 PayPal Payments Pro 또는 Payflow 계정이 필요합니다. PayPal에서 Pro를 별도로 설정해 준 경우에만 선택하세요.'
+            setup_label: 'PayPal API 인증 정보 받기'
+        paypal_express_checkout:
+            display_name: 'PayPal Express Checkout'
+            overview: 'PayPal Express Checkout을 사용하면 고객이 PayPal로 이동하여 결제를 승인한 후 SolidInvoice로 돌아옵니다. PayPal 잔액이나 신용카드/체크카드로 결제할 수 있으며, 카드 결제에는 PayPal 계정이 필요하지 않습니다.'
+            tagline: '고객이 PayPal 계정이나 카드로 결제할 수 있습니다.'
+        paypal_pro_checkout:
+            display_name: 'PayPal Pro (Payflow)'
+            overview: 'PayPal Pro(Payflow)는 고객을 PayPal로 이동시키지 않고 카드 결제를 처리합니다. 유료 PayPal Payments Pro 또는 Payflow 계정이 필요합니다. 계정이 없다면 PayPal Express Checkout을 사용하세요.'
+            tagline: '사이트에서 바로 카드 결제를 받습니다(PayPal Pro 계정 필요).'
+        section:
+            credentials:
+                subtitle: '계정을 연결하세요. 키는 결제 서비스 업체의 대시보드에서 확인할 수 있습니다.'
+                title: 인증 정보
+            details:
+                subtitle: 'SolidInvoice에서 이 결제 수단을 구분하는 방법입니다.'
+                title: 상세 정보
+            more:
+                subtitle: '추가 및 레거시 결제 서비스입니다. 이미 계정이 있는 경우에만 사용하세요.'
+                title: '기타 게이트웨이'
+            offline:
+                subtitle: '현금, 계좌 이체 등 SolidInvoice 외부에서 받은 결제를 기록합니다.'
+                title: '오프라인 및 수동 결제 수단'
+            online:
+                subtitle: '고객이 안전한 결제 페이지에서 카드로 결제하면 자동으로 처리됩니다.'
+                title: '온라인 결제 게이트웨이'
+        setup:
+            default_label: 'API 키를 받는 방법'
+        stripe:
+            comparison: 'Stripe Checkout(권장): Stripe에서 결제 페이지를 호스팅합니다. 설정이 가장 간단하고 가장 안전하며 별도의 규정 준수 작업이 필요 없습니다. Stripe.js: 카드 입력란이 SolidInvoice에 직접 포함되어 화면이 더 자연스럽게 이어지지만 PCI 규정 준수 책임이 커집니다. 잘 모르겠다면 Stripe Checkout을 선택하세요.'
+            setup_label: 'Stripe API 키 받기'
+        stripe_checkout:
+            display_name: 'Stripe Checkout'
+            overview: '고객이 Stripe에서 호스팅하는 안전한 결제 페이지로 이동하여 결제한 후 다시 돌아옵니다. 민감한 카드 정보를 모두 Stripe에서 처리하므로 카드 결제를 받는 가장 빠르고 안전한 방법입니다.'
+            tagline: 'Stripe에서 호스팅하는 안전한 결제 페이지로 카드 결제를 받습니다.'
+        stripe_js:
+            display_name: Stripe.js
+            overview: 'Stripe.js는 Stripe로 이동하는 대신 카드 입력란을 SolidInvoice에 직접 포함합니다. 결제 과정이 더 매끄럽지만 PCI 규정 준수 책임이 커집니다. 대부분의 경우 Stripe Checkout을 사용하는 것이 좋습니다.'
+            tagline: '카드 입력란을 SolidInvoice에 직접 포함합니다(고급).'
+    history:
+        title: '결제 내역'
+    invoice_details: '청구서 정보'
+    invoice_summary: '청구서 요약'
+    line_items: '청구 항목'
+    list:
+        grid:
+            amount: 금액
+            completed_date: '완료일'
+            invoice: 청구서
+            invoice_number: '청구서 번호'
+            message: 메시지
+            method: '결제 수단'
+        title: 결제
+    marketplace:
+        action:
+            configure: 설정
+        active:
+            title: '사용 중인 결제 수단'
+        badge:
+            configured: 설정됨
+            disabled: 사용 안 함
+            enabled: 사용 중
+            test_mode: '테스트 모드'
+        edit_aria: '%name% 수정'
+        empty:
+            browse: '결제 게이트웨이 둘러보기'
+            no_gateways: '검색어와 일치하는 게이트웨이가 없습니다'
+            no_methods: '설정된 결제 수단이 없습니다'
+            no_methods_hint: '왼쪽 마켓플레이스에서 게이트웨이를 선택하여 시작하세요.'
+        gateways:
+            title: '결제 게이트웨이'
+        modal:
+            close_title: '닫기(Esc)'
+            title: '결제 게이트웨이 설정'
+        search:
+            aria: '결제 게이트웨이 검색'
+            clear: '검색어 지우기'
+            placeholder: '게이트웨이 검색...'
+        tab:
+            active: 사용 중
+            marketplace: 마켓플레이스
+    menu:
+        main: 결제
+        methods: '결제 수단'
+        receipts: 영수증
+    method:
+        add: '결제 수단 추가'
+        credit: 크레딧
+        delete_has_payments: '연결된 결제 내역이 있어 결제 수단을 삭제할 수 없습니다'
+        deleted: '결제 수단이 삭제되었습니다'
+        invalid_gateway_name: '게이트웨이 이름 형식이 올바르지 않습니다'
+        label: '결제 수단'
+        not_found: '존재하지 않는 결제 수단입니다'
+        offline: 오프라인
+        online: 온라인
+        updated: '결제 수단이 수정되었습니다.'
+        validation_errors: '입력 오류를 수정하세요'
+    method_settings:
+        choice:
+            placeholder: '선택하세요'
+    methods:
+        available: '사용 가능한 결제 수단'
+        title: '결제 수단'
+    notes:
+        help: '이 메모는 내부용입니다'
+        label: 메모
+        placeholder: '이 결제에 대한 추가 메모를 입력하세요...'
+    receipt:
+        action:
+            download: '영수증 다운로드'
+            send: '영수증 보내기'
+            view: '영수증 보기'
+        amount_paid: '결제한 금액'
+        balance: '남은 금액'
+        confirm_send: '선택한 각 결제의 영수증을 해당 청구서의 연락처에 이메일로 보내시겠습니까?'
+        description: '청구서 #%invoice% 결제'
+        empty:
+            description: '받은 결제마다 영수증을 확인할 수 있습니다.'
+            title: '아직 영수증이 없습니다'
+        flash:
+            no_contacts: '청구서에 영수증을 받을 연락처가 없습니다.'
+            send_failed: '영수증을 보내지 못했습니다. 다시 시도하세요.'
+            sent: '영수증을 보냈습니다.'
+        form:
+            send:
+                help: '이 결제의 영수증을 청구서의 연락처에 이메일로 보냅니다'
+                label: '전자 영수증 보내기'
+        invoice_total: '청구서 합계'
+        list:
+            title: 영수증
+        modal:
+            recipients: 'PDF 사본이 첨부된 영수증을 이메일로 받을 사람:'
+        never_sent: '아직 보내지 않음'
+        number: '영수증 번호'
+        payment_date: '결제일'
+        pdf:
+            title: 영수증
+        received_from: '결제한 고객'
+        sent_at: '영수증 마지막 발송'
+        thank_you: '결제해 주셔서 감사합니다.'
+    record:
+        error:
+            amount_invalid: '금액은 "150.00"과 같은 십진수여야 합니다.'
+            amount_not_positive: '금액은 0보다 커야 합니다.'
+            amount_too_large: '금액이 너무 큽니다.'
+            amount_too_precise: '금액의 소수점 이하 자릿수가 %currency% 통화에서 허용하는 자릿수를 초과합니다.'
+            currency_mismatch: '결제 통화(%currency%)가 청구서 통화(%invoice_currency%)와 일치하지 않습니다.'
+            invoice_not_issued: '아직 발행되지 않은 청구서이므로 결제를 받을 수 없습니다.'
+            invoice_not_payable: '"%status%" 상태인 청구서는 결제를 받을 수 없습니다.'
+            method_unavailable: '"%method%" 결제 수단은 사용할 수 없습니다. 존재하지 않거나, 사용 중지되었거나, 온라인 게이트웨이입니다.'
+            no_client: '청구서에 고객이 없습니다.'
+            no_method: '사용 설정된 오프라인 결제 수단이 없습니다.'
+            paid_at_future: '결제일은 미래 날짜일 수 없습니다.'
+            paid_at_too_old: '결제일은 청구일보다 1년 넘게 앞설 수 없습니다.'
+    reference:
+        help: '이 결제의 참조 번호(선택사항)'
+        label: 참조 번호
+        placeholder: '예: 거래 ID, 수표 번호'
+    settings:
+        delete_aria: '결제 수단 삭제'
+        delete_modal:
+            confirm: '%name% 결제 수단을 삭제하시겠습니까?'
+            subtitle: '이 작업은 실행 취소할 수 없습니다'
+            title: '결제 수단 삭제'
+            warning: '결제 수단이 제거되며 되돌릴 수 없습니다.'
+        save: '결제 수단 저장'
+        save_aria: '결제 수단 저장'
+    stats:
+        failed: 실패
+        pending: 대기 중
+        this_month: '이번 달'
+        total_received: '총 수령액'
+    view:
+        title: '%amount% 결제'
+    void:
+        error:
+            credit_spent: '이 결제로 추가된 크레딧을 고객이 이미 사용하여 무효화할 수 없습니다.'
+            not_captured: '완료된 결제만 무효화할 수 있습니다.'
+            not_manual: '수동으로 기록한 결제만 무효화할 수 있습니다. 온라인 결제는 해당 게이트웨이에서 환불하세요.'
+            too_old: '결제는 결제일로부터 %days%일 이내에만 무효화할 수 있습니다.'
+payment_terms:
+    custom: 직접 지정
+    due_on_receipt: '수령 즉시 결제'
+    end_of_month: '당월 말'
+    end_of_next_month: '익월 말'
+    net_14: '14일 이내'
+    net_15: '15일 이내'
+    net_30: '30일 이내'
+    net_45: '45일 이내'
+    net_60: '60일 이내'
+    net_7: '7일 이내'
+    net_90: '90일 이내'
+pdf:
+    additional_information: '추가 정보'
+    page: '%page%/%total% 페이지'
+product:
+    add: '상품 추가'
+    details: '상품 정보'
+    edit: '상품 수정'
+    flash:
+        saved: '상품이 저장되었습니다'
+    form:
+        description: '이 상품의 이름, 설명, 가격, 기본 세금을 설정하세요'
+        no_tax: '세금 없음'
+        price: 가격
+        quantity: 수량
+        subtitle: '상품을 저장해 두면 클릭 한 번으로 청구서와 견적서에 추가할 수 있습니다'
+        tax: 세금
+    grid:
+        create: '상품 추가'
+        delete_confirm: '선택한 상품을 삭제하시겠습니까? 이미 이 상품을 사용한 청구서와 견적서에는 영향을 주지 않습니다.'
+        price: 가격
+        quantity: 수량
+        tax: 세금
+    picker:
+        manage: '상품 관리'
+        no_results: '상품을 찾을 수 없습니다'
+        placeholder: '+ 상품 추가…'
+        upgrade: '+ 상품 추가'
+    title: 상품
+profile:
+    api:
+        create: '토큰 만들기'
+        doc_link: 'API 문서'
+        doc_notice: 'API 사용 방법은 %link% 페이지에서 확인하세요.'
+        flash:
+            created: 'API 토큰이 생성되었습니다'
+            revoked: 'API 토큰이 취소되었습니다'
+        form:
+            description_placeholder: '이 토큰에 대한 설명(선택사항)...'
+            title: 'API 토큰 만들기'
+            title_created: 'API 토큰이 생성되었습니다'
+            title_new: '새 API 토큰 만들기'
+            token_confirmed: '토큰을 복사했습니다'
+            token_copied: 복사됨
+            token_copy: 복사
+            token_copy_warning: '지금 이 토큰을 복사하세요. 보안을 위해 다시 표시되지 않습니다.'
+            token_important: 중요
+            token_name: '토큰 이름'
+            token_usage: 'API 요청 시 X-API-TOKEN 헤더에 이 토큰을 사용하세요.'
+            token_value: '토큰 값'
+        grid:
+            last_used: '마지막 사용'
+            usage_count: '사용 횟수'
+        history:
+            description: '이 토큰으로 보낸 API 요청입니다.'
+            list:
+                date: 날짜
+                endpoint: 엔드포인트
+                ip: 'IP 주소'
+                method: 메서드
+                user_agent: '사용자 에이전트'
+            modal_title: 'API 요청 내역 - %name%'
+            status_code:
+                client_error: '4xx 클라이언트 오류'
+                redirect: '3xx 리디렉션'
+                server_error: '5xx 서버 오류'
+                success: '2xx 성공'
+        stats:
+            active_tokens: '활성 토큰'
+            calls_month: '이번 달 API 호출'
+            last_activity: '마지막 활동'
+            most_used: '가장 많이 사용한 토큰'
+        title: 'API 토큰'
+        tokens:
+            history: '내역 보기'
+            revoke: '토큰 취소'
+            used:
+                never: 없음
+    edit:
+        section:
+            personal:
+                description: '이름 및 연락처 정보'
+                title: '기본 정보'
+        subtitle: '개인 정보와 연락처 정보를 수정하세요'
+        success: '프로필이 수정되었습니다'
+        title: '프로필 수정'
+    nav:
+        api_keys: 'API 키'
+        change_password: '비밀번호 변경'
+        connected_apps: '연결된 앱'
+        data_export: '데이터 내보내기'
+        notifications: 알림
+        preferences: 환경설정
+        profile: 프로필
+        refer_and_earn: '추천하고 수익 받기'
+        two_factor: '2단계 인증'
+    password_change:
+        success: '비밀번호가 변경되었습니다'
+    show:
+        email: 이메일
+        first_name: '이름'
+        last_login: '마지막 로그인'
+        last_name: '성'
+        mobile: 휴대전화
+        personal:
+            description: '연락처 및 계정 정보'
+            title: '개인 정보'
+        security:
+            2fa_enabled: '2단계 인증을 사용 중입니다'
+            description: '계정 보안 설정 관리'
+            enable: 사용 설정
+            google:
+                badge: 연결됨
+                link: 'Google 계정을 연결하면 더 간편하게 로그인할 수 있습니다'
+                linked: 'Google 계정이 연결되어 있습니다'
+                sign_in: 'Google로 로그인'
+                title: 'Google 계정'
+            manage: 관리
+            password:
+                description: '계정을 안전하게 보호하려면 비밀번호를 변경하세요'
+                title: 비밀번호
+            title: 보안
+        title: '프로필 - %username%'
+        update_profile: '프로필 수정'
+quote:
+    action:
+        create:
+            success: '견적서가 생성되었습니다'
+        edit:
+            success: '견적서가 수정되었습니다'
+        pdf: PDF
+        print: 인쇄
+    amount_payable: '결제할 금액'
+    client:
+        choose: '고객 선택'
+        create: '지금 추가하세요'
+        create_new: '새 고객 정보'
+        empty: '아직 추가한 고객이 없습니다.'
+        inline:
+            currency_note: '이 고객에게는 시스템 기본 통화가 사용됩니다.'
+    clone:
+        success: '견적서가 복제되었습니다'
+    create:
+        new: '견적서 만들기'
+        subtitle: '고객에게 보낼 전문적인 견적서를 작성하세요'
+        title: '견적서 만들기'
+    custom_fields:
+        title: '사용자 지정 필드'
+    edit:
+        title: '견적서 수정'
+    email:
+        send_failed: '견적서 이메일을 보내지 못했습니다. 설정에서 이메일 구성을 확인하세요.'
+    external:
+        footer:
+            cta: '무료로 내 청구서 보내기'
+            description: '프리랜서와 소규모 사업자를 위한 청구 서비스'
+            powered_by: 'Powered by'
+        tagline: '전문적인 청구를 더 간편하게'
+    from: 공급자
+    grid:
+        quote_number: '견적서 번호'
+    id:
+        cancel: '견적서 ID 수정 취소'
+        edit: '견적서 ID 수정'
+        save: '견적서 ID 저장'
+    invoice_taxes:
+        add: '세금 추가'
+        heading:
+            direction: 적용 방식
+            note: 메모
+        informational: 참고용
+        remove: '세금 제거'
+        subtitle: '원천징수세나 정액 추가 요금처럼 문서 전체에 적용되는 세금을 추가하세요.'
+    item:
+        add: '항목 추가'
+        description:
+            add: '설명 추가'
+            label: '항목 설명'
+            placeholder: '서비스나 상품에 대한 설명을 입력하세요...'
+        heading:
+            name: 항목
+            price: 단가
+            qty: 수량
+        name:
+            label: '항목 이름'
+            placeholder: '예: 웹사이트 디자인'
+        remove: '항목 제거'
+        reorder: '항목 순서 변경: 드래그하거나 위쪽/아래쪽 화살표 키로 이동하세요'
+        reordered: '항목을 %total%개 중 %position%번째 위치로 이동했습니다'
+        tax:
+            add: '+ 세금 추가'
+            remove: '세금 제거'
+    items:
+        empty:
+            description: '첫 항목을 추가하세요'
+            title: '아직 항목이 없습니다'
+        title: '견적 항목'
+    label: '견적서 번호'
+    line_tax: '항목별 세금'
+    list:
+        title: 견적서
+    menu:
+        list: '견적서 목록'
+        main: 견적서
+    notes: 메모
+    pdf:
+        date: '견적일'
+        expired: 만료됨
+        expires_today: '오늘 만료'
+        prepared_for: '공급받는 자'
+        title: 견적서
+        total: '견적 합계'
+        valid_until: '유효 기한'
+    save:
+        draft: '초안으로 저장'
+        publish: 발행
+        send: '저장 후 보내기'
+        update: 저장
+    send:
+        verify_hint: '견적서를 보내려면 이메일 주소를 인증하세요. 이메일이 보이지 않으면 스팸함을 확인하거나'
+    send_to: '견적서를 받을 사람:'
+    stats:
+        accepted_quotes: 수락됨
+        declined_quotes: 거절됨
+        pending_quotes: 대기 중
+        total_quotes: '총 견적서'
+    subtotal: 소계
+    summary: '견적서 요약'
+    tabs:
+        active: 활성
+        archived: 보관됨
+        label: '견적서 목록 탐색'
+    template:
+        friendly:
+            greeting: '%name%님, 안녕하세요.'
+            intro: '함께 일하는 데 관심을 가져 주셔서 감사합니다. 요청하신 작업에 대한 견적서를 보내드립니다. 확인이 필요한 부분이 있으면 편하게 말씀해 주세요.'
+            signoff: '감사합니다. 곧 다시 연락드리겠습니다.'
+    terms: '거래 조건'
+    terms_notes:
+        title: '거래 조건 및 메모'
+        toggle: '거래 조건 및 메모 섹션 펼치기/접기'
+    title: '견적서 #%id%'
+    to: 공급받는 자
+    totals:
+        title: 요약
+    transition:
+        action:
+            accept: '견적서가 수락되어 청구서가 생성되었습니다'
+            archive: '견적서가 보관되었습니다'
+            cancel: '견적서가 취소되었습니다'
+            decline: '견적서가 거절되었습니다'
+            expire: '견적서가 만료되었습니다'
+            new: '견적서가 초안 상태입니다'
+            publish: '견적서가 발행되었습니다'
+            reopen: '견적서를 다시 열었습니다'
+            send: '견적서를 보냈습니다'
+            sent: '견적서를 보냈습니다'
+        exception:
+            accept: '견적서를 수락할 수 없습니다'
+            archive: '견적서를 보관할 수 없습니다'
+    valid_until: '유효 기한'
+    validity:
+        date_help: '유효 기간에 따라 설정됩니다. 직접 선택하려면 ''날짜 직접 지정''을 선택하세요.'
+        label: '유효 기간'
+        period:
+            14_days: '14일'
+            30_days: '30일'
+            60_days: '60일'
+            7_days: '7일'
+            90_days: '90일'
+            custom: '날짜 직접 지정'
+            none: '만료 없음'
+    view:
+        related_invoice: '관련 청구서'
+        toolbar:
+            accept: 수락
+            cancel: 취소
+            clone: 복제
+            decline: 거절
+            more_actions: '더보기'
+            publish_and_send: '발행 후 보내기'
+            reopen: 다시 열기
+            send: 보내기
+            toggle_dropdown: '드롭다운 열기/닫기'
+            view_invoice: '청구서 보기'
+    withholding: 원천징수
+saas:
+    action:
+        back: 뒤로
+        contact_support: '고객지원 문의'
+        contact_support_short: '고객지원 문의'
+    cancelled:
+        changed_mind: '마음이 바뀌셨나요?'
+        data_safe: '언제든지 다시 돌아오세요. 데이터는 안전하게 보관되며, 구독을 다시 활성화하면 그대로 사용할 수 있습니다.'
+        feature_clients: '고객 및 연락처 관리'
+        feature_history: '결제 내역 및 보고서 확인'
+        feature_invoices: '새 청구서 및 견적서 작성'
+        feature_payments: '고객에게 온라인 결제 받기'
+        feature_recurring: '정기 청구서 및 구독'
+        features_heading: '다시 활성화해야 사용할 수 있는 기능:'
+        reactivate: '구독 다시 활성화'
+        subtitle: '구독이 해지되었습니다. 원하실 때 언제든지 월 %price%에 다시 이용하실 수 있습니다.'
+        title: '떠나신다니 아쉽습니다'
+    change:
+        description: '다른 요금제를 선택하세요. 업그레이드는 즉시 적용됩니다. 무료 요금제로의 다운그레이드는 현재 결제 주기가 끝날 때 적용됩니다.'
+        heading: '요금제를 변경하세요'
+        title: '요금제 변경'
+    company:
+        access_other: '액세스할 수 있는 다른 회사가 있습니다.'
+        switch_to: '%company% 전환'
+    confirm:
+        feature: 기능
+        free_notice: '유료 요금제는 현재 결제 주기가 끝날 때까지 유지되며, 이후 자동으로 무료 요금제로 전환됩니다.'
+        heading: '%plan% 요금제로 다운그레이드하시겠습니까?'
+        paid_notice: '요금제가 즉시 %plan% 요금제로 변경됩니다. 변경사항은 결제 서비스 업체에서 처리하며, 일할 계산된 금액은 다음 청구서에 반영됩니다.'
+        title: '다운그레이드 확인'
+        what_changes: '달라지는 점'
+    feature:
+        approaching_limit: '요금제 한도에 가까워짐'
+        available_on_plan: '%plan% 요금제에서 사용할 수 있는 기능입니다.'
+        remaining: '%total%개 중 %remaining%개 남음'
+        upgrade_required: '업그레이드 필요'
+        upgrade_to: '%plan% 요금제로 업그레이드'
+    flash:
+        checkout_failed: '결제 세션을 만들지 못했습니다. 나중에 다시 시도하세요.'
+        downgrade_cancel_failed: '예약된 변경을 취소하지 못했습니다: %error%'
+        downgrade_cancelled: '예약된 요금제 변경이 취소되었습니다.'
+        downgrade_scheduled: '현재 결제 주기가 끝나면 요금제가 다운그레이드됩니다.'
+        free_plan_active: '무료 요금제가 활성화되었습니다.'
+        invalid_plan: '선택한 요금제가 올바르지 않습니다.'
+        invalid_token: '보안 토큰이 올바르지 않습니다. 다시 시도하세요.'
+        no_plans_available: '선택할 수 있는 구독 요금제가 없습니다.'
+        no_subscription: '구독을 찾을 수 없습니다.'
+        no_subscription_short: '구독을 찾을 수 없음'
+        plan_changed: '요금제가 변경되었습니다.'
+        plan_update_failed: '요금제를 변경하지 못했습니다: %error%'
+        plan_updated: '요금제가 변경되었습니다.'
+        subscription_activated: '구독이 활성화되었습니다.'
+        trial_ended_on_free: '체험 기간이 끝나 계정이 Free 요금제로 전환되었습니다. 지금까지 만든 데이터는 모두 그대로 있습니다.'
+        trial_started: '%date%까지 %plan% 요금제를 사용할 수 있습니다. 카드는 필요하지 않습니다.'
+        trial_upgraded: '이제 체험에 %plan% 요금제가 포함됩니다. 체험 종료일은 그대로 %date%입니다.'
+    menu:
+        billing: 구독
+    overview:
+        cancel_change: '변경 취소'
+        change_plan: '요금제 변경'
+        choose_to_continue: '계속하려면 요금제를 선택하세요.'
+        current_plan: '현재 요금제'
+        free: 무료
+        manage_payment_method: '결제 수단 관리'
+        next_renewal: '다음 갱신일'
+        past_due_message: '구독을 유지하려면 결제 정보를 업데이트하세요.'
+        past_due_title: '구독 요금 연체'
+        paused_message: '현재 구독이 일시중지된 상태입니다.'
+        pending_change_message: '%date%에 %plan% 요금제로 변경됩니다.'
+        pending_change_title: '요금제 변경 예약됨'
+        plan_features: '요금제 기능'
+        renewal: 갱신
+        renewal_none: —
+        started: 시작일
+        status:
+            active: 활성
+            cancelled: 해지됨
+            expired: 만료됨
+            inactive: 비활성
+            past_due: '연체'
+            paused: 일시중지됨
+            pending: 대기 중
+            trial: 체험
+            unpaid: 미납
+        title: 구독
+        trial_ended: '체험 기간이 끝났습니다.'
+        trial_ends: '체험 종료일'
+        trial_keep_features: '체험이 끝난 후에도 모든 기능을 계속 사용하려면 구독하세요.'
+    paused:
+        feature_clients: '고객 및 연락처 관리'
+        feature_invoices: '무제한 청구서 및 견적서'
+        feature_payments: '전문적인 결제 처리'
+        feature_recurring: '정기 청구서 및 구독'
+        feature_reports: '재무 보고서 및 현황'
+        features_heading: '재개하면 사용할 수 있는 기능:'
+        resume: '구독 재개'
+        subtitle: '구독이 일시중지된 동안에는 요금이 청구되지 않습니다. 언제든지 월 %price%에 구독을 재개하고 모든 기능을 다시 사용할 수 있습니다.'
+        title: '구독이 일시중지되었습니다'
+        while_paused: '일시중지 기간'
+        while_paused_message: '데이터는 안전하게 보관됩니다. 이 기간에는 요금이 청구되지 않지만, 재개할 때까지 기능을 사용할 수 없습니다.'
+    pending:
+        activate: '시작하기'
+        already_activated: '이미 활성화하셨나요?'
+        just_completed_message: '방금 결제를 마쳤다면 구독이 활성화되기까지 잠시 걸릴 수 있습니다. 페이지를 새로고침하거나 몇 초만 기다려 주세요.'
+        just_completed_title: '방금 결제를 완료하셨나요?'
+        need_help: '도움이 필요하신가요?'
+        secure_checkout: '안전한 결제 · 언제든지 해지 가능 · 숨겨진 수수료 없음'
+        secure_checkout_paid_trial: '안전한 결제 · 체험 중 언제든지 해지 가능 · 숨겨진 수수료 없음'
+        subtitle: '요금제를 선택하여 청구서, 온라인 결제, 보고서 기능을 모두 사용하세요. 언제든지 변경하거나 해지할 수 있습니다.'
+        subtitle_paid_trial: '요금제를 선택하고 결제 정보를 추가하면 바로 시작할 수 있습니다. 언제든지 해지할 수 있습니다.'
+        switch_company: '다른 회사로 전환'
+        title: 'SolidInvoice의 모든 기능을 사용하세요'
+        title_paid_trial: '요금제 선택'
+    plan:
+        choose: '요금제 선택'
+        continue_free: 'Free 요금제로 계속'
+        current: '현재 요금제'
+        included: 포함
+        just_getting_started: '이제 막 시작하셨나요?'
+        no_credit_card: '신용카드 불필요'
+        not_included: '미포함'
+        per_month: /월
+        recommended: 추천
+        subscribe: 구독
+        subscribe_to: '%plan% 요금제 구독'
+        unlimited: 무제한
+        your_current_plan: '현재 사용 중인 요금제'
+    pricing:
+        subtitle: '필요에 맞는 요금제를 선택하세요. 나중에 변경할 수 있습니다.'
+        title: '요금제를 선택하세요'
+    recurring:
+        feature_blocked: '현재 요금제에서는 정기 청구서를 사용할 수 없습니다.'
+        feature_blocked_upgrade: '현재 요금제에서는 정기 청구서를 사용할 수 없습니다. 이 정기 청구서를 활성화하려면 %plan% 요금제로 업그레이드하세요.'
+    trial_banner:
+        cancelled:
+            cta: '구독 갱신'
+            message: '구독이 해지되었습니다. %date%에 액세스가 종료됩니다.'
+            title: '구독 해지됨'
+        coupon:
+            cta: '%plan% 요금제 유지'
+            message: '체험이 %date%에 종료됩니다. %code% 코드로 첫 3개월 동안 %percent%% 할인된 가격에 %plan% 요금제를 계속 이용하세요.'
+            title: '%plan% 요금제 %percent%% 할인'
+        ending:
+            cta: '%plan% 요금제 유지'
+            message: '%plan% 요금제를 유지하면 체험 중인 모든 기능을 계속 사용할 수 있습니다.'
+            title: '%plan% 요금제 체험이 %date%에 종료됩니다'
+    trial_expired:
+        activate: '구독 활성화'
+        activate_save: '활성화하고 %percent%% 할인받기'
+        feature_clients: '고객 및 연락처 관리'
+        feature_invoices: '무제한 청구서 및 견적서'
+        feature_payments: '전문적인 결제 처리'
+        feature_recurring: '정기 청구서 및 구독'
+        feature_reports: '재무 보고서 및 현황'
+        features_heading: '계속 사용할 수 있는 기능:'
+        promo_code: '할인 코드'
+        promo_heading: '잠깐만요, %percent%% 할인 혜택을 드립니다'
+        promo_message: '지금 구독을 활성화하고 결제할 때 <strong>%code%</strong> 코드를 입력하면 <strong>첫 3개월 동안 %percent%% 할인</strong>을 받을 수 있습니다. 청구 업무를 중단 없이 이어가세요.'
+        title: '체험 기간이 끝났습니다'
+    trial_start:
+        after: '체험이 끝나면 %plan% 요금제로 돌아가며 모든 데이터가 유지됩니다.'
+        button: '%plan% 요금제 체험 시작'
+        move_up:
+            body: '체험이 %plan% 요금제로 변경되며 종료일은 그대로 %date%입니다. 카드는 필요하지 않습니다.'
+            button: '%plan% 요금제로 체험 변경'
+            heading: '%plan% 요금제 체험 추가'
+        no_card: '카드가 필요하지 않습니다.'
+        title: '%plan% 요금제 체험'
+    welcome:
+        cancel_anytime: '언제든지 해지 가능'
+        cancel_anytime_detail: '체험이 끝나기 전에 해지하면 비용이 전혀 들지 않습니다.'
+        cta_caption: '체험이 끝날 때까지 요금이 청구되지 않습니다.'
+        cta_no_trial: '모든 기능 사용하기'
+        included_heading: '포함된 기능'
+        just_completed_message: '방금 결제 정보를 입력했다면 확인하는 데 몇 초 정도 걸릴 수 있습니다. 페이지를 새로고침하거나 잠시 기다리면 자동으로 업데이트됩니다.'
+        just_completed_title: '방금 결제를 마치셨나요?'
+        need_help: '시작하기 전에 궁금한 점이 있으신가요?'
+        no_charge: '오늘 결제되는 금액 없음'
+        no_charge_detail: '무료 체험이 끝난 후에만 요금이 청구됩니다.'
+        plan_label: '선택한 요금제'
+        plan_then: '이후 월 %price%'
+        secure_checkout: '안전한 결제'
+        secure_checkout_detail: '카드 정보는 암호화되어 결제 서비스 업체에서 처리됩니다.'
+        subtitle_no_trial: '결제 정보를 추가하고 구독을 활성화하면 청구서 발송부터 입금 확인까지 한곳에서 처리할 수 있습니다.'
+        title: '%name%님, 환영합니다'
+        title_no_name: '환영합니다'
+        title_no_trial: '한 단계만 더 거치면 모든 기능을 사용할 수 있습니다'
+search:
+    at_least: '이상'
+    at_most: '이하'
+    available_qualifiers: '사용 가능한 한정자'
+    between_range: '범위 지정'
+    comparison_operators: '비교 연산자'
+    description: 설명
+    error: '검색하지 못했습니다. 다시 시도하세요.'
+    exact_match: '정확히 일치'
+    example_overdue: '모든 섹션의 연체 항목'
+    example_paid: '금액이 500을 초과하는 결제 완료된 청구서'
+    example_payments: '금액이 큰 순으로 정렬한 결제'
+    example_pending: 'Acme Corp와 관련된 대기 중인 항목'
+    example_queries: '검색 예시'
+    example_quotes: '2024년 1월 1일 이후에 생성된 견적서'
+    filter_amount: '금액으로 필터링'
+    filter_client: '고객 이름으로 필터링'
+    filter_created: '생성일로 필터링'
+    filter_status: '상태로 필터링'
+    greater_than: '초과'
+    groups:
+        clients: 고객
+        contacts: 연락처
+        invoices: 청구서
+        payments: 결제
+        quotes: 견적서
+        recurring_invoices: '정기 청구서'
+    guide: '검색 도움말'
+    guide_title: '검색 도움말'
+    intro: '검색어를 입력하면 모든 섹션에서 검색합니다. 한정자를 사용하면 결과의 범위를 좁힐 수 있으며, 한 번에 여러 한정자를 함께 사용할 수 있습니다.'
+    less_than: '미만'
+    limit_section: '특정 섹션에서만 검색'
+    no_results: '검색 결과 없음'
+    operators_apply_to: '%amount%, %created% 한정자에 적용'
+    placeholder: 검색...
+    qualifier: 한정자
+    qualifiers:
+        amount: 금액
+        client: 고객
+        created: 생성일
+        in: 범위
+        sort: 정렬
+        status: 상태
+    remove_filter: 제거
+    searching: 검색 중...
+    sort_results: '결과 정렬'
+    supports_operators: '비교 연산자와 범위를 지원합니다. 아래를 참고하세요'
+    values_syntax: '값/구문'
+security:
+    login:
+        login: 로그인
+        login_with_google: 'Google로 로그인'
+        no_account: '아직 계정이 없으신가요?'
+        or: 또는
+        register_now: '가입하기'
+    register:
+        cta: '무료 계정 만들기'
+        features:
+            clients:
+                description: '모든 고객 정보를 한곳에서 체계적으로 관리하세요'
+                title: '고객 관리'
+            invoices:
+                description: '보기 좋은 맞춤 청구서를 몇 초 만에 만드세요'
+                title: '전문적인 청구서'
+            payments:
+                description: '온라인으로 결제를 받고 모든 거래를 추적하세요'
+                title: '결제 추적'
+            subtitle: '수많은 프리랜서와 소규모 사업자가 SolidInvoice로 재무를 관리하고 있습니다'
+            tax:
+                description: '세금을 자동으로 계산하고 상세 보고서를 확인하세요'
+                title: '세금 관리'
+            title: '몇 분 만에 청구를 시작하세요'
+        heading: '무료 계정 만들기'
+        links:
+            google: 'Google로 가입'
+            login: '이미 계정이 있으신가요?'
+            signin: '로그인'
+        password: 비밀번호
+        placeholders:
+            email: your@email.com
+            password: '안전한 비밀번호 만들기'
+        show_password: '비밀번호 표시'
+        subheading: '지금 SolidInvoice를 시작하세요'
+        terms_agreement: '이용약관 및 개인정보처리방침에 동의합니다'
+        terms_agreement_html: '<a href="https://solidinvoice.co/terms-of-service" target="_blank" class="link-primary" rel="external noreferrer noopener">이용약관</a> 및 <a href="https://solidinvoice.co/privacy-policy" target="_blank" class="link-primary" rel="external noreferrer noopener">개인정보처리방침</a>에 동의합니다'
+        title: 가입
+        trust:
+            control: '내 데이터는 내가 관리'
+            encryption: '은행 수준의 암호화'
+            opensource: '오픈소스'
+    two_factor:
+        code_aria_label: '6자리 인증 코드 입력'
+        code_placeholder: '000000'
+        email:
+            check_inbox: '받은편지함과 스팸함을 확인하세요'
+            description: '이메일 주소로 6자리 인증 코드를 보냈습니다'
+            expires: '코드는 10분 후에 만료됩니다'
+            no_code: '코드를 받지 못하셨나요?'
+            resend: '코드 다시 보내기'
+            title: '이메일 인증'
+        lost_authenticator: '인증 앱을 사용할 수 없나요? 대신 %link_start%백업 코드%link_end%를 사용하세요.'
+        security_notice: '계정을 보호하기 위한 추가 보안 단계입니다'
+        settings:
+            backup:
+                description: '인증 기기를 사용할 수 없을 때 이 코드를 사용하세요'
+                download: 다운로드
+                download_text: '텍스트 파일로 다운로드'
+                important: '중요:'
+                regenerate: '코드 다시 생성'
+                save_notice: '이 코드를 안전한 곳에 보관하세요. 각 코드는 한 번만 사용할 수 있습니다.'
+                store_safely: '안전한 곳에 보관하세요. 각 코드는 한 번만 사용할 수 있습니다'
+                title: '백업 코드'
+                view: '코드 보기'
+            disable: 사용 중지
+            email:
+                codes_sent_to: '코드를 받을 주소'
+                description: '로그인할 때 이메일로 인증 코드를 받습니다'
+                title: '이메일 인증'
+            enable: 사용 설정
+            modal:
+                enter_code: '앱에 표시된 6자리 코드를 입력하세요'
+                manual_entry: '스캔할 수 없나요? 직접 입력하세요'
+                manual_instruction: '인증 앱에 이 코드를 입력하세요:'
+                qr_alt: 'QR 코드'
+                scan_instruction: '인증 앱으로 이 QR 코드를 스캔하세요'
+                scan_qr: 'QR 코드 스캔'
+                setup_title: '인증 앱 설정'
+                verify_code: '코드 확인'
+                verify_enable: '확인 및 사용 설정'
+            set_up: '설정'
+            status:
+                disabled: 사용 안 함
+                enabled: 사용 중
+            totp:
+                configured: '인증 앱이 설정되어 사용할 수 있습니다'
+                description: 'Google Authenticator, Authy 등의 앱으로 인증합니다'
+                not_configured: '인증 앱을 설정하여 보안을 강화하세요'
+                title: '인증 앱'
+            trusted:
+                badge: '신뢰함'
+                description: '신뢰할 수 있는 기기로 등록되어 2단계 인증이 필요하지 않습니다'
+                note: '이 기기에서는 인증 코드를 요청하지 않습니다'
+                revoke: '신뢰 해제'
+                title: '신뢰할 수 있는 기기'
+        subtitle: '계정 보안을 한층 더 강화하세요'
+        title: '2단계 인증'
+        totp:
+            description: '인증 앱에 표시된 인증 코드를 입력하세요'
+        trust_device: '30일 동안 이 기기 신뢰'
+        try_another_method: '다른 인증 방법 사용'
+        use_email: '이메일 사용'
+        use_totp: '인증 앱 사용'
+        verification_code: '인증 코드'
+        verify_continue: '확인 후 계속'
+settings:
+    address:
+        city: 시/군/구
+        city_placeholder: 시/군/구
+        country: 국가
+        state: '시/도'
+        state_placeholder: '시/도'
+        street1: '주소'
+        street1_placeholder: '도로명 주소'
+        street2: '상세 주소'
+        street2_placeholder: '아파트, 동, 호수 등(선택사항)'
+        zip: '우편번호'
+        zip_placeholder: '우편번호'
+    bcc_address:
+        help: '발송되는 모든 %type% 이메일의 숨은 참조 사본을 받습니다.'
+    description:
+        design:
+            template: '고객이 보는 모든 곳(PDF 다운로드, 이메일, 고객 포털)에서 청구서와 견적서에 사용되는 디자인 템플릿입니다.'
+        invoice:
+            bcc_address: '이 주소로 청구서의 숨은 참조 사본을 보냅니다'
+            email_subject: '제목에 청구서 ID를 넣으려면 원하는 위치에 {id}를 입력하세요'
+            id_generation:
+                id_prefix: '예: INV-'
+                id_suffix: '예: -INV'
+            payment_terms: '새 청구서의 기본 결제 조건입니다. 고객별로 다르게 지정할 수 있습니다.'
+            reminder:
+                enabled: '청구서 자동 결제 알림 사용'
+                pre_due_days: '결제 기한 며칠 전에 사전 알림을 보낼지 설정(0이면 사용 안 함)'
+                pre_due_enabled: '청구서 결제 기한 전에 알림 보내기'
+            watermark: '청구서에 상태를 워터마크로 표시합니다'
+        payment:
+            receipt:
+                auto_send: '결제를 받을 때마다 고객에게 이메일로 영수증을 보냅니다'
+        quote:
+            bcc_address: '이 주소로 견적서의 숨은 참조 사본을 보냅니다'
+            email_subject: '제목에 견적서 ID를 넣으려면 원하는 위치에 {id}를 입력하세요'
+            id_generation:
+                id_prefix: '예: QUOT-'
+                id_suffix: '예: -QUOT'
+            watermark: '견적서에 상태를 워터마크로 표시합니다'
+        system:
+            domain:
+                custom_domain: '이 회사의 사용자 지정 도메인입니다(기본 URL을 사용하려면 비워 두세요).'
+    email_subject:
+        help: '{id}를 입력하면 %type% 번호가 표시됩니다. 예: "새 %type% - #{id}"'
+        placeholder: '새 %type% - #{id}'
+    logo:
+        help: '권장: 200x200px 이상의 정사각형 이미지, PNG 또는 JPG 형식'
+    mail_transport:
+        provider:
+            label: '메일 서비스'
+            placeholder: '메일 서비스 선택'
+    numbering:
+        description: '%type% 번호의 생성 방식을 설정하세요.'
+    numbering_strategy:
+        help: '%type% ID의 생성 방식을 선택하세요.'
+    page:
+        company:
+            business_address: '사업장 주소'
+            business_details: '사업자 정보'
+            contact_details: '연락처 정보'
+            contact_email: '연락처 이메일'
+            contact_email_placeholder: contact@yourcompany.com
+            contact_help: '이 정보는 청구서와 견적서에 표시됩니다.'
+            currency: '기본 통화'
+            currency_help: '새 청구서와 견적서에 사용되는 기본 통화입니다. 이미 발행한 청구서와 견적서의 통화는 변경되지 않습니다.'
+            logo: '회사 로고'
+            name: '회사 이름'
+            name_placeholder: '회사 이름'
+            phone: '전화번호'
+            phone_placeholder: '02-1234-5678'
+            profile: '회사 프로필'
+        danger:
+            delete: '회사 삭제'
+            delete_help: '회사와 관련된 모든 데이터를 영구적으로 삭제합니다. 이 작업은 실행 취소할 수 없습니다.'
+            modal:
+                company_name_aria: '입력할 회사 이름'
+                confirm_prompt: '삭제하려면 아래에 표시된 회사 이름을 똑같이 입력하세요:'
+                input_placeholder: '확인을 위해 회사 이름 입력'
+                title: '회사 삭제 확인'
+                warning: 경고
+                warning_help: '이 작업을 실행하면 회사와 함께 청구서, 견적서, 고객, 결제 등 관련된 모든 데이터가 영구적으로 삭제됩니다. 실행 취소할 수 없습니다.'
+            title: '위험 구역'
+        design:
+            template:
+                available: '내 템플릿'
+                default: 기본
+                more: '다른 템플릿'
+                more_help: '각 템플릿은 이 회사에서 사용할 수 있도록 한 번만 구매하면 됩니다. 사용하려면 잠금 해제하세요.'
+                preview_full: '전체 미리보기 열기'
+                preview_title: '템플릿 미리보기'
+                subtitle: '고객이 보는 모든 곳(PDF 다운로드, 이메일, 고객 포털)에서 청구서와 견적서에 사용할 디자인을 선택하세요.'
+                title: '청구서 및 견적서 템플릿'
+                unlock: 잠금 해제
+                unlock_continue: '결제 계속하기'
+                unlock_price: '%price%(일회성 결제)'
+                unlock_scope: '%company% 전용으로 이 템플릿이 잠금 해제되며 향후 업데이트도 포함됩니다. 다른 회사에서 사용하려면 별도의 라이선스가 필요합니다.'
+                unlock_title: '%company%에서 "%template%" 잠금 해제'
+        display:
+            title: '표시 설정'
+            watermark: '상태 워터마크 표시'
+        domain:
+            custom_domain: '사용자 지정 도메인'
+            dns_footer: 'CNAME이 설정되면 사용자 지정 도메인이 자동으로 SolidInvoice에 연결됩니다. 추가 작업은 필요하지 않습니다.'
+            dns_help: '저장한 후 DNS 서비스 업체에서 CNAME 레코드를 추가하여 도메인을 SolidInvoice에 연결하세요. DNS 변경사항이 적용되기까지 최대 24시간이 걸릴 수 있습니다.'
+            dns_name: '이름/호스트'
+            dns_title: 'DNS 설정 필요'
+            dns_type: 유형
+            dns_value: '값/대상'
+            subtitle: '기본 URL 대신 내 도메인(예: invoices.yourcompany.com)으로 SolidInvoice를 제공하세요.'
+            title: 도메인
+        email:
+            bcc: '숨은 참조 이메일 주소'
+            delivery:
+                subtitle: '이메일 전송 서비스를 선택하고 설정하세요.'
+                title: '이메일 전송'
+            notifications: '이메일 알림'
+            sender:
+                from_address: '보내는 이메일 주소'
+                from_address_help: '회신이 이 주소로 전송됩니다.'
+                from_name: '보내는 사람 이름'
+                from_name_help: '"보낸 사람"란에 표시되는 이름입니다.'
+                from_name_placeholder: '회사 이름'
+                subtitle: '받는 사람에게 이메일이 어떻게 표시될지 설정하세요.'
+                title: '보내는 사람 정보'
+            subject: '이메일 제목'
+        general:
+            title: '일반 설정'
+        numbering:
+            example: '예:'
+            prefix: 'ID 접두사'
+            prefix_help: '번호 앞에 추가됩니다. 예: "INV-"를 입력하면 INV-001'
+            strategy: '번호 생성 방식'
+            suffix: 'ID 접미사'
+            suffix_help: '번호 뒤에 추가됩니다. 예: "-2024"를 입력하면 001-2024'
+            title: '번호 체계'
+        payment_terms:
+            help: '새 청구서에 이 조건이 기본으로 적용됩니다. 고객별로 다른 조건을 지정할 수도 있습니다. ''직접 지정''을 선택하면 결제 기한을 직접 입력합니다.'
+            label: '기본 결제 조건'
+            title: '결제 조건'
+        receipt:
+            auto_send: '영수증 자동 발송'
+            auto_send_help: '온라인 결제, 앱에 기록한 결제, API를 통한 결제 등 결제를 받을 때마다 PDF 사본이 첨부된 영수증을 청구서의 연락처에 이메일로 보냅니다. 결제를 직접 기록할 때는 발송 여부를 따로 선택할 수 있습니다.'
+            title: '결제 영수증'
+        reminder:
+            enable: '자동 알림 사용'
+            enable_help: '사용 설정하면 아래 일정에 따라 결제 알림이 자동으로 발송됩니다.'
+            how_help: '알림은 매일 오전 9시에 발송됩니다. 청구서마다 자동 알림이 최대 4회(결제 기한 전 1회, 연체 후 3회) 발송됩니다. 마지막 알림이 발송되면 청구서를 직접 처리하도록 안내하는 알림을 보내드립니다. 결제 완료된 청구서에는 알림이 발송되지 않습니다.'
+            how_label: '작동 방식:'
+            overdue:
+                subtitle: '청구서가 연체되면 1일, 7일, 14일 후에 자동 알림이 발송됩니다. 마지막(14일) 알림 후에는 직접 후속 조치를 할 수 있도록 내부 사용자에게 알림이 발송됩니다.'
+                title: '연체 알림 일정'
+                tone_help: '연체 기간이 길어질수록 알림 문구가 강해집니다. 1일에는 정중하게, 7일에는 단호하게, 14일에는 긴급하게 안내합니다.'
+                tone_label: '단계별 어조:'
+            pre_due:
+                days: '결제 기한 전 일수'
+                days_help: '결제 기한 며칠 전에 알림을 보낼지 입력하세요(0이면 결제 기한 당일에 발송).'
+                enable: '사전 알림 사용'
+                subtitle: '고객이 제때 결제할 수 있도록 결제 기한 전에 정중한 알림을 보냅니다.'
+                title: '결제 기한 사전 알림'
+            subtitle: '대기 중인 청구서에 대해 고객에게 결제 알림을 자동으로 보냅니다. 알림은 결제 기한 전과 연체 후 일정한 간격으로 발송됩니다.'
+            title: '결제 알림'
+        save: '설정 저장'
+        tab:
+            design: 디자인
+            email: 이메일
+            invoice: 청구서
+            payment: 결제
+            quote: 견적서
+            system: 회사
+    save: 저장
+    saved:
+        success: '설정이 저장되었습니다.'
+    upgrade:
+        activate: '구독 활성화'
+        activate_tooltip: '이 기능을 사용하려면 구독을 활성화하세요'
+        label: '요금제 업그레이드'
+        label_plan: '%plan% 요금제로 업그레이드'
+        tooltip: '이 기능을 사용하려면 요금제를 업그레이드하세요'
+        tooltip_plan: '이 기능을 사용하려면 %plan% 요금제로 업그레이드하세요'
+    watermark:
+        help: '%type% 문서에 워터마크(예: 결제 완료, 초안)를 표시합니다.'
+status:
+    accepted: 수락됨
+    active: 활성
+    archived: 보관됨
+    authorized: 승인됨
+    cancelled: 취소됨
+    captured: 결제 완료
+    complete: 완료
+    completed: 완료
+    credit: 크레딧
+    declined: 거절됨
+    disabled: 사용 안 함
+    draft: 초안
+    expired: 만료됨
+    failed: 실패
+    inactive: 비활성
+    issued: 발행됨
+    new: 신규
+    overdue: 연체
+    paid: 결제 완료
+    paused: 일시중지됨
+    pending: 대기 중
+    processing: 처리 중
+    refunded: 환불됨
+    suspended: 정지됨
+    unknown: 알 수 없음
+tax:
+    category:
+        exempt: 면세
+        out_of_scope: '과세 대상 아님'
+        reverse_charge: '대리납부'
+        standard: 일반 과세
+        zero_rated: 영세율
+    company_identifiers:
+        add: '납세자 번호 추가'
+        description: '사업자의 납세자 번호(VAT, GST, TIN, ABN 등)를 추가하세요. 발행하는 청구서와 견적서에 표시됩니다.'
+        empty: '설정된 납세자 번호가 없습니다. 청구서에 표시하려면 추가하세요.'
+        label: 유형
+        other: 기타
+        primary: 기본
+        remove: '납세자 번호 제거'
+        save: '납세자 번호 저장'
+        title: '회사 납세자 번호'
+        value: 번호
+    default_rate:
+        gst: 'GST %rate%%'
+        vat: '부가세 %rate%%'
+    direction:
+        additive: 가산
+        deductive: 차감
+        informational: 참고용
+    exclusive: 세금 별도
+    flat_rate: '정액'
+    grid:
+        category: 분류
+        delete_confirm: "선택한 세율을 삭제하시겠습니까?\n\n세율을 삭제하면 해당 세율을 사용하는 모든 청구서와 견적서에서 제거되어 합계 금액이 달라집니다."
+        rate: 세율
+        type: 유형
+    inclusive: 세금 포함
+    invoice_tax:
+        note:
+            label: 메모
+            placeholder: '메모(선택사항, 예: 부가세 대리납부 안내)'
+        tax:
+            placeholder: '세금 선택'
+    line_tax:
+        tax:
+            placeholder: '세금 없음'
+    rates:
+        add: '세율 추가'
+        details: '세금 정보'
+        edit: '세율 수정'
+        explanation: "<b>세금 포함</b>: 항목 가격에 세금이 이미 포함되어 있습니다<br />\n<b>세금 별도</b>: 항목 가격에 세금을 더하여 계산합니다<br />\n<b>정액</b>: 항목 가격과 관계없이 고정된 금액을 부과합니다<br />\n"
+        flash:
+            saved: '세율이 저장되었습니다'
+        form:
+            description: '세율 정보와 계산 방법을 설정하세요'
+            subtitle: '청구서와 견적서에 적용할 세율을 설정하세요'
+        title: '세율'
+        type:
+            select: 선택
+users:
+    empty:
+        description: '첫 팀원을 초대하여 함께 작업해 보세요.'
+        title: '아직 사용자가 없습니다'
+    grid:
+        invitation:
+            actions:
+                resend: '초대 다시 보내기'
+            batch_delete_confirm: '선택한 초대를 삭제하시겠습니까?'
+            delete_confirm: '이 초대를 삭제하시겠습니까?'
+            expires: 만료일
+            invited: 초대일
+            invited_by: '초대한 사용자'
+        joined: 가입일
+        never_logged_in: 없음
+    invitation:
+        accept:
+            success: '초대를 수락했습니다. 이제 로그인할 수 있습니다.'
+        already_member: '이미 회사에 액세스할 수 있는 사용자입니다.'
+        delete:
+            success: '초대가 삭제되었습니다.'
+        success: '초대를 보냈습니다.'
+    invitations:
+        empty:
+            description: '모든 초대가 수락되었거나 대기 중인 초대가 없습니다.'
+            title: '대기 중인 초대 없음'
+    invite:
+        details:
+            description: '초대할 사람의 이메일 주소를 입력하세요'
+            title: '초대 정보'
+        email:
+            help: '계정 설정 방법이 담긴 초대 이메일이 전송됩니다'
+            label: '이메일 주소'
+        info: '초대받은 사용자에게 초대를 수락하고 계정을 설정할 수 있는 링크가 이메일로 전송됩니다. 초대 링크는 7일 후에 만료됩니다.'
+        send: '초대 보내기'
+        subtitle: '새 사용자를 조직에 초대하세요'
+        title: '사용자 초대'
+    invite_user: '사용자 초대'
+    stats:
+        active_users: '활성 사용자'
+        pending_invitations: '대기 중인 초대'
+        recently_joined: '최근 가입(30일)'
+    tabs:
+        active_users: '활성 사용자'
+        pending_invitations: '대기 중인 초대'
+    title: 사용자

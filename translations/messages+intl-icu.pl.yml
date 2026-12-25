@@ -1,0 +1,64 @@
+client:
+    stats:
+        paid_count: '{count, plural, one {# opłacona} few {# opłacone} many {# opłaconych} other {# opłaconej}}'
+        pending_count: '{count, plural, one {# oczekująca} few {# oczekujące} many {# oczekujących} other {# oczekującej}}'
+company:
+    create:
+        trial_duration: '{years, plural, =0 {} one {# rok } few {# lata } many {# lat } other {# roku }}{months, plural, =0 {} one {# miesiąc } few {# miesiące } many {# miesięcy } other {# miesiąca }}{days, plural, =0 {} one {# dzień} few {# dni} many {# dni} other {# dnia}}'
+custom_field:
+    delete_confirm: '{count, plural, =0 {Usunąć „{label}”?} one {Usunąć „{label}”? To pole jest wypełnione w # rekordzie. Jego wartość zostanie trwale usunięta.} few {Usunąć „{label}”? To pole jest wypełnione w # rekordach. Jego wartości zostaną trwale usunięte.} many {Usunąć „{label}”? To pole jest wypełnione w # rekordach. Jego wartości zostaną trwale usunięte.} other {Usunąć „{label}”? To pole jest wypełnione w # rekordu. Jego wartości zostaną trwale usunięte.}}'
+    form:
+        type:
+            locked: '{count, plural, one {To pole ma # wartość, więc nie można zmienić jego typu. Aby go zmienić, usuń pole i utwórz je ponownie.} few {To pole ma # wartości, więc nie można zmienić jego typu. Aby go zmienić, usuń pole i utwórz je ponownie.} many {To pole ma # wartości, więc nie można zmienić jego typu. Aby go zmienić, usuń pole i utwórz je ponownie.} other {To pole ma # wartości, więc nie można zmienić jego typu. Aby go zmienić, usuń pole i utwórz je ponownie.}}'
+    values: '{count, plural, one {# wartość} few {# wartości} many {# wartości} other {# wartości}}'
+dashboard:
+    charts:
+        revenue_subtitle: '{count, plural, one {Ostatni miesiąc} few {Ostatnie # miesiące} many {Ostatnie # miesięcy} other {Ostatnie # miesiąca}}'
+    checklist:
+        tasks_remaining: '{count, plural, one {Został # krok do zrobienia w wolnej chwili} few {Zostały # kroki do zrobienia w wolnej chwili} many {Zostało # kroków do zrobienia w wolnej chwili} other {Zostało # kroku do zrobienia w wolnej chwili}}'
+    hero:
+        currency_breakdown: '{count, plural, one {w 1 walucie} few {osobno dla każdej waluty} many {osobno dla każdej waluty} other {osobno dla każdej waluty}}'
+datagrid:
+    selected: '{count, plural, one {zaznaczony} few {zaznaczone} many {zaznaczonych} other {zaznaczonego}}'
+feature:
+    trial_start: '{count, plural, one {Wypróbuj plan {plan} za darmo przez # dzień} few {Wypróbuj plan {plan} za darmo przez # dni} many {Wypróbuj plan {plan} za darmo przez # dni} other {Wypróbuj plan {plan} za darmo przez # dnia}}'
+invoice:
+    pdf:
+        due_in_days: '{days, plural, one {Termin płatności za # dzień} few {Termin płatności za # dni} many {Termin płatności za # dni} other {Termin płatności za # dnia}}'
+        overdue_by: '{days, plural, one {# DZIEŃ PO TERMINIE} few {# DNI PO TERMINIE} many {# DNI PO TERMINIE} other {# DNIA PO TERMINIE}}'
+    recurring:
+        schedule_summary:
+            after: '{frequency}, od {start} do {end} ({count, plural, one {# faktura} few {# faktury} many {# faktur} other {# faktury}})'
+            never: '{frequency}, od {start}'
+            'on': '{frequency}, od {start} do {end}'
+        view_all: '{count, plural, one {Pokaż # fakturę} few {Pokaż wszystkie # faktury} many {Pokaż wszystkie # faktur} other {Pokaż wszystkie # faktury}}'
+    reminder_email:
+        overdue_14: '{days, plural, one {Faktura {invoice} pozostaje nieopłacona # dzień po terminie.} few {Faktura {invoice} pozostaje nieopłacona # dni po terminie.} many {Faktura {invoice} pozostaje nieopłacona # dni po terminie.} other {Faktura {invoice} pozostaje nieopłacona # dnia po terminie.}} To nasze ostatnie automatyczne przypomnienie. Aby uniknąć przerwania usług, prosimy o natychmiastową zapłatę. W sprawie ustalenia warunków spłaty prosimy o kontakt.'
+        overdue_7: '{days, plural, one {Termin płatności faktury {invoice} minął # dzień temu.} few {Termin płatności faktury {invoice} minął # dni temu.} many {Termin płatności faktury {invoice} minął # dni temu.} other {Termin płatności faktury {invoice} minął # dnia temu.}} Prosimy o jak najszybszą zapłatę. Jeśli coś uniemożliwia dokonanie płatności, prosimy o kontakt – pomożemy znaleźć rozwiązanie.'
+        pre_due: '{days, plural, one {Uprzejmie przypominamy, że termin płatności faktury {invoice} upływa za # dzień.} few {Uprzejmie przypominamy, że termin płatności faktury {invoice} upływa za # dni.} many {Uprzejmie przypominamy, że termin płatności faktury {invoice} upływa za # dni.} other {Uprzejmie przypominamy, że termin płatności faktury {invoice} upływa za # dnia.}} Informujemy z wyprzedzeniem, aby ułatwić zaplanowanie płatności.'
+        stopped_days_overdue: '{days, plural, one {Wysłano ostatnie automatyczne przypomnienie o płatności faktury {invoice}, która jest # dzień po terminie.} few {Wysłano ostatnie automatyczne przypomnienie o płatności faktury {invoice}, która jest # dni po terminie.} many {Wysłano ostatnie automatyczne przypomnienie o płatności faktury {invoice}, która jest # dni po terminie.} other {Wysłano ostatnie automatyczne przypomnienie o płatności faktury {invoice}, która jest # dnia po terminie.}} Wszystkie zaplanowane przypomnienia zostały wysłane. Zalecamy bezpośredni kontakt z klientem w sprawie tej zaległości.'
+    stats:
+        overdue: '{count, plural, one {# po terminie} few {# po terminie} many {# po terminie} other {# po terminie}}'
+notifications:
+    integrations_count: '{count, plural, one {Masz # skonfigurowaną integrację} few {Masz # skonfigurowane integracje} many {Masz # skonfigurowanych integracji} other {Masz # skonfigurowanej integracji}}'
+quote:
+    pdf:
+        valid_for_days: '{days, plural, one {Ważna jeszcze # dzień} few {Ważna jeszcze # dni} many {Ważna jeszcze # dni} other {Ważna jeszcze # dnia}}'
+saas:
+    overview:
+        trial_days_left: '{count, plural, one {Do końca okresu próbnego został # dzień} few {Do końca okresu próbnego zostały # dni} many {Do końca okresu próbnego zostało # dni} other {Do końca okresu próbnego zostało # dnia}}'
+    plan:
+        start_trial: '{count, plural, one {Zacznij okres próbny (# dzień)} few {Zacznij okres próbny (# dni)} many {Zacznij okres próbny (# dni)} other {Zacznij okres próbny (# dnia)}}'
+    trial_expired:
+        subtitle: 'Twój okres próbny (liczba dni: {days}) zakończył się {date}. Aby dalej korzystać z SolidInvoice, aktywuj subskrypcję za {price}/mies.'
+    welcome:
+        cta_trial: '{count, plural, one {Zacznij bezpłatny okres próbny (# dzień)} few {Zacznij bezpłatny okres próbny (# dni)} many {Zacznij bezpłatny okres próbny (# dni)} other {Zacznij bezpłatny okres próbny (# dnia)}}'
+        plan_free_for: '{count, plural, one {Za darmo przez # dzień} few {Za darmo przez # dni} many {Za darmo przez # dni} other {Za darmo przez # dnia}}'
+        subtitle: '{count, plural, one {Dodaj kartę i przez cały dzień korzystaj za darmo ze wszystkich możliwości SolidInvoice.} few {Dodaj kartę i przez # dni korzystaj za darmo ze wszystkich możliwości SolidInvoice.} many {Dodaj kartę i przez # dni korzystaj za darmo ze wszystkich możliwości SolidInvoice.} other {Dodaj kartę i przez # dnia korzystaj za darmo ze wszystkich możliwości SolidInvoice.}} Opłatę pobierzemy dopiero po zakończeniu okresu próbnego, a do tego czasu możesz zrezygnować w każdej chwili.'
+security:
+    two_factor:
+        settings:
+            backup:
+                available: '{count, plural, one {Dostępny # kod} few {Dostępne # kody} many {Dostępnych # kodów} other {Dostępne # kodu}}'
+tax:
+    choice_label: '{name} ({rate}{compound, select, yes {, kumulowany} other {}}){category, select, Exempt { [zwolnienie]} OutOfScope { [nie podlega]} ZeroRated { [stawka 0%]} ReverseCharge { [odwrotne obciążenie]} other {}}'

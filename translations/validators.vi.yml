@@ -1,0 +1,125 @@
+client:
+    constraint:
+        contacts:
+            min: 'Bạn cần thêm ít nhất một người liên hệ cho khách hàng này'
+        plan_limit: 'Bạn đã đạt số lượng khách hàng tối đa của gói hiện tại.'
+        unique_name: 'Đã có khách hàng tên “{{ value }}”.'
+core:
+    company:
+        name:
+            max_length: 'Tên công ty không được dài quá {{ limit }} ký tự.'
+            min_length: 'Tên công ty phải có ít nhất {{ limit }} ký tự.'
+            no_url: 'Tên công ty không được chứa địa chỉ website.'
+            not_blank: 'Vui lòng nhập tên công ty.'
+            too_many_digits: 'Tên công ty không được chứa quá 5 chữ số.'
+    constraint:
+        application_url_host: 'Tên miền này được dành riêng cho URL mặc định của ứng dụng.'
+    custom_field:
+        field_key: 'Khóa của trường phải bắt đầu bằng chữ thường và chỉ được chứa chữ thường, chữ số và dấu gạch dưới.'
+        options_required: 'Trường lựa chọn cần có ít nhất một lựa chọn.'
+        similar_label: 'Đối tượng đã chọn đã có một trường tùy chỉnh với tên tương tự.'
+        unique_label: 'Đối tượng đã chọn đã có một trường tùy chỉnh với tên này.'
+        visibility_not_supported: 'Chế độ hiển thị chỉ áp dụng cho trường tùy chỉnh của hóa đơn và báo giá.'
+        visibility_required: 'Trường tùy chỉnh của hóa đơn và báo giá cần có chế độ hiển thị.'
+    image_upload:
+        invalid_image: 'Tệp tải lên không phải là hình ảnh hợp lệ.'
+        invalid_mime_type: 'Tệp tải lên phải là hình ảnh JPEG, PNG, GIF hoặc WebP.'
+document:
+    mark_sent:
+        channel_email: 'Hãy dùng endpoint gửi để gửi chứng từ qua email.'
+    send:
+        no_recipients: 'Chưa có người nhận. Hãy thêm một người liên hệ có địa chỉ email.'
+        unknown_contact: 'Đây không phải là người liên hệ của khách hàng trên chứng từ này.'
+install:
+    database:
+        driver:
+            not_blank: 'Vui lòng chọn trình điều khiển cơ sở dữ liệu.'
+    requirements:
+        not_met: 'Hệ thống của bạn chưa đáp ứng các yêu cầu tối thiểu để chạy SolidInvoice. Vui lòng khắc phục các vấn đề bên dưới.'
+    user_account:
+        email:
+            not_blank: 'Vui lòng nhập email'
+        first_name:
+            not_blank: 'Vui lòng nhập tên'
+        last_name:
+            not_blank: 'Vui lòng nhập họ'
+        locale:
+            not_blank: 'Vui lòng chọn ngôn ngữ và khu vực'
+        password:
+            not_blank: 'Bạn phải nhập một mật khẩu an toàn'
+invoice:
+    invoice_id:
+        unique: 'Số hóa đơn này đã được sử dụng.'
+    lines:
+        min: 'Hóa đơn cần có ít nhất 1 hạng mục'
+    plan_limit: 'Bạn đã đạt số hóa đơn tối đa trong tháng này của gói hiện tại.'
+    users:
+        min: 'Hãy chọn người nhận hóa đơn này. Nếu khách hàng chưa có người liên hệ, hãy thêm một người có địa chỉ email.'
+notification:
+    constraint:
+        transport_setting:
+            unique_name: 'Tên này đã được sử dụng'
+payment:
+    amount:
+        greater_than_zero: 'Giá trị này phải lớn hơn {{ compared_value }}.'
+product:
+    price:
+        negative: 'Giá không được là số âm.'
+        too_large: 'Giá quá lớn. Phần nguyên có tối đa 13 chữ số.'
+        too_many_decimals: 'Giá có tối đa 6 chữ số thập phân.'
+    quantity:
+        not_positive: 'Số lượng phải lớn hơn 0.'
+        too_large: 'Số lượng quá lớn. Phần nguyên có tối đa 14 chữ số.'
+quote:
+    lines:
+        min: 'Báo giá cần có ít nhất 1 hạng mục'
+    quote_id:
+        unique: 'Số báo giá này đã được sử dụng.'
+    users:
+        min: 'Hãy chọn người nhận báo giá này. Nếu khách hàng chưa có người liên hệ, hãy thêm một người có địa chỉ email.'
+    validity:
+        date_required: 'Hãy chọn ngày hết hiệu lực của báo giá này.'
+recurring_invoice:
+    end_date:
+        future: 'Ngày kết thúc phải ở tương lai'
+    lines:
+        min: 'Hóa đơn cần có ít nhất 1 hạng mục'
+    schedule:
+        days:
+            monthly_required: 'Bạn phải chọn ít nhất một ngày để lặp lại hằng tháng'
+            weekly_required: 'Bạn phải chọn ít nhất một ngày để lặp lại hằng tuần'
+            yearly_required: 'Bạn phải chọn ít nhất một tháng để lặp lại hằng năm'
+        end_date:
+            required: 'Bạn phải chọn ngày kết thúc'
+        end_occurrence:
+            required: 'Bạn phải nhập số lần lặp lại'
+        end_type:
+            required: 'Bạn phải chọn cách kết thúc'
+        type:
+            required: 'Bạn phải chọn kiểu lặp lại'
+    users:
+        min: 'Bạn cần chọn ít nhất 1 người nhận cho hóa đơn'
+tax:
+    constraint:
+        exactly_one_document: 'InvoiceTax phải gắn với đúng một chứng từ: hóa đơn, báo giá hoặc hóa đơn định kỳ.'
+        exactly_one_line: 'LineTax phải có đúng một trong hai giá trị invoiceLine hoặc quoteLine.'
+        incompatible:
+            flat_rate_compound: 'Thuế có số tiền cố định không thể tính chồng thuế.'
+            inclusive_compound: 'Thuế đã gồm trong giá không thể tính chồng thuế.'
+        same_company_as_client: 'Khách hàng của mã số thuế này phải thuộc cùng một công ty.'
+user:
+    email:
+        throwaway: 'Không chấp nhận địa chỉ email tạm thời hoặc dùng một lần. Vui lòng dùng địa chỉ email lâu dài.'
+    invitation:
+        exists: 'Địa chỉ email này đã có lời mời'
+    password:
+        compromised: 'Mật khẩu này đã bị lộ trong một vụ rò rỉ dữ liệu, vui lòng dùng mật khẩu khác.'
+        min_length: 'Mật khẩu phải có ít nhất {{ limit }} ký tự'
+        min_length_long: 'Mật khẩu của bạn phải có ít nhất {{ limit }} ký tự'
+        mismatch: 'Mật khẩu không khớp.'
+        not_blank: 'Vui lòng nhập mật khẩu'
+        weak: 'Mật khẩu của bạn quá yếu. Vui lòng dùng mật khẩu mạnh hơn, kết hợp chữ cái, số và ký hiệu.'
+    register:
+        accept_terms: 'Bạn phải chấp nhận điều khoản và điều kiện để đăng ký'
+    turnstile:
+        failed: 'Xác minh CAPTCHA không thành công. Vui lòng thử lại.'

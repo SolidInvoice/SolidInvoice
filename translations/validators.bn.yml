@@ -1,0 +1,153 @@
+client:
+    constraint:
+        contacts:
+            min: 'এই ক্লায়েন্টের জন্য কমপক্ষে একজন কন্ট্যাক্ট যোগ করতে হবে'
+        plan_limit: 'আপনার বর্তমান প্ল্যানে আর ক্লায়েন্ট যোগ করা যাবে না, সর্বোচ্চ সংখ্যায় পৌঁছে গেছেন।'
+        unique_name: '“{{ value }}” নামে একজন ক্লায়েন্ট আগে থেকেই আছে।'
+core:
+    company:
+        name:
+            max_length: 'কোম্পানির নামে {{ limit }}টির বেশি অক্ষর থাকতে পারবে না।'
+            min_length: 'কোম্পানির নামে কমপক্ষে {{ limit }}টি অক্ষর থাকতে হবে।'
+            no_url: 'কোম্পানির নামে ওয়েবসাইটের ঠিকানা থাকতে পারবে না।'
+            not_blank: 'অনুগ্রহ করে কোম্পানির নাম লিখুন।'
+            too_many_digits: 'কোম্পানির নামে ৫টির বেশি অঙ্ক থাকতে পারবে না।'
+    constraint:
+        application_url_host: 'এই ডোমেনটি অ্যাপ্লিকেশনের ডিফল্ট URL-এর জন্য সংরক্ষিত।'
+    custom_field:
+        field_key: 'ফিল্ড কী ছোট হাতের ইংরেজি অক্ষর দিয়ে শুরু হতে হবে এবং তাতে শুধু ছোট হাতের ইংরেজি অক্ষর, অঙ্ক ও আন্ডারস্কোর থাকতে পারবে।'
+        options_required: 'সিলেক্ট ফিল্ডের জন্য কমপক্ষে একটি বিকল্প দিতে হবে।'
+        similar_label: 'বেছে নেওয়া জায়গায় প্রায় একই লেবেলের একটি কাস্টম ফিল্ড আগে থেকেই আছে।'
+        unique_label: 'বেছে নেওয়া জায়গায় এই লেবেলের একটি কাস্টম ফিল্ড আগে থেকেই আছে।'
+        visibility_not_supported: 'কে দেখতে পাবেন, তা শুধু ইনভয়েস ও কোটেশনের কাস্টম ফিল্ডের জন্য ঠিক করা যায়।'
+        visibility_required: 'ইনভয়েস ও কোটেশনের কাস্টম ফিল্ড কে দেখতে পাবেন, তা ঠিক করতে হবে।'
+    image_upload:
+        invalid_image: 'আপলোড করা ফাইলটি সঠিক ছবি নয়।'
+        invalid_mime_type: 'আপলোড করা ফাইলটি JPEG, PNG, GIF বা WebP ছবি হতে হবে।'
+document:
+    mark_sent:
+        channel_email: 'ইমেলে ডকুমেন্ট পাঠাতে send এন্ডপয়েন্ট ব্যবহার করুন।'
+    send:
+        no_recipients: 'এটি পাঠানোর মতো কেউ নেই। ইমেল ঠিকানাসহ একজন কন্ট্যাক্ট যোগ করুন।'
+        unknown_contact: 'এই ডকুমেন্টটি যে ক্লায়েন্টের জন্য, ইনি তাঁর কন্ট্যাক্ট নন।'
+install:
+    database:
+        driver:
+            not_blank: 'অনুগ্রহ করে ডেটাবেস ড্রাইভার বেছে নিন।'
+    requirements:
+        not_met: 'SolidInvoice চালানোর ন্যূনতম শর্ত আপনার সিস্টেম পূরণ করছে না। অনুগ্রহ করে নিচের সমস্যাগুলি ঠিক করুন।'
+    user_account:
+        email:
+            not_blank: 'অনুগ্রহ করে ইমেল ঠিকানা লিখুন'
+        first_name:
+            not_blank: 'অনুগ্রহ করে নামের প্রথম অংশ লিখুন'
+        last_name:
+            not_blank: 'অনুগ্রহ করে পদবি লিখুন'
+        locale:
+            not_blank: 'অনুগ্রহ করে ভাষা বেছে নিন'
+        password:
+            not_blank: 'আপনাকে একটি নিরাপদ পাসওয়ার্ড লিখতে হবে'
+invoice:
+    invoice_id:
+        unique: 'এই ইনভয়েস নম্বরটি ইতিমধ্যেই ব্যবহার করা হয়েছে।'
+    lines:
+        min: 'ইনভয়েসে কমপক্ষে ১টি আইটেম যোগ করতে হবে'
+    plan_limit: 'আপনার বর্তমান প্ল্যানে এই মাসে আর ইনভয়েস তৈরি করা যাবে না, সর্বোচ্চ সংখ্যায় পৌঁছে গেছেন।'
+    users:
+        min: 'এই ইনভয়েস কে পাবেন তা বেছে নিন। ক্লায়েন্টের কোনো কন্ট্যাক্ট না থাকলে ইমেল ঠিকানাসহ একজন যোগ করুন।'
+notification:
+    constraint:
+        transport_setting:
+            unique_name: 'এই নামটি ইতিমধ্যেই ব্যবহার করা হয়েছে'
+payment:
+    amount:
+        greater_than_zero: 'এই মানটি {{ compared_value }}-এর বেশি হতে হবে।'
+product:
+    price:
+        negative: 'দাম ঋণাত্মক হতে পারবে না।'
+        too_large: 'দামটি খুব বড়। দশমিকের আগে সর্বোচ্চ ১৩টি অঙ্ক থাকতে পারবে।'
+        too_many_decimals: 'দামে দশমিকের পরে সর্বোচ্চ ৬টি অঙ্ক থাকতে পারবে।'
+    quantity:
+        not_positive: 'সংখ্যা শূন্যের বেশি হতে হবে।'
+        too_large: 'সংখ্যাটি খুব বড়। দশমিকের আগে সর্বোচ্চ ১৪টি অঙ্ক থাকতে পারবে।'
+quote:
+    lines:
+        min: 'কোটেশনে কমপক্ষে ১টি আইটেম যোগ করতে হবে'
+    quote_id:
+        unique: 'এই কোটেশন নম্বরটি ইতিমধ্যেই ব্যবহার করা হয়েছে।'
+    users:
+        min: 'এই কোটেশন কে পাবেন তা বেছে নিন। ক্লায়েন্টের কোনো কন্ট্যাক্ট না থাকলে ইমেল ঠিকানাসহ একজন যোগ করুন।'
+    validity:
+        date_required: 'কোটেশনটি কোন তারিখ পর্যন্ত বৈধ থাকবে তা বেছে নিন।'
+recurring_invoice:
+    end_date:
+        future: 'শেষের তারিখ ভবিষ্যতের হতে হবে'
+    lines:
+        min: 'ইনভয়েসে কমপক্ষে ১টি আইটেম যোগ করতে হবে'
+    schedule:
+        days:
+            monthly_required: 'প্রতি মাসের জন্য কমপক্ষে একটি দিন বেছে নিতে হবে'
+            weekly_required: 'প্রতি সপ্তাহের জন্য কমপক্ষে একটি দিন বেছে নিতে হবে'
+            yearly_required: 'প্রতি বছরের জন্য কমপক্ষে একটি মাস বেছে নিতে হবে'
+        end_date:
+            required: 'শেষের তারিখ দিতে হবে'
+        end_occurrence:
+            required: 'মোট কতবার হবে তা দিতে হবে'
+        end_type:
+            required: 'কীভাবে শেষ হবে তা বেছে নিতে হবে'
+        type:
+            required: 'কত দিন পরপর হবে তা বেছে নিতে হবে'
+    users:
+        min: 'ইনভয়েসের জন্য কমপক্ষে ১ জন ব্যবহারকারী বেছে নিতে হবে'
+tax:
+    constraint:
+        exactly_one_document: 'InvoiceTax-এ ইনভয়েস, কোটেশন বা রিকারিং ইনভয়েসের মধ্যে ঠিক একটি থাকতে হবে।'
+        exactly_one_line: 'LineTax-এ invoiceLine বা quoteLine-এর মধ্যে ঠিক একটি থাকতে হবে।'
+        incompatible:
+            flat_rate_compound: 'নির্দিষ্ট অঙ্কের ট্যাক্স চক্রবৃদ্ধি হতে পারবে না।'
+            inclusive_compound: 'কোনো ট্যাক্স একই সঙ্গে দামের মধ্যে ধরা এবং চক্রবৃদ্ধি হতে পারবে না।'
+        same_company_as_client: 'ট্যাক্স আইডির ক্লায়েন্ট একই কোম্পানির হতে হবে।'
+user:
+    email:
+        throwaway: 'অস্থায়ী বা একবার ব্যবহারের ইমেল ঠিকানা গ্রহণ করা হয় না। অনুগ্রহ করে স্থায়ী ইমেল ঠিকানা ব্যবহার করুন।'
+    invitation:
+        exists: 'এই ইমেল ঠিকানায় আগেই একটি আমন্ত্রণ পাঠানো হয়েছে'
+    password:
+        compromised: 'এই পাসওয়ার্ডটি ডেটা ফাঁসের ঘটনায় প্রকাশ হয়ে গেছে। অনুগ্রহ করে অন্য পাসওয়ার্ড ব্যবহার করুন।'
+        min_length: 'আপনার পাসওয়ার্ডে কমপক্ষে {{ limit }}টি অক্ষর থাকতে হবে'
+        min_length_long: 'আপনার পাসওয়ার্ডে কমপক্ষে {{ limit }}টি অক্ষর থাকতে হবে'
+        mismatch: 'পাসওয়ার্ড দুটি মিলছে না।'
+        not_blank: 'অনুগ্রহ করে পাসওয়ার্ড লিখুন'
+        weak: 'আপনার পাসওয়ার্ড যথেষ্ট শক্তিশালী নয়। অনুগ্রহ করে অক্ষর, সংখ্যা ও চিহ্ন মিলিয়ে আরও শক্তিশালী পাসওয়ার্ড দিন।'
+    register:
+        accept_terms: 'নিবন্ধন করতে শর্তাবলিতে সম্মতি দিতে হবে'
+    turnstile:
+        failed: 'ক্যাপচা যাচাই করা যায়নি। অনুগ্রহ করে আবার চেষ্টা করুন।'
+
+# Symfony's own messages, which it does not have in this language.
+'Please choose a valid date interval.': 'অনুগ্রহ করে সঠিক সময়সীমা বেছে নিন।'
+'Please enter a number.': 'অনুগ্রহ করে একটি সংখ্যা লিখুন।'
+'Please enter a percentage value.': 'অনুগ্রহ করে শতাংশের হার লিখুন।'
+'Please enter a valid URL.': 'অনুগ্রহ করে সঠিক URL লিখুন।'
+'Please enter a valid date and time.': 'অনুগ্রহ করে সঠিক তারিখ ও সময় লিখুন।'
+'Please enter a valid date.': 'অনুগ্রহ করে সঠিক তারিখ লিখুন।'
+'Please enter a valid money amount.': 'অনুগ্রহ করে একটি সঠিক পরিমাণ লিখুন।'
+'Please enter an integer.': 'অনুগ্রহ করে একটি পূর্ণসংখ্যা লিখুন।'
+'Please select a valid currency.': 'অনুগ্রহ করে সঠিক মুদ্রা বেছে নিন।'
+'Please select a valid file.': 'অনুগ্রহ করে সঠিক ফাইল বেছে নিন।'
+'Please select a valid option.': 'অনুগ্রহ করে সঠিক বিকল্প বেছে নিন।'
+'The checkbox has an invalid value.': 'চেকবক্সের মানটি সঠিক নয়।'
+'The uploaded file was too large. Please try to upload a smaller file.': 'আপলোড করা ফাইলটি খুব বড়। অনুগ্রহ করে আরও ছোট ফাইল আপলোড করুন।'
+'The value you selected is not a valid choice.': 'বেছে নেওয়া বিকল্পটি সঠিক নয়।'
+'This collection should contain {{ limit }} element or more.|This collection should contain {{ limit }} elements or more.': 'এখানে কমপক্ষে {{ limit }}টি আইটেম থাকতে হবে।|এখানে কমপক্ষে {{ limit }}টি আইটেম থাকতে হবে।'
+'This value is already used.': 'এটি ইতিমধ্যেই ব্যবহার করা হয়েছে।'
+'This value is not a valid URL.': 'এটি সঠিক URL নয়।'
+'This value is not a valid country.': 'এটি সঠিক দেশ নয়।'
+'This value is not a valid currency.': 'এটি সঠিক মুদ্রা নয়।'
+'This value is not a valid date.': 'এটি সঠিক তারিখ নয়।'
+'This value is not a valid datetime.': 'এটি সঠিক তারিখ ও সময় নয়।'
+'This value is not a valid hostname.': 'এটি সঠিক হোস্টনেম নয়।'
+'This value is too short. It should have {{ limit }} character or more.|This value is too short. It should have {{ limit }} characters or more.': 'লেখাটি খুব ছোট। এখানে কমপক্ষে {{ limit }}টি অক্ষর লিখতে হবে।|লেখাটি খুব ছোট। এখানে কমপক্ষে {{ limit }}টি অক্ষর লিখতে হবে।'
+'This value should be of type {{ type }}.': 'এই মানটি {{ type }} ধরনের হতে হবে।'
+'This value should be true.': 'এই মানটি true হতে হবে।'
+'This value should not be null.': 'এই ঘরটি খালি রাখা যাবে না।'

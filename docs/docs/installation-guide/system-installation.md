@@ -77,7 +77,7 @@ This step combines two things: how the app will refer to itself, and the admin u
 | Field | Notes |
 | --- | --- |
 | `Application URL` | The public URL where this SolidInvoice instance is reachable. Defaults to the URL you're loading the wizard from; must include `http://` or `https://`. |
-| `Locale` | Language plus number and currency formatting. The dropdown lists the full set of locales supported by your PHP `intl` extension. If `intl` isn't installed, the field is read-only and locked to English. |
+| `Locale` | Language plus number and currency formatting. The dropdown lists the full set of locales supported by your PHP `intl` extension. If `intl` isn't installed, the field is read-only and locked to English. SolidInvoice is translated into Arabic (`ar`), Bengali (`bn`), Simplified Chinese (`zh_CN`), Traditional Chinese (`zh_TW`), Dutch (`nl`), French (`fr`), German (`de`), Hindi (`hi`), Indonesian (`id`), Italian (`it`), Japanese (`ja`), Korean (`ko`), Polish (`pl`), Brazilian Portuguese (`pt_BR`), Russian (`ru`), Spanish (`es`), Turkish (`tr`), Ukrainian (`uk`) and Vietnamese (`vi`); any other locale shows English texts. Each user can choose their own language under **Profile > Preferences**. |
 | `First name` / `Last name` | Used in the UI and on outgoing emails. |
 | `Email address` | Becomes the admin user's login. |
 | `Password` | Becomes the admin user's password. |

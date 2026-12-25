@@ -1,0 +1,125 @@
+client:
+    constraint:
+        contacts:
+            min: 请为此客户添加至少一位联系人
+        plan_limit: 您当前套餐的客户数量已达上限。
+        unique_name: '名为“{{ value }}”的客户已存在。'
+core:
+    company:
+        name:
+            max_length: '公司名称不能超过 {{ limit }} 个字符。'
+            min_length: '公司名称至少需要 {{ limit }} 个字符。'
+            no_url: 公司名称不能包含网址。
+            not_blank: 请输入公司名称。
+            too_many_digits: '公司名称中的数字不能超过 5 个。'
+    constraint:
+        application_url_host: 此域名已保留给默认的应用网址。
+    custom_field:
+        field_key: 字段键必须以小写字母开头，且只能包含小写字母、数字和下划线。
+        options_required: 选择类字段至少需要一个选项。
+        similar_label: 所选对象已有名称相似的自定义字段。
+        unique_label: 所选对象已有同名的自定义字段。
+        visibility_not_supported: 可见范围仅适用于账单和报价单的自定义字段。
+        visibility_required: 账单和报价单的自定义字段必须设置可见范围。
+    image_upload:
+        invalid_image: 上传的文件不是有效的图片。
+        invalid_mime_type: '上传的文件必须是 JPEG、PNG、GIF 或 WebP 图片。'
+document:
+    mark_sent:
+        channel_email: 如需通过邮件发送单据，请使用发送端点。
+    send:
+        no_recipients: 没有可发送的对象。请添加一位有邮箱地址的联系人。
+        unknown_contact: 此联系人不属于该单据的客户。
+install:
+    database:
+        driver:
+            not_blank: 请选择数据库驱动程序。
+    requirements:
+        not_met: '您的系统未达到运行 SolidInvoice 的最低要求。请先解决以下问题。'
+    user_account:
+        email:
+            not_blank: 请输入邮箱地址
+        first_name:
+            not_blank: 请输入名字
+        last_name:
+            not_blank: 请输入姓氏
+        locale:
+            not_blank: 请选择语言区域
+        password:
+            not_blank: 请输入安全的密码
+invoice:
+    invoice_id:
+        unique: 此账单编号已被使用。
+    lines:
+        min: 请在账单中添加至少一个项目
+    plan_limit: 您当前套餐本月的账单数量已达上限。
+    users:
+        min: 请选择接收此账单的联系人。如果客户还没有联系人，请添加一位有邮箱地址的联系人。
+notification:
+    constraint:
+        transport_setting:
+            unique_name: 此名称已被使用
+payment:
+    amount:
+        greater_than_zero: '该值必须大于 {{ compared_value }}。'
+product:
+    price:
+        negative: 价格不能为负数。
+        too_large: '价格过大。小数点前最多 13 位数字。'
+        too_many_decimals: '价格最多可有 6 位小数。'
+    quantity:
+        not_positive: 数量必须大于零。
+        too_large: '数量过大。小数点前最多 14 位数字。'
+quote:
+    lines:
+        min: 请在报价单中添加至少一个项目
+    quote_id:
+        unique: 此报价单编号已被使用。
+    users:
+        min: 请选择接收此报价单的联系人。如果客户还没有联系人，请添加一位有邮箱地址的联系人。
+    validity:
+        date_required: 请选择此报价单的有效期截止日期。
+recurring_invoice:
+    end_date:
+        future: 结束日期必须晚于今天
+    lines:
+        min: 请在账单中添加至少一个项目
+    schedule:
+        days:
+            monthly_required: 按月重复时，请至少选择一天
+            weekly_required: 按周重复时，请至少选择一天
+            yearly_required: 按年重复时，请至少选择一个月份
+        end_date:
+            required: 请指定结束日期
+        end_occurrence:
+            required: 请指定生成次数
+        end_type:
+            required: 请选择结束方式
+        type:
+            required: 请选择重复周期
+    users:
+        min: 请为账单选择至少一位联系人
+tax:
+    constraint:
+        exactly_one_document: 'InvoiceTax 必须且只能设置账单、报价单或定期账单中的一项。'
+        exactly_one_line: 'LineTax 必须且只能设置 invoiceLine 或 quoteLine 中的一项。'
+        incompatible:
+            flat_rate_compound: 固定金额的税不能设为复合税。
+            inclusive_compound: 税费不能同时设为含税和复合税。
+        same_company_as_client: 税号所属的客户必须属于同一公司。
+user:
+    email:
+        throwaway: 不允许使用一次性或临时邮箱地址，请使用长期有效的邮箱地址。
+    invitation:
+        exists: 此邮箱地址已有邀请
+    password:
+        compromised: 此密码曾在数据泄露事件中出现过，请使用其他密码。
+        min_length: '密码至少需要 {{ limit }} 个字符'
+        min_length_long: '密码长度至少为 {{ limit }} 个字符'
+        mismatch: 两次输入的密码不一致。
+        not_blank: 请输入密码
+        weak: 密码强度太低。请混合使用字母、数字和符号，设置更强的密码。
+    register:
+        accept_terms: 您必须同意服务条款才能注册
+    turnstile:
+        failed: 人机验证失败，请重试。

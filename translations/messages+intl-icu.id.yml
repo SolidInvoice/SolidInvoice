@@ -1,0 +1,64 @@
+client:
+    stats:
+        paid_count: '{count, plural, other {# lunas}}'
+        pending_count: '{count, plural, other {# menunggu}}'
+company:
+    create:
+        trial_duration: '{years, plural, =0 {} other {# tahun }}{months, plural, =0 {} other {# bulan }}{days, plural, =0 {} other {# hari}}'
+custom_field:
+    delete_confirm: '{count, plural, =0 {Hapus {label}?} other {Hapus {label}? Ada # data yang memiliki nilai untuk kolom ini. Nilai tersebut akan dihapus secara permanen.}}'
+    form:
+        type:
+            locked: '{count, plural, other {Kolom ini sudah memiliki # nilai, jadi jenisnya tidak dapat diubah. Hapus lalu buat ulang kolom untuk mengganti jenisnya.}}'
+    values: '{count, plural, other {# nilai}}'
+dashboard:
+    charts:
+        revenue_subtitle: '{count, plural, other {# bulan terakhir}}'
+    checklist:
+        tasks_remaining: '{count, plural, other {# langkah lagi, kerjakan kapan pun Anda sempat}}'
+    hero:
+        currency_breakdown: '{count, plural, =1 {dalam 1 mata uang} other {ditampilkan terpisah, satu baris per mata uang}}'
+datagrid:
+    selected: '{count, plural, other {dipilih}}'
+feature:
+    trial_start: '{count, plural, other {Coba {plan} gratis selama # hari}}'
+invoice:
+    pdf:
+        due_in_days: '{days, plural, other {Jatuh tempo dalam # hari}}'
+        overdue_by: '{days, plural, other {TERLAMBAT # HARI}}'
+    recurring:
+        schedule_summary:
+            after: '{frequency} mulai {start} sampai {end} ({count, plural, other {# kali}})'
+            never: '{frequency} mulai {start}'
+            'on': '{frequency} mulai {start} sampai {end}'
+        view_all: '{count, plural, other {Lihat # invoice}}'
+    reminder_email:
+        overdue_14: '{days, plural, other {Invoice {invoice} masih belum dibayar setelah lewat jatuh tempo # hari.}} Ini adalah pengingat otomatis terakhir dari kami. Mohon segera lakukan pembayaran agar layanan tidak terhenti. Silakan hubungi kami jika Anda perlu membicarakan pengaturan pembayaran.'
+        overdue_7: '{days, plural, other {Invoice {invoice} sudah lewat jatuh tempo # hari.}} Mohon lakukan pembayaran secepatnya. Jika ada kendala dalam pembayaran, silakan hubungi kami agar kami dapat membantu menyelesaikannya.'
+        pre_due: '{days, plural, other {Kami ingin mengingatkan bahwa invoice {invoice} akan jatuh tempo dalam # hari.}} Pemberitahuan ini kami kirim lebih awal agar Anda dapat menyiapkan pembayaran dengan leluasa.'
+        stopped_days_overdue: '{days, plural, other {Pengingat pembayaran otomatis terakhir telah dikirim untuk invoice {invoice}, yang sudah lewat jatuh tempo # hari.}} Semua pengingat terjadwal sudah selesai. Sebaiknya tindak lanjuti secara manual agar tagihan ini diselesaikan.'
+    stats:
+        overdue: '{count, plural, other {# lewat jatuh tempo}}'
+notifications:
+    integrations_count: '{count, plural, other {Anda memiliki # integrasi terkonfigurasi}}'
+quote:
+    pdf:
+        valid_for_days: '{days, plural, other {Berlaku # hari lagi}}'
+saas:
+    overview:
+        trial_days_left: '{count, plural, other {Uji coba Anda tersisa # hari}}'
+    plan:
+        start_trial: '{count, plural, other {Mulai uji coba # hari}}'
+    trial_expired:
+        subtitle: 'Masa uji coba {days} hari Anda berakhir pada {date}. Aktifkan langganan dengan {price}/bulan untuk terus menggunakan SolidInvoice.'
+    welcome:
+        cta_trial: '{count, plural, other {Mulai uji coba gratis # hari}}'
+        plan_free_for: '{count, plural, other {Gratis selama # hari}}'
+        subtitle: '{count, plural, other {Tambahkan kartu Anda untuk menikmati semua fitur SolidInvoice selama # hari, gratis. Kami tidak akan menagih sampai masa uji coba berakhir, dan Anda bisa membatalkannya kapan saja sebelum itu.}}'
+security:
+    two_factor:
+        settings:
+            backup:
+                available: '{count, plural, other {# kode tersedia}}'
+tax:
+    choice_label: '{name} ({rate}{compound, select, yes {, majemuk} other {}}){category, select, Exempt { [dibebaskan]} OutOfScope { [di luar cakupan pajak]} ZeroRated { [tarif 0%]} ReverseCharge { [reverse charge]} other {}}'

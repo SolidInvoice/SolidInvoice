@@ -1,0 +1,2672 @@
+action:
+    activate: Etkinleştir
+    archive: Arşivle
+    back: 'Geri dön'
+    cancel: İptal
+    change: Değiştir
+    close: Kapat
+    confirm: Onayla
+    create: Oluştur
+    delete: Sil
+    edit: Düzenle
+    reactivate: 'Yeniden etkinleştir'
+    save: Kaydet
+    view: Görüntüle
+affiliate:
+    card:
+        text: 'Tavsiye ettiğiniz her müşteri için yılda en fazla %earnings% kazanın.'
+        title: 'Tavsiye edin, kazanın'
+    footer_link: 'Tavsiye edin, kazanın'
+    page:
+        details:
+            commission:
+                text: "Tavsiye ettiğiniz müşterinin yalnızca ilk ödemesinden değil, SolidInvoice Cloud için yaptığı her ödemeden %commission% komisyon kazanırsınız. Bu, Business planında müşteri başına yılda en fazla %earnings% demektir. Kaydolup hiç ödeme yapmayanlar hesaba katılmaz."
+                title: 'Ne kazanırsınız?'
+            payout:
+                text: 'Programı bizim adımıza Lemon Squeezy yürütür. Tavsiyelerinizi izler, kazancınızı kendi ortaklık panelinde gösterir ve ödemenizi yapar.'
+                title: 'Ödemenizi nasıl alırsınız?'
+            terms:
+                link: 'Ortaklık koşullarını okuyun'
+            title: 'Program nasıl işliyor?'
+            who:
+                text: 'SolidInvoice Cloud kullanan veya SolidInvoice uygulamasını kendi sunucusunda barındıran herkes.'
+                title: 'Kimler katılabilir?'
+    pitch:
+        cta: 'Satış ortaklığı programına katılın'
+        lead: 'SolidInvoice Cloud için yeni müşteriler tavsiye edin, her ay yaptıkları her ödemeden %commission% komisyon kazanın. Uygulamayı kendi sunucusunda barındıranlar da katılabilir.'
+        steps:
+            earn: 'Yaptıkları her ödemeden %commission% komisyon kazanın'
+            join: 'Satış ortaklığı programına katılın'
+            share: 'Tavsiye bağlantınızı paylaşın'
+        title: 'Tavsiye ettiğiniz her müşteri için yılda en fazla %earnings% kazanın'
+    prompt:
+        not_now: 'Şimdi değil'
+billing:
+    discount: İndirim
+    due_date: 'Son ödeme tarihi'
+    notes_help: 'Notları müşteri göremez'
+    subtotal: 'Ara toplam'
+    tax: Vergi
+    total: Toplam
+    withholding: 'Tevkifat ve düzeltmeler'
+change_password:
+    form:
+        confirm_password: 'Yeni şifre (tekrar)'
+        current_password: 'Mevcut şifre'
+        new_password: 'Yeni şifre'
+    requirements:
+        breach: 'Veri ihlallerinde ele geçirilmiş şifreleri kullanmayın'
+        length: 'En az 8 karakter kullanın'
+        mix: 'Daha iyi güvenlik için harf, rakam ve sembolleri birlikte kullanın'
+        title: 'Şifre gereksinimleri'
+    section:
+        description: 'Mevcut şifrenizi girin ve yeni bir şifre belirleyin'
+        title: 'Şifrenizi güncelleyin'
+    subtitle: 'Hesabınızın güvenliği için şifrenizi güncelleyin'
+client:
+    address:
+        add: 'Adres ekle'
+        city: Şehir
+        country:
+            label: Ülke
+            select: 'Ülke seçin'
+        delete: 'Adresi sil'
+        delete_confirm: 'Bu adresi silmek istediğinizden emin misiniz?'
+        delete_confirm_inline: 'Adresi silmek istediğinizden emin misiniz?'
+        edit: 'Adresi düzenle'
+        empty_hint: 'Henüz adres eklenmedi. Eklemek için aşağıdaki düğmeye tıklayın.'
+        info: 'Adres bilgileri'
+        label: Adres
+        state: 'İl / Eyalet'
+        street1: 'Adres satırı 1'
+        street2: 'Adres satırı 2'
+        view_map: 'Haritada göster'
+        zip: 'Posta kodu'
+    addresses:
+        empty:
+            description: 'Bu müşteri için bir fatura veya teslimat adresi ekleyin.'
+            title: 'Henüz adres yok'
+    contact:
+        add: 'İlgili kişi ekle'
+        delete: 'İlgili kişiyi sil'
+        delete_confirm: 'Bu kişiyi silmek istediğinizden emin misiniz?'
+        delete_confirm_inline: 'Kişiyi silmek istediğinizden emin misiniz?'
+        details:
+            email: E-posta
+        edit: 'İlgili kişiyi düzenle'
+        email:
+            label: E-posta
+        empty_hint: 'İlk ilgili kişiyi eklemek için aşağıdaki düğmeye tıklayın'
+        first_name:
+            label: Ad
+            placeholder: Ayşe
+        info: 'İletişim bilgileri'
+        label: 'İlgili kişi'
+        last_name:
+            label: Soyad
+            placeholder: Yılmaz
+    contacts:
+        empty:
+            description: 'Bu müşteriye fatura ve teklif göndermek için ilgili kişiler ekleyin.'
+            title: 'Henüz ilgili kişi yok'
+        info:
+            list: '%type% gönderilecek kişileri seçin'
+    create:
+        success: 'Müşteri kaydedildi.'
+    custom_fields: 'Özel alanlar'
+    delete:
+        confirm:
+            message: 'Bu müşteri; faturaları, teklifleri ve ödemeleri dahil ilişkili tüm verileriyle birlikte kalıcı olarak silinecek. Bu işlem geri alınamaz.'
+            title: '%name% silinsin mi?'
+    delete_invalid_csrf: 'Geçersiz CSRF belirteci'
+    delete_success: 'Müşteri silindi'
+    form:
+        address_description: 'Bu müşteri için fatura veya teslimat adresleri ekleyin'
+        contact_description: 'Bu müşteri için en az bir ilgili kişi ekleyin'
+        currency:
+            empty_value: 'Sistem varsayılanı'
+        currency_code:
+            label: 'Para birimi kodu'
+        feature_gated:
+            generic: 'Bu özellik daha üst bir plan gerektiriyor. Kullanmak için planınızı yükseltin.'
+            upgrade: 'Planı yükselt'
+            with_plan: 'Bu özellik %plan% planında sunuluyor. Kullanmak için planınızı yükseltin.'
+        info_description: 'Müşterinizin işletmesiyle ilgili temel bilgiler'
+        name:
+            label: Ad
+            placeholder: 'Acme A.Ş.'
+        payment_terms:
+            help: 'Bu müşteriye kesilecek yeni faturaların son ödeme tarihini belirler.'
+            label: 'Ödeme koşulları'
+            placeholder: 'Şirket varsayılanı (%terms%)'
+        subtitle: 'Fatura ve teklif oluşturmaya başlamak için yeni bir müşteri ekleyin'
+        tax_identifiers_description: 'Müşterinin vergi kayıt numaraları (VKN, KDV, GSTIN, ABN vb.). Bu müşteriye düzenlenen fatura ve tekliflerde yer alır.'
+        title:
+            add: 'Müşteri ekle'
+            edit: 'Müşteriyi düzenle - %client%'
+        website:
+            label: 'Web sitesi'
+    grid:
+        create: 'Müşteri oluştur'
+        currency: 'Para birimi'
+        outstanding_balance: 'Ödenmemiş bakiye'
+        total_balance: 'Toplam bakiye'
+        website: 'Web sitesi'
+    heading:
+        addresses: Adresler
+        contacts: 'İlgili kişiler'
+    info: 'Müşteri bilgileri'
+    invoices:
+        empty:
+            description: 'Bu müşteriye fatura kesmeye hazır olduğunuzda bir fatura oluşturun.'
+            title: 'Henüz fatura yok'
+    menu:
+        add: 'Müşteri ekle'
+        create:
+            invoice: 'Fatura oluştur'
+            quote: 'Teklif oluştur'
+        list: 'Müşteri listesi'
+        main: Müşteriler
+    modal:
+        add_contact: 'İlgili kişi ekle'
+        add_credit: 'Kredi ekle'
+        credit:
+            amount: Tutar
+            tip: "<strong>İpucu:</strong> Krediden düşmek için tutarın önüne '-' koyun. Örneğin: <code>%amount%</code>"
+    name: 'Müşteri adı'
+    quotes:
+        empty:
+            description: 'Bu müşteriye fiyat sunmak için bir teklif oluşturun.'
+            title: 'Henüz teklif yok'
+    save: 'Müşteriyi kaydet'
+    stats:
+        active_clients: 'Etkin müşteriler'
+        archived_clients: 'Arşivlenen müşteriler'
+        credit: 'Kredi bakiyesi'
+        income: 'Toplam gelir'
+        invoices: Faturalar
+        outstanding: Ödenmemiş
+        outstanding_balance: 'Ödenmemiş bakiye'
+        quotes: Teklifler
+        tooltip:
+            total_outstanding: 'Bu müşterinin ödenmemiş faturalarının toplam sayısı'
+            total_paid: 'Bu müşterinin ödenmiş faturalarının toplam sayısı'
+        total_contacts: 'Toplam ilgili kişi'
+    tabs:
+        active: Etkin
+        archived: Arşivlenen
+    tax_identifiers:
+        add: 'Vergi numarası ekle'
+        info: 'Vergi numaraları'
+    view:
+        actions:
+            add_contact: 'İlgili kişi ekle'
+            add_credit: 'Kredi ekle'
+            create_invoice: 'Fatura oluştur'
+            create_quote: 'Teklif oluştur'
+        more_actions: 'Diğer işlemler'
+        tabs:
+            info: Bilgiler
+            invoices: Faturalar
+            payments: Ödemeler
+            quotes: Teklifler
+            receipts: Makbuzlar
+company:
+    country:
+        help: 'İşletmenizin bulunduğu ülke.'
+        label: Ülke
+        placeholder: 'Bir ülke seçin'
+    create:
+        back: Geri
+        cancel_anytime: 'İstediğiniz zaman iptal edin'
+        checkout_after_create: 'Şirketi oluşturduktan sonra bir plan seçip ödeme adımına geçeceksiniz.'
+        create_button: 'Şirketi oluştur'
+        currency_help: 'Tüm faturalarda ve ödemelerde bu para birimi kullanılır'
+        free_title: 'Sonsuza kadar ücretsiz. Kredi kartı gerekmez.'
+        name_help: 'Faturalarınızda ve tekliflerinizde bu ad görünür'
+        name_placeholder: 'örn. Acme A.Ş.'
+        need_help: 'Yardıma mı ihtiyacınız var?'
+        payment_after_create: 'Bu şirketi oluşturmak için ödeme yapmanız gerekecek.'
+        payment_required_title: 'Ödeme gerekli'
+        self_hosted_text: 'Ek ücret ödemeden sınırsız sayıda şirket oluşturun. Verileriniz sizin kontrolünüzde.'
+        self_hosted_title: 'Kendi sunucunuzda, tamamen özgür'
+        subtitle: 'Çalışma alanınızı kurun ve işinizi dakikalar içinde yönetmeye başlayın'
+        then: Sonrasında
+        then_per_month: 'Sonrasında %price%/ay'
+        title: 'Şirketinizi oluşturun'
+        trial_text: 'Tüm özellikler %duration% boyunca tamamen ücretsiz. Kredi kartı gerekmez.'
+        trial_text_paid: 'Tüm özellikler %duration% boyunca kullanımınıza açık. Başlamak için ödeme bilgilerinizi isteyeceğiz; deneme süresi bitmeden iptal ederseniz sizden ücret alınmaz.'
+        trial_title: 'Ücretsiz denemenizi başlatın'
+        trial_title_paid: 'Denemenizi başlatın'
+        trial_used: 'Ücretsiz deneme hakkınızı daha önce kullandınız.'
+        view_docs: 'Belgelere göz atın'
+    select:
+        click_to_access: 'Açmak için tıklayın'
+        create_button: 'Şirket oluştur'
+        create_new: 'Yeni şirket oluştur'
+        create_new_help: 'Başka bir işletmeyi yönetmek için yeni bir çalışma alanı kurun'
+        subtitle: 'Devam etmek için bir şirket seçin'
+        welcome_back: 'Tekrar hoş geldiniz, %name%'
+contact:
+    email: E-posta
+custom_field:
+    add: 'Alan ekle'
+    badge:
+        client_visible: 'Müşteriye açık'
+        internal: 'Şirket içi'
+    empty: 'Henüz özel alan yok. Oluşturmak için “Alan ekle” düğmesine tıklayın.'
+    flash:
+        created: 'Özel alan oluşturuldu.'
+        deleted: 'Özel alan silindi.'
+        invalid_csrf: 'Geçersiz CSRF belirteci. Lütfen tekrar deneyin.'
+        updated: 'Özel alan güncellendi.'
+    form:
+        default_value:
+            help: 'İsteğe bağlı. Yeni kayıtlarda alanı önceden doldurur. Varsayılan değer istemiyorsanız boş bırakın.'
+            label: 'Varsayılan değer'
+            placeholder: 'Varsayılan yok'
+        field_label:
+            label: Etiket
+        option:
+            add: 'Seçenek ekle'
+            delete: 'Seçeneği sil'
+            hint: '(tekli ve çoklu seçim için kullanılır)'
+            placeholder: 'Seçenek etiketi'
+        target:
+            help: 'Bu alanın nerede görüneceğini seçin.'
+            label: 'Kullanılacağı yer'
+        type:
+            label: Tür
+        visibility:
+            help: 'Şirket içi alanlar yalnızca yönetim ekranlarında görünür. Müşteriye açık alanlar PDF ve çevrimiçi görünümlerde de yer alır.'
+            label: Görünürlük
+    page:
+        edit_title: 'Özel alanı düzenle'
+        new_title: 'Yeni özel alan'
+    reorder:
+        handle: 'Sıralamak için sürükleyin'
+        hint: 'Alanları yeniden sıralamak için satırların solundaki tutamacı sürükleyin.'
+    tab:
+        client: 'Müşteri alanları'
+        contact: 'İlgili kişi alanları'
+        invoice: 'Fatura alanları'
+        quote: 'Teklif alanları'
+    target:
+        client: Müşteri
+        contact: 'İlgili kişi'
+        invoice: Fatura
+        quote: Teklif
+    title: 'Özel alanlar'
+    type:
+        checkbox: 'Onay kutusu'
+        date: Tarih
+        email: E-posta
+        multi_select: 'Çoklu seçim'
+        number: Sayı
+        select: 'Tekli seçim'
+        text: Metin
+        textarea: 'Uzun metin'
+        url: URL
+    visibility:
+        client_visible: 'Müşteri görebilir'
+        internal: 'Yalnızca şirket içi'
+custom_fields:
+    label: 'Özel alanlar'
+dashboard:
+    actions:
+        add_client: 'Müşteri ekle'
+        create_invoice: 'Yeni fatura'
+        create_quote: 'Yeni teklif'
+        title: 'Hızlı işlemler'
+        view_payments: Ödemeler
+    activity:
+        generated_from_recurring: '%invoice% otomatik olarak oluşturuldu'
+        label:
+            invoice: Fatura
+            payment: Ödeme
+            quote: Teklif
+            recurring: Tekrarlayan
+        no_activity: 'Son zamanlarda etkinlik yok'
+        payment_for_invoice: '%invoice% için alındı'
+        sent_to_client: '%invoice% müşteriye gönderildi'
+        title: 'Son etkinlikler'
+        view_all: 'Tümünü göster'
+        was_accepted: '%quote% onaylandı'
+        was_created: '%invoice% oluşturuldu'
+        was_declined: '%quote% reddedildi'
+    attention:
+        draft_invoices: 'Taslak faturalar'
+        draft_label: Taslak
+        expiring_quotes: 'Süresi dolmak üzere olan teklifler'
+        no_items: 'Her şey yolunda! İlgilenmeniz gereken bir şey yok.'
+        overdue_invoices: 'Vadesi geçmiş faturalar'
+        pending_quotes: 'Bekleyen teklifler'
+        showing: '%shown% / %total%'
+        title: 'İlgilenmeniz gerekenler'
+        upcoming_recurring: 'Yaklaşan tekrarlayan faturalar'
+        valid_until: '%date% tarihine kadar'
+        view_all: 'Tümünü göster'
+    charts:
+        distribution_title: 'Fatura durumu'
+        invoices: Faturalar
+        no_data: 'Henüz gelir verisi yok'
+        no_data_hint: 'Ödemeler alındıkça burada görünecek'
+        no_invoices: 'Henüz fatura yok'
+        revenue_title: 'Gelir eğilimi'
+    checklist:
+        activate_subscription:
+            description: 'Hesabınızın etkin kalması için bir plan seçin'
+            name: 'Aboneliğinizi etkinleştirin'
+        add_product:
+            description: 'Faturalarda ve tekliflerde tekrar kullanabileceğiniz bir ürün veya hizmet ekleyin'
+            name: 'Bir ürün ekleyin'
+        add_tax_rate:
+            description: 'Faturalarınız için vergi oranlarını tanımlayın'
+            name: 'Bir vergi oranı ekleyin'
+        banner_description: 'Bu adımlarla şirket bilgilerinizi, logonuzu, vergi oranlarını ve ödeme yöntemlerini ayarlarsınız. İstediğinizi atlayıp daha sonra dönebilirsiniz.'
+        banner_title: 'Ayarlanacak birkaç şey var'
+        complete: Tamamlandı
+        completed: Tamamlanan
+        configure_payment_gateway:
+            description: 'Müşterilerinizden çevrimiçi ödeme alın'
+            name: 'Ödeme ağ geçidini yapılandırın'
+        create_client:
+            description: 'Fatura kesmeye başlamak için bir müşteri ekleyin'
+            name: 'İlk müşterinizi oluşturun'
+        create_company:
+            description: 'İşletme bilgileriniz kaydedildi'
+            name: 'Şirketinizi oluşturun'
+        customize_settings:
+            description: 'İşletme bilgilerinizi ve tercihlerinizi ayarlayın'
+            name: 'Şirket ayarlarını özelleştirin'
+        dismiss: 'Listeyi gizle'
+        dismiss_confirm: 'Liste kalıcı olarak gizlenir ve bir daha gösterilmez. İlgili sayfalara istediğiniz zaman ayarlarınızdan ulaşabilirsiniz.'
+        dismiss_confirm_title: 'Kurulum listesi gizlensin mi?'
+        dismissed_message: 'Kurulum listesi gizlendi.'
+        items_title: 'Kurulum adımları'
+        percent_complete: 'Yüzde %percentage% tamamlandı'
+        remaining: Kalan
+        send_invoice:
+            description: 'Bir fatura oluşturup müşterinize gönderin'
+            name: 'İlk faturanızı gönderin'
+        status:
+            completed: Tamamlandı
+            not_started: Başlanmadı
+        subtitle: '%completed% / %total% adım tamamlandı'
+        success_message: 'Tüm ayarlar tamam. Bilgileriniz kaydedildi; bundan sonrası yalnızca fatura kesmek.'
+        success_title: 'Her şey hazır'
+        title: 'SolidInvoice kullanmaya başlayın'
+        upload_logo:
+            description: 'Faturalarınıza ve tekliflerinize logonuzu ekleyin'
+            name: 'Şirket logosunu yükleyin'
+        view_checklist: 'Kurulum listesini göster'
+        view_progress: 'Kurulum ilerlemesini göster'
+    create:
+        client: Müşteri
+        invoice: Fatura
+        quote: Teklif
+    distribution:
+        status:
+            cancelled: İptal
+            draft: Taslak
+            overdue: 'Vadesi geçti'
+            paid: Ödendi
+            pending: Beklemede
+    error:
+        body: 'Bu veriler yüklenemedi, bu yüzden buradaki rakamlar eksik. Faturalarınız ve ödemeleriniz güvende. Biraz sonra tekrar deneyin; sorun sürerse ayrıntıları sunucu günlüklerinizde bulabilirsiniz.'
+        retry: 'Tekrar dene'
+        title: 'Bu bölüm yüklenemedi'
+    hero:
+        outstanding: Ödenmemiş
+        overdue: 'Vadesi geçmiş'
+        this_month: 'Bu ay'
+        total_revenue: 'Toplam gelir'
+    title: 'Gösterge paneli'
+datagrid:
+    actions: İşlemler
+    all: Tümü
+    apply: Uygula
+    bulk_actions: 'Toplu işlemler'
+    clear: Temizle
+    clear_selection: 'Seçimi temizle'
+    columns:
+        label: Sütunlar
+        reset: 'Varsayılana sıfırla'
+        toggle: 'Sütunları göster/gizle'
+    confirm:
+        batch: 'Bu işlemi seçili öğelere uygulamak istediğinizden emin misiniz?'
+        single: 'Bu işlemi yapmak istediğinizden emin misiniz?'
+    currency:
+        system_default: 'Sistem varsayılanı (%currency%)'
+    current_page: '(geçerli sayfa)'
+    empty:
+        client:
+            description: 'Fatura kestiğiniz kişileri ve şirketleri ekleyin. Müşteriniz bir kez kayıtlı olunca saniyeler içinde fatura veya teklif gönderebilirsiniz.'
+            title: 'Henüz müşteri yok'
+        invoice:
+            description: 'İlk faturanızı oluşturun ve bir dakikadan kısa sürede gönderin. Çevrimiçi ödemeyi açarsanız müşterileriniz doğrudan fatura üzerinden ödeme yapabilir.'
+            title: 'Henüz fatura yok'
+        payment:
+            create: 'Fatura oluştur'
+            description: 'Müşterileriniz faturalarını ödedikçe ödemeler burada görünür. Ödeme almaya başlamak için bir fatura gönderin.'
+            title: 'Henüz ödeme yok'
+        product:
+            description: 'Sattıklarınızı bir kez kaydedin, sonra faturalara ve tekliflere tek tıklamayla ekleyin.'
+            title: 'Henüz ürün yok'
+        quote:
+            description: 'İşi almak için şık bir teklif gönderin. Müşteriniz onayladığında teklif tek tıklamayla faturaya dönüşür.'
+            title: 'Henüz teklif yok'
+    expand: Genişlet
+    expand_row: 'Satırı genişlet'
+    export:
+        format:
+            csv:
+                hint: 'Elektronik tablolar için uygun'
+                label: CSV
+            json:
+                hint: 'Yazılımlar için uygun'
+                label: JSON
+            xml:
+                hint: 'Yapılandırılmış biçim'
+                label: XML
+        label: 'Dışa aktar'
+        subtitle: 'Filtrelenen sonuçları indirmek için bir biçim seçin.'
+    filter:
+        choose: 'Bir değer seçin'
+        date_range:
+            end: 'Bitiş tarihi'
+            from: 'Başlangıç: %date%'
+            start: 'Başlangıç tarihi'
+            to: 'Bitiş: %date%'
+        remove: 'Kaldırmak için tıklayın'
+    filters: Filtreler
+    flash:
+        not_found: 'İşlem bulunamadı.'
+        not_implemented: 'Bu işlem henüz kullanılamıyor.'
+        select_one: 'Lütfen en az bir öğe seçin.'
+        success: 'İşlem tamamlandı'
+    footer:
+        showing: '%total% sonuçtan %start% - %end% arası gösteriliyor'
+    items_per_page: 'Sayfa başına öğe'
+    more_actions: 'Diğer işlemler'
+    no_results:
+        empty: 'Başlamak için ilk öğenizi oluşturun.'
+        filtered: 'Aradığınızı bulmak için aramanızı veya filtrelerinizi değiştirmeyi deneyin.'
+        label: 'Sonuç bulunamadı'
+    per_page: Göster
+    search:
+        label: Ara
+        placeholder: Ara...
+    select_all: 'Tümünü seç'
+    select_row: 'Satırı seç'
+email_verification:
+    banner:
+        message: 'E-posta adresinizi doğrulayana kadar bazı özellikler (fatura gönderme, tekrarlayan faturaları etkinleştirme) kapalıdır. Doğrulama bağlantısı için gelen kutunuza bakın.'
+        title: 'E-postanızı doğrulayın'
+    blocked:
+        activate_recurring_invoice: 'Bu tekrarlayan faturayı etkinleştirmeden önce lütfen e-posta adresinizi doğrulayın.'
+    flash:
+        send_invoice: 'Fatura göndermeden önce lütfen e-posta adresinizi doğrulayın. Doğrulama bağlantısı için gelen kutunuza bakın.'
+        send_quote: 'Teklif göndermeden önce lütfen e-posta adresinizi doğrulayın. Doğrulama bağlantısı için gelen kutunuza bakın.'
+        send_receipt: 'Makbuz göndermeden önce lütfen e-posta adresinizi doğrulayın. Doğrulama bağlantısı için gelen kutunuza bakın.'
+        send_reminder: 'Ödeme hatırlatması göndermeden önce lütfen e-posta adresinizi doğrulayın. Doğrulama bağlantısı için gelen kutunuza bakın.'
+    tooltip:
+        send_invoice: 'Bu faturayı göndermeden önce lütfen e-posta adresinizi doğrulayın.'
+exception:
+    403:
+        text: 'Bu sayfayı görüntüleme izniniz yok.'
+        title: 'Erişim reddedildi'
+    404:
+        text: 'Aradığınız sayfayı bulamadık.'
+        title: 'Sayfa bulunamadı'
+    500:
+        text: 'Bizden kaynaklanan bir sorun oluştu. Lütfen biraz sonra tekrar deneyin.'
+        title: 'Sunucu hatası'
+    action:
+        dashboard: 'Gösterge paneline git'
+        sign_in: 'Oturum aç'
+    generic:
+        text: 'Beklenmeyen bir hata oluştu. Lütfen tekrar deneyin.'
+        title: 'Bir sorun oluştu'
+export:
+    actions: İşlemler
+    completed: Tamamlanma
+    download: İndir
+    email:
+        archive_size: 'Arşiv boyutu'
+        archive_size_value: '%size% MB'
+        auth_note: 'Bu indirme bağlantısını kullanmak için dışa aktarmayı isteyen kullanıcı olarak oturum açmanız gerekir.'
+        details: Ayrıntılar
+        download_export: 'Dosyayı indir'
+        download_link: 'Dışa aktarılan verilerinizi indirin'
+        ready: 'Dışa aktarılan verileriniz hazır'
+        ready_body: 'İstediğiniz tam veri dışa aktarma işlemi tamamlandı. Arşivde her kayıt türü için bir dosya ve içeriği açıklayan bir bildirim dosyası (manifest) bulunur.'
+        ready_heading: 'Verileriniz indirilmeye hazır'
+        requested: 'İstek tarihi'
+    empty: 'Henüz veri dışa aktarma isteğinde bulunmadınız.'
+    failed_generic: 'Dışa aktarma başarısız oldu. Lütfen tekrar deneyin; sorun sürerse destek ekibiyle iletişime geçin.'
+    format: Biçim
+    history_title: 'Dışa aktarma geçmişi'
+    request_button: 'Dışa aktarma iste'
+    request_help: 'Dışa aktarma arka planda çalışır. Arşiv hazır olduğunda indirme bağlantısını içeren bir e-posta alırsınız.'
+    request_title: 'Yeni dışa aktarma isteği'
+    requested: 'İstek tarihi'
+    size: Boyut
+    title: 'Verileri dışa aktarma'
+feature:
+    automated_reminders:
+        bullets:
+            1: 'Ayarlanabilir hatırlatma sıklığı'
+            2: 'Her aşama için özel e-posta metni'
+            3: 'Ödeme yapılınca kendiliğinden durur'
+        description: 'Faturaların peşinden koşmayı bırakın. SolidInvoice, belirlediğiniz takvime göre ödeme yapılana kadar müşterilerinize hatırlatma gönderir.'
+        headline: 'Otomatik ödeme hatırlatmaları'
+    available_on_plan: '%plan% planında ve üzerindeki planlarda sunulur.'
+    contact_admin: 'Bu özelliği açtırmak için yöneticinizle iletişime geçin.'
+    custom_branding:
+        bullets:
+            1: 'Tekliflerde, faturalarda ve e-postalarda kendi logonuz'
+            2: '“Altyapı: SolidInvoice” ifadesini gizleme'
+            3: 'Markanızı taşıyan müşteri portalı'
+        description: 'Müşteri portalında, PDF’lerde ve e-postalarda SolidInvoice markasının yerine kendi markanızı kullanın; müşterileriniz her yerde sizi görsün.'
+        headline: 'Kendi markanızı öne çıkarın'
+    custom_domain:
+        bullets:
+            1: 'Sahibi olduğunuz herhangi bir alan adı için CNAME'
+            2: 'Otomatik TLS sertifikaları'
+            3: 'Portal ve e-posta bağlantılarında kendi adresiniz'
+        description: 'Müşteri portalını SolidInvoice alt alan adı yerine billing.yourcompany.com gibi kendi adresinizden sunun. Müşterileriniz bu özeni fark eder.'
+        headline: 'Kendi alan adınızı kullanın'
+    custom_fields:
+        bullets:
+            1: 'Müşterilerde, ilgili kişilerde, faturalarda ve tekliflerde özel alanlar'
+            2: 'Yalnızca şirket içinde veya PDF’lerde müşteriye açık gösterim'
+            3: 'Tekrarlayan faturalarda ve teklif faturaya dönüşürken otomatik kopyalama'
+        description: 'Müşterilere, ilgili kişilere, faturalara ve tekliflere kendi alanlarınızı ekleyin. Proje kodlarını, sipariş numaralarını veya işinize özgü başka bilgileri takip edin.'
+        headline: 'Sizin için önemli olan bilgileri kaydedin'
+    custom_templates:
+        bullets:
+            1: 'Giderek büyüyen tasarım şablonu galerisi'
+            2: 'Tek seçim hem faturalara hem tekliflere uygulanır'
+            3: 'PDF, e-posta ve web görünümünde aynı tasarım'
+        description: 'Faturalarınız ve teklifleriniz için profesyonelce tasarlanmış bir şablon seçin. Şablon, müşterilerinizin belgeleri gördüğü her yerde kullanılır: PDF’lerde, e-postalarda ve müşteri portalında.'
+        headline: 'Tasarım şablonlarıyla fark yaratın'
+    invoices_per_month:
+        bullets:
+            1: 'Ayda daha fazla (veya sınırsız) fatura'
+            2: 'Ay sonunda kısıtlama yok'
+            3: 'Tekrarlayan faturalar aksamadan devam eder'
+        description: 'Fatura kesmeye ara vermeden devam edin. Üst planlarda aylık sınır yükselir, nakit akışınız beklemek zorunda kalmaz.'
+        headline: 'Aylık fatura sınırına ulaşıldı'
+    mcp_access:
+        bullets:
+            1: 'Yerleşik Model Context Protocol sunucusu'
+            2: 'Ajanlar için OAuth tarzı, kapsamı belirlenmiş erişim'
+            3: 'Claude, Cursor, Cline ve diğerleriyle çalışır'
+        description: 'Claude, Cursor veya MCP destekleyen başka bir ajana SolidInvoice verilerinize güvenli erişim verin; sizin adınıza teklif hazırlasın, fatura kessin ve raporlasın.'
+        headline: 'Yapay zekâ ajanları sizin için çalışsın'
+    multi_currency:
+        bullets:
+            1: 'Müşteriye özel para birimi'
+            2: 'Yuvarlama hatası olmadan doğru hesaplama'
+            3: 'Ana para biriminize dönüştürülmüş raporlar'
+        description: 'Her müşteriye beklediği para biriminde teklif ve fatura gönderin; tutarlar baştan sona doğru hesaplansın.'
+        headline: 'Müşterilerinize kendi para birimlerinde fatura kesin'
+    online_payments:
+        bullets:
+            1: 'Stripe, PayPal ve diğer Payum ağ geçitleri'
+            2: 'Kendi ödeme anahtarlarınızı kullanın'
+            3: 'Ödeme tamamlanınca fatura otomatik olarak ödendi sayılır'
+        description: 'Kendi Stripe veya PayPal anahtarlarınızla her faturaya bir “Şimdi öde” düğmesi ekleyin. Ödeme sağlayıcınızla ilişkiniz sizde kalır.'
+        headline: 'Çevrimiçi ödeme alın'
+    products:
+        bullets:
+            1: 'Adları, açıklamaları ve fiyatları bir kez kaydedin'
+            2: 'Faturalara ve tekliflere tek tıklamayla ekleyin'
+            3: 'Eski belgeleri etkilemeden ürünü düzenleyin'
+        description: 'Sattıklarınızı kaydedin; aynı satırları her seferinde yeniden yazmak yerine faturalara ve tekliflere tek tıklamayla ekleyin.'
+        headline: 'Kayıtlı ürünlerle daha hızlı fatura kesin'
+    quotes:
+        bullets:
+            1: 'Markanızı taşıyan PDF teklifler'
+            2: 'Tek tıklamayla faturaya dönüştürme'
+            3: 'Gönderilen, görüntülenen ve onaylanan teklifleri takip edin'
+        description: 'Markanızı taşıyan şık tekliflerle daha çok iş alın. Teklifler onaylandığı anda faturaya dönüşür.'
+        headline: 'Profesyonel teklifler gönderin'
+    recurring_invoices:
+        bullets:
+            1: 'Günlük, haftalık, aylık veya özel takvimler'
+            2: 'Oluşturulduğu gün otomatik gönderim'
+            3: 'İstediğiniz zaman duraklatın, sürdürün veya bitirin'
+        description: 'Bir kez ayarlayın, her ay ödemenizi alın. Aylık anlaşmalar, abonelikler ve düzenli tekrarlanan tüm işler için idealdir.'
+        headline: 'Tekrarlayan faturalar otomatik kesilsin'
+    rest_api_access:
+        bullets:
+            1: 'Eksiksiz REST API (JSON-LD, HAL, JSON, XML)'
+            2: 'İptal edilebilir API token’ları'
+            3: 'Entegrasyonlar: Zapier, n8n, kendi kodunuz'
+        description: 'SolidInvoice uygulamasını kullandığınız sistemlere bağlayın: müşterileri eşitleyin, fatura gönderin, faturalamayı istediğiniz yerden otomatikleştirin.'
+        headline: 'REST API ile programatik erişim'
+    team_seats:
+        bullets:
+            1: 'Rol tabanlı erişimle birden fazla kullanıcı'
+            2: 'Ortak müşteri ve fatura geçmişi'
+            3: 'Kullanıcı bazında etkinlik kaydı'
+        description: 'Ekip arkadaşlarınızı davet edin; teklif, fatura ve takip işleri tek kişinin üzerinde kalmasın.'
+        headline: 'Ekibinizi davet edin'
+    total_clients:
+        bullets:
+            1: 'Daha fazla (veya sınırsız) müşteri'
+            2: 'Aynı iş akışı, taşıma derdi yok'
+            3: 'Planınızı istediğiniz zaman yükseltin veya düşürün'
+        description: 'Ayrı hesaplarla uğraşmadan daha fazla müşteri yönetin. İşiniz büyüdükçe yeni müşteri eklemeye devam etmek için planınızı yükseltin.'
+        headline: 'Müşteri sınırına ulaşıldı'
+    trial_move_up: 'Denemenize %plan% planını ekleyin'
+    trial_start_short: '%plan% planını ücretsiz deneyin'
+    upgrade_required: 'Bu özellik için planınızı yükseltmeniz gerekiyor'
+    upgrade_to: '%plan% planına geç'
+    view_all_plans: 'Tüm planları göster'
+flash:
+    company_deleted: 'Şirket silindi.'
+    template_already_unlocked: 'Bu şablonun kilidi zaten açık.'
+forgot_password:
+    check_email:
+        content: "Size bir e-posta gönderdik. Şifrenizi sıfırlamak için içindeki bağlantıya tıklayın.\n\nE-posta size ulaşmadıysa spam klasörünüze bakın veya tekrar deneyin.\n"
+        expiry: 'Bağlantının geçerlilik süresi: %tokenLifetime%'
+        heading: 'E-postanızı kontrol edin'
+        title: 'E-posta gönderildi'
+    request:
+        back_to_login: 'Oturum açma sayfasına dön'
+        description: 'Şifrenizi mi unuttunuz? Sıfırlamak için e-posta adresinizi girin.'
+        heading: 'Şifrenizi mi unuttunuz?'
+        submit: 'Şifreyi sıfırla'
+        title: 'Şifrenizi mi unuttunuz?'
+        username: 'E-posta adresi'
+    reset:
+        heading: 'Şifrenizi sıfırlayın'
+        title: 'Şifreyi sıfırla'
+form:
+    address: Adres
+    placeholder:
+        address_line: 'Bina, kat, daire vb.'
+        choose: Seçin...
+        choose_currency: 'Para birimi seçin'
+        city: Şehir
+        postal_code: 'Posta kodu'
+        state_province: İl/Eyalet
+        street: 'Atatürk Caddesi No: 123'
+        vat_example: 'örn. GB123456789'
+    validate: Doğrula
+    validate_vat: 'KDV numarasını doğrula (yalnızca AB ülkeleri)'
+installation:
+    already_installed: 'Uygulama zaten kurulu'
+    database:
+        choose:
+            message: 'Hangi veritabanını kullanacağınızdan emin değilseniz %sqlite% çoğu kullanıcı için iyi bir seçimdir. Ek kurulum veya yapılandırma gerektirmez; küçük ve orta ölçekli işletmeler için fazlasıyla yeterlidir.'
+            title: 'Veritabanı bağlantınızı seçin'
+        driver: Sürücü
+        drivers:
+            sqlite: 'Gömülü veritabanı (SQLite)'
+        host: Sunucu
+        name: 'Veritabanı adı'
+        password: Şifre
+        port: 'Bağlantı noktası'
+        recommended: Önerilen
+        select_driver: 'Veritabanı sürücüsü seçin'
+        type: 'Veritabanı türü'
+        user: 'Kullanıcı adı'
+    finish_page:
+        add_clients:
+            description: 'Müşterilerinizi ve iletişim bilgilerini ekleyerek başlayın'
+            title: 'Müşteri ekleyin'
+        all_set: 'Her şey hazır! Faturalarınızı yönetmeye başlayalım mı?'
+        configure_settings:
+            description: 'Şirket bilgilerinizi ve tercihlerinizi özelleştirin'
+            title: 'Ayarları yapın'
+        create_invoice:
+            description: 'İlk profesyonel faturanızı saniyeler içinde hazırlayın'
+            title: 'Fatura oluşturun'
+        launch: 'SolidInvoice uygulamasını aç'
+        subtitle: 'Tebrikler! SolidInvoice kuruldu ve yapılandırıldı.'
+        summary:
+            admin: 'Yönetici hesabınız kullanıma hazır'
+            database: 'Veritabanı oluşturuldu ve yapılandırıldı'
+            migrations: 'Gerekli tüm veritabanı güncellemeleri uygulandı'
+            secret: 'Uygulama benzersiz bir gizli anahtarla korunuyor'
+            title: 'Kurulum özeti'
+        title: 'Kurulum tamamlandı!'
+        whats_next: 'Sırada ne var?'
+    flow:
+        database_config: Veritabanı
+        finish: Bitiş
+        install: Kurulum
+        review: 'Gözden geçirme'
+        start: Başlangıç
+        system_requirements: 'Sistem gereksinimleri'
+        user_account: 'Kullanıcı hesabı'
+    label: Kurulum
+    process:
+        step:
+            admin_user: 'Yönetici kullanıcı oluşturuluyor'
+            build_id: 'Derleme kimliği oluşturuluyor'
+            createdb: 'Veritabanı oluşturuluyor'
+            migrations: 'Veritabanı şeması oluşturuluyor'
+            secret: 'Gizli anahtar oluşturuluyor'
+        title:
+            busy: Kuruluyor...
+            complete: 'Kurulum tamamlandı'
+    process_page:
+        connection_lost: 'Bağlantı kesildi veya adım tamamlanamadı'
+        error: 'Hata: %message%'
+        hide_logs: 'Günlükleri gizle'
+        retry: 'Tekrar dene'
+        view_logs: 'Günlükleri göster'
+    progress_complete: 'Yüzde %progress% tamamlandı'
+    progress_log:
+        admin_user_created: 'Yönetici kullanıcı oluşturuldu'
+        admin_user_exists: 'Yönetici kullanıcı zaten var, bu adım atlanıyor'
+        build_id_generated: 'Derleme kimliği oluşturuldu: %build_id%'
+        database_created: '"%database%" veritabanı oluşturuldu'
+        schema_up_to_date: 'Veritabanı şeması zaten güncel.'
+    requirements:
+        all_met: 'Tüm sistem gereksinimleri karşılanıyor'
+        all_met_message: 'Kuruluma devam edebilirsiniz.'
+        mandatory: Zorunlu
+        message: 'Devam etmeden önce lütfen sisteminizin en düşük gereksinimleri karşıladığından emin olun.'
+        not_met: 'Bazı gereksinimler karşılanmıyor'
+        optional: Önerilen
+    requirements_check:
+        gd:
+            help: 'PHP GD uzantısını yükleyin'
+            test: 'PDF fatura ve teklif oluşturmak için GD uzantısı gerekir'
+        mbstring:
+            help: 'PHP mbstring uzantısını yükleyin'
+            test: 'PDF fatura ve teklif oluşturmak için mbstring uzantısı gerekir'
+        openssl:
+            help: '<strong>Openssl</strong> uzantısını yükleyip etkinleştirin.'
+            test: 'openssl yüklü olmalıdır'
+        php_version:
+            help: 'Kullandığınız PHP sürümü: "<strong>%installed%</strong>". SolidInvoice için gereken en düşük PHP sürümü: "<strong>%required%</strong>". SolidInvoice uygulamasını kullanmadan önce PHP kurulumunuzu, tercihen en son sürüme yükseltin.'
+            test: 'PHP sürümü en az %required% olmalıdır (yüklü sürüm: %installed%)'
+        writable_dir:
+            help: 'Web sunucusu kullanıcısına "%dir%" dizini için yazma izni verin.'
+            test: '"%dir%" dizini yazılabilir olmalıdır'
+    requirements_page:
+        cache_directory: 'Önbellek dizini'
+        config_directory: 'Yapılandırma dizini'
+        current_user: 'Geçerli kullanıcı'
+        edit_config_hint: 'PHP ayarlarını değiştirmek için bu dosyayı düzenleyin'
+        log_directory: 'Günlük dizini'
+        max_execution_time: 'En uzun çalışma süresi'
+        memory_limit: 'Bellek sınırı'
+        operating_system: 'İşletim sistemi'
+        php_config_file: 'PHP yapılandırma dosyası'
+        php_version: 'PHP sürümü'
+        recommended: Önerilen
+        required: Zorunlu
+        status:
+            failed: Başarısız
+            passed: Uygun
+            warning: Uyarı
+        system_information: 'Sistem bilgileri'
+        upload_max_size: 'En büyük yükleme boyutu'
+        web_server: 'Web sunucusu'
+    review:
+        admin_account: 'Yönetici hesabı'
+        disabled: 'Devre dışı'
+        enabled: Etkin
+        language: Dil
+        message: 'Lütfen aşağıdaki bilgileri gözden geçirin. Devam ettiğinizde kurulum bu ayarlarla başlar.'
+        telemetry: 'Kullanım istatistikleri'
+        title: 'Kurulum ayarlarınızı gözden geçirin'
+    start:
+        begin: 'Kurulumu başlat'
+        feature:
+            clients:
+                description: 'Müşterileri, ilgili kişileri ve iletişim geçmişini takip edin'
+                title: 'Müşteri yönetimi'
+            insights:
+                description: 'Ödemeleri ve giderleri takip edin, ayrıntılı finansal raporlar alın'
+                title: 'Finansal görünüm'
+            invoicing:
+                description: 'Size özel, şık fatura ve teklifleri saniyeler içinde oluşturun'
+                title: 'Profesyonel faturalar'
+            payments:
+                description: 'Farklı ödeme ağ geçitleriyle çevrimiçi ödeme alın'
+                title: 'Çevrimiçi ödemeler'
+        intro: 'İşletmenizin mali işlerini kolayca yönetmenizi sağlayan güçlü, açık kaynaklı bir faturalama platformu kurmak üzeresiniz.'
+        ready: 'Başlamaya hazır mısınız?'
+        screenshot_placeholder: '[Ekran görüntüsü yer tutucusu - Gösterge paneli önizlemesi]'
+        setup:
+            line1: 'Bu sihirbaz kurulum boyunca size yol gösterecek.'
+            line2: 'Veritabanınızı yapılandırmak, hesabınızı oluşturmak ve SolidInvoice kullanmaya başlamak yalnızca birkaç dakika sürer.'
+            title: 'Hızlı ve kolay kurulum'
+        tagline: 'Eksiksiz faturalama ve tahsilat çözümünüz'
+        thank_you: 'SolidInvoice uygulamasını seçtiğiniz için teşekkür ederiz!'
+        welcome: 'Hoş geldiniz'
+    step:
+        database_configuration: 'Veritabanı yapılandırması'
+    telemetry:
+        details_toggle: 'Neleri topluyoruz?'
+        never_sent:
+            heading: 'Asla göndermediklerimiz:'
+            items:
+                1: 'Faturalar, teklifler, müşteriler, ödeme tutarları veya herhangi bir işletme verisi'
+                2: 'Adlar, e-posta adresleri, IP adresleri veya kimliği belirleyebilecek herhangi bir bilgi'
+        sent:
+            heading: 'Gönderdiklerimiz (anonim ve toplu):'
+            items:
+                1: 'Rastgele bir kurulum kimliği (sizinle veya verilerinizle ilişkilendirilmez)'
+                2: 'SolidInvoice sürümü ve kurulum türü (elle, Docker vb.)'
+                3: 'PHP sürümü, işletim sistemi ve işletim sistemi sürümü'
+                4: 'Veritabanı türü ve sürümü ile seçili dil ve bölge'
+                5: 'Anonim kullanım olayları (örn. “bir fatura oluşturuldu”); içerikleri asla gönderilmez'
+    title: '%app_name% kurulumu'
+    user_account:
+        application_url: 'Uygulama URL’si'
+        application_url_help: 'Bu SolidInvoice kurulumuna erişilen URL. Protokolü de yazın (http:// veya https://).'
+        email_address: 'E-posta adresi'
+        first_name: Ad
+        last_name: Soyad
+        locale: Dil
+        locale_help: 'Şu anda yalnızca "en" destekleniyor. Başka bir dil seçmek için lütfen ''intl'' uzantısını yükleyin'
+        locale_label: 'Dil ve bölge'
+        locale_placeholder: 'Lütfen bir dil seçin'
+        name: Ad
+        password: Şifre
+        telemetry: 'Anonim kullanım istatistikleri gönder'
+        telemetry_help: 'Anonim kullanım verilerini paylaşarak SolidInvoice uygulamasını geliştirmemize yardımcı olun. Kişisel bilgileriniz veya işletme bilgileriniz asla toplanmaz.'
+invoice:
+    action:
+        create: 'Fatura oluştur'
+        create_recurring: 'Tekrarlayan fatura oluştur'
+        edit: 'Faturayı düzenle'
+        pay_now: 'Şimdi öde'
+        pdf: PDF
+        print: Yazdır
+    amount_payable: 'Ödenecek tutar'
+    balance: 'Kalan bakiye'
+    balance_due: 'Kalan tutar'
+    client:
+        choose: 'Bir müşteri seçin'
+        create: 'Hemen bir müşteri ekleyin'
+        create_new: 'Yeni müşteri bilgileri'
+        empty: 'Henüz müşteri oluşturmadınız.'
+        inline:
+            currency_note: 'Bu müşteri için sistemin varsayılan para birimi kullanılacak.'
+    clone:
+        success: 'Fatura kopyalandı'
+    create:
+        new: 'Fatura oluştur'
+        subtitle: 'Müşterileriniz için profesyonel faturalar hazırlayın'
+        success: 'Fatura oluşturuldu'
+        title: 'Fatura oluştur'
+    custom_fields: 'Özel alanlar'
+    date: 'Fatura tarihi'
+    edit:
+        paid: 'Ödenmiş faturalar düzenlenemez'
+        success: 'Fatura güncellendi'
+        title: 'Faturayı düzenle'
+    email:
+        send_failed: 'Fatura e-postası gönderilemedi. Lütfen Ayarlar bölümünden e-posta yapılandırmanızı kontrol edin.'
+    external:
+        footer:
+            cta: 'Siz de ücretsiz fatura gönderin'
+            description: 'Serbest çalışanlar ve küçük işletmeler için faturalama'
+            powered_by: 'Altyapı:'
+        tagline: 'Profesyonel faturalama artık çok kolay'
+    from: Düzenleyen
+    grid:
+        balance: Bakiye
+        invoice_number: 'Fatura no.'
+        next_run_date: 'Sonraki oluşturma tarihi'
+        payable: Ödenecek
+    id:
+        cancel: 'Fatura numarasını düzenlemekten vazgeç'
+        edit: 'Fatura numarasını düzenle'
+        save: 'Fatura numarasını kaydet'
+    invoice_status:
+        overdue: 'Vadesi geçti'
+    invoice_taxes:
+        add: 'Fatura vergisi ekle'
+        heading:
+            direction: Etki
+            note: Not
+        informational: 'Bilgi amaçlı'
+        remove: 'Fatura vergisini kaldır'
+        subtitle: 'Stopaj (TDS) veya sabit ek ücret gibi faturanın tamamına uygulanan vergileri ekleyin.'
+    item:
+        add: 'Kalem ekle'
+        description:
+            add: 'Açıklama ekle'
+            label: 'Kalem açıklaması'
+            placeholder: 'Hizmeti veya ürünü açıklayın...'
+        heading:
+            name: Kalem
+            price: Fiyat
+            qty: Miktar
+        name:
+            label: 'Kalem adı'
+            placeholder: 'örn. Web sitesi tasarımı'
+        remove: 'Kalemi kaldır'
+        reorder: 'Kalemin sırasını değiştirin: sürükleyin veya yukarı ve aşağı ok tuşlarıyla taşıyın'
+        reordered: 'Kalem taşındı. Yeni konumu: %position% / %total%'
+        tax:
+            add: '+ Vergi ekle'
+            remove: 'Vergiyi kaldır'
+    items:
+        empty:
+            description: 'Başlamak için ilk kalemi ekleyin'
+            title: 'Henüz kalem yok'
+        title: 'Fatura kalemleri'
+    label: 'Fatura no.'
+    line_tax: 'Kalem vergileri'
+    list:
+        recurring_title: 'Tekrarlayan faturalar'
+        title: Faturalar
+    manual_reminder:
+        error:
+            invalid_csrf: 'Geçersiz CSRF belirteci'
+            no_contacts: 'Hatırlatma gönderilemiyor: faturada ilgili kişi yok'
+            send_failed: 'Ödeme hatırlatması gönderilemedi'
+        success: 'Ödeme hatırlatması gönderildi'
+    menu:
+        list: 'Fatura listesi'
+        main: Faturalar
+        recurring:
+            create: 'Tekrarlayan fatura oluştur'
+            list: 'Tekrarlayan fatura listesi'
+            main: 'Tekrarlayan faturalar'
+    modal:
+        send_paid:
+            confirm: 'Faturayı gönder'
+            heading: 'Ödenmiş fatura gönderilsin mi?'
+            message: '%invoice_id% numaralı faturanın e-postası aşağıdaki kişilere yeniden gönderilecek.'
+            recipients: 'E-postanın gönderileceği kişiler:'
+            title: 'Ödenmiş faturayı gönder'
+        send_reminder:
+            confirm: 'Hatırlatma gönder'
+            heading: 'Ödeme hatırlatması gönderilsin mi?'
+            message: '%invoice_id% numaralı fatura için aşağıdaki kişilere ödeme hatırlatması e-postası gönderilecek.'
+            recipients: 'E-postanın gönderileceği kişiler:'
+            title: 'Ödeme hatırlatması gönder'
+    notes: Notlar
+    number_prefix: No.
+    paid_date: 'Ödeme tarihi'
+    payment:
+        label: Ödeme
+    payment_terms:
+        due_help: 'Ödeme koşullarına göre hesaplanır. Tarihi kendiniz belirlemek için “Özel” seçeneğini kullanın.'
+        label: 'Ödeme koşulları'
+        recurring_help: 'Oluşturulan her faturanın son ödeme tarihi, düzenlendiği günden başlayarak bu koşullara göre hesaplanır.'
+    pdf:
+        due_today: 'SON ÖDEME GÜNÜ BUGÜN'
+        payment_description: 'Güvenli çevrimiçi ödeme için düğmeye tıklayın veya aşağıdaki adresi açın.'
+        payment_title: 'Bu faturayı çevrimiçi ödeyin'
+        payment_url_label: 'Ödeme adresi'
+        title: FATURA
+    recurring:
+        activate_start: 'Etkinleştir ve başlat'
+        create:
+            subtitle: 'Faturaların otomatik oluşturulmasını ayarlayın'
+            title: 'Tekrarlayan fatura oluştur'
+        date_start: 'Başlangıç tarihi'
+        day_of_month:
+            label: 'Ayın günü'
+            placeholder: 'Gün seçin'
+        days:
+            friday: Cuma
+            monday: Pazartesi
+            saturday: Cumartesi
+            sunday: Pazar
+            thursday: Perşembe
+            tuesday: Salı
+            wednesday: Çarşamba
+        days_of_month: 'Ayın günleri'
+        edit:
+            title: 'Tekrarlayan faturayı düzenle'
+        end_after_occurrences: 'Kaç tekrardan sonra bitsin?'
+        end_date: 'Bitiş tarihi'
+        end_occurrence_placeholder: 'Fatura sayısı'
+        end_type: 'Tekrarın bitişi'
+        end_type_option:
+            after: 'Belirli sayıda tekrardan sonra'
+            never: 'Hiçbir zaman'
+            'on': 'Belirli bir tarihte'
+        frequency: Sıklık
+        frequency_summary:
+            daily: 'Her gün'
+            list_last_separator: ' ve '
+            list_separator: ', '
+            monthly: 'Her ayın %days% günü'
+            weekly: 'Her %days%'
+            yearly: 'Her yıl %months% ayında'
+        generated: 'Oluşturulan faturalar'
+        months:
+            april: Nisan
+            august: Ağustos
+            december: Aralık
+            february: Şubat
+            january: Ocak
+            july: Temmuz
+            june: Haziran
+            march: Mart
+            may: Mayıs
+            november: Kasım
+            october: Ekim
+            september: Eylül
+        pause: Duraklat
+        repeats_in_months: 'Tekrarlanacağı aylar'
+        repeats_on: 'Tekrarlanacağı günler'
+        resume: Sürdür
+        schedule:
+            description: 'Faturaların ne zaman otomatik oluşturulacağını ayarlayın'
+            title: 'Tekrar takvimi'
+        start_date: 'Başlangıç tarihi'
+        total_generated: 'Toplam oluşturulan'
+        type:
+            daily: Günlük
+            label: 'Tekrar türü'
+            monthly: Aylık
+            placeholder: 'Bir tekrar türü seçin'
+            weekly: Haftalık
+            yearly: Yıllık
+        upcoming: 'Yaklaşan tekrarlar'
+        variables:
+            day: 'Fatura tarihinin günü (örn. “15”)'
+            day_name: 'Günün adı (örn. “Çarşamba”)'
+            example_input: 'Abonelik - {month}'
+            example_label: Örnek
+            example_output: 'Abonelik - %month%'
+            help_button: 'Açıklamalarda kullanılabilen değişkenler'
+            month: 'Ayın adı (örn. “Ocak”)'
+            text: 'Kalem açıklamalarında aşağıdaki yer tutucuları kullanabilirsiniz; faturalar oluşturulurken yerlerine gerçek değerleri konur:'
+            year: 'Yıl (örn. “2026”)'
+    save:
+        draft: 'Taslak olarak kaydet'
+        publish: Kesinleştir
+        publish_only: 'Göndermeden kesinleştir'
+        send: 'Müşteriye gönder'
+        update: 'Değişiklikleri kaydet'
+    send:
+        invalid_csrf: 'Geçersiz CSRF belirteci'
+        no_recipients: 'Bu faturanın gönderileceği kimse yok. Faturayı düzenleyip e-posta adresi olan bir ilgili kişi seçin.'
+        resend_link: 'yeni bir bağlantı gönderin'
+        verify_hint: 'Fatura göndermek için e-posta adresinizi doğrulayın. E-postayı bulamıyor musunuz? Spam klasörünüze bakın veya'
+    send_to: 'Faturanın gönderileceği kişiler:'
+    stats:
+        active_recurring: 'Etkin tekrarlayan'
+        outstanding_balance: Ödenmemiş
+        pending_invoices: Bekleyen
+        status_breakdown: 'Durum dağılımı'
+        status_format: '%active% etkin, %draft% taslak, %paused% duraklatılmış'
+        total_generated: 'Toplam oluşturulan'
+        total_income: 'Toplam gelir'
+        total_invoices: 'Toplam fatura'
+        upcoming_7_days: 'Önümüzdeki 7 gün'
+    subtotal: 'Ara toplam'
+    summary: 'Fatura özeti'
+    tabs:
+        active: Etkin
+        archived: Arşivlenen
+        label: 'Fatura listesi gezinmesi'
+        recurring_active: Etkin
+        recurring_archived: Arşivlenen
+        recurring_completed: Tamamlanan
+    template:
+        compact:
+            label: FATURA
+        default:
+            contact_email: 'E-posta: %email%'
+            from: 'Düzenleyen:'
+            payment: 'Ödeme:'
+            to: 'Alıcı:'
+        editorial:
+            heading: 'Hesap özeti'
+            signoff: 'Teşekkürlerimizle,'
+        friendly:
+            greeting: 'Merhaba %name%,'
+            intro: 'Bizimle çalıştığınız için tekrar teşekkür ederiz. Yapılan işe ait fatura aşağıda; gözünüze takılan bir şey olursa bize yazmanız yeterli.'
+            signoff: 'Sevgiler, görüşmek üzere.'
+        modern:
+            label: 'Hesap özeti'
+        photographer:
+            client_label: Alıcı
+            intro_title: 'İş birliğiniz için teşekkür ederiz'
+            signoff: 'Yeni projelerde buluşmak dileğiyle,'
+            studio_label: Stüdyo
+            subtitle: 'Fotoğrafçılık ve Görsel Anlatım'
+        studio:
+            client: Müşteri
+            deliverable: Çalışma
+            engagement: '%client% projesi'
+            project_label: Proje
+            studio: Stüdyo
+    terms: 'Hüküm ve koşullar'
+    terms_notes:
+        title: 'Koşullar ve notlar'
+        toggle: 'Koşullar ve notlar bölümünü aç/kapat'
+    test_copy:
+        button: 'Bana bir deneme kopyası gönder'
+        sent: 'Deneme kopyası gönderildi. Gelen kutunuzda açın ve fatura göndermeye başlamak için e-posta adresinizi doğrulayın.'
+        too_many: 'Tüm deneme kopyası haklarınızı kullandınız. Fatura göndermeye başlamak için size gönderdiğimiz bağlantıyla e-posta adresinizi doğrulayın.'
+    title: 'Fatura #%id%'
+    to: Alıcı
+    total_due: 'Ödenecek toplam'
+    totals:
+        title: Özet
+    transition:
+        action:
+            accept: 'Fatura onaylandı'
+            archive: 'Fatura arşivlendi'
+            cancel: 'Fatura iptal edildi'
+            edit: 'Fatura yeniden taslağa çevrildi'
+            new: 'Fatura artık taslak durumunda'
+            overdue: 'Faturanın vadesi geçti'
+            pay: 'Fatura ödendi'
+            reopen: 'Fatura yeniden açıldı'
+            sent: 'Fatura gönderildi'
+        exception:
+            accept: 'Fatura onaylanamıyor'
+            archive: 'Fatura arşivlenemiyor'
+            cancel: 'Fatura iptal edilemiyor'
+            pay: 'Fatura ödenemiyor'
+            reopen: 'Fatura yeniden açılamıyor'
+            sent: 'Fatura gönderilemiyor'
+        recurring:
+            action:
+                activate: 'Tekrarlayan fatura artık etkin'
+                archive: 'Tekrarlayan fatura arşivlendi'
+                cancel: 'Tekrarlayan fatura iptal edildi'
+                complete: 'Tekrarlayan faturanın takvimi tamamlandı'
+                edit: 'Tekrarlayan fatura yeniden taslağa çevrildi'
+                new: 'Tekrarlayan fatura artık taslak durumunda'
+                pause: 'Tekrarlayan fatura duraklatıldı'
+                resume: 'Tekrarlayan fatura sürdürülüyor'
+    view:
+        online: 'Bu faturayı çevrimiçi görüntüleyin: %url%'
+        payments: Ödemeler
+        related_quote: 'İlgili teklif'
+        toolbar:
+            cancel: 'İptal et'
+            clone: Kopyala
+            copy_link: 'Müşteri bağlantısını kopyala'
+            link_copied: 'Bağlantı kopyalandı'
+            more_actions: 'Diğer işlemler'
+            pay_now: 'Şimdi öde'
+            reopen: 'Yeniden aç'
+            send: Gönder
+            send_reminder: 'Hatırlatma gönder'
+            toggle_dropdown: 'Açılır menüyü aç/kapat'
+            view_quote: 'Teklifi görüntüle'
+    withholding: Tevkifat
+label:
+    client: Müşteri
+    created: Oluşturulma
+    description: Açıklama
+    email_address: 'E-posta adresi'
+    invoice: Fatura
+    loading: Yükleniyor...
+    name: Ad
+    'no': Hayır
+    optional: 'İsteğe bağlı'
+    options: Seçenekler
+    quote: Teklif
+    required: Zorunlu
+    search: Ara
+    status: Durum
+    'yes': Evet
+layout:
+    add_company: 'Şirket ekle'
+    api_keys: 'API anahtarları'
+    aria:
+        logo: Tabler
+        open_create_menu: 'Oluşturma menüsünü aç'
+        open_user_menu: 'Kullanıcı menüsünü aç'
+    data_export: 'Verileri dışa aktarma'
+    documentation: 'Belgeler'
+    feedback: 'Geri bildirim gönder'
+    powered_by: 'Altyapı:'
+    profile: Profil
+    sponsor: 'Sponsor olun'
+    unsplash_credit: 'Julian Zett tarafından çekilen, dilediğiniz gibi kullanabileceğiniz yüksek çözünürlüklü fotoğrafları ücretsiz indirin'
+licensing:
+    product:
+        remove_branding:
+            description: 'Faturalarınızdan, tekliflerinizden, e-postalarınızdan ve müşteri portalınızdan SolidInvoice markasını kaldırın.'
+            label: 'Marka ibaresini kaldırma'
+        template:
+            description: 'Bir tasarım şablonunun kilidini bir şirket için süresiz olarak açar.'
+            label: 'Fatura şablonu'
+mcp:
+    connected_apps:
+        empty: 'Henüz bir yapay zekâ ajanı bağlamadınız.'
+        last_used: 'Son kullanım'
+        never_used: 'Hiç kullanılmadı'
+        revoke: 'Erişimi iptal et'
+        scopes: Kapsamlar
+        title: 'Bağlı uygulamalar'
+    consent:
+        authorize: 'Yetki ver'
+        company: Şirket
+        heading: '%client% SolidInvoice hesabınıza erişmek istiyor'
+        permissions: 'İstenen izinler'
+        redirect: 'Geri çağırma adresi: %uri%'
+        remember: 'Bu uygulama ve şirket için bir daha sorma'
+        revoke_hint: 'Bu uygulamanın erişimini şu sayfadan istediğiniz zaman iptal edebilirsiniz:'
+        revoke_hint_link: 'bağlı uygulamalar'
+        scope:
+            read: 'Faturalarınızı, tekliflerinizi, müşterilerinizi, ödemelerinizi, vergilerinizi, ürünlerinizi ve analizlerinizi okuma'
+            write: 'Fatura, teklif, müşteri, ödeme, vergi ve ürün oluşturma ve değiştirme'
+        title: 'Uygulamaya yetki verin'
+    error:
+        title: 'Yetkilendirme hatası'
+    upgrade:
+        contact_admin: 'Planınızı yükseltip MCP erişimini açtırmak için yöneticinizle iletişime geçin.'
+        description: 'Mevcut planınızda MCP erişimi yok. Yapay zekâ ajanlarına ve araçlarına yetki vermek için aboneliğinizi yükseltin.'
+        title: 'MCP erişimi kullanılamıyor'
+menu:
+    addons: Eklentiler
+    products: Ürünler
+    top:
+        api: 'API token’ları'
+        custom_fields: 'Özel alanlar'
+        integrations: Entegrasyonlar
+        logout: 'Oturumu kapat'
+        profile: Profil
+        settings: Ayarlar
+        system: Sistem
+        tax: 'Vergi oranları'
+        users: Kullanıcılar
+notification:
+    flash:
+        added: 'Entegrasyon eklendi'
+        deleted: 'Entegrasyon silindi'
+        no_delete_permission: 'Bu entegrasyonu silme izniniz yok'
+        not_exist: 'Entegrasyon bulunamadı'
+        updated: 'Entegrasyon güncellendi'
+        validation_errors: 'Lütfen doğrulama hatalarını düzeltin'
+    integration:
+        add: '%type% entegrasyonu ekle'
+        configure_credentials: 'Bildirim entegrasyonunun kimlik bilgilerini girin'
+        delete: 'Entegrasyonu sil'
+        delete_confirm: '%name% silinsin mi?'
+        delete_title: 'Entegrasyonu sil'
+        delete_undone: 'Bu işlem geri alınamaz'
+        delete_warning: 'Bildirim entegrasyonu kaldırılacak ve bu işlem geri alınamayacak.'
+        save: 'Entegrasyonu kaydet'
+        save_button: 'Entegrasyonu kaydet'
+    marketplace:
+        all_providers: 'Tüm sağlayıcılar'
+        browse: 'Entegrasyonlara göz at'
+        clear_search: 'Aramayı temizle'
+        close_esc: 'Kapat (Esc)'
+        configure: Yapılandır
+        configured: Yapılandırıldı
+        configured_title: 'Yapılandırılan entegrasyonlar'
+        edit: 'Düzenle: %name%'
+        empty_subtitle: 'SMS veya sohbet bildirimleri göndermeye başlamak için ilk bildirim entegrasyonunuzu yapılandırın.'
+        empty_title: 'Yapılandırılmış entegrasyon yok'
+        featured_providers: 'Öne çıkan sağlayıcılar'
+        heading: 'Bildirim entegrasyonları'
+        modal_title: 'Bildirim entegrasyonunu yapılandırın'
+        no_results: 'Aramanızla eşleşen entegrasyon bulunamadı'
+        search_aria: 'Bildirim entegrasyonlarında ara'
+        search_placeholder: 'Entegrasyon ara...'
+        subtitle: 'SMS veya sohbet platformları üzerinden bildirim gönderin'
+        title: Katalog
+    provider:
+        amazon_sns: 'Amazon SNS ile SMS ve anlık bildirim gönderin'
+        discord: 'Discord sunucularına mesaj gönderin'
+        fake_chat: 'Geliştirme ortamında sohbet bildirimlerini deneyin'
+        fake_sms: 'Gerçek mesaj göndermeden SMS bildirimlerini deneyin'
+        generic: '%name% ile %type% bildirimleri gönderin'
+        google_chat: 'Google Chat alanlarına bildirim gönderin'
+        mattermost: 'Kendi sunucunuzda barındırılan ekip iletişimi'
+        message_bird: 'Küresel SMS platformu'
+        microsoft_teams: 'Microsoft Teams kanallarında mesaj yayınlayın'
+        rocket_chat: 'Açık kaynaklı ekip sohbeti platformu'
+        sinch: 'SMS gönderimi için bulut iletişim hizmeti'
+        slack: 'Slack kanallarına bildirim gönderin'
+        telegram: 'Telegram botlarıyla bildirim gönderin'
+        twilio: 'Twilio ile SMS bildirimleri gönderin'
+        type_chat: sohbet
+        vonage: 'Vonage (eski adıyla Nexmo) ile güvenilir SMS gönderimi'
+    send_failed: 'Bildirim gönderilemedi. Lütfen Ayarlar bölümünden e-posta yapılandırmanızı kontrol edin.'
+    type:
+        chat: Sohbet
+        sms: SMS
+        unknown: Bilinmeyen
+notifications:
+    categories:
+        client: 'Müşteri bildirimleri'
+        invoice: 'Fatura bildirimleri'
+        other: 'Diğer bildirimler'
+        payment: 'Ödeme bildirimleri'
+        quote: 'Teklif bildirimleri'
+    email_always_available: 'E-posta bildirimleri her zaman kullanılabilir. Bildirimleri başka kanallardan da almak için entegrasyon ekleyin.'
+    email_channel: E-posta
+    empty:
+        description: 'Sistemde bildirim olayları tanımlandığında burada görünür'
+        title: 'Kullanılabilir bildirim yok'
+    events:
+        client_created:
+            description: 'Hesabınıza yeni bir müşteri eklendiğinde'
+            title: 'Müşteri oluşturuldu'
+        invoice_overdue:
+            description: 'Bir fatura ödenmeden son ödeme tarihi geçtiğinde'
+            title: 'Faturanın vadesi geçti'
+        invoice_reminder:
+            description: 'Vadesi yaklaşan veya geçen faturalar için müşterilere gönderilen hatırlatma'
+            title: 'Fatura ödeme hatırlatması'
+        invoice_reminder_stopped:
+            description: 'Vadesi geçmiş bir fatura için son otomatik hatırlatma gönderildiğinde kullanıcıya haber verir'
+            title: 'Faturayı elle takip etmeniz gerekiyor'
+        invoice_status_changed:
+            description: 'Bir faturanın durumu değiştiğinde (taslak, gönderildi, ödendi vb.)'
+            title: 'Fatura durumu değişti'
+        payment_received:
+            description: 'Bir fatura için ödeme alındığında'
+            title: 'Ödeme alındı'
+        quote_status_changed:
+            description: 'Bir teklifin durumu değiştiğinde (taslak, gönderildi, onaylandı vb.)'
+            title: 'Teklif durumu değişti'
+        recurring_invoice_created:
+            description: 'Tekrarlayan bir faturadan otomatik olarak fatura oluşturulduğunda'
+            title: 'Tekrarlayan fatura oluşturuldu'
+    flash:
+        saved: 'Bildirim ayarları kaydedildi.'
+    manage_integrations: 'Entegrasyonları yönet'
+    notification_channels: 'Bildirim kanalları'
+    save_preferences: 'Tercihleri kaydet'
+    subtitle: 'Hangi olaylarda bildirim alacağınızı ve bildirimlerin nereye geleceğini seçin'
+    title: 'Bildirim tercihleri'
+onboarding:
+    company:
+        description: 'İşletmenizin adını ve para birimini girin. Ardından ilk faturanızı hazırlayıp göndereceksiniz.'
+        fields:
+            currency:
+                help: 'Faturalarda ve tekliflerde kullanacağınız para birimi'
+                label: 'Para birimi'
+            heard_about:
+                choices:
+                    ai_assistant: 'ChatGPT / Claude / yapay zekâ asistanı'
+                    colleague: 'Bir iş arkadaşımdan veya müşterimden'
+                    github: 'GitHub / kendi sunucumda barındırma'
+                    google: 'Google araması'
+                    invoice_received: 'Aldığım bir faturadan'
+                    launch: 'Product Hunt / Hacker News'
+                    other: Diğer
+                    review_site: 'İnceleme sitesi (G2, Capterra)'
+                label: 'SolidInvoice uygulamasını nereden duydunuz? (isteğe bağlı)'
+                other_placeholder: 'Bizi nereden duydunuz?'
+                placeholder: 'Birini seçin'
+            name:
+                help: 'İşletmeniz faturalarda ve tekliflerde bu adla görünür'
+                label: 'Şirket adı'
+                placeholder: 'Acme A.Ş.'
+        submit: 'İlk faturanıza geçin'
+        title: 'Faturayı kim gönderiyor?'
+        welcome: '%app_name% uygulamasına hoş geldiniz!'
+    flash:
+        first_invoice: 'Şirketiniz hazır. Son adım: müşterinizi ekleyin ve ilk faturanızı gönderin.'
+    page_title: 'Başlangıç - %app_name%'
+payment:
+    action:
+        pay: 'Şimdi öde'
+    amount:
+        help: 'Ödemek istediğiniz tutarı girin'
+        label: 'Ödeme tutarı'
+    balance_remaining: 'Kalan bakiye'
+    capture_online:
+        help: 'Etkinleştirildiğinde ödemeyi tamamlamak için ödeme ağ geçidine yönlendirilirsiniz'
+        label: 'Ödemeyi çevrimiçi al'
+    create:
+        credit: 'Kredi:'
+        exception:
+            amount_exceeds_balance: 'Alınan tutar kalan bakiyeden fazla'
+            invoice_cannot_be_paid: 'Bu fatura ödenemiyor'
+            no_payment_methods: 'Şu anda kullanılabilir bir ödeme yöntemi yok'
+            not_enough_credit: 'Yeterli kredi yok'
+        invoice_date: 'Fatura tarihi'
+        payment_label: Ödeme
+        subtitle: 'Ödemenizi güvenle tamamlayın'
+        title: 'Fatura #%id% için ödeme'
+    details: 'Ödeme bilgileri'
+    flash:
+        status:
+            authorized: 'Ödeme için provizyon alındı'
+            cancelled: 'Ödeme iptal edildi'
+            credit: 'Bu ödeme hesap kredisine dönüştürüldü.'
+            expired: 'Ödemenin süresi doldu'
+            failed: 'Ödeme başarısız oldu'
+            new: 'Yeni ödeme oluşturuldu'
+            pending: 'Ödeme beklemede'
+            refunded: 'Ödeme iade edildi'
+            success: 'Ödeme tamamlandı'
+            suspended: 'Ödeme askıya alındı'
+            unconfirmed: 'Bu ödemeyi henüz doğrulayamadık. Kısa süre sonra tekrar bakın veya ödeme sağlayıcınızla iletişime geçin.'
+            unknown: 'Bilinmeyen bir hata oluştu'
+    form:
+        help:
+            internal: 'Bu seçeneği işaretlerseniz ödeme yöntemi yalnızca şirket içinde kullanılabilir. Müşteriler ödeme yaparken bu yöntemi seçemez.'
+        label:
+            internal: 'Yalnızca şirket içi kullanım'
+        payment_method:
+            placeholder: 'Ödeme yöntemi seçin'
+    gateway:
+        _fallback:
+            tagline: 'Bu ağ geçidi üzerinden ödeme alın.'
+        about:
+            title: 'Bu ağ geçidi hakkında'
+        authorize_net_aim:
+            display_name: 'Authorize.Net (AIM)'
+            tagline: 'Eski Authorize.Net AIM entegrasyonu.'
+        badge:
+            advanced: Gelişmiş
+            recommended: Önerilen
+        bank_transfer:
+            display_name: 'Banka havalesi'
+            overview: 'Müşterilerin havale veya EFT ile gönderdiği ödemeleri kaydedin. Nereye ödeme yapacaklarını bilmeleri için banka bilgilerinizi faturalarda paylaşın, para hesabınıza geçince faturayı ödendi olarak işaretleyin.'
+            tagline: 'Banka havalesiyle yapılan ödemeleri kaydedin.'
+        be2bill_direct:
+            display_name: 'Be2Bill Direct'
+            tagline: 'Eski Be2Bill doğrudan entegrasyonu.'
+        be2bill_offsite:
+            display_name: 'Be2Bill Offsite'
+            tagline: 'Be2Bill sayfasında ödeme alınan eski entegrasyon.'
+        card_terminal:
+            display_name: 'POS cihazı'
+            overview: 'Kendi POS cihazınızla yüz yüze aldığınız kart ödemelerini kaydedin. SolidInvoice karttan para çekmez; cihaz ödemeyi onaylayınca faturayı siz ödendi olarak işaretlersiniz.'
+            tagline: 'Kendi POS cihazınızla alınan kart ödemelerini kaydedin.'
+        cash:
+            display_name: Nakit
+            overview: 'Müşterilerden aldığınız nakit ödemeleri kaydedin. Çevrimiçi tahsilat yapılmaz; parayı teslim alınca faturayı siz ödendi olarak işaretlersiniz.'
+            tagline: 'Elden alınan nakit ödemeleri kaydedin.'
+        cheque:
+            display_name: Çek
+            overview: 'Müşterilerden aldığınız çekleri kaydedin. Çevrimiçi tahsilat yapılmaz; çek tahsil edilince faturayı siz ödendi olarak işaretlersiniz.'
+            tagline: 'Çekle yapılan ödemeleri kaydedin.'
+        compare:
+            title: 'Hangisini seçeceğinizden emin değil misiniz?'
+        custom:
+            display_name: 'Özel yöntem'
+            overview: 'Kendi ödeme yönteminizi tanımlayın; örneğin yerel bir cüzdan veya SolidInvoice listesinde olmayan bir ağ geçidi. Ödemeler elle kaydedilir.'
+            tagline: 'Ödemeleri elle kaydettiğiniz kendi yönteminizi oluşturun.'
+        field:
+            enabled:
+                help: 'Ödeme yöntemini kullanıma açmak için bunu etkinleştirin. Ayarları tamamlayana kadar kapalı bırakın.'
+                label: Etkin
+            name:
+                help: 'Bu yöntemi SolidInvoice içinde tanımanızı sağlayan ad. Müşterileriniz görmez, yalnızca siz görürsünüz. Örneğin: “Stripe - ana hesap”.'
+                label: 'Görünen ad'
+                placeholder: 'örn. Stripe - ana hesap'
+            paypal:
+                partner:
+                    help: 'Payflow iş ortağınız, genellikle “PayPal”.'
+                    label: 'İş ortağı'
+                password:
+                    help: 'PayPal’daki aynı API kimlik bilgileri ekranında bulunur. Düzenlerken kayıtlı değeri korumak için boş bırakın.'
+                    label: 'API şifresi'
+                signature:
+                    help: 'PayPal API kimlik bilgilerinizin yanında yer alan uzun imza metni.'
+                    label: 'API imzası'
+                username:
+                    help: 'PayPal hesabınızda Account Settings > API access > NVP/SOAP API credentials altında bulunur.'
+                    label: 'API kullanıcı adı'
+                vendor:
+                    help: 'Payflow üye iş yeri giriş (vendor) kimliğiniz.'
+                    label: 'Vendor / üye iş yeri girişi'
+            sandbox:
+                help: 'Ağ geçidinin test ortamını test kimlik bilgileriyle kullanın; gerçek para hareketi olmaz. Gerçek ödeme almak için bunu kapatın.'
+                label: 'Test (sandbox) modu'
+            stripe:
+                publishable_key:
+                    help: '“pk_” ile başlar. Bu anahtar herkese açık paylaşılabilir; yalnızca tarayıcıda Stripe hesabınızı tanımlar.'
+                    label: 'Yayınlanabilir anahtar'
+                secret_key:
+                    help: '“sk_” ile başlar. Bu anahtarı gizli tutun: hesabınız üzerinden tahsilat yapma yetkisi verir. Asla paylaşmayın.'
+                    label: 'Gizli anahtar'
+        klarna_checkout:
+            display_name: 'Klarna Checkout'
+            tagline: 'Eski Klarna Checkout entegrasyonu.'
+        klarna_invoice:
+            display_name: 'Klarna Invoice'
+            tagline: 'Eski Klarna Invoice entegrasyonu.'
+        marketplace:
+            subtitle: 'Müşterilerinizden nasıl ödeme alacağınızı seçin veya çevrimdışı aldığınız ödemeleri kaydedin.'
+        offline:
+            display_name: 'Çevrimdışı ödeme'
+            overview: 'Uygulama dışında aldığınız ödemeleri kaydetmek için kullanın: çek, yüz yüze kart ödemesi veya başka bir yöntem. Otomatik tahsilat yapılmaz; faturayı ödendi olarak işaretlemeniz yeterlidir.'
+            tagline: 'SolidInvoice dışında yapılan bir ödemeyi kaydedin.'
+        payex:
+            display_name: PayEx
+            tagline: 'Eski PayEx entegrasyonu.'
+        paypal:
+            comparison: 'PayPal Express Checkout (önerilen): Standart bir PayPal Business hesabıyla çalışır ve hemen herkes için doğru seçimdir. PayPal Pro (Payflow): Müşteriler sitenizden ayrılmaz, ancak ücretli bir PayPal Payments Pro / Payflow hesabı gerekir. Pro seçeneğini yalnızca hesabınız PayPal tarafından özel olarak bunun için açıldıysa kullanın.'
+            setup_label: 'PayPal API kimlik bilgilerinizi alın'
+        paypal_express_checkout:
+            display_name: 'PayPal Express Checkout'
+            overview: 'PayPal Express Checkout, müşterinizi ödemeyi onaylaması için PayPal’a yönlendirir, sonra SolidInvoice uygulamasına geri getirir. Müşteriler PayPal bakiyeleriyle veya kredi/banka kartıyla ödeyebilir; kartla ödeme için PayPal hesabı gerekmez.'
+            tagline: 'Müşterileriniz PayPal hesabıyla veya kartla ödesin.'
+        paypal_pro_checkout:
+            display_name: 'PayPal Pro (Payflow)'
+            overview: 'PayPal Pro (Payflow), müşterileri PayPal’a yönlendirmeden kart ödemesi alır. Ücretli bir PayPal Payments Pro veya Payflow hesabı gerektirir. Böyle bir hesabınız yoksa PayPal Express Checkout kullanın.'
+            tagline: 'Kart ödemelerini kendi sitenizde alın (PayPal Pro hesabı gerekir).'
+        section:
+            credentials:
+                subtitle: 'Hesabınızı bağlayın. Bu anahtarları ödeme sağlayıcınızın panelinde bulabilirsiniz.'
+                title: 'Kimlik bilgileri'
+            details:
+                subtitle: 'Bu ödeme yönteminin SolidInvoice içinde nasıl görüneceği.'
+                title: Ayrıntılar
+            more:
+                subtitle: 'Ek ve eski ödeme sağlayıcıları. Bunları yalnızca hesabınız varsa kullanın.'
+                title: 'Diğer ağ geçitleri'
+            offline:
+                subtitle: 'Nakit veya banka havalesi gibi SolidInvoice dışında aldığınız ödemeleri kaydedin.'
+                title: 'Çevrimdışı ve elle kaydedilen yöntemler'
+            online:
+                subtitle: 'Kartlardan otomatik tahsilat yapın; müşteriniz güvenli bir ödeme sayfasından öder.'
+                title: 'Çevrimiçi ödeme ağ geçitleri'
+        setup:
+            default_label: 'API anahtarlarınızı nasıl alırsınız?'
+        stripe:
+            comparison: 'Stripe Checkout (önerilen): Ödeme sayfasını Stripe barındırır. Kurulumu en kolay ve en güvenli seçenektir, uyumluluk için ek iş çıkarmaz. Stripe.js: Kart alanları doğrudan SolidInvoice içine yerleştirilir ve daha bütünlüklü görünür, ancak PCI uyumluluğunda daha fazla sorumluluk üstlenirsiniz. Emin değilseniz Stripe Checkout seçeneğini kullanın.'
+            setup_label: 'Stripe API anahtarlarınızı alın'
+        stripe_checkout:
+            display_name: 'Stripe Checkout'
+            overview: 'Stripe, müşterinizi kendi barındırdığı güvenli bir ödeme sayfasına yönlendirir, ödeme yapılınca da geri getirir. Tüm hassas kart verileriyle Stripe ilgilendiği için kartla ödeme almanın en hızlı ve en güvenli yoludur.'
+            tagline: 'Stripe’ın barındırdığı güvenli ödeme sayfasında kartla ödeme alın.'
+        stripe_js:
+            display_name: Stripe.js
+            overview: 'Stripe.js, müşteriyi Stripe’a yönlendirmek yerine kart alanlarını doğrudan SolidInvoice içine yerleştirir. Ödeme deneyimi daha bütünlüklü olur, ancak PCI uyumluluğunda daha fazla sorumluluk üstlenirsiniz. Çoğu işletme için Stripe Checkout daha uygundur.'
+            tagline: 'Kart alanlarını doğrudan SolidInvoice içine yerleştirin (gelişmiş).'
+    history:
+        title: 'Ödeme geçmişi'
+    invoice_details: 'Fatura bilgileri'
+    invoice_summary: 'Fatura özeti'
+    line_items: 'Fatura kalemleri'
+    list:
+        grid:
+            amount: Tutar
+            completed_date: 'Tamamlanma tarihi'
+            invoice: Fatura
+            invoice_number: 'Fatura no.'
+            message: Mesaj
+            method: 'Ödeme yöntemi'
+        title: Ödemeler
+    marketplace:
+        action:
+            configure: Yapılandır
+        active:
+            title: 'Etkin ödeme yöntemleri'
+        badge:
+            configured: Yapılandırıldı
+            disabled: 'Devre dışı'
+            enabled: Etkin
+            test_mode: 'Test modu'
+        edit_aria: 'Düzenle: %name%'
+        empty:
+            browse: 'Ödeme ağ geçitlerine göz at'
+            no_gateways: 'Aramanızla eşleşen ağ geçidi bulunamadı'
+            no_methods: 'Yapılandırılmış ödeme yöntemi yok'
+            no_methods_hint: 'Başlamak için soldaki katalogdan bir ağ geçidi seçin.'
+        gateways:
+            title: 'Ödeme ağ geçitleri'
+        modal:
+            close_title: 'Kapat (Esc)'
+            title: 'Ödeme ağ geçidini yapılandırın'
+        search:
+            aria: 'Ödeme ağ geçitlerinde ara'
+            clear: 'Aramayı temizle'
+            placeholder: 'Ağ geçidi ara...'
+        tab:
+            active: Etkin
+            marketplace: Katalog
+    menu:
+        main: Ödemeler
+        methods: 'Ödeme yöntemleri'
+        receipts: Makbuzlar
+    method:
+        add: 'Ödeme yöntemi ekle'
+        credit: 'Hesap kredisi'
+        delete_has_payments: 'Bu yöntemle yapılmış ödemeler olduğu için ödeme yöntemi silinemiyor'
+        deleted: 'Ödeme yöntemi silindi'
+        invalid_gateway_name: 'Ağ geçidi adının biçimi geçersiz'
+        label: 'Ödeme yöntemi'
+        not_found: 'Ödeme yöntemi bulunamadı'
+        offline: Çevrimdışı
+        online: Çevrimiçi
+        updated: 'Ödeme yöntemi güncellendi.'
+        validation_errors: 'Lütfen doğrulama hatalarını düzeltin'
+    method_settings:
+        choice:
+            placeholder: 'Lütfen seçin'
+    methods:
+        available: 'Kullanılabilir ödeme yöntemleri'
+        title: 'Ödeme yöntemleri'
+    notes:
+        help: 'Bu notlar yalnızca şirket içi kullanım içindir'
+        label: Notlar
+        placeholder: 'Bu ödemeyle ilgili ek notlarınızı yazın...'
+    receipt:
+        action:
+            download: 'Makbuzu indir'
+            send: 'Makbuzu gönder'
+            view: 'Makbuzu görüntüle'
+        amount_paid: 'Ödenen tutar'
+        balance: 'Kalan bakiye'
+        confirm_send: 'Seçili ödemelerin makbuzları, ilgili faturalardaki kişilere e-postayla gönderilsin mi?'
+        description: '#%invoice% numaralı faturanın ödemesi'
+        empty:
+            description: 'Alınan her ödeme için bir makbuz oluşturulur.'
+            title: 'Henüz makbuz yok'
+        flash:
+            no_contacts: 'Faturada makbuzun gönderilebileceği bir ilgili kişi yok.'
+            send_failed: 'Makbuz gönderilemedi. Lütfen tekrar deneyin.'
+            sent: 'Makbuz gönderildi.'
+        form:
+            send:
+                help: 'Bu ödemenin makbuzunu faturadaki ilgili kişilere e-postayla gönderin'
+                label: 'Dijital makbuz gönder'
+        invoice_total: 'Fatura toplamı'
+        list:
+            title: Makbuzlar
+        modal:
+            recipients: 'Makbuz, PDF kopyasıyla birlikte e-postayla şu kişilere gönderilecek:'
+        never_sent: 'Henüz gönderilmedi'
+        number: 'Makbuz no.'
+        payment_date: 'Ödeme tarihi'
+        pdf:
+            title: Makbuz
+        received_from: 'Ödemeyi yapan'
+        sent_at: 'Son gönderim'
+        thank_you: 'Ödemeniz için teşekkür ederiz.'
+    record:
+        error:
+            amount_invalid: 'Tutar, "150.00" gibi ondalıklı bir sayı olmalıdır.'
+            amount_not_positive: 'Tutar sıfırdan büyük olmalıdır.'
+            amount_too_large: 'Tutar çok büyük.'
+            amount_too_precise: 'Tutarda %currency% için izin verilenden fazla ondalık basamak var.'
+            currency_mismatch: 'Ödemenin para birimi (%currency%) faturanın para birimiyle (%invoice_currency%) eşleşmiyor.'
+            invoice_not_issued: 'Fatura henüz kesilmediği için ödeme kaydedilemez.'
+            invoice_not_payable: 'Durumu "%status%" olan bir fatura için ödeme kaydedilemez.'
+            method_unavailable: '"%method%" ödeme yöntemi bulunamadı, devre dışı veya bir çevrimiçi ağ geçidi.'
+            no_client: 'Faturada müşteri yok.'
+            no_method: 'Etkin bir çevrimdışı ödeme yöntemi tanımlı değil.'
+            paid_at_future: 'Ödeme tarihi gelecekte olamaz.'
+            paid_at_too_old: 'Ödeme tarihi, fatura tarihinden en fazla bir yıl önce olabilir.'
+    reference:
+        help: 'Bu ödeme için isteğe bağlı referans numarası'
+        label: Referans
+        placeholder: 'örn. işlem kimliği, çek numarası'
+    settings:
+        delete_aria: 'Ödeme yöntemini sil'
+        delete_modal:
+            confirm: '%name% silinsin mi?'
+            subtitle: 'Bu işlem geri alınamaz'
+            title: 'Ödeme yöntemini sil'
+            warning: 'Ödeme yöntemi kaldırılacak ve bu işlem geri alınamayacak.'
+        save: 'Ödeme yöntemini kaydet'
+        save_aria: 'Ödeme yöntemini kaydet'
+    stats:
+        failed: Başarısız
+        pending: Bekleyen
+        this_month: 'Bu ay'
+        total_received: 'Toplam alınan'
+    view:
+        title: 'Ödeme: %amount%'
+    void:
+        error:
+            credit_spent: 'Müşteri bu ödemeyle eklenen krediyi kullandığı için ödeme geçersiz kılınamaz.'
+            not_captured: 'Yalnızca tamamlanmış ödemeler geçersiz kılınabilir.'
+            not_manual: 'Yalnızca elle kaydedilen ödemeler geçersiz kılınabilir. Çevrimiçi ödemeleri kendi ağ geçidi üzerinden iade edin.'
+            too_old: 'Bir ödeme, yapıldıktan sonra en fazla %days% gün içinde geçersiz kılınabilir.'
+payment_terms:
+    custom: Özel
+    due_on_receipt: 'Fatura alındığında'
+    end_of_month: 'Ay sonu'
+    end_of_next_month: 'Gelecek ay sonu'
+    net_14: '14 gün vadeli'
+    net_15: '15 gün vadeli'
+    net_30: '30 gün vadeli'
+    net_45: '45 gün vadeli'
+    net_60: '60 gün vadeli'
+    net_7: '7 gün vadeli'
+    net_90: '90 gün vadeli'
+pdf:
+    additional_information: 'Ek bilgiler'
+    page: 'Sayfa %page% / %total%'
+product:
+    add: 'Ürün ekle'
+    details: 'Ürün bilgileri'
+    edit: 'Ürünü düzenle'
+    flash:
+        saved: 'Ürün kaydedildi'
+    form:
+        description: 'Bu ürünün adını, açıklamasını, fiyatını ve varsayılan vergisini belirleyin'
+        no_tax: 'Vergi yok'
+        price: Fiyat
+        quantity: Miktar
+        subtitle: 'Ürünü kaydedin, faturalara ve tekliflere tek tıklamayla ekleyin'
+        tax: Vergi
+    grid:
+        create: 'Ürün ekle'
+        delete_confirm: 'Seçili ürünleri silmek istediğinizden emin misiniz? Bu ürünlerin daha önce kullanıldığı faturalar ve teklifler etkilenmez.'
+        price: Fiyat
+        quantity: Miktar
+        tax: Vergi
+    picker:
+        manage: 'Ürünleri yönet'
+        no_results: 'Ürün bulunamadı'
+        placeholder: '+ Ürün ekle…'
+        upgrade: '+ Ürün ekle'
+    title: Ürünler
+profile:
+    api:
+        create: 'Token oluştur'
+        doc_link: 'API belgeleri'
+        doc_notice: 'API belgelerini görüntülemek için %link% sayfasını ziyaret edin.'
+        flash:
+            created: 'API token’ı oluşturuldu'
+            revoked: 'API token’ı iptal edildi'
+        form:
+            description_placeholder: 'Bu token için isteğe bağlı açıklama...'
+            title: 'API token’ı oluştur'
+            title_created: 'API token’ı oluşturuldu'
+            title_new: 'Yeni API token’ı oluştur'
+            token_confirmed: 'Token’ı kopyaladım'
+            token_copied: Kopyalandı!
+            token_copy: Kopyala
+            token_copy_warning: 'Token’ı şimdi kopyalayın. Güvenlik nedeniyle bir daha gösterilmeyecek.'
+            token_important: Önemli!
+            token_name: 'Token adı'
+            token_usage: 'API isteklerinde bu token’ı X-API-TOKEN başlığında gönderin.'
+            token_value: 'Token değeri'
+        grid:
+            last_used: 'Son kullanım'
+            usage_count: 'Kullanım sayısı'
+        history:
+            description: 'Bu token ile yapılan API istekleri gösteriliyor.'
+            list:
+                date: Tarih
+                endpoint: 'Uç nokta'
+                ip: 'IP adresi'
+                method: Yöntem
+                user_agent: 'Kullanıcı aracısı'
+            modal_title: 'API isteği geçmişi - %name%'
+            status_code:
+                client_error: '4xx İstemci hatası'
+                redirect: '3xx Yönlendirme'
+                server_error: '5xx Sunucu hatası'
+                success: '2xx Başarılı'
+        stats:
+            active_tokens: 'Etkin token’lar'
+            calls_month: 'Bu ayki API çağrıları'
+            last_activity: 'Son etkinlik'
+            most_used: 'En çok kullanılan token'
+        title: 'API token’ları'
+        tokens:
+            history: 'Geçmişi göster'
+            revoke: 'İptal et'
+            used:
+                never: 'Hiç kullanılmadı'
+    edit:
+        section:
+            personal:
+                description: 'Adınız ve iletişim bilgileriniz'
+                title: 'Kişisel bilgiler'
+        subtitle: 'Kişisel bilgilerinizi ve iletişim bilgilerinizi güncelleyin'
+        success: 'Profiliniz güncellendi'
+        title: 'Profili güncelle'
+    nav:
+        api_keys: 'API anahtarları'
+        change_password: 'Şifreyi değiştir'
+        connected_apps: 'Bağlı uygulamalar'
+        data_export: 'Verileri dışa aktarma'
+        notifications: Bildirimler
+        preferences: Tercihler
+        profile: Profil
+        refer_and_earn: 'Tavsiye edin, kazanın'
+        two_factor: 'İki faktörlü kimlik doğrulama'
+    password_change:
+        success: 'Şifreniz güncellendi'
+    show:
+        email: E-posta
+        first_name: Ad
+        last_login: 'Son oturum açma'
+        last_name: Soyad
+        mobile: 'Cep telefonu'
+        personal:
+            description: 'İletişim ve hesap bilgileriniz'
+            title: 'Kişisel bilgiler'
+        security:
+            2fa_enabled: 'İki faktörlü kimlik doğrulama etkin'
+            description: 'Hesabınızın güvenlik ayarlarını yönetin'
+            enable: Etkinleştir
+            google:
+                badge: Bağlı
+                link: 'Daha kolay oturum açmak için hesabınızı Google ile bağlayın'
+                linked: 'Hesabınız Google ile bağlı'
+                sign_in: 'Google ile oturum aç'
+                title: 'Google hesabı'
+            manage: Yönet
+            password:
+                description: 'Hesabınızın güvenliği için şifrenizi değiştirin'
+                title: Şifre
+            title: Güvenlik
+        title: 'Profil - %username%'
+        update_profile: 'Profili güncelle'
+quote:
+    action:
+        create:
+            success: 'Teklif oluşturuldu'
+        edit:
+            success: 'Teklif güncellendi'
+        pdf: PDF
+        print: Yazdır
+    amount_payable: 'Ödenecek tutar'
+    client:
+        choose: 'Bir müşteri seçin'
+        create: 'Hemen bir müşteri ekleyin'
+        create_new: 'Yeni müşteri bilgileri'
+        empty: 'Henüz müşteri oluşturmadınız.'
+        inline:
+            currency_note: 'Bu müşteri için sistemin varsayılan para birimi kullanılacak.'
+    clone:
+        success: 'Teklif kopyalandı'
+    create:
+        new: 'Teklif oluştur'
+        subtitle: 'Müşterileriniz için profesyonel teklifler hazırlayın'
+        title: 'Teklif oluştur'
+    custom_fields:
+        title: 'Özel alanlar'
+    edit:
+        title: 'Teklifi düzenle'
+    email:
+        send_failed: 'Teklif e-postası gönderilemedi. Lütfen Ayarlar bölümünden e-posta yapılandırmanızı kontrol edin.'
+    external:
+        footer:
+            cta: 'Siz de ücretsiz fatura gönderin'
+            description: 'Serbest çalışanlar ve küçük işletmeler için faturalama'
+            powered_by: 'Altyapı:'
+        tagline: 'Profesyonel faturalama artık çok kolay'
+    from: Düzenleyen
+    grid:
+        quote_number: 'Teklif no.'
+    id:
+        cancel: 'Teklif numarasını düzenlemekten vazgeç'
+        edit: 'Teklif numarasını düzenle'
+        save: 'Teklif numarasını kaydet'
+    invoice_taxes:
+        add: 'Vergi ekle'
+        heading:
+            direction: Etki
+            note: Not
+        informational: 'Bilgi amaçlı'
+        remove: 'Vergiyi kaldır'
+        subtitle: 'Stopaj veya sabit ek ücret gibi belgenin tamamına uygulanan vergileri ekleyin.'
+    item:
+        add: 'Kalem ekle'
+        description:
+            add: 'Açıklama ekle'
+            label: 'Kalem açıklaması'
+            placeholder: 'Hizmeti veya ürünü açıklayın...'
+        heading:
+            name: Kalem
+            price: Fiyat
+            qty: Miktar
+        name:
+            label: 'Kalem adı'
+            placeholder: 'örn. Web sitesi tasarımı'
+        remove: 'Kalemi kaldır'
+        reorder: 'Kalemin sırasını değiştirin: sürükleyin veya yukarı ve aşağı ok tuşlarıyla taşıyın'
+        reordered: 'Kalem taşındı. Yeni konumu: %position% / %total%'
+        tax:
+            add: '+ Vergi ekle'
+            remove: 'Vergiyi kaldır'
+    items:
+        empty:
+            description: 'Başlamak için ilk kalemi ekleyin'
+            title: 'Henüz kalem yok'
+        title: 'Teklif kalemleri'
+    label: 'Teklif no.'
+    line_tax: 'Kalem vergileri'
+    list:
+        title: Teklifler
+    menu:
+        list: 'Teklif listesi'
+        main: Teklifler
+    notes: Notlar
+    pdf:
+        date: 'Teklif tarihi'
+        expired: 'SÜRESİ DOLDU'
+        expires_today: 'SÜRESİ BUGÜN DOLUYOR'
+        prepared_for: Alıcı
+        title: TEKLİF
+        total: 'Teklif toplamı'
+        valid_until: 'Son geçerlilik tarihi'
+    save:
+        draft: 'Taslak olarak kaydet'
+        publish: Kesinleştir
+        send: 'Kaydet ve gönder'
+        update: Güncelle
+    send:
+        verify_hint: 'Teklif göndermek için e-posta adresinizi doğrulayın. E-postayı bulamıyor musunuz? Spam klasörünüze bakın veya'
+    send_to: 'Teklifin gönderileceği kişiler:'
+    stats:
+        accepted_quotes: Onaylanan
+        declined_quotes: Reddedilen
+        pending_quotes: Bekleyen
+        total_quotes: 'Toplam teklif'
+    subtotal: 'Ara toplam'
+    summary: 'Teklif özeti'
+    tabs:
+        active: Etkin
+        archived: Arşivlenen
+        label: 'Teklif listesi gezinmesi'
+    template:
+        friendly:
+            greeting: 'Merhaba %name%,'
+            intro: 'Birlikte çalışmaya gösterdiğiniz ilgi için tekrar teşekkür ederiz. Yapılacak işe ait teklif aşağıda; gözünüze takılan bir şey olursa bize yazmanız yeterli.'
+            signoff: 'Sevgiler, görüşmek üzere.'
+    terms: Koşullar
+    terms_notes:
+        title: 'Koşullar ve notlar'
+        toggle: 'Koşullar ve notlar bölümünü aç/kapat'
+    title: 'Teklif #%id%'
+    to: Alıcı
+    totals:
+        title: Özet
+    transition:
+        action:
+            accept: 'Teklif onaylandı ve bir fatura oluşturuldu'
+            archive: 'Teklif arşivlendi'
+            cancel: 'Teklif iptal edildi'
+            decline: 'Teklif reddedildi'
+            expire: 'Teklifin süresi doldu'
+            new: 'Teklif artık taslak durumunda'
+            publish: 'Teklif kesinleştirildi'
+            reopen: 'Teklif yeniden açıldı'
+            send: 'Teklif gönderildi'
+            sent: 'Teklif gönderildi'
+        exception:
+            accept: 'Teklif onaylanamıyor'
+            archive: 'Teklif arşivlenemiyor'
+    valid_until: 'Son geçerlilik tarihi'
+    validity:
+        date_help: 'Geçerlilik süresine göre belirlenir. Tarihi kendiniz seçmek için “Özel tarih” seçeneğini kullanın.'
+        label: 'Geçerlilik süresi'
+        period:
+            14_days: '14 gün'
+            30_days: '30 gün'
+            60_days: '60 gün'
+            7_days: '7 gün'
+            90_days: '90 gün'
+            custom: 'Özel tarih'
+            none: Süresiz
+    view:
+        related_invoice: 'İlgili fatura'
+        toolbar:
+            accept: Onayla
+            cancel: 'İptal et'
+            clone: Kopyala
+            decline: Reddet
+            more_actions: 'Diğer işlemler'
+            publish_and_send: 'Kesinleştir ve gönder'
+            reopen: 'Yeniden aç'
+            send: Gönder
+            toggle_dropdown: 'Açılır menüyü aç/kapat'
+            view_invoice: 'Faturayı görüntüle'
+    withholding: Tevkifat
+saas:
+    action:
+        back: Geri
+        contact_support: 'Destek ekibiyle iletişime geç'
+        contact_support_short: 'Desteğe yaz'
+    cancelled:
+        changed_mind: 'Fikrinizi mi değiştirdiniz?'
+        data_safe: 'Sizi yeniden aramızda görmek isteriz! Verileriniz güvende; aboneliğinizi yeniden etkinleştirdiğinizde bıraktığınız gibi bulacaksınız.'
+        feature_clients: 'Müşteri ve ilgili kişi yönetimi'
+        feature_history: 'Ödeme geçmişine ve raporlara erişim'
+        feature_invoices: 'Yeni fatura ve teklif oluşturma'
+        feature_payments: 'Müşterilerden çevrimiçi ödeme alma'
+        feature_recurring: 'Tekrarlayan faturalar ve abonelikler'
+        features_heading: 'Yeniden etkinleştirme gerektiren özellikler:'
+        reactivate: 'Aboneliği yeniden etkinleştir'
+        subtitle: 'Aboneliğiniz iptal edildi. Hazır olduğunuzda %price%/ay karşılığında sizi yeniden aramızda görmek isteriz.'
+        title: 'Gitmenize üzüldük'
+    change:
+        description: 'Farklı bir plan seçin. Üst plana geçiş hemen, ücretsiz plana geçiş ise mevcut fatura döneminizin sonunda geçerli olur.'
+        heading: 'Planınızı değiştirin'
+        title: 'Planı değiştir'
+    company:
+        access_other: 'Başka şirketlere de erişiminiz var.'
+        switch_to: '%company% şirketine geç'
+    confirm:
+        feature: Özellik
+        free_notice: 'Ücretli planınız mevcut fatura döneminizin sonuna kadar çalışmaya devam eder, ardından otomatik olarak ücretsiz plana geçilir.'
+        heading: '%plan% planına geçişi onaylayın'
+        paid_notice: 'Planınız hemen %plan% olarak değişecek. İşlem ödeme sağlayıcımız tarafından yapılır; gün hesabına göre oluşan fark bir sonraki faturanıza yansıtılır.'
+        title: 'Alt plana geçişi onaylayın'
+        what_changes: 'Neler değişecek?'
+    feature:
+        approaching_limit: 'Plan sınırına yaklaşıyorsunuz'
+        available_on_plan: 'Bu özellik %plan% planında sunuluyor.'
+        remaining: 'Kalan: %remaining% / %total%.'
+        upgrade_required: 'Planınızı yükseltmeniz gerekiyor'
+        upgrade_to: '%plan% planına geç'
+    flash:
+        checkout_failed: 'Ödeme oturumu oluşturulamadı. Lütfen daha sonra tekrar deneyin.'
+        downgrade_cancel_failed: 'Planlanan değişiklik iptal edilemedi: %error%'
+        downgrade_cancelled: 'Planlanan plan değişikliği iptal edildi.'
+        downgrade_scheduled: 'Mevcut fatura döneminin sonunda alt plana geçeceksiniz.'
+        free_plan_active: 'Ücretsiz planınız artık etkin.'
+        invalid_plan: 'Seçilen plan geçersiz.'
+        invalid_token: 'Güvenlik belirteci geçersiz, lütfen tekrar deneyin.'
+        no_plans_available: 'Kullanılabilir abonelik planı yok.'
+        no_subscription: 'Abonelik bulunamadı.'
+        no_subscription_short: 'Abonelik bulunamadı'
+        plan_changed: 'Planınız değiştirildi.'
+        plan_update_failed: 'Planınız güncellenemedi: %error%'
+        plan_updated: 'Planınız güncellendi.'
+        subscription_activated: 'Aboneliğiniz etkinleştirildi.'
+        trial_ended_on_free: 'Deneme süreniz bitti, hesabınız artık Free planında. Oluşturduğunuz her şey yerli yerinde.'
+        trial_started: '%plan% planı %date% tarihine kadar açık. Kart gerekmez.'
+        trial_upgraded: 'Denemeniz artık %plan% planını da kapsıyor. Bitiş tarihi değişmedi: %date%.'
+    menu:
+        billing: Abonelik
+    overview:
+        cancel_change: 'Değişikliği iptal et'
+        change_plan: 'Planı değiştir'
+        choose_to_continue: 'Devam etmek için bir plan seçin.'
+        current_plan: 'Mevcut plan'
+        free: Ücretsiz
+        manage_payment_method: 'Ödeme yöntemini yönet'
+        next_renewal: 'Sonraki yenileme'
+        past_due_message: 'Aboneliğinizin etkin kalması için lütfen ödeme bilgilerinizi güncelleyin.'
+        past_due_title: 'Ödemeniz gecikti'
+        paused_message: 'Aboneliğiniz şu anda duraklatılmış durumda.'
+        pending_change_message: '%date% tarihinde %plan% planına geçeceksiniz.'
+        pending_change_title: 'Plan değişikliği planlandı'
+        plan_features: 'Plan özellikleri'
+        renewal: Yenileme
+        renewal_none: —
+        started: Başlangıç
+        status:
+            active: Etkin
+            cancelled: 'İptal edildi'
+            expired: 'Süresi doldu'
+            inactive: 'Etkin değil'
+            past_due: 'Ödeme gecikti'
+            paused: Duraklatıldı
+            pending: Beklemede
+            trial: Deneme
+            unpaid: Ödenmedi
+        title: Abonelik
+        trial_ended: 'Deneme süreniz bitti.'
+        trial_ends: 'Deneme bitişi'
+        trial_keep_features: 'Deneme süresi bittikten sonra da tüm özellikleri kullanmak için abone olun.'
+    paused:
+        feature_clients: 'Müşteri ve ilgili kişi yönetimi'
+        feature_invoices: 'Sınırsız fatura ve teklif'
+        feature_payments: 'Profesyonel ödeme işlemleri'
+        feature_recurring: 'Tekrarlayan faturalar ve abonelikler'
+        feature_reports: 'Finansal raporlar ve analizler'
+        features_heading: 'Şu özelliklere erişmek için aboneliğinizi sürdürün:'
+        resume: 'Aboneliği sürdür'
+        subtitle: 'Aboneliğiniz duraklatılmışken sizden ücret alınmaz. İstediğiniz zaman %price%/ay karşılığında sürdürerek tüm özelliklere yeniden erişebilirsiniz.'
+        title: 'Aboneliğiniz duraklatıldı'
+        while_paused: 'Duraklatma süresince'
+        while_paused_message: 'Verileriniz güvende ve sizi bekliyor. Bu süre içinde ücret alınmaz, ancak aboneliğinizi sürdürene kadar özellikleri kullanamazsınız.'
+    pending:
+        activate: Başlayın
+        already_activated: 'Aboneliğinizi zaten etkinleştirdiniz mi?'
+        just_completed_message: 'Ödemeyi yeni tamamladıysanız aboneliğinizin etkinleşmesi biraz sürebilir. Bu sayfayı yenileyebilir veya birkaç saniye bekleyebilirsiniz.'
+        just_completed_title: 'Ödemeyi yeni mi tamamladınız?'
+        need_help: 'Yardım ister misiniz?'
+        secure_checkout: 'Güvenli ödeme · İstediğiniz zaman iptal · Gizli ücret yok'
+        secure_checkout_paid_trial: 'Güvenli ödeme · Deneme süresince istediğiniz zaman iptal · Gizli ücret yok'
+        subtitle: 'Faturalama, çevrimiçi ödemeler ve raporlar için bir plan seçin, işiniz aksamadan yürüsün. Planınızı istediğiniz zaman değiştirebilir veya iptal edebilirsiniz.'
+        subtitle_paid_trial: 'Başlamak için bir plan seçin ve ödeme bilgilerinizi ekleyin. İstediğiniz zaman iptal edebilirsiniz.'
+        switch_company: 'Başka bir şirkete geç'
+        title: 'SolidInvoice özelliklerinin tamamını kullanın'
+        title_paid_trial: 'Planınızı seçin'
+    plan:
+        choose: 'Planı seç'
+        continue_free: 'Free ile devam et'
+        current: 'Mevcut plan'
+        included: Dahil
+        just_getting_started: 'Yeni mi başlıyorsunuz?'
+        no_credit_card: 'Kredi kartı gerekmez'
+        not_included: 'Dahil değil'
+        per_month: /ay
+        recommended: Önerilen
+        subscribe: 'Abone ol'
+        subscribe_to: '%plan% planına abone ol'
+        unlimited: Sınırsız
+        your_current_plan: 'Mevcut planınız'
+    pricing:
+        subtitle: 'İhtiyacınıza uygun planı seçin. Daha sonra değiştirebilirsiniz.'
+        title: 'Planınızı seçin'
+    recurring:
+        feature_blocked: 'Tekrarlayan faturalar mevcut planınızda kullanılamıyor.'
+        feature_blocked_upgrade: 'Tekrarlayan faturalar mevcut planınızda kullanılamıyor. Bu tekrarlayan faturayı etkinleştirmek için %plan% planına geçin.'
+    trial_banner:
+        cancelled:
+            cta: 'Aboneliği yenile'
+            message: 'Aboneliğiniz iptal edildi. Erişiminiz %date% tarihinde sona erecek.'
+            title: 'Abonelik iptal edildi'
+        coupon:
+            cta: '%plan% planında kal'
+            message: 'Deneme süreniz %date% tarihinde bitiyor. %plan% planında kalın, %code% koduyla ilk 3 ayınızda yüzde %percent% indirim kazanın.'
+            title: '%plan% planında yüzde %percent% indirim'
+        ending:
+            cta: '%plan% planında kal'
+            message: 'Denediğiniz tüm özellikleri kullanmaya devam etmek için %plan% planında kalın.'
+            title: '%plan% denemeniz %date% tarihinde bitiyor'
+    trial_expired:
+        activate: 'Aboneliği etkinleştir'
+        activate_save: 'Yüzde %percent% indirimle etkinleştir'
+        feature_clients: 'Müşteri ve ilgili kişi yönetimi'
+        feature_invoices: 'Sınırsız fatura ve teklif'
+        feature_payments: 'Profesyonel ödeme işlemleri'
+        feature_recurring: 'Tekrarlayan faturalar ve abonelikler'
+        feature_reports: 'Finansal raporlar ve analizler'
+        features_heading: 'Şu özellikleri kullanmaya devam edin:'
+        promo_code: 'Promosyon kodu'
+        promo_heading: 'Hemen gitmeyin, size yüzde %percent% indirimimiz var'
+        promo_message: 'Aboneliğinizi şimdi etkinleştirin ve ödeme sırasında <strong>%code%</strong> kodunu kullanarak <strong>ilk 3 ayınızda yüzde %percent% indirim</strong> kazanın. Faturalarınız hiç aksamadan devam etsin.'
+        title: 'Deneme süreniz bitti'
+    trial_start:
+        after: 'Süre bitince %plan% planına dönersiniz ve hiçbir şeyi kaybetmezsiniz.'
+        button: '%plan% denememi başlat'
+        move_up:
+            body: 'Denemeniz %plan% planına geçer ve yine %date% tarihinde biter. Kart gerekmez.'
+            button: 'Denememi %plan% planına taşı'
+            heading: 'Denemenize %plan% planını ekleyin'
+        no_card: 'Kart gerekmez.'
+        title: '%plan% planını deneyin'
+    welcome:
+        cancel_anytime: 'İstediğiniz zaman iptal edin'
+        cancel_anytime_detail: 'Deneme süreniz bitmeden fikrinizi değiştirirseniz hiçbir ücret ödemezsiniz.'
+        cta_caption: 'Deneme süreniz bitene kadar sizden ücret alınmaz.'
+        cta_no_trial: 'Tüm özellikleri aç'
+        included_heading: 'Neler dahil?'
+        just_completed_message: 'Ödeme bilgilerinizi yeni girdiyseniz onaylanması birkaç saniye sürebilir. Sayfayı yenileyin veya biraz bekleyin, sayfa kendiliğinden güncellenir.'
+        just_completed_title: 'Ödemeyi yeni mi tamamladınız?'
+        need_help: 'Başlamadan önce bir sorunuz mu var?'
+        no_charge: 'Bugün ücret alınmaz'
+        no_charge_detail: 'Yalnızca ücretsiz deneme süreniz bittiğinde ücret alırız.'
+        plan_label: Planınız
+        plan_then: 'sonrasında %price%/ay'
+        secure_checkout: 'Güvenli ödeme'
+        secure_checkout_detail: 'Kart bilgileriniz şifrelenir ve ödeme sağlayıcımız tarafından işlenir.'
+        subtitle_no_trial: 'Aboneliğinizi etkinleştirmek için ödeme bilgilerinizi ekleyin. Fatura göndermeye, ödemeleri takip etmeye ve tahsilat yapmaya tek yerden başlayın.'
+        title: 'Aramıza hoş geldiniz, %name%'
+        title_no_name: 'Aramıza hoş geldiniz'
+        title_no_trial: 'Tüm özelliklere bir adım kaldı'
+search:
+    at_least: 'en az'
+    at_most: 'en çok'
+    available_qualifiers: 'Kullanılabilir niteleyiciler'
+    between_range: 'belirli bir aralıkta'
+    comparison_operators: 'Karşılaştırma işleçleri'
+    description: Açıklama
+    error: 'Arama başarısız oldu. Lütfen tekrar deneyin.'
+    exact_match: 'tam eşleşme'
+    example_overdue: 'Tüm bölümlerdeki vadesi geçmiş kayıtlar'
+    example_paid: 'Tutarı 500’ün üzerinde olan ödenmiş faturalar'
+    example_payments: 'En yüksek tutardan en düşüğe doğru sıralanmış ödemeler'
+    example_pending: 'Acme Corp ile ilgili bekleyen öğeler'
+    example_queries: 'Örnek sorgular'
+    example_quotes: '1 Ocak 2024’ten sonra oluşturulan teklifler'
+    filter_amount: 'Tutara göre filtrele'
+    filter_client: 'Müşteri adına göre filtrele'
+    filter_created: 'Oluşturulma tarihine göre filtrele'
+    filter_status: 'Kayıt durumuna göre filtrele'
+    greater_than: büyüktür
+    groups:
+        clients: Müşteriler
+        contacts: 'İlgili kişiler'
+        invoices: Faturalar
+        payments: Ödemeler
+        quotes: Teklifler
+        recurring_invoices: 'Tekrarlayan faturalar'
+    guide: 'Arama kılavuzu'
+    guide_title: 'Arama kılavuzu'
+    intro: 'Tüm bölümlerde aramak için yazmaya başlayın. Sonuçları daraltmak ve filtrelemek için niteleyicileri kullanın. Tek bir sorguda birden fazla niteleyici kullanabilirsiniz.'
+    less_than: küçüktür
+    limit_section: 'Aramayı belirli bir bölümle sınırla'
+    no_results: 'Sonuç bulunamadı'
+    operators_apply_to: '%amount% ve %created% için geçerlidir'
+    placeholder: Ara...
+    qualifier: Niteleyici
+    qualifiers:
+        amount: Tutar
+        client: Müşteri
+        created: Oluşturulma
+        in: Kapsam
+        sort: Sıralama
+        status: Durum
+    remove_filter: Kaldır
+    searching: Aranıyor...
+    sort_results: 'Sonuçları sırala'
+    supports_operators: 'Karşılaştırma işleçlerini ve aralıkları destekler, aşağıya bakın'
+    values_syntax: 'Değerler / söz dizimi'
+security:
+    login:
+        login: 'Oturum aç'
+        login_with_google: 'Google ile oturum aç'
+        no_account: 'Henüz hesabınız yok mu?'
+        or: veya
+        register_now: 'Hemen kaydolun'
+    register:
+        cta: 'Ücretsiz hesabınızı oluşturun'
+        features:
+            clients:
+                description: 'Tüm müşteri bilgilerinizi tek yerde düzenli tutun'
+                title: 'Müşteri yönetimi'
+            invoices:
+                description: 'Size özel, şık faturaları saniyeler içinde oluşturun'
+                title: 'Profesyonel faturalar'
+            payments:
+                description: 'Çevrimiçi ödeme alın ve her işlemi takip edin'
+                title: 'Ödeme takibi'
+            subtitle: 'Mali işlerini SolidInvoice ile yöneten binlerce serbest çalışana ve küçük işletmeye katılın'
+            tax:
+                description: 'Otomatik vergi hesaplama ve ayrıntılı raporlar'
+                title: 'Vergi yönetimi'
+            title: 'Dakikalar içinde fatura kesmeye başlayın'
+        heading: 'Ücretsiz hesabınızı oluşturun'
+        links:
+            google: 'Google ile kaydol'
+            login: 'Zaten hesabınız var mı?'
+            signin: 'Oturum açın'
+        password: Şifre
+        placeholders:
+            email: adiniz@example.com
+            password: 'Güçlü bir şifre oluşturun'
+        show_password: 'Şifreyi göster'
+        subheading: 'SolidInvoice kullanmaya bugün başlayın'
+        terms_agreement: 'Hüküm ve Koşullar ile Gizlilik Politikası’nı kabul ediyorum'
+        terms_agreement_html: '<a href="https://solidinvoice.co/terms-of-service" target="_blank" class="link-primary" rel="external noreferrer noopener">Hüküm ve Koşullar</a> ile <a href="https://solidinvoice.co/privacy-policy" target="_blank" class="link-primary" rel="external noreferrer noopener">Gizlilik Politikası</a>’nı kabul ediyorum'
+        title: Kaydol
+        trust:
+            control: 'Verileriniz sizin kontrolünüzde'
+            encryption: 'Banka düzeyinde şifreleme'
+            opensource: 'Açık kaynak'
+    two_factor:
+        code_aria_label: '6 haneli doğrulama kodunu girin'
+        code_placeholder: '000000'
+        email:
+            check_inbox: 'Gelen kutunuza ve spam klasörünüze bakın'
+            description: 'E-posta adresinize 6 haneli bir doğrulama kodu gönderdik'
+            expires: 'Kodun süresi 10 dakika içinde dolar'
+            no_code: 'Kod size ulaşmadı mı?'
+            resend: 'Kodu yeniden gönder'
+            title: 'E-posta doğrulama'
+        lost_authenticator: 'Kimlik doğrulama uygulamanıza erişemiyor musunuz? Bunun yerine bir %link_start%yedek kod%link_end% kullanın.'
+        security_notice: 'Bu, hesabınızı koruyan ek bir güvenlik adımıdır'
+        settings:
+            backup:
+                description: 'Kimlik doğrulama cihazınıza erişemediğinizde bu kodları kullanın'
+                download: İndir
+                download_text: 'Metin dosyası olarak indir'
+                important: 'Önemli:'
+                regenerate: 'Yeni kodlar oluştur'
+                save_notice: 'Bu kodları güvenli bir yerde saklayın. Her kod yalnızca bir kez kullanılabilir.'
+                store_safely: 'Güvenli bir yerde saklayın; her kod yalnızca bir kez kullanılabilir'
+                title: 'Yedek kodlar'
+                view: 'Kodları göster'
+            disable: 'Devre dışı bırak'
+            email:
+                codes_sent_to: 'Kodların gönderileceği adres'
+                description: 'Oturum açarken e-postayla doğrulama kodu alın'
+                title: 'E-postayla kimlik doğrulama'
+            enable: Etkinleştir
+            modal:
+                enter_code: 'Uygulamanızdaki 6 haneli kodu girin'
+                manual_entry: 'Kodu tarayamıyor musunuz? Elle girin'
+                manual_instruction: 'Bu kodu kimlik doğrulama uygulamanıza girin:'
+                qr_alt: 'QR kodu'
+                scan_instruction: 'Bu QR kodunu kimlik doğrulama uygulamanızla tarayın'
+                scan_qr: 'QR kodunu tarayın'
+                setup_title: 'Kimlik doğrulama uygulamasını ayarlayın'
+                verify_code: 'Kodu doğrulayın'
+                verify_enable: 'Doğrula ve etkinleştir'
+            set_up: Ayarla
+            status:
+                disabled: 'Devre dışı'
+                enabled: Etkin
+            totp:
+                configured: 'Kimlik doğrulama uygulamanız ayarlandı ve kullanıma hazır'
+                description: 'Doğrulama için Google Authenticator, Authy veya benzeri bir uygulama kullanın'
+                not_configured: 'Daha fazla güvenlik için bir kimlik doğrulama uygulaması ayarlayın'
+                title: 'Kimlik doğrulama uygulaması'
+            trusted:
+                badge: 'Güvenilir cihaz'
+                description: 'Bu cihaz güvenilir olduğu için iki faktörlü doğrulama istenmez'
+                note: 'Bu cihazda sizden doğrulama kodu istenmeyecek'
+                revoke: 'Güveni kaldır'
+                title: 'Güvenilir cihaz'
+        subtitle: 'Hesabınıza ek bir güvenlik katmanı ekleyin'
+        title: 'İki faktörlü kimlik doğrulama'
+        totp:
+            description: 'Kimlik doğrulama uygulamanızdaki doğrulama kodunu girin'
+        trust_device: 'Bu cihaza 30 gün boyunca güven'
+        try_another_method: 'Başka bir doğrulama yöntemi deneyin'
+        use_email: 'E-posta kullan'
+        use_totp: 'Kimlik doğrulama uygulaması kullan'
+        verification_code: 'Doğrulama kodu'
+        verify_continue: 'Doğrula ve devam et'
+settings:
+    address:
+        city: Şehir
+        city_placeholder: Şehir
+        country: Ülke
+        state: 'İl / Eyalet'
+        state_placeholder: 'İl veya eyalet'
+        street1: 'Açık adres'
+        street1_placeholder: 'Adres satırı 1'
+        street2: 'Açık adres 2'
+        street2_placeholder: 'Bina, kat, daire vb. (isteğe bağlı)'
+        zip: 'Posta kodu'
+        zip_placeholder: 'Posta kodu'
+    bcc_address:
+        help: '%type% e-postalarının her birinden bir gizli kopya (BCC) alın.'
+    description:
+        design:
+            template: 'Müşterilerin fatura ve teklifleri gördüğü her yerde kullanılan tasarım şablonu: PDF dosyaları, e-postalar ve müşteri portalı.'
+        invoice:
+            bcc_address: 'Faturanın gizli kopyasını (BCC) bu adrese gönder'
+            email_subject: 'Fatura numarasının konuda yer almasını istiyorsanız istediğiniz yere {id} yer tutucusunu ekleyin'
+            id_generation:
+                id_prefix: 'Örnek: INV-'
+                id_suffix: 'Örnek: -INV'
+            payment_terms: 'Yeni faturalar için varsayılan ödeme koşulları. Müşteri bazında değiştirilebilir.'
+            reminder:
+                enabled: 'Otomatik fatura ödeme hatırlatmalarını etkinleştir'
+                pre_due_days: 'Hatırlatmanın son ödeme tarihinden kaç gün önce gönderileceği (kapatmak için 0)'
+                pre_due_enabled: 'Son ödeme tarihinden önce hatırlatma gönder'
+            watermark: 'Faturada durumu gösteren bir filigran görüntüle'
+        payment:
+            receipt:
+                auto_send: 'Ödeme alındığında müşteriye e-postayla makbuz gönder'
+        quote:
+            bcc_address: 'Teklifin gizli kopyasını (BCC) bu adrese gönder'
+            email_subject: 'Teklif numarasının konuda yer almasını istiyorsanız istediğiniz yere {id} yer tutucusunu ekleyin'
+            id_generation:
+                id_prefix: 'Örnek: QUOT-'
+                id_suffix: 'Örnek: -QUOT'
+            watermark: 'Teklifte durumu gösteren bir filigran görüntüle'
+        system:
+            domain:
+                custom_domain: 'Bu şirkete özel alan adı (varsayılan URL’yi kullanmak için boş bırakın).'
+    email_subject:
+        help: '%type% numarasını eklemek için {id} kullanın. Örnek: “Yeni %type% - #{id}”'
+        placeholder: 'Yeni %type% - #{id}'
+    logo:
+        help: 'Önerilen: En az 200x200 piksel, kare görsel. PNG veya JPG biçiminde.'
+    mail_transport:
+        provider:
+            label: 'E-posta sağlayıcısı'
+            placeholder: 'E-posta sağlayıcısı seçin'
+    numbering:
+        description: '%type% numaralarının nasıl oluşturulacağını ayarlayın.'
+    numbering_strategy:
+        help: '%type% numaralarının nasıl oluşturulacağını seçin.'
+    page:
+        company:
+            business_address: 'İşletme adresi'
+            business_details: 'İşletme bilgileri'
+            contact_details: 'İletişim bilgileri'
+            contact_email: 'İletişim e-postası'
+            contact_email_placeholder: contact@yourcompany.com
+            contact_help: 'Bu bilgiler faturalarınızda ve tekliflerinizde yer alır.'
+            currency: 'Varsayılan para birimi'
+            currency_help: 'Yeni fatura ve tekliflerde kullanılan varsayılan para birimi. Daha önce düzenlediğiniz fatura ve tekliflerin para birimi değişmez.'
+            logo: 'Şirket logosu'
+            name: 'Şirket adı'
+            name_placeholder: 'Şirketinizin adı'
+            phone: 'Telefon numarası'
+            phone_placeholder: '+90 (555) 123 45 67'
+            profile: 'Şirket profili'
+        danger:
+            delete: 'Şirketi sil'
+            delete_help: 'Şirketinizi ve ilişkili tüm verileri kalıcı olarak silin. Bu işlem geri alınamaz.'
+            modal:
+                company_name_aria: 'Yazılacak şirket adı'
+                confirm_prompt: 'Silme işlemini onaylamak için lütfen şirket adını tam olarak aşağıda gösterildiği gibi yazın:'
+                input_placeholder: 'Onaylamak için şirket adını girin'
+                title: 'Şirketin silinmesini onaylayın'
+                warning: Uyarı!
+                warning_help: 'Bu işlem, şirketinizi ve faturalar, teklifler, müşteriler ve ödemeler dahil ilişkili tüm verileri kalıcı olarak siler. Geri alınamaz.'
+            title: 'Tehlikeli bölge'
+        design:
+            template:
+                available: Şablonlarınız
+                default: Varsayılan
+                more: 'Diğer şablonlar'
+                more_help: 'Her şablon bu şirket için bir kez satın alınır. Kullanmak için şablonun kilidini açın.'
+                preview_full: 'Tam önizlemeyi aç'
+                preview_title: 'Şablon önizlemesi'
+                subtitle: 'Müşterilerin fatura ve tekliflerinizi gördüğü her yerde kullanılacak tasarımı seçin: PDF dosyaları, e-postalar ve müşteri portalı.'
+                title: 'Fatura ve teklif şablonu'
+                unlock: 'Kilidi aç'
+                unlock_continue: 'Ödemeye geç'
+                unlock_price: '%price%, tek seferlik.'
+                unlock_scope: 'Bu şablonun kilidi, gelecekteki güncellemeler dahil, yalnızca %company% için açılır. Diğer şirketler için ayrı lisans gerekir.'
+                unlock_title: '%company% için "%template%" şablonunun kilidini açın'
+        display:
+            title: 'Görünüm ayarları'
+            watermark: 'Durum filigranını göster'
+        domain:
+            custom_domain: 'Özel alan adı'
+            dns_footer: 'CNAME kaydı eklendiğinde özel alan adınız otomatik olarak SolidInvoice’e yönlenir; başka bir şey yapmanız gerekmez.'
+            dns_help: 'Kaydettikten sonra alan adınızı SolidInvoice’e yönlendirmek için DNS sağlayıcınızda bir CNAME kaydı ekleyin. DNS değişikliklerinin yayılması 24 saate kadar sürebilir.'
+            dns_name: 'Ad / Ana bilgisayar'
+            dns_title: 'DNS ayarı gerekli'
+            dns_type: Tür
+            dns_value: 'Değer / Hedef'
+            subtitle: 'SolidInvoice’i varsayılan URL yerine kendi alan adınızdan (örn. invoices.yourcompany.com) sunun.'
+            title: 'Alan adı'
+        email:
+            bcc: 'Gizli kopya (BCC) e-posta adresi'
+            delivery:
+                subtitle: 'E-posta gönderim hizmetinizi seçin ve yapılandırın.'
+                title: 'E-posta gönderimi'
+            notifications: 'E-posta bildirimleri'
+            sender:
+                from_address: 'Gönderen e-posta adresi'
+                from_address_help: 'Yanıtlar bu adrese gönderilir.'
+                from_name: 'Gönderen adı'
+                from_name_help: '“Kimden” alanında görünen ad.'
+                from_name_placeholder: 'Şirketinizin adı'
+                subtitle: 'E-postalarınızın alıcılara nasıl görüneceğini ayarlayın.'
+                title: 'Gönderen bilgileri'
+            subject: 'E-posta konusu'
+        general:
+            title: 'Genel ayarlar'
+        numbering:
+            example: 'Örnek:'
+            prefix: 'Numara ön eki'
+            prefix_help: 'Numaranın önüne eklenir. Örneğin “INV-” yazarsanız sonuç INV-001 olur'
+            strategy: 'Numaralandırma yöntemi'
+            suffix: 'Numara son eki'
+            suffix_help: 'Numaranın sonuna eklenir. Örneğin “-2024” yazarsanız sonuç 001-2024 olur'
+            title: 'Numaralandırma düzeni'
+        payment_terms:
+            help: 'Yeni faturalar bu koşullarla başlar. Müşterilere ayrı koşullar tanımlanabilir. “Özel” seçilirse son ödeme tarihini siz girersiniz.'
+            label: 'Varsayılan ödeme koşulları'
+            title: 'Ödeme koşulları'
+        receipt:
+            auto_send: 'Makbuzları otomatik gönder'
+            auto_send_help: 'Çevrimiçi, uygulama içinden veya API üzerinden bir ödeme alındığında, faturadaki ilgili kişilere PDF kopyasıyla birlikte e-postayla makbuz gönderilir. Ödemeyi kendiniz kaydederken yine de farklı bir seçim yapabilirsiniz.'
+            title: 'Ödeme makbuzları'
+        reminder:
+            enable: 'Otomatik hatırlatmaları etkinleştir'
+            enable_help: 'Etkinleştirildiğinde ödeme hatırlatmaları aşağıdaki takvime göre otomatik olarak gönderilir.'
+            how_help: 'Hatırlatmalar her gün saat 09.00’da gönderilir. Bir fatura için en fazla 4 otomatik hatırlatma gider (vade öncesi 1 + vade sonrası 3). Son hatırlatmadan sonra faturayı elle takip etmeniz için size bir bildirim gönderilir. Ödenmiş faturalar için hatırlatma gönderilmez.'
+            how_label: 'Nasıl çalışır?'
+            overdue:
+                subtitle: 'Faturanın vadesi geçtikten 1, 7 ve 14 gün sonra otomatik hatırlatma gönderilir. Son hatırlatmadan (14. gün) sonra, elle takip için şirket içindeki kullanıcılara bildirim gider.'
+                title: 'Vade sonrası hatırlatma takvimi'
+                tone_help: 'Hatırlatma mesajlarının tonu giderek sertleşir: 1. gün nazik, 7. gün kararlı, 14. gün acil.'
+                tone_label: 'Giderek sertleşen ton:'
+            pre_due:
+                days: 'Son ödeme tarihinden kaç gün önce'
+                days_help: 'Hatırlatmanın son ödeme tarihinden kaç gün önce gönderileceği (aynı gün göndermek için 0).'
+                enable: 'Vade öncesi hatırlatmaları etkinleştir'
+                subtitle: 'Müşterilerin zamanında ödemesine yardımcı olmak için son ödeme tarihinden önce nazik bir hatırlatma gönderin.'
+                title: 'Vade öncesi hatırlatma'
+            subtitle: 'Bekleyen faturalar için müşterilere otomatik ödeme hatırlatması gönderin. Hatırlatmalar son ödeme tarihinden önce ve vade geçtikten sonra belirli aralıklarla gönderilir.'
+            title: 'Ödeme hatırlatmaları'
+        save: 'Ayarları kaydet'
+        tab:
+            design: Tasarım
+            email: E-posta
+            invoice: Faturalar
+            payment: Ödemeler
+            quote: Teklifler
+            system: Şirket
+    save: Kaydet
+    saved:
+        success: 'Ayarlar kaydedildi.'
+    upgrade:
+        activate: 'Aboneliği etkinleştir'
+        activate_tooltip: 'Bu özelliği kullanmak için aboneliğinizi etkinleştirin'
+        label: 'Planı yükselt'
+        label_plan: '%plan% planına geç'
+        tooltip: 'Bu özelliği kullanmak için planınızı yükseltin'
+        tooltip_plan: 'Bu özelliği kullanmak için %plan% planına geçin'
+    watermark:
+        help: '%type% belgesinde durumu gösteren bir filigran görüntüleyin (örn. ÖDENDİ, TASLAK).'
+status:
+    accepted: Onaylandı
+    active: Etkin
+    archived: Arşivlendi
+    authorized: 'Provizyon alındı'
+    cancelled: İptal
+    captured: 'Tahsil edildi'
+    complete: Tamamlandı
+    completed: Tamamlandı
+    credit: 'Hesap kredisi'
+    declined: Reddedildi
+    disabled: 'Devre dışı'
+    draft: Taslak
+    expired: 'Süresi doldu'
+    failed: Başarısız
+    inactive: 'Etkin değil'
+    issued: Kesildi
+    new: Yeni
+    overdue: 'Vadesi geçti'
+    paid: Ödendi
+    paused: Duraklatıldı
+    pending: Beklemede
+    processing: İşleniyor
+    refunded: 'İade edildi'
+    suspended: 'Askıya alındı'
+    unknown: Bilinmiyor
+tax:
+    category:
+        exempt: İstisna
+        out_of_scope: 'Kapsam dışı'
+        reverse_charge: 'Ters vergilendirme'
+        standard: Standart
+        zero_rated: 'Sıfır oranlı'
+    company_identifiers:
+        add: 'Vergi numarası ekle'
+        description: 'Kendi işletmenizin vergi numaralarını (VKN, KDV, GST, ABN vb.) ekleyin. Bunlar düzenlediğiniz faturalarda ve tekliflerde yer alır.'
+        empty: 'Tanımlı vergi numarası yok. Faturalarınızda görünmesi için bir tane ekleyin.'
+        label: Tür
+        other: Diğer
+        primary: Birincil
+        remove: 'Vergi numarasını kaldır'
+        save: 'Vergi numaralarını kaydet'
+        title: 'Şirketin vergi numaraları'
+        value: Numara
+    default_rate:
+        gst: 'Yüzde %rate% GST'
+        vat: 'Yüzde %rate% KDV'
+    direction:
+        additive: 'Toplama eklenir'
+        deductive: 'Toplamdan düşülür'
+        informational: 'Bilgi amaçlı'
+    exclusive: Hariç
+    flat_rate: 'Sabit tutar'
+    grid:
+        category: Kategori
+        delete_confirm: "Seçili vergi oranlarını silmek istediğinizden emin misiniz?\n\nBir vergi oranını sildiğinizde, kullanıldığı tüm fatura ve tekliflerden kaldırılır ve toplamlar değişir."
+        rate: Oran
+        type: Tür
+    inclusive: Dahil
+    invoice_tax:
+        note:
+            label: Not
+            placeholder: 'İsteğe bağlı not (örn. KDV’de ters vergilendirme açıklaması)'
+        tax:
+            placeholder: 'Bir vergi seçin'
+    line_tax:
+        tax:
+            placeholder: 'Vergi yok'
+    rates:
+        add: 'Vergi oranı ekle'
+        details: 'Vergi bilgileri'
+        edit: 'Vergi oranını düzenle'
+        explanation: "<b>Dahil</b>: Vergi, kalem fiyatının içindedir<br />\n<b>Hariç</b>: Vergi, kalem fiyatının üzerine eklenir<br />\n<b>Sabit tutar</b>: Kalem fiyatından bağımsız olarak sabit bir tutar alınır<br />\n"
+        flash:
+            saved: 'Vergi oranı kaydedildi'
+        form:
+            description: 'Vergi oranının bilgilerini ve hesaplama yöntemini ayarlayın'
+            subtitle: 'Fatura ve teklifler için vergi oranlarını yapılandırın'
+        title: 'Vergi oranları'
+        type:
+            select: Seçin
+users:
+    empty:
+        description: 'Birlikte çalışmak için ilk ekip üyenizi davet ederek başlayın.'
+        title: 'Henüz kullanıcı yok'
+    grid:
+        invitation:
+            actions:
+                resend: 'Daveti yeniden gönder'
+            batch_delete_confirm: 'Seçili davetleri silmek istediğinizden emin misiniz?'
+            delete_confirm: 'Bu daveti silmek istediğinizden emin misiniz?'
+            expires: 'Son geçerlilik'
+            invited: 'Davet tarihi'
+            invited_by: 'Davet eden'
+        joined: 'Katılma tarihi'
+        never_logged_in: 'Hiç oturum açmadı'
+    invitation:
+        accept:
+            success: 'Davet kabul edildi. Artık oturum açabilirsiniz.'
+        already_member: 'Kullanıcının bu şirkete zaten erişimi var.'
+        delete:
+            success: 'Davet silindi.'
+        success: 'Davet gönderildi.'
+    invitations:
+        empty:
+            description: 'Tüm davetler kabul edilmiş veya bekleyen davet yok.'
+            title: 'Bekleyen davet yok'
+    invite:
+        details:
+            description: 'Davet etmek istediğiniz kişinin e-posta adresini girin'
+            title: 'Davet bilgileri'
+        email:
+            help: 'Kullanıcı, hesabını nasıl oluşturacağını anlatan bir davet e-postası alır'
+            label: 'E-posta adresi'
+        info: 'Davet edilen kullanıcıya, daveti kabul edip hesabını oluşturabileceği bir bağlantı e-postayla gönderilir. Davet bağlantısı 7 gün geçerlidir.'
+        send: 'Davet gönder'
+        subtitle: 'Kuruluşunuza katılması için yeni bir kullanıcıya davet gönderin'
+        title: 'Kullanıcı davet et'
+    invite_user: 'Kullanıcı davet et'
+    stats:
+        active_users: 'Etkin kullanıcılar'
+        pending_invitations: 'Bekleyen davetler'
+        recently_joined: 'Son katılanlar (30 gün)'
+    tabs:
+        active_users: 'Etkin kullanıcılar'
+        pending_invitations: 'Bekleyen davetler'
+    title: Kullanıcılar

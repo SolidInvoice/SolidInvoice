@@ -1,0 +1,64 @@
+client:
+    stats:
+        paid_count: '{count, plural, other {已付款 # 張}}'
+        pending_count: '{count, plural, other {待處理 # 張}}'
+company:
+    create:
+        trial_duration: '{years, plural, =0 {} other {# 年}}{months, plural, =0 {} other {# 個月}}{days, plural, =0 {} other {# 天}}'
+custom_field:
+    delete_confirm: '{count, plural, =0 {要刪除「{label}」嗎？} other {要刪除「{label}」嗎？有 # 筆資料已填寫此欄位，這些內容將永久刪除。}}'
+    form:
+        type:
+            locked: '{count, plural, other {此欄位已有 # 筆內容，無法變更類型。若要變更，請刪除欄位後重新建立。}}'
+    values: '{count, plural, other {# 筆內容}}'
+dashboard:
+    charts:
+        revenue_subtitle: '{count, plural, other {最近 # 個月}}'
+    checklist:
+        tasks_remaining: '{count, plural, other {還有 # 個步驟，有空再完成就好}}'
+    hero:
+        currency_breakdown: '{count, plural, =1 {共 1 種幣別} other {各幣別分行顯示}}'
+datagrid:
+    selected: '{count, plural, other {項已選取}}'
+feature:
+    trial_start: '{count, plural, other {免費試用 {plan} # 天}}'
+invoice:
+    pdf:
+        due_in_days: '{days, plural, other {# 天後到期}}'
+        overdue_by: '{days, plural, other {已逾期 # 天}}'
+    recurring:
+        schedule_summary:
+            after: '{frequency}，{start} 至 {end}（{count, plural, other {共 # 次}}）'
+            never: '{frequency}，自 {start} 起'
+            'on': '{frequency}，{start} 至 {end}'
+        view_all: '{count, plural, =1 {查看 1 張請款單} other {查看全部 # 張請款單}}'
+    reminder_email:
+        overdue_14: '{days, plural, other {請款單 {invoice} 逾期 # 天仍未付款。}}這是最後一次自動提醒，請立即付款，以免服務中斷。如需討論付款安排，請與我們聯絡。'
+        overdue_7: '{days, plural, other {請款單 {invoice} 已逾期 # 天。}}請儘快安排付款。如果付款時遇到任何問題，請與我們聯絡，我們會協助處理。'
+        pre_due: '{days, plural, other {提醒您，請款單 {invoice} 將於 # 天後到期。}}特此提前通知，方便您安排付款。'
+        stopped_days_overdue: '{days, plural, other {請款單 {invoice} 已逾期 # 天，系統已寄出最後一次自動付款提醒。}}所有排定的提醒皆已寄出，建議您親自聯絡客戶，處理這筆未付款項。'
+    stats:
+        overdue: '{count, plural, other {# 張逾期}}'
+notifications:
+    integrations_count: '{count, plural, other {已設定 # 個整合}}'
+quote:
+    pdf:
+        valid_for_days: '{days, plural, other {有效期限剩 # 天}}'
+saas:
+    overview:
+        trial_days_left: '{count, plural, other {試用期還剩 # 天}}'
+    plan:
+        start_trial: '{count, plural, other {開始 # 天試用}}'
+    trial_expired:
+        subtitle: '您的 {days} 天試用已於 {date} 結束。以每月 {price} 啟用訂閱，即可繼續使用 SolidInvoice。'
+    welcome:
+        cta_trial: '{count, plural, other {開始 # 天免費試用}}'
+        plan_free_for: '{count, plural, other {免費 # 天}}'
+        subtitle: '{count, plural, other {新增信用卡，即可免費使用 SolidInvoice 的所有功能 # 天。試用期結束前不會收費，您可以在到期前隨時取消。}}'
+security:
+    two_factor:
+        settings:
+            backup:
+                available: '{count, plural, other {剩餘 # 組備用碼}}'
+tax:
+    choice_label: '{name} ({rate}{compound, select, yes {，複合稅} other {}}){category, select, Exempt { [免稅]} OutOfScope { [非課稅範圍]} ZeroRated { [零稅率]} ReverseCharge { [逆向課稅]} other {}}'
