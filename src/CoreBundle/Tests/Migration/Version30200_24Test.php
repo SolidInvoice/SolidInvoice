@@ -113,6 +113,34 @@ final class Version30200_24Test extends TestCase
     }
 
     /**
+     * MySQL and MariaDB keep what an interrupted attempt already did, with the old table still there.
+     */
+    public function testARetryCopiesOnlyWhatIsMissing(): void
+    {
+        [$user, $company, $copied, $missing] = [new Ulid(), new Ulid(), new Ulid(), new Ulid()];
+        $now = '2026-01-01 00:00:00';
+        $expires = '2099-01-01 00:00:00';
+        $this->insert('users', ['id' => $user, 'created' => $now]);
+        $this->insert('companies', ['id' => $company, 'owner_id' => $user]);
+
+        foreach (['copied@example.com' => $copied, 'missing@example.com' => $missing] as $email => $id) {
+            $this->insert('user_invitations', ['id' => $id, 'company_id' => $company, 'invited_by_id' => $user, 'email' => $email, 'status' => 'pending', 'created' => $now, 'expiresAt' => $expires]);
+        }
+
+        $this->migrate(new Version30200_23($this->connection, new NullLogger()));
+        $this->insert('platform_tenant_invitation', ['id' => $copied, 'tenant_id' => $company, 'invited_by_id' => $user, 'email' => 'copied@example.com', 'role' => 'member', 'token_hash' => 'first attempt', 'created_at' => $now, 'expires_at' => $expires]);
+
+        $this->migrate(new Version30200_24($this->connection, new NullLogger()));
+
+        self::assertSame(
+            ['copied@example.com', 'missing@example.com'],
+            $this->connection->fetchFirstColumn('SELECT email FROM platform_tenant_invitation ORDER BY email'),
+        );
+        self::assertSame('first attempt', $this->connection->fetchOne("SELECT token_hash FROM platform_tenant_invitation WHERE email = 'copied@example.com'"));
+        self::assertFalse($this->connection->createSchemaManager()->tableExists('user_invitations'));
+    }
+
+    /**
      * @param array<string, mixed> $row
      */
     private function insert(string $table, array $row): void
