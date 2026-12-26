@@ -6284,16 +6284,16 @@
         },
         {
             "name": "nesbot/carbon",
-            "version": "3.16.1",
+            "version": "3.17.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/CarbonPHP/carbon.git",
-                "reference": "c4507bf22f272f3d632e77322a5e17a86f1de766"
+                "reference": "05dde16e4a413e72ac500454b4890fb5e4c27057"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/CarbonPHP/carbon/zipball/c4507bf22f272f3d632e77322a5e17a86f1de766",
-                "reference": "c4507bf22f272f3d632e77322a5e17a86f1de766",
+                "url": "https://api.github.com/repos/CarbonPHP/carbon/zipball/05dde16e4a413e72ac500454b4890fb5e4c27057",
+                "reference": "05dde16e4a413e72ac500454b4890fb5e4c27057",
                 "shasum": ""
             },
             "require": {
@@ -6382,8 +6382,8 @@
                     "type": "opencollective"
                 }
             ],
-            "time": "2026-12-21T21:25:25+00:00",
-            "published-time": "2026-12-21T21:38:54+00:00"
+            "time": "2026-12-26T11:48:04+00:00",
+            "published-time": "2026-12-26T11:58:22+00:00"
         },
         {
             "name": "nette/schema",
@@ -8584,16 +8584,16 @@
         },
         {
             "name": "phpxmlrpc/phpxmlrpc",
-            "version": "4.11.7",
+            "version": "4.11.8",
             "source": {
                 "type": "git",
                 "url": "https://github.com/gggeek/phpxmlrpc.git",
-                "reference": "95cf309a4baa366a02bdd9d1220d6a17fc9271ff"
+                "reference": "4e32d2b3c45843e96b72e72a35078caf3f76e81a"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/gggeek/phpxmlrpc/zipball/95cf309a4baa366a02bdd9d1220d6a17fc9271ff",
-                "reference": "95cf309a4baa366a02bdd9d1220d6a17fc9271ff",
+                "url": "https://api.github.com/repos/gggeek/phpxmlrpc/zipball/4e32d2b3c45843e96b72e72a35078caf3f76e81a",
+                "reference": "4e32d2b3c45843e96b72e72a35078caf3f76e81a",
                 "shasum": ""
             },
             "require": {
@@ -8639,10 +8639,10 @@
             ],
             "support": {
                 "issues": "https://github.com/gggeek/phpxmlrpc/issues",
-                "source": "https://github.com/gggeek/phpxmlrpc/tree/4.11.7"
+                "source": "https://github.com/gggeek/phpxmlrpc/tree/4.11.8"
             },
-            "time": "2026-12-17T23:53:05+00:00",
-            "published-time": "2026-12-18T00:03:44+00:00"
+            "time": "2026-12-25T14:45:33+00:00",
+            "published-time": "2026-12-25T14:51:55+00:00"
         },
         {
             "name": "psr/cache",
