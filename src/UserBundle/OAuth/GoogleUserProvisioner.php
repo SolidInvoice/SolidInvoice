@@ -14,9 +14,18 @@ declare(strict_types=1);
 namespace SolidInvoice\UserBundle\OAuth;
 
 use Doctrine\ORM\EntityManagerInterface;
+use SolidInvoice\McpBundle\Entity\ConsentGrant;
+use SolidInvoice\McpBundle\Entity\McpAccessToken;
+use SolidInvoice\McpBundle\Entity\McpRefreshToken;
+use SolidInvoice\McpBundle\Entity\OAuthAuthCode;
+use SolidInvoice\UserBundle\Entity\ApiToken;
+use SolidInvoice\UserBundle\Entity\ApiTokenHistory;
 use SolidInvoice\UserBundle\Entity\User;
 use SolidInvoice\UserBundle\Enum\SignupMethod;
+use SolidWorx\Platform\PlatformBundle\Doctrine\Filter\TenantFilter;
+use SolidWorx\Platform\PlatformBundle\Security\ResetPassword\ResetPasswordRequest;
 use SolidWorx\Toggler\ToggleInterface;
+use Symfony\Bridge\Doctrine\Types\UlidType;
 use function bin2hex;
 use function random_bytes;
 
@@ -45,6 +54,11 @@ final readonly class GoogleUserProvisioner implements GoogleUserProvisionerInter
         $existing = $repository->findOneBy(['googleId' => $identity->googleId]);
 
         if ($existing instanceof User) {
+            // Linked before unproven credentials were dropped, so they may still open the account.
+            if (! $existing->isVerified() && $identity->emailVerified && $existing->getEmail() === $identity->email) {
+                return $this->claim($existing, $identity);
+            }
+
             return new ProvisionedUser($existing, false);
         }
 
@@ -59,7 +73,9 @@ final readonly class GoogleUserProvisioner implements GoogleUserProvisionerInter
                 return null;
             }
 
-            return $this->link($byEmail, $identity, false);
+            return $byEmail->isVerified()
+                ? $this->link($byEmail, $identity, false)
+                : $this->claim($byEmail, $identity);
         }
 
         if ($currentUser instanceof User) {
@@ -74,14 +90,72 @@ final readonly class GoogleUserProvisioner implements GoogleUserProvisionerInter
         $user->setEmail($identity->email);
         $user->setFirstName($identity->firstName);
         $user->setLastName($identity->lastName);
-        // A random, unusable password: these accounts authenticate through Google,
-        // never with a password, but the column is non-null.
-        $user->setPassword(bin2hex(random_bytes(24)));
+        $user->setPassword($this->unusablePassword());
         $user->setEnabled(true);
         $user->setVerified($identity->emailVerified);
         $user->setSignupMethod($signupMethod);
 
         return $this->link($user, $identity, true);
+    }
+
+    /**
+     * Hands an account to the owner of its email address, as proven by Google.
+     *
+     * Nobody had proven that they own the address, so someone else may have registered it. Everything that
+     * could sign them in stops working. The new password also ends open sessions and remember-me cookies.
+     */
+    private function claim(User $user, GoogleIdentity $identity): ProvisionedUser
+    {
+        return $this->entityManager->wrapInTransaction(function () use ($user, $identity): ProvisionedUser {
+            $this->deleteTokens($user);
+
+            $user->setPassword($this->unusablePassword());
+            $user->setTotpSecret('');
+            $user->enableEmailAuth(false);
+            $user->setBackUpCodes([]);
+            $user->setVerified(true);
+
+            return $this->link($user, $identity, false);
+        });
+    }
+
+    private function deleteTokens(User $user): void
+    {
+        // Tokens belong to a company, and all of the user's companies count here.
+        $filters = $this->entityManager->getFilters();
+        $filtered = $filters->isEnabled(TenantFilter::NAME);
+
+        if ($filtered) {
+            $filters->suspend(TenantFilter::NAME);
+        }
+
+        try {
+            foreach ([
+                'DELETE FROM ' . ApiTokenHistory::class . ' h WHERE h.token IN (SELECT a.id FROM ' . ApiToken::class . ' a WHERE a.user = :user)',
+                'DELETE FROM ' . ApiToken::class . ' a WHERE a.user = :user',
+                'DELETE FROM ' . McpRefreshToken::class . ' r WHERE r.accessToken IN (SELECT t.id FROM ' . McpAccessToken::class . ' t WHERE t.user = :user)',
+                'DELETE FROM ' . McpAccessToken::class . ' t WHERE t.user = :user',
+                'DELETE FROM ' . OAuthAuthCode::class . ' c WHERE c.user = :user',
+                'DELETE FROM ' . ConsentGrant::class . ' g WHERE g.user = :user',
+                'DELETE FROM ' . ResetPasswordRequest::class . ' p WHERE p.user = :user',
+            ] as $dql) {
+                $this->entityManager->createQuery($dql)
+                    ->setParameter('user', $user->getId(), UlidType::NAME)
+                    ->execute();
+            }
+        } finally {
+            if ($filtered) {
+                $filters->restore(TenantFilter::NAME);
+            }
+        }
+    }
+
+    /**
+     * These accounts sign in through Google, never with a password, but the column is non-null.
+     */
+    private function unusablePassword(): string
+    {
+        return bin2hex(random_bytes(24));
     }
 
     private function link(User $user, GoogleIdentity $identity, bool $isNew): ProvisionedUser

@@ -137,6 +137,8 @@ final class OAuthAuthenticatorTest extends TestCase
     public function testAuthenticateWithExistingEmailButNoOAuthId(): void
     {
         $user = new User();
+        $user->setVerified(true);
+
         $googleUser = $this->googleUser();
 
         $this->prepareClient($googleUser);

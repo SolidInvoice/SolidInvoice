@@ -69,6 +69,7 @@ final class GoogleUserProvisionerTest extends TestCase
     {
         $byEmail = new User();
         $byEmail->setEmail('user@example.com');
+        $byEmail->setVerified(true);
 
         $this->repository->method('findOneBy')->willReturnCallback(
             static fn (array $criteria): ?User => isset($criteria['email']) ? $byEmail : null,
