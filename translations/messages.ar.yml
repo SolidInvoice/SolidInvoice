@@ -2256,6 +2256,10 @@ search:
     supports_operators: 'يدعم عوامل المقارنة والنطاقات (انظر أدناه)'
     values_syntax: 'القيم / الصيغة'
 security:
+    invitation:
+        intro: 'أنشئ حسابًا للبريد الإلكتروني %email% للانضمام.'
+        submit: 'إنشاء حساب والانضمام'
+        title: 'الانضمام إلى %company%'
     login:
         login: 'تسجيل الدخول'
         login_with_google: 'تسجيل الدخول باستخدام Google'
@@ -2632,20 +2636,12 @@ users:
         invitation:
             actions:
                 resend: 'إعادة إرسال الدعوة'
-            batch_delete_confirm: 'هل تريد بالتأكيد حذف الدعوات المحددة؟'
             delete_confirm: 'هل تريد بالتأكيد حذف هذه الدعوة؟'
             expires: 'تنتهي الصلاحية'
             invited: 'تاريخ الدعوة'
             invited_by: 'الدعوة من'
         joined: 'تاريخ الانضمام'
         never_logged_in: 'لم يحدث بعد'
-    invitation:
-        accept:
-            success: 'تم قبول الدعوة. يمكنك الآن تسجيل الدخول.'
-        already_member: 'لدى هذا المستخدم إذن بالوصول إلى الشركة بالفعل.'
-        delete:
-            success: 'تم حذف الدعوة.'
-        success: 'تم إرسال الدعوة.'
     invitations:
         empty:
             description: 'تم قبول كل الدعوات أو لا توجد دعوات قيد الانتظار.'
@@ -2657,6 +2653,7 @@ users:
         email:
             help: 'ستصل إلى المستخدم رسالة دعوة تتضمن تعليمات إعداد الحساب'
             label: 'عنوان البريد الإلكتروني'
+            placeholder: example@company.com
         info: 'ستصل إلى المستخدم المدعو رسالة إلكترونية تتضمن رابطًا لقبول الدعوة وإعداد الحساب. تنتهي صلاحية رابط الدعوة بعد 7 أيام.'
         send: 'إرسال الدعوة'
         subtitle: 'إرسال دعوة إلى مستخدم جديد للانضمام إلى مؤسستك'

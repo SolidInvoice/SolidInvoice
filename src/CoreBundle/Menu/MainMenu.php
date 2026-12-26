@@ -147,7 +147,7 @@ class MainMenu
         return $item->addChild(
             'menu.top.users',
             [
-                'route' => '_users_list',
+                'route' => 'solidworx_platform_tenant_members',
                 'extras' => ['icon' => 'users'],
             ],
         );

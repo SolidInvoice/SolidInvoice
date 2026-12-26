@@ -9953,12 +9953,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/SolidWorx/platform.git",
-                "reference": "4e24ab07312510d1d4310dbbb666740ea396e24d"
+                "reference": "530da162e9d787a30067a8215c8686031e4eda95"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/SolidWorx/platform/zipball/4e24ab07312510d1d4310dbbb666740ea396e24d",
-                "reference": "4e24ab07312510d1d4310dbbb666740ea396e24d",
+                "url": "https://api.github.com/repos/SolidWorx/platform/zipball/530da162e9d787a30067a8215c8686031e4eda95",
+                "reference": "530da162e9d787a30067a8215c8686031e4eda95",
                 "shasum": ""
             },
             "require": {
@@ -9969,6 +9969,7 @@
                 "endroid/qr-code": "^6.0",
                 "ext-intl": "*",
                 "ext-sodium": "*",
+                "gedmo/doctrine-extensions": "^3.22",
                 "knplabs/knp-menu-bundle": "^3.6",
                 "league/commonmark": "^2.10",
                 "league/uri": "^7.8",
@@ -10069,8 +10070,8 @@
                 "issues": "https://github.com/SolidWorx/platform/issues",
                 "source": "https://github.com/SolidWorx/platform/tree/main"
             },
-            "time": "2026-12-23T15:44:04+00:00",
-            "published-time": "2026-12-23T15:44:10+00:00"
+            "time": "2026-12-26T09:45:06+00:00",
+            "published-time": "2026-12-26T09:45:11+00:00"
         },
         {
             "name": "solidworx/toggler",

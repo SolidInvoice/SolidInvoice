@@ -100,14 +100,14 @@ final class RecurringScheduleTest extends TestCase
         $options->setDays([$choices['invoice.recurring.days.' . $day]]);
 
         // 2024-01-01 is a Monday
-        $schedule = new RecurringSchedule('en', new MockClock('2024-01-01'), new IdentityTranslator());
+        $schedule = new RecurringSchedule(new MockClock('2024-01-01'), new IdentityTranslator());
 
         self::assertSame($expectedDate, $schedule->getNextRunDate($options)?->format('Y-m-d'));
 
         $translator = $this->createStub(TranslatorInterface::class);
         $translator->method('trans')->willReturnCallback(static fn (string $id, array $parameters = []): string => $parameters['%days%'] ?? $id);
 
-        self::assertSame('invoice.recurring.days.' . $day, new RecurringSchedule('en', new MockClock('2024-01-01'), $translator)->getFrequency($options));
+        self::assertSame('invoice.recurring.days.' . $day, new RecurringSchedule(new MockClock('2024-01-01'), $translator)->getFrequency($options));
     }
 
     /**

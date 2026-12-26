@@ -2256,6 +2256,10 @@ search:
     supports_operators: 'Supports comparison operators and ranges — see below'
     values_syntax: 'Values / Syntax'
 security:
+    invitation:
+        intro: 'Create your account for %email% to join.'
+        submit: 'Create account and join'
+        title: 'Join %company%'
     login:
         login: Login
         login_with_google: 'Login with Google'
@@ -2632,20 +2636,12 @@ users:
         invitation:
             actions:
                 resend: 'Resend Invitation'
-            batch_delete_confirm: 'Are you sure you want to delete the selected invitations?'
             delete_confirm: 'Are you sure you want to delete this invitation?'
             expires: Expires
             invited: Invited
             invited_by: 'Invited By'
         joined: Joined
         never_logged_in: Never
-    invitation:
-        accept:
-            success: 'Invitation accepted successfully! You can now log in.'
-        already_member: 'User already has access to the company.'
-        delete:
-            success: 'Invitation deleted successfully!'
-        success: 'Invitation sent successfully!'
     invitations:
         empty:
             description: 'All invitations have been accepted or there are no pending invitations.'
@@ -2657,6 +2653,7 @@ users:
         email:
             help: 'The user will receive an invitation email with instructions to set up their account'
             label: 'Email Address'
+            placeholder: example@company.com
         info: 'The invited user will receive an email with a link to accept the invitation and set up their account. The invitation link will expire after 7 days.'
         send: 'Send Invitation'
         subtitle: 'Send an invitation to a new user to join your organization'

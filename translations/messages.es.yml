@@ -2256,6 +2256,10 @@ search:
     supports_operators: 'Admite operadores de comparación y rangos (véase más abajo)'
     values_syntax: 'Valores / Sintaxis'
 security:
+    invitation:
+        intro: 'Cree su cuenta para %email% y únase.'
+        submit: 'Crear cuenta y unirse'
+        title: 'Unirse a %company%'
     login:
         login: Iniciar sesión
         login_with_google: 'Iniciar sesión con Google'
@@ -2632,20 +2636,12 @@ users:
         invitation:
             actions:
                 resend: 'Reenviar invitación'
-            batch_delete_confirm: '¿Seguro que desea eliminar las invitaciones seleccionadas?'
             delete_confirm: '¿Seguro que desea eliminar esta invitación?'
             expires: Caduca
             invited: Fecha de invitación
             invited_by: 'Invitación de'
         joined: Fecha de alta
         never_logged_in: Nunca
-    invitation:
-        accept:
-            success: 'La invitación se ha aceptado. Ya puede iniciar sesión.'
-        already_member: 'El usuario ya tiene acceso a la empresa.'
-        delete:
-            success: 'La invitación se ha eliminado.'
-        success: 'La invitación se ha enviado.'
     invitations:
         empty:
             description: 'Se han aceptado todas las invitaciones o no hay ninguna pendiente.'
@@ -2657,6 +2653,7 @@ users:
         email:
             help: 'El usuario recibirá un correo de invitación con instrucciones para configurar su cuenta'
             label: 'Dirección de correo electrónico'
+            placeholder: example@company.com
         info: 'El usuario recibirá un correo con un enlace para aceptar la invitación y configurar su cuenta. El enlace caduca a los 7 días.'
         send: 'Enviar invitación'
         subtitle: 'Invite a un nuevo usuario a unirse a su organización'

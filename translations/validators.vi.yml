@@ -110,8 +110,6 @@ tax:
 user:
     email:
         throwaway: 'Không chấp nhận địa chỉ email tạm thời hoặc dùng một lần. Vui lòng dùng địa chỉ email lâu dài.'
-    invitation:
-        exists: 'Địa chỉ email này đã có lời mời'
     password:
         compromised: 'Mật khẩu này đã bị lộ trong một vụ rò rỉ dữ liệu, vui lòng dùng mật khẩu khác.'
         min_length: 'Mật khẩu phải có ít nhất {{ limit }} ký tự'

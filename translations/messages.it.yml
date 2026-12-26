@@ -2256,6 +2256,10 @@ search:
     supports_operators: 'Accetta operatori di confronto e intervalli (vedi sotto)'
     values_syntax: 'Valori / sintassi'
 security:
+    invitation:
+        intro: 'Crea il tuo account per %email% per accettare l''invito.'
+        submit: 'Crea l''account e unisciti'
+        title: 'Unisciti a %company%'
     login:
         login: Accedi
         login_with_google: 'Accedi con Google'
@@ -2632,20 +2636,12 @@ users:
         invitation:
             actions:
                 resend: "Invia di nuovo l'invito"
-            batch_delete_confirm: 'Vuoi eliminare gli inviti selezionati?'
             delete_confirm: 'Vuoi eliminare questo invito?'
             expires: 'Scade il'
             invited: 'Data di invito'
             invited_by: 'Invitato da'
         joined: 'Data di iscrizione'
         never_logged_in: Mai
-    invitation:
-        accept:
-            success: 'Invito accettato. Ora puoi accedere.'
-        already_member: "L'utente ha già accesso all'azienda."
-        delete:
-            success: 'Invito eliminato.'
-        success: 'Invito inviato.'
     invitations:
         empty:
             description: 'Tutti gli inviti sono stati accettati oppure non ce ne sono in sospeso.'
@@ -2657,6 +2653,7 @@ users:
         email:
             help: "La persona riceverà un'email di invito con le istruzioni per configurare il proprio account"
             label: 'Indirizzo email'
+            placeholder: example@company.com
         info: "La persona invitata riceverà un'email con un link per accettare l'invito e configurare il proprio account. Il link scade dopo 7 giorni."
         send: 'Invia invito'
         subtitle: 'Invita una nuova persona a unirsi alla tua organizzazione'

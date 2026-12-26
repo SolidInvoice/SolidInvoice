@@ -110,8 +110,6 @@ tax:
 user:
     email:
         throwaway: '不接受拋棄式或臨時電子郵件地址，請使用長期有效的電子郵件地址。'
-    invitation:
-        exists: '已邀請過此電子郵件地址'
     password:
         compromised: '此密碼曾在資料外洩事件中曝光，請改用其他密碼。'
         min_length: '密碼至少需要 {{ limit }} 個字元'

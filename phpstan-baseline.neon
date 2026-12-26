@@ -1237,18 +1237,6 @@ parameters:
 			path: src/UserBundle/Entity/User.php
 
 		-
-			message: '#^Property SolidInvoice\\UserBundle\\Entity\\UserInvitation\:\:\$created type mapping mismatch\: property can contain DateTimeInterface but database expects DateTimeImmutable\.$#'
-			identifier: doctrine.columnType
-			count: 1
-			path: src/UserBundle/Entity/UserInvitation.php
-
-		-
-			message: '#^Property SolidInvoice\\UserBundle\\Entity\\UserInvitation\:\:\$invitedBy type mapping mismatch\: property can contain SolidInvoice\\UserBundle\\Entity\\User\|null but database expects SolidInvoice\\UserBundle\\Entity\\User\.$#'
-			identifier: doctrine.associationType
-			count: 1
-			path: src/UserBundle/Entity/UserInvitation.php
-
-		-
 			message: '#^Property SolidInvoice\\UserBundle\\Entity\\UserSetting\:\:\$created type mapping mismatch\: property can contain DateTimeImmutable\|null but database expects DateTimeImmutable\.$#'
 			identifier: doctrine.columnType
 			count: 1
@@ -1283,12 +1271,6 @@ parameters:
 			identifier: method.notFound
 			count: 9
 			path: src/UserBundle/Tests/Functional/TwoFactorSettingsTest.php
-
-		-
-			message: '#^Call to static method PHPUnit\\Framework\\Assert\:\:assertInstanceOf\(\) with ''Doctrine\\\\ORM\\\\QueryBuilder'' and Doctrine\\ORM\\QueryBuilder will always evaluate to true\.$#'
-			identifier: staticMethod.alreadyNarrowedType
-			count: 1
-			path: src/UserBundle/Tests/Repository/UserInvitationRepositoryTest.php
 
 		-
 			message: '#^Call to static method PHPUnit\\Framework\\Assert\:\:assertInstanceOf\(\) with ''Doctrine\\\\ORM\\\\QueryBuilder'' and Doctrine\\ORM\\QueryBuilder will always evaluate to true\.$#'

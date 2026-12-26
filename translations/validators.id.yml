@@ -110,8 +110,6 @@ tax:
 user:
     email:
         throwaway: 'Alamat email sekali pakai atau sementara tidak diizinkan. Gunakan alamat email permanen.'
-    invitation:
-        exists: 'Alamat email ini sudah memiliki undangan'
     password:
         compromised: 'Kata sandi ini pernah bocor dalam kebocoran data. Gunakan kata sandi lain.'
         min_length: 'Kata sandi minimal {{ limit }} karakter'

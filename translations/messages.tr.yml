@@ -2256,6 +2256,10 @@ search:
     supports_operators: 'Karşılaştırma işleçlerini ve aralıkları destekler, aşağıya bakın'
     values_syntax: 'Değerler / söz dizimi'
 security:
+    invitation:
+        intro: 'Katılmak için %email% adresiyle hesabınızı oluşturun.'
+        submit: 'Hesap oluştur ve katıl'
+        title: '%company% şirketine katılın'
     login:
         login: 'Oturum aç'
         login_with_google: 'Google ile oturum aç'
@@ -2632,20 +2636,12 @@ users:
         invitation:
             actions:
                 resend: 'Daveti yeniden gönder'
-            batch_delete_confirm: 'Seçili davetleri silmek istediğinizden emin misiniz?'
             delete_confirm: 'Bu daveti silmek istediğinizden emin misiniz?'
             expires: 'Son geçerlilik'
             invited: 'Davet tarihi'
             invited_by: 'Davet eden'
         joined: 'Katılma tarihi'
         never_logged_in: 'Hiç oturum açmadı'
-    invitation:
-        accept:
-            success: 'Davet kabul edildi. Artık oturum açabilirsiniz.'
-        already_member: 'Kullanıcının bu şirkete zaten erişimi var.'
-        delete:
-            success: 'Davet silindi.'
-        success: 'Davet gönderildi.'
     invitations:
         empty:
             description: 'Tüm davetler kabul edilmiş veya bekleyen davet yok.'
@@ -2657,6 +2653,7 @@ users:
         email:
             help: 'Kullanıcı, hesabını nasıl oluşturacağını anlatan bir davet e-postası alır'
             label: 'E-posta adresi'
+            placeholder: example@company.com
         info: 'Davet edilen kullanıcıya, daveti kabul edip hesabını oluşturabileceği bir bağlantı e-postayla gönderilir. Davet bağlantısı 7 gün geçerlidir.'
         send: 'Davet gönder'
         subtitle: 'Kuruluşunuza katılması için yeni bir kullanıcıya davet gönderin'

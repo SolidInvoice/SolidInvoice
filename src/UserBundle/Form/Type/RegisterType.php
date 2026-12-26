@@ -45,13 +45,6 @@ final class RegisterType extends AbstractType
             ],
         ];
 
-        if (isset($options['email'])) {
-            $emailOptions['data'] = $options['email'];
-            $emailOptions['attr'] = [
-                'readonly' => true,
-            ];
-        }
-
         $builder->add('email', EmailType::class, $emailOptions);
         $builder->add('plainPassword', PasswordType::class, [
             'required' => true,
@@ -81,7 +74,5 @@ final class RegisterType extends AbstractType
     public function configureOptions(OptionsResolver $resolver): void
     {
         $resolver->setDefault('data_class', Registration::class);
-        $resolver->setDefined('email');
-        $resolver->setAllowedTypes('email', ['string']);
     }
 }

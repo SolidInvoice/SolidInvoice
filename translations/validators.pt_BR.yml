@@ -110,8 +110,6 @@ tax:
 user:
     email:
         throwaway: 'Não são permitidos endereços de e-mail descartáveis ou temporários. Use um endereço de e-mail permanente.'
-    invitation:
-        exists: 'Já existe um convite para este endereço de e-mail'
     password:
         compromised: 'Esta senha apareceu em um vazamento de dados. Use outra senha.'
         min_length: 'Sua senha deve ter pelo menos {{ limit }} caracteres'

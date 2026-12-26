@@ -14,16 +14,23 @@ declare(strict_types=1);
 namespace SolidInvoice\UserBundle\Command;
 
 use Carbon\CarbonImmutable;
+use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\EntityManagerInterface;
-use Doctrine\Persistence\ManagerRegistry;
-use SolidInvoice\UserBundle\Entity\UserInvitation;
-use SolidInvoice\UserBundle\Repository\UserInvitationRepository;
-use SolidInvoice\UserBundle\UserInvitation\UserInvitation as InvitationMailer;
+use Doctrine\ORM\Query\Expr\Join;
+use Psr\Log\LoggerInterface;
+use SolidInvoice\UserBundle\Email\InvitationReminderEmail;
+use SolidInvoice\UserBundle\Entity\InvitationReminder;
 use SolidWorx\Platform\PlatformBundle\Console\Command;
-use SolidWorx\Platform\PlatformBundle\Doctrine\Filter\TenantFilter;
+use SolidWorx\Platform\PlatformBundle\Controller\Tenant\Invitation\AcceptInvitation;
+use SolidWorx\Platform\PlatformBundle\Entity\Invitation;
+use SolidWorx\Platform\PlatformBundle\Repository\InvitationRepository;
+use SolidWorx\Platform\PlatformBundle\Security\EmailLinkContext;
+use SolidWorx\Platform\PlatformBundle\Tenant\Invitation\InvitationTokens;
 use Symfony\Component\Console\Attribute\AsCommand;
+use Symfony\Component\Mailer\Exception\TransportExceptionInterface;
+use Symfony\Component\Mailer\MailerInterface;
+use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 use Symfony\Component\Scheduler\Attribute\AsCronTask;
-use function assert;
 use function sprintf;
 
 /**
@@ -42,51 +49,85 @@ final class SendInvitationExpiryRemindersCommand extends Command
     private const int REMINDER_DAYS_BEFORE = 2;
 
     public function __construct(
-        private readonly ManagerRegistry $registry,
-        private readonly UserInvitationRepository $invitationRepository,
-        private readonly InvitationMailer $invitationMailer,
+        private readonly EntityManagerInterface $entityManager,
+        private readonly InvitationRepository $invitations,
+        private readonly InvitationTokens $tokens,
+        private readonly EmailLinkContext $linkContext,
+        private readonly UrlGeneratorInterface $urlGenerator,
+        private readonly MailerInterface $mailer,
+        private readonly LoggerInterface $logger,
     ) {
         parent::__construct();
     }
 
     protected function handle(): int
     {
-        $entityManager = $this->registry->getManagerForClass(UserInvitation::class);
-        assert($entityManager instanceof EntityManagerInterface);
-
-        // Disable the company filter so invitations across all companies are processed.
-        $filters = $entityManager->getFilters();
-        $companyFilterEnabled = $filters->isEnabled(TenantFilter::NAME);
-
-        if ($companyFilterEnabled) {
-            $filters->suspend(TenantFilter::NAME);
-        }
-
         $sent = 0;
 
-        try {
-            $now = CarbonImmutable::now();
-            $threshold = $now->addDays(self::REMINDER_DAYS_BEFORE);
+        foreach ($this->findDue() as $invitation) {
+            // Only the token's hash is stored, so a reminder needs a new link. It keeps the original expiry.
+            ['token' => $token, 'hash' => $hash] = $this->tokens->generate();
+            $previousHash = $invitation->getTokenHash();
+            $url = $this->linkContext->build(
+                fn (): string => $this->urlGenerator->generate(AcceptInvitation::ROUTE_NAME, ['token' => $token], UrlGeneratorInterface::ABSOLUTE_URL),
+            );
 
-            foreach ($this->invitationRepository->findDueForExpiryReminder($now, $threshold) as $invitation) {
-                $this->invitationMailer->sendExpiryReminder($invitation);
-                $invitation->markReminderSent();
-                ++$sent;
+            // Stored before it is sent, so nobody is emailed a link that does not work.
+            $invitation->renew($hash, $invitation->getExpiresAt());
+            $this->entityManager->flush();
+
+            try {
+                $this->mailer->send(new InvitationReminderEmail($invitation, $url));
+            } catch (TransportExceptionInterface $e) {
+                // The link they already have must keep working. The next run tries again.
+                $invitation->renew($previousHash, $invitation->getExpiresAt());
+                $this->entityManager->flush();
+                $this->logger->error('An invitation expiry reminder could not be sent.', ['exception' => $e]);
+
+                continue;
             }
 
-            if ($sent > 0) {
-                $entityManager->flush();
-            }
-        } finally {
-            if ($companyFilterEnabled) {
-                if ($filters->isSuspended(TenantFilter::NAME)) {
-                    $filters->restore(TenantFilter::NAME);
-                }
-            }
+            $this->markReminded($invitation);
+            ++$sent;
         }
 
         $this->io->success(sprintf('Sent %d invitation expiry reminder(s).', $sent));
 
         return self::SUCCESS;
+    }
+
+    private function markReminded(Invitation $invitation): void
+    {
+        $reminder = $this->entityManager->find(InvitationReminder::class, $invitation->getId());
+
+        if ($reminder instanceof InvitationReminder) {
+            $reminder->markSent();
+        } else {
+            $this->entityManager->persist(new InvitationReminder($invitation));
+        }
+
+        $this->entityManager->flush();
+    }
+
+    /**
+     * The open invitations that expire soon and have had no reminder for that expiry.
+     *
+     * @return list<Invitation>
+     */
+    private function findDue(): array
+    {
+        $now = CarbonImmutable::now();
+
+        return $this->invitations->createQueryBuilder('i')
+            ->leftJoin(InvitationReminder::class, 'r', Join::ON, 'r.invitation = i AND r.expiresAt = i.expiresAt')
+            ->where('i.acceptedAt IS NULL')
+            ->andWhere('i.revokedAt IS NULL')
+            ->andWhere('i.expiresAt > :now')
+            ->andWhere('i.expiresAt <= :until')
+            ->andWhere('r.invitation IS NULL')
+            ->setParameter('now', $now, Types::DATETIME_IMMUTABLE)
+            ->setParameter('until', $now->addDays(self::REMINDER_DAYS_BEFORE), Types::DATETIME_IMMUTABLE)
+            ->getQuery()
+            ->getResult();
     }
 }

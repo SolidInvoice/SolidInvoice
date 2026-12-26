@@ -110,8 +110,6 @@ tax:
 user:
     email:
         throwaway: 'Wegwerfadressen und temporäre E-Mail-Adressen sind nicht erlaubt. Bitte verwenden Sie eine dauerhafte E-Mail-Adresse.'
-    invitation:
-        exists: 'Für diese E-Mail-Adresse gibt es bereits eine Einladung'
     password:
         compromised: 'Dieses Passwort ist aus einem Datenleck bekannt. Bitte verwenden Sie ein anderes Passwort.'
         min_length: 'Ihr Passwort muss mindestens {{ limit }} Zeichen lang sein'

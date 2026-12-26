@@ -14,27 +14,31 @@ declare(strict_types=1);
 namespace SolidInvoice\UserBundle\Tests\Command;
 
 use Carbon\CarbonImmutable;
-use Doctrine\Persistence\ManagerRegistry;
-use Liip\TestFixturesBundle\Services\DatabaseToolCollection;
-use Liip\TestFixturesBundle\Services\DatabaseTools\AbstractDatabaseTool;
+use Doctrine\ORM\EntityManagerInterface;
 use PHPUnit\Framework\Assert;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\Group;
+use Psr\Log\NullLogger;
 use SolidInvoice\CoreBundle\Entity\Company;
 use SolidInvoice\CoreBundle\Test\Traits\ConsoleTesterTrait;
 use SolidInvoice\InstallBundle\Test\EnsureApplicationInstalled;
 use SolidInvoice\UserBundle\Command\SendInvitationExpiryRemindersCommand;
-use SolidInvoice\UserBundle\DataFixtures\ORM\LoadData;
-use SolidInvoice\UserBundle\Entity\User;
-use SolidInvoice\UserBundle\Entity\UserInvitation;
-use SolidInvoice\UserBundle\Enum\InvitationStatus;
-use SolidInvoice\UserBundle\Repository\UserInvitationRepository;
+use SolidInvoice\UserBundle\Email\InvitationReminderEmail;
 use SolidWorx\Platform\PlatformBundle\Console\IO;
+use SolidWorx\Platform\PlatformBundle\Entity\Invitation;
+use SolidWorx\Platform\PlatformBundle\Repository\InvitationRepository;
+use SolidWorx\Platform\PlatformBundle\Security\EmailLinkContext;
+use SolidWorx\Platform\PlatformBundle\Tenant\Invitation\InvitationManager;
+use SolidWorx\Platform\PlatformBundle\Tenant\Invitation\InvitationTokens;
 use Symfony\Bundle\FrameworkBundle\Console\Application;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 use Symfony\Component\Console\Command\LazyCommand;
 use Symfony\Component\Console\Input\ArrayInput;
+use Symfony\Component\Console\Output\BufferedOutput;
 use Symfony\Component\Console\Tester\Constraint\CommandIsSuccessful;
+use Symfony\Component\Mailer\Exception\TransportException;
+use Symfony\Component\Mailer\MailerInterface;
+use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 use Zenstruck\Mailer\Test\InteractsWithMailer;
 use function rewind;
 use function str_replace;
@@ -48,104 +52,103 @@ final class SendInvitationExpiryRemindersCommandTest extends KernelTestCase
     use InteractsWithMailer;
     use ConsoleTesterTrait;
 
-    private UserInvitationRepository $repository;
-
-    private AbstractDatabaseTool $databaseTool;
-
-    protected function setUp(): void
-    {
-        parent::setUp();
-
-        $registry = self::getContainer()->get('doctrine');
-        $this->repository = $registry->getRepository(UserInvitation::class);
-
-        /** @var DatabaseToolCollection $databaseToolCollection */
-        $databaseToolCollection = self::getContainer()->get(DatabaseToolCollection::class);
-        $this->databaseTool = $databaseToolCollection->get();
-    }
-
     public function testRemindsInvitationsAboutToExpire(): void
     {
-        $executor = $this->databaseTool->loadFixtures([LoadData::class], true);
-        $inviter = $executor->getReferenceRepository()
-            ->getReference('user2', User::class);
-
-        /** @var ManagerRegistry $registry */
-        $registry = self::getContainer()->get('doctrine');
-        $company = $registry->getRepository(Company::class)->find($this->company->getId());
-
-        // Expiring within the 2-day window (created 6 days ago, expires in ~1 day).
-        CarbonImmutable::setTestNow(CarbonImmutable::now()->subDays(UserInvitation::VALIDITY_DAYS - 1));
-        $expiringSoon = new UserInvitation();
+        $em = self::getContainer()->get(EntityManagerInterface::class);
+        $company = $em->find(Company::class, $this->company->getId());
         self::assertInstanceOf(Company::class, $company);
-        $expiringSoon->setEmail('soon@example.com')
-            ->setInvitedBy($inviter)
-            ->setCompany($company)
-            ->setStatus(InvitationStatus::Pending);
-        CarbonImmutable::setTestNow();
-        $this->repository->save($expiringSoon);
 
-        // Freshly created, expires in the full validity window (outside the reminder window).
-        $notDue = new UserInvitation();
-        $notDue->setEmail('later@example.com')
-            ->setInvitedBy($inviter)
-            ->setCompany($company)
-            ->setStatus(InvitationStatus::Pending);
-        $this->repository->save($notDue);
+        $now = CarbonImmutable::now();
 
-        // Expiring soon, but a reminder was already sent.
-        CarbonImmutable::setTestNow(CarbonImmutable::now()->subDays(UserInvitation::VALIDITY_DAYS - 1));
-        $alreadyReminded = new UserInvitation();
-        $alreadyReminded->setEmail('reminded@example.com')
-            ->setInvitedBy($inviter)
-            ->setCompany($company)
-            ->setStatus(InvitationStatus::Pending)
-            ->markReminderSent();
-        CarbonImmutable::setTestNow();
-        $this->repository->save($alreadyReminded);
+        foreach ([
+            'soon@example.com' => $now->addHours(36),
+            'later@example.com' => $now->addDays(3),
+            'tomorrow@example.com' => $now->addHours(12),
+            'expired@example.com' => $now->subHour(),
+        ] as $email => $expiresAt) {
+            $em->persist(new Invitation($company, $email, 'member', hash('sha256', $email), null, $expiresAt));
+        }
 
-        // Already past its expiry date: no reminder should be sent.
-        CarbonImmutable::setTestNow(CarbonImmutable::now()->subDays(UserInvitation::VALIDITY_DAYS + 2));
-        $alreadyExpired = new UserInvitation();
-        $alreadyExpired->setEmail('expired@example.com')
-            ->setInvitedBy($inviter)
-            ->setCompany($company)
-            ->setStatus(InvitationStatus::Pending);
-        CarbonImmutable::setTestNow();
-        $this->repository->save($alreadyExpired);
+        $em->persist($revoked = new Invitation($company, 'revoked@example.com', 'member', hash('sha256', 'revoked'), null, $now->addHours(36)));
+        $revoked->revoke();
+        $em->flush();
 
-        $soonId = $expiringSoon->getId();
-        $notDueId = $notDue->getId();
+        self::assertStringContainsString('Sent 2 invitation expiry reminder(s).', $this->runTestCommand());
 
-        $output = $this->runTestCommand();
+        $this->mailer()->sentEmails()->assertCount(2);
+        $this->mailer()->sentEmails()->whereTo('tomorrow@example.com')->assertCount(1);
+        $body = (string) $this->mailer()->sentEmails()->whereTo('soon@example.com')->first()->getHtmlBody();
 
-        self::assertStringContainsString('Sent 1 invitation expiry reminder(s).', $output);
+        // The emailed link opens the invitation, and the reminder did not extend it.
+        self::assertSame(1, preg_match('#/invitation/([A-Za-z0-9_.-]+)#', $body, $matches));
+        $found = self::getContainer()->get(InvitationManager::class)->find($matches[1]);
+        self::assertSame('soon@example.com', $found->getEmail());
+        self::assertSame($now->addHours(36)->getTimestamp(), $found->getExpiresAt()->getTimestamp());
+    }
 
-        // Exactly one reminder, addressed to the invitation expiring within the window.
-        $this->mailer()
-            ->sentEmails()
-            ->whereTo('soon@example.com')
-            ->assertCount(1);
-        $this->mailer()
-            ->sentEmails()
-            ->whereTo('later@example.com')
-            ->assertCount(0);
-        $this->mailer()
-            ->sentEmails()
-            ->whereTo('reminded@example.com')
-            ->assertCount(0);
-        $this->mailer()
-            ->sentEmails()
-            ->whereTo('expired@example.com')
-            ->assertCount(0);
+    public function testRemindsOncePerExpiry(): void
+    {
+        $invitation = $this->invitation('soon@example.com');
 
-        $registry = self::getContainer()->get('doctrine');
-        $registry->getManager()
-            ->clear();
-        $repository = $registry->getRepository(UserInvitation::class);
+        self::assertStringContainsString('Sent 1 invitation', $this->runTestCommand());
+        self::assertStringContainsString('Sent 0 invitation', $this->runTestCommand());
 
-        self::assertNotNull($repository->find($soonId)?->getReminderSentAt());
-        self::assertNull($repository->find($notDueId)?->getReminderSentAt());
+        // Sent again since, so it has a new expiry to be reminded of.
+        $em = self::getContainer()->get(EntityManagerInterface::class);
+        $invitation = $em->find(Invitation::class, $invitation->getId());
+        self::assertInstanceOf(Invitation::class, $invitation);
+        $invitation->renew(hash('sha256', 'again'), CarbonImmutable::now()->addHours(40));
+        $em->flush();
+
+        self::assertStringContainsString('Sent 1 invitation', $this->runTestCommand());
+        self::assertStringContainsString('Sent 0 invitation', $this->runTestCommand());
+    }
+
+    public function testAFailedReminderKeepsTheOldLinkAndIsTriedAgain(): void
+    {
+        $failing = $this->invitation('fails@example.com');
+        $working = $this->invitation('works@example.com');
+
+        $mailer = self::createStub(MailerInterface::class);
+        $mailer->method('send')->willReturnCallback(static function (InvitationReminderEmail $email): void {
+            if ($email->getTo()[0]->getAddress() === 'fails@example.com') {
+                throw new TransportException('down');
+            }
+        });
+
+        $container = self::getContainer();
+        $em = $container->get(EntityManagerInterface::class);
+        $command = new SendInvitationExpiryRemindersCommand(
+            $em,
+            $container->get(InvitationRepository::class),
+            $container->get(InvitationTokens::class),
+            $container->get(EmailLinkContext::class),
+            $container->get(UrlGeneratorInterface::class),
+            $mailer,
+            new NullLogger(),
+        );
+        $command->setIo(new IO($input = new ArrayInput([]), $output = new BufferedOutput()));
+        $command->run($input, $output);
+        self::assertStringContainsString('Sent 1 invitation', $output->fetch());
+
+        $em->clear();
+        self::assertSame(hash('sha256', 'fails@example.com'), $em->find(Invitation::class, $failing->getId())?->getTokenHash());
+        self::assertNotSame(hash('sha256', 'works@example.com'), $em->find(Invitation::class, $working->getId())?->getTokenHash());
+
+        self::assertStringContainsString('Sent 1 invitation', $this->runTestCommand());
+        $this->mailer()->sentEmails()->whereTo('fails@example.com')->assertCount(1);
+    }
+
+    private function invitation(string $email): Invitation
+    {
+        $em = self::getContainer()->get(EntityManagerInterface::class);
+        $company = $em->find(Company::class, $this->company->getId());
+        self::assertInstanceOf(Company::class, $company);
+
+        $em->persist($invitation = new Invitation($company, $email, 'member', hash('sha256', $email), null, CarbonImmutable::now()->addHours(36)));
+        $em->flush();
+
+        return $invitation;
     }
 
     private function runTestCommand(): string

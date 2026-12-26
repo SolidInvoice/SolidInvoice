@@ -43,7 +43,6 @@ use SolidInvoice\TaxBundle\Entity\Tax;
 use SolidInvoice\UserBundle\Entity\ApiToken;
 use SolidInvoice\UserBundle\Entity\ApiTokenHistory;
 use SolidInvoice\UserBundle\Entity\User;
-use SolidInvoice\UserBundle\Entity\UserInvitation;
 use SolidWorx\Platform\PlatformBundle\Feature\SubscribableInterface;
 use SolidWorx\Platform\PlatformBundle\Model\Tenant;
 use Symfony\Bridge\Doctrine\Types\UlidType;
@@ -143,12 +142,6 @@ class Company extends Tenant implements SubscribableInterface
     public Collection $credit;
 
     /**
-     * @var Collection<int, UserInvitation>
-     */
-    #[ORM\OneToMany(targetEntity: UserInvitation::class, mappedBy: 'tenant', cascade: ['persist'], orphanRemoval: true)]
-    public Collection $userInvitations;
-
-    /**
      * @var Collection<int, ApiToken>
      */
     #[ORM\OneToMany(targetEntity: ApiToken::class, mappedBy: 'tenant', cascade: ['persist'], orphanRemoval: true)]
@@ -238,7 +231,6 @@ class Company extends Tenant implements SubscribableInterface
         $this->clients = new ArrayCollection();
         $this->contacts = new ArrayCollection();
         $this->credit = new ArrayCollection();
-        $this->userInvitations = new ArrayCollection();
         $this->apiTokens = new ArrayCollection();
         $this->settings = new ArrayCollection();
         $this->quotes = new ArrayCollection();
