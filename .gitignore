@@ -45,6 +45,8 @@ package-lock.json
 /.env.local.php
 /.env.*.local
 /config/secrets/prod/prod.decrypt.private.php
+# Generated on every debug container build; contains machine-specific paths
+/config/schema.json
 /public/bundles/
 /var/
 /vendor/
