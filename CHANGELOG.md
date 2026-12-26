@@ -46,6 +46,7 @@ Changelog
 
 ### Fixes
 
+* Offline payment methods set up in 2.2.0 or 2.2.1 are now marked as internal, like every other offline method, so clients are no longer offered them on the payment page
 * The invoice payment page shows the fields for recording a payment by hand only once sign-in is complete, including two-factor authentication
 * MCP clients that connect without a token now receive a `WWW-Authenticate` header pointing them to the OAuth metadata, so they can start sign-in automatically
 * The installer no longer stops with a JavaScript error when installation finishes
