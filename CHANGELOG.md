@@ -43,6 +43,7 @@ Changelog
 
 ### Fixes
 
+* Mail settings: SMTP, Gmail and Amazon SES usernames, passwords and secret keys are now used exactly as entered. A password with a space failed to authenticate over SMTP, and an SES secret key or Gmail password containing `/` stopped emails from being sent
 * MCP clients that connect without a token now receive a `WWW-Authenticate` header pointing them to the OAuth metadata, so they can start sign-in automatically
 * The installer no longer stops with a JavaScript error when installation finishes
 * Deleting a custom field whose name contains an apostrophe now shows its confirmation prompt

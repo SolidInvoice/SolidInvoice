@@ -34,4 +34,12 @@ final class GmailConfiguratorTest extends TestCase
     {
         self::assertEquals(Dsn::fromString('gmail+smtp://foo:bar@default'), new GmailConfigurator()->configure(['username' => 'foo',  'password' => 'bar']));
     }
+
+    public function testConfigureKeepsCredentialsAsEntered(): void
+    {
+        $dsn = new GmailConfigurator()->configure(['username' => 'foo@example.com', 'password' => 'ab/cd#ef?gh%41']);
+
+        self::assertSame('foo@example.com', $dsn->getUser());
+        self::assertSame('ab/cd#ef?gh%41', $dsn->getPassword());
+    }
 }

@@ -36,6 +36,6 @@ final class GmailConfigurator implements ConfiguratorInterface
      */
     public function configure(array $config): Dsn
     {
-        return Dsn::fromString(\sprintf('gmail+smtp://%s:%s@default', $config['username'], $config['password']));
+        return new Dsn('gmail+smtp', 'default', $config['username'], $config['password']);
     }
 }

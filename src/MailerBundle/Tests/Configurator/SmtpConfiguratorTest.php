@@ -34,4 +34,13 @@ final class SmtpConfiguratorTest extends TestCase
     {
         self::assertEquals(Dsn::fromString('smtp://foo:bar@example.com:465'), new SmtpConfigurator()->configure(['user' => 'foo', 'password' => 'bar', 'host' => 'example.com', 'port' => 465]));
     }
+
+    public function testConfigureKeepsCredentialsAsEntered(): void
+    {
+        $dsn = new SmtpConfigurator()->configure(['user' => 'DOMAIN/user', 'password' => 'abcd efgh+ij/kl%41', 'host' => 'example.com', 'port' => 587]);
+
+        self::assertSame('example.com', $dsn->getHost());
+        self::assertSame('DOMAIN/user', $dsn->getUser());
+        self::assertSame('abcd efgh+ij/kl%41', $dsn->getPassword());
+    }
 }
