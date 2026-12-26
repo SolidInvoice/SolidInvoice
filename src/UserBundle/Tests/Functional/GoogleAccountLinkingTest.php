@@ -22,6 +22,8 @@ use SolidInvoice\McpBundle\Entity\ConsentGrant;
 use SolidInvoice\McpBundle\Entity\McpAccessToken;
 use SolidInvoice\McpBundle\Entity\McpRefreshToken;
 use SolidInvoice\McpBundle\Entity\OAuthClient;
+use SolidInvoice\NotificationBundle\Entity\TransportSetting;
+use SolidInvoice\NotificationBundle\Entity\UserNotification;
 use SolidInvoice\UserBundle\Entity\ApiToken;
 use SolidInvoice\UserBundle\Entity\User;
 use SolidInvoice\UserBundle\Enum\SignupMethod;
@@ -87,6 +89,28 @@ final class GoogleAccountLinkingTest extends WebTestCase
         self::assertSame($works, self::getContainer()->get('security.token_storage')->getToken() !== null);
     }
 
+    public function testAChangedAddressIsNoLongerProven(): void
+    {
+        $user = $this->register(verified: true);
+
+        self::assertTrue($user->setEmail('Owner@solidinvoice.co')->isVerified());
+        self::assertFalse($user->setEmail('someone.else@solidinvoice.co')->isVerified());
+    }
+
+    public function testALinkedAccountIsResetWhenItsAddressDiffersOnlyInCase(): void
+    {
+        $user = $this->register(verified: false);
+        $user->setEmail('Owner@solidinvoice.co')->setGoogleId('google-id');
+
+        $this->em->flush();
+        $password = $user->getPassword();
+
+        $this->signInWithGoogle();
+
+        self::assertNotSame($password, $user->getPassword());
+        self::assertTrue($user->isVerified());
+    }
+
     public function testAnOpenSessionOfAnUnprovenAccountEnds(): void
     {
         $user = $this->register(verified: false);
@@ -108,6 +132,7 @@ final class GoogleAccountLinkingTest extends WebTestCase
     public function testTokensAndTwoFactorOfAnUnprovenAccountAreRemovedInEveryCompany(): void
     {
         $user = $this->register(verified: false);
+        $user->setMobile('+27820000000');
         $user->setTotpSecret('SECRET')->enableEmailAuth(true)->setBackUpCodes(['123456']);
 
         $other = new Company();
@@ -122,10 +147,11 @@ final class GoogleAccountLinkingTest extends WebTestCase
         self::assertInstanceOf(ProvisionedUser::class, $this->inCompany($other, fn (): ?ProvisionedUser => $this->signInWithGoogle()));
 
         $this->inCompany($this->company, function (): void {
-            foreach ([ApiToken::class, McpAccessToken::class, McpRefreshToken::class, ConsentGrant::class] as $entity) {
+            foreach ([ApiToken::class, McpAccessToken::class, McpRefreshToken::class, ConsentGrant::class, TransportSetting::class] as $entity) {
                 self::assertSame(0, $this->em->getRepository($entity)->count([]), $entity);
             }
         });
+        self::assertNull($user->getMobile());
         self::assertFalse($user->is2FaEnabled());
         self::assertSame([], $user->getBackupCodes());
     }
@@ -171,7 +197,13 @@ final class GoogleAccountLinkingTest extends WebTestCase
         $refresh->setAccessToken($access);
         $refresh->setExpiryDateTime(CarbonImmutable::now()->addHour());
 
-        foreach ([$apiToken, $app, $grant, $access, $refresh] as $entity) {
+        $channel = new TransportSetting()->setName('Chat')->setTransport('slack')->setSettings([])->setUser($user);
+        $channel->setCompany($company);
+
+        $notification = new UserNotification()->setEvent('invoice_paid')->setEmail(true)->setUser($user)->addTransport($channel);
+        $notification->setCompany($company);
+
+        foreach ([$apiToken, $app, $grant, $access, $refresh, $channel, $notification] as $entity) {
             $this->em->persist($entity);
         }
 

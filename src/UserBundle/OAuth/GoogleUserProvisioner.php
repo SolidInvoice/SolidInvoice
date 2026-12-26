@@ -18,6 +18,7 @@ use SolidInvoice\McpBundle\Entity\ConsentGrant;
 use SolidInvoice\McpBundle\Entity\McpAccessToken;
 use SolidInvoice\McpBundle\Entity\McpRefreshToken;
 use SolidInvoice\McpBundle\Entity\OAuthAuthCode;
+use SolidInvoice\NotificationBundle\Entity\TransportSetting;
 use SolidInvoice\UserBundle\Entity\ApiToken;
 use SolidInvoice\UserBundle\Entity\ApiTokenHistory;
 use SolidInvoice\UserBundle\Entity\User;
@@ -28,6 +29,7 @@ use SolidWorx\Toggler\ToggleInterface;
 use Symfony\Bridge\Doctrine\Types\UlidType;
 use function bin2hex;
 use function random_bytes;
+use function strcasecmp;
 
 /**
  * Resolves the internal {@see User} record that matches a verified
@@ -55,7 +57,7 @@ final readonly class GoogleUserProvisioner implements GoogleUserProvisionerInter
 
         if ($existing instanceof User) {
             // Linked before unproven credentials were dropped, so they may still open the account.
-            if (! $existing->isVerified() && $identity->emailVerified && $existing->getEmail() === $identity->email) {
+            if (! $existing->isVerified() && $identity->emailVerified && strcasecmp((string) $existing->getEmail(), $identity->email) === 0) {
                 return $this->claim($existing, $identity);
             }
 
@@ -102,14 +104,15 @@ final readonly class GoogleUserProvisioner implements GoogleUserProvisionerInter
      * Hands an account to the owner of its email address, as proven by Google.
      *
      * Nobody had proven that they own the address, so someone else may have registered it. Everything that
-     * could sign them in stops working. The new password also ends open sessions and remember-me cookies.
+     * could sign them in or send them the account's notifications stops working. The new password also ends open sessions and remember-me cookies.
      */
     private function claim(User $user, GoogleIdentity $identity): ProvisionedUser
     {
         return $this->entityManager->wrapInTransaction(function () use ($user, $identity): ProvisionedUser {
-            $this->deleteTokens($user);
+            $this->deleteCredentials($user);
 
             $user->setPassword($this->unusablePassword());
+            $user->setMobile(null);
             $user->setTotpSecret('');
             $user->enableEmailAuth(false);
             $user->setBackUpCodes([]);
@@ -119,9 +122,9 @@ final readonly class GoogleUserProvisioner implements GoogleUserProvisionerInter
         });
     }
 
-    private function deleteTokens(User $user): void
+    private function deleteCredentials(User $user): void
     {
-        // Tokens belong to a company, and all of the user's companies count here.
+        // These belong to a company, and all of the user's companies count here.
         $filters = $this->entityManager->getFilters();
         $filtered = $filters->isEnabled(TenantFilter::NAME);
 
@@ -137,6 +140,7 @@ final readonly class GoogleUserProvisioner implements GoogleUserProvisionerInter
                 'DELETE FROM ' . McpAccessToken::class . ' t WHERE t.user = :user',
                 'DELETE FROM ' . OAuthAuthCode::class . ' c WHERE c.user = :user',
                 'DELETE FROM ' . ConsentGrant::class . ' g WHERE g.user = :user',
+                'DELETE FROM ' . TransportSetting::class . ' n WHERE n.user = :user',
                 'DELETE FROM ' . ResetPasswordRequest::class . ' p WHERE p.user = :user',
             ] as $dql) {
                 $this->entityManager->createQuery($dql)
