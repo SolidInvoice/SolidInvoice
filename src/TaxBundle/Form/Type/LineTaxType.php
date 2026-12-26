@@ -27,6 +27,7 @@ use Symfony\Component\Translation\TranslatableMessage;
 
 /**
  * @extends AbstractType<LineTax>
+ * @see \SolidInvoice\TaxBundle\Tests\Form\Type\LineTaxTypeTest
  */
 final class LineTaxType extends AbstractType
 {
