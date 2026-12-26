@@ -119,6 +119,12 @@ final class Version30200_24 extends AbstractMigration
         $now = CarbonImmutable::now();
         $seen = [];
 
+        // MySQL and MariaDB do not roll back: an attempt that was interrupted has copied some already.
+        $copied = array_map(
+            fn (mixed $id): string => (string) $this->ulid($id),
+            $this->connection->fetchFirstColumn('SELECT id FROM platform_tenant_invitation'),
+        );
+
         $rows = $this->connection->fetchAllAssociative(
             'SELECT id, company_id, invited_by_id, email, created AS created_at, expiresAt AS expires_at FROM ' . self::OLD_INVITATIONS
             . ' WHERE status = ? ORDER BY created DESC',
@@ -132,11 +138,15 @@ final class Version30200_24 extends AbstractMigration
             $company = $this->ulid($row['company_id']);
 
             // The platform allows one open invitation per address and company.
-            if ($expiresAt <= $now || isset($seen[$company . $email])) {
+            if ($expiresAt <= $now || isset($seen[$company . ':' . $email])) {
                 continue;
             }
 
-            $seen[$company . $email] = true;
+            $seen[$company . ':' . $email] = true;
+
+            if (in_array((string) $this->ulid($row['id']), $copied, true)) {
+                continue;
+            }
 
             $this->addSql(
                 'INSERT INTO platform_tenant_invitation (id, tenant_id, invited_by_id, email, role, token_hash, created_at, expires_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)',

@@ -24,6 +24,8 @@ final class Version30200_23 extends AbstractMigration
 {
     private const string INVITATION = 'platform_tenant_invitation';
 
+    private const string REMINDER = 'invitation_reminders';
+
     public function getDescription(): string
     {
         return "Add the platform's invitations, member roles and company week start (filled in by 30200_24)";
@@ -77,12 +79,24 @@ final class Version30200_23 extends AbstractMigration
             $table->addForeignKeyConstraint('companies', ['tenant_id'], ['id'], ['onDelete' => 'CASCADE']);
             $table->addForeignKeyConstraint('users', ['invited_by_id'], ['id'], ['onDelete' => 'SET NULL']);
         }
+
+        if (! $schema->hasTable(self::REMINDER)) {
+            $table = $schema->createTable(self::REMINDER);
+
+            $table->addColumn('invitation_id', UlidType::NAME);
+            $table->addColumn('expires_at', Types::DATETIME_IMMUTABLE);
+
+            $table->setPrimaryKey(['invitation_id']);
+            $table->addForeignKeyConstraint(self::INVITATION, ['invitation_id'], ['id'], ['onDelete' => 'CASCADE']);
+        }
     }
 
     public function down(Schema $schema): void
     {
-        if ($schema->hasTable(self::INVITATION)) {
-            $schema->dropTable(self::INVITATION);
+        foreach ([self::REMINDER, self::INVITATION] as $name) {
+            if ($schema->hasTable($name)) {
+                $schema->dropTable($name);
+            }
         }
 
         foreach (['user_company' => ['role', 'deactivated_at'], 'companies' => ['week_start']] as $name => $columns) {

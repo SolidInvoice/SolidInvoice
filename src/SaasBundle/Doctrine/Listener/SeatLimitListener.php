@@ -48,10 +48,15 @@ final readonly class SeatLimitListener
         }
 
         $company = $membership->getTenant();
+
+        if (! $company instanceof Company) {
+            return;
+        }
+
         $members = $this->memberships->countActive($company);
 
         // The first member creates the company, which has no subscription yet.
-        if ($members === 0 || ! $company instanceof Company) {
+        if ($members === 0) {
             return;
         }
 

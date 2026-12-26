@@ -16,7 +16,10 @@ namespace SolidInvoice\UserBundle\Command;
 use Carbon\CarbonImmutable;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\EntityManagerInterface;
+use Doctrine\ORM\Query\Expr\Join;
+use Psr\Log\LoggerInterface;
 use SolidInvoice\UserBundle\Email\InvitationReminderEmail;
+use SolidInvoice\UserBundle\Entity\InvitationReminder;
 use SolidWorx\Platform\PlatformBundle\Console\Command;
 use SolidWorx\Platform\PlatformBundle\Controller\Tenant\Invitation\AcceptInvitation;
 use SolidWorx\Platform\PlatformBundle\Entity\Invitation;
@@ -24,6 +27,7 @@ use SolidWorx\Platform\PlatformBundle\Repository\InvitationRepository;
 use SolidWorx\Platform\PlatformBundle\Security\EmailLinkContext;
 use SolidWorx\Platform\PlatformBundle\Tenant\Invitation\InvitationTokens;
 use Symfony\Component\Console\Attribute\AsCommand;
+use Symfony\Component\Mailer\Exception\TransportExceptionInterface;
 use Symfony\Component\Mailer\MailerInterface;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 use Symfony\Component\Scheduler\Attribute\AsCronTask;
@@ -39,6 +43,11 @@ use function sprintf;
 #[AsCronTask('#daily', schedule: 'send_invitation_expiry_reminders')]
 final class SendInvitationExpiryRemindersCommand extends Command
 {
+    /**
+     * Number of days before expiry that the reminder is sent.
+     */
+    private const int REMINDER_DAYS_BEFORE = 2;
+
     public function __construct(
         private readonly EntityManagerInterface $entityManager,
         private readonly InvitationRepository $invitations,
@@ -46,6 +55,7 @@ final class SendInvitationExpiryRemindersCommand extends Command
         private readonly EmailLinkContext $linkContext,
         private readonly UrlGeneratorInterface $urlGenerator,
         private readonly MailerInterface $mailer,
+        private readonly LoggerInterface $logger,
     ) {
         parent::__construct();
     }
@@ -57,14 +67,27 @@ final class SendInvitationExpiryRemindersCommand extends Command
         foreach ($this->findDue() as $invitation) {
             // Only the token's hash is stored, so a reminder needs a new link. It keeps the original expiry.
             ['token' => $token, 'hash' => $hash] = $this->tokens->generate();
-            $invitation->renew($hash, $invitation->getExpiresAt());
-
-            $this->mailer->send(new InvitationReminderEmail($invitation, $this->linkContext->build(
+            $previousHash = $invitation->getTokenHash();
+            $url = $this->linkContext->build(
                 fn (): string => $this->urlGenerator->generate(AcceptInvitation::ROUTE_NAME, ['token' => $token], UrlGeneratorInterface::ABSOLUTE_URL),
-            )));
+            );
 
-            // One at a time: a failed send must not lose the links already sent.
+            // Stored before it is sent, so nobody is emailed a link that does not work.
+            $invitation->renew($hash, $invitation->getExpiresAt());
             $this->entityManager->flush();
+
+            try {
+                $this->mailer->send(new InvitationReminderEmail($invitation, $url));
+            } catch (TransportExceptionInterface $e) {
+                // The link they already have must keep working. The next run tries again.
+                $invitation->renew($previousHash, $invitation->getExpiresAt());
+                $this->entityManager->flush();
+                $this->logger->error('An invitation expiry reminder could not be sent.', ['exception' => $e]);
+
+                continue;
+            }
+
+            $this->markReminded($invitation);
             ++$sent;
         }
 
@@ -73,11 +96,21 @@ final class SendInvitationExpiryRemindersCommand extends Command
         return self::SUCCESS;
     }
 
+    private function markReminded(Invitation $invitation): void
+    {
+        $reminder = $this->entityManager->find(InvitationReminder::class, $invitation->getId());
+
+        if ($reminder instanceof InvitationReminder) {
+            $reminder->markSent();
+        } else {
+            $this->entityManager->persist(new InvitationReminder($invitation));
+        }
+
+        $this->entityManager->flush();
+    }
+
     /**
-     * The open invitations in their second-last day.
-     *
-     * ponytail: the one-day window is what limits it to one reminder, so a day the scheduler does not
-     * run sends none, and running it twice in a day sends two. Store a sent date if that matters.
+     * The open invitations that expire soon and have had no reminder for that expiry.
      *
      * @return list<Invitation>
      */
@@ -86,12 +119,14 @@ final class SendInvitationExpiryRemindersCommand extends Command
         $now = CarbonImmutable::now();
 
         return $this->invitations->createQueryBuilder('i')
+            ->leftJoin(InvitationReminder::class, 'r', Join::ON, 'r.invitation = i AND r.expiresAt = i.expiresAt')
             ->where('i.acceptedAt IS NULL')
             ->andWhere('i.revokedAt IS NULL')
-            ->andWhere('i.expiresAt > :from')
+            ->andWhere('i.expiresAt > :now')
             ->andWhere('i.expiresAt <= :until')
-            ->setParameter('from', $now->addDay(), Types::DATETIME_IMMUTABLE)
-            ->setParameter('until', $now->addDays(2), Types::DATETIME_IMMUTABLE)
+            ->andWhere('r.invitation IS NULL')
+            ->setParameter('now', $now, Types::DATETIME_IMMUTABLE)
+            ->setParameter('until', $now->addDays(self::REMINDER_DAYS_BEFORE), Types::DATETIME_IMMUTABLE)
             ->getQuery()
             ->getResult();
     }

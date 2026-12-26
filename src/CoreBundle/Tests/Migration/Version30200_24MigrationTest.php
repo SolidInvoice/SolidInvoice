@@ -36,7 +36,7 @@ final class Version30200_24MigrationTest extends MigrationIsIdempotentAcrossLine
 
     protected static function resolvedDriftFragments(): array
     {
-        return ['platform_tenant_invitation', 'user_company', 'week_start'];
+        return ['platform_tenant_invitation', 'invitation_reminders', 'user_company', 'week_start'];
     }
 
     protected function seedUpgradedLineage(Connection $connection): void
