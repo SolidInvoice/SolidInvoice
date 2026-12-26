@@ -48,6 +48,10 @@ Changelog
 * Deleting a custom field whose name contains an apostrophe now shows its confirmation prompt
 * Apostrophes in plain-text emails no longer show up as `&#039;`
 * Adding a new client while creating an invoice or quote now respects the plan's client limit
+* A yearly recurring invoice is now created once in each chosen month, on the day of its start date. Before, a new invoice was created every day of that month
+* A yearly recurring invoice that ends after a number of occurrences now creates all of them. Before, one that started after its chosen month was marked complete without creating any
+* A recurring invoice that ends on a date no longer shows a next run date after that date
+* When a recurring invoice ends, the next recurring invoice of another company is no longer left in the status "New" without being sent
 * A weekly recurring invoice now runs on the days ticked in the form, and its schedule names those days. Before, everything was one day early: an invoice set to Monday was created, and described, as Sunday. Existing schedules move to the ticked day on upgrade
 * API and MCP: the `days` of a weekly recurring invoice are now 0 (Monday) to 6 (Sunday), the numbers the form saves. Before, 0 was Sunday, so check weekly schedules that were created through the API or MCP
 

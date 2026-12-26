@@ -30,6 +30,7 @@ use Symfony\Component\Translation\IdentityTranslator;
 use Symfony\Component\Translation\Loader\YamlFileLoader;
 use Symfony\Component\Translation\Translator;
 use Symfony\Contracts\Translation\TranslatorInterface;
+use function is_int;
 use function iterator_to_array;
 
 final class RecurringScheduleTest extends TestCase
@@ -53,6 +54,108 @@ final class RecurringScheduleTest extends TestCase
         $occurrences = array_map(static fn (DateTimeInterface $date) => $date->format('Y-m-d'), iterator_to_array($scheduleFormatter->getOccurrences($options)));
 
         self::assertSame($expected, $occurrences);
+    }
+
+    /**
+     * @param list<int> $months
+     */
+    #[DataProvider('getYearlyNextRunDateProvider')]
+    public function testGetNextRunDateForYearlySchedule(string $dateStart, array $months, string $now, string $expected): void
+    {
+        $recurringInvoice = new RecurringInvoice();
+        $recurringInvoice->setDateStart(CarbonImmutable::parse($dateStart));
+
+        $options = new RecurringOptions();
+        $options->setRecurringInvoice($recurringInvoice);
+        $options->setType(ScheduleRecurringType::YEARLY);
+        $options->setDays($months);
+        $options->setEndType(ScheduleEndType::NEVER);
+
+        $schedule = new RecurringSchedule(new MockClock($now), new IdentityTranslator());
+
+        self::assertSame($expected, $schedule->getNextRunDate($options)?->format('Y-m-d'));
+    }
+
+    #[DataProvider('getYearlyNextRunDateWithEndProvider')]
+    public function testGetNextRunDateForYearlyScheduleWithAnEnd(string | int $end, string $now, ?string $expected): void
+    {
+        $recurringInvoice = new RecurringInvoice();
+        $recurringInvoice->setDateStart(CarbonImmutable::parse('2026-01-15'));
+
+        $options = new RecurringOptions();
+        $options->setRecurringInvoice($recurringInvoice);
+        $options->setType(ScheduleRecurringType::YEARLY);
+        $options->setDays([1]);
+
+        if (is_int($end)) {
+            $options->setEndType(ScheduleEndType::AFTER);
+            $options->setEndOccurrence($end);
+        } else {
+            $options->setEndType(ScheduleEndType::ON);
+            $options->setEndDate(CarbonImmutable::parse($end));
+        }
+
+        $schedule = new RecurringSchedule(new MockClock($now), new IdentityTranslator());
+
+        self::assertSame($expected, $schedule->getNextRunDate($options)?->format('Y-m-d'));
+    }
+
+    /**
+     * @return iterable<array{string | int, string, string | null}>
+     */
+    public static function getYearlyNextRunDateWithEndProvider(): iterable
+    {
+        yield 'end date before the day' => ['2027-01-10', '2027-01-08 09:00', null];
+        yield 'end date on the day' => ['2027-01-15', '2027-01-08 09:00', '2027-01-15'];
+        yield 'last run is today' => ['2027-01-15', '2027-01-15 09:00', '2027-01-15'];
+        yield 'last occurrence is today' => [2, '2027-01-15 09:00', '2027-01-15'];
+        yield 'after the last occurrence' => [2, '2027-01-16 09:00', null];
+    }
+
+    /**
+     * @param list<int> $months
+     */
+    #[DataProvider('getYearlyEndDateProvider')]
+    public function testGetEndDateForYearlySchedule(string $dateStart, array $months, int $occurrences, string $expected): void
+    {
+        $recurringInvoice = new RecurringInvoice();
+        $recurringInvoice->setDateStart(CarbonImmutable::parse($dateStart));
+
+        $options = new RecurringOptions();
+        $options->setRecurringInvoice($recurringInvoice);
+        $options->setType(ScheduleRecurringType::YEARLY);
+        $options->setDays($months);
+        $options->setEndType(ScheduleEndType::AFTER);
+        $options->setEndOccurrence($occurrences);
+
+        $schedule = new RecurringSchedule(new MockClock($dateStart), new IdentityTranslator());
+
+        self::assertSame($expected, $schedule->getEndDate($options)?->format('Y-m-d'));
+    }
+
+    /**
+     * @return iterable<array{string, list<int>, int, string}>
+     */
+    public static function getYearlyEndDateProvider(): iterable
+    {
+        yield 'month before the start month' => ['2026-03-15', [1], 1, '2027-01-15'];
+        yield 'months before and after the start month' => ['2026-03-15', [1, 7], 2, '2027-01-15'];
+        yield 'more occurrences than months' => ['2026-03-15', [1, 3, 7], 4, '2027-03-15'];
+        yield 'day missing from a short month' => ['2026-03-31', [2], 2, '2028-02-29'];
+    }
+
+    /**
+     * @return iterable<array{string, list<int>, string, string}>
+     */
+    public static function getYearlyNextRunDateProvider(): iterable
+    {
+        yield 'before the day' => ['2026-01-15', [1], '2027-01-14 09:00', '2027-01-15'];
+        yield 'on the day' => ['2026-01-15', [1], '2027-01-15 09:00', '2027-01-15'];
+        yield 'after the day' => ['2026-01-15', [1], '2027-01-16 09:00', '2028-01-15'];
+        yield 'next chosen month' => ['2026-01-15', [1, 7], '2027-01-16 09:00', '2027-07-15'];
+        yield 'before the start date' => ['2027-01-15', [1, 7], '2026-07-15 09:00', '2027-01-15'];
+        yield 'day missing from a short month' => ['2026-01-31', [2], '2027-01-31 09:00', '2027-02-28'];
+        yield 'day missing from a short month in a leap year' => ['2026-01-31', [2], '2028-02-01 09:00', '2028-02-29'];
     }
 
     /**
@@ -100,14 +203,14 @@ final class RecurringScheduleTest extends TestCase
         $options->setDays([$choices['invoice.recurring.days.' . $day]]);
 
         // 2024-01-01 is a Monday
-        $schedule = new RecurringSchedule('en', new MockClock('2024-01-01'), new IdentityTranslator());
+        $schedule = new RecurringSchedule(new MockClock('2024-01-01'), new IdentityTranslator());
 
         self::assertSame($expectedDate, $schedule->getNextRunDate($options)?->format('Y-m-d'));
 
         $translator = $this->createStub(TranslatorInterface::class);
         $translator->method('trans')->willReturnCallback(static fn (string $id, array $parameters = []): string => $parameters['%days%'] ?? $id);
 
-        self::assertSame('invoice.recurring.days.' . $day, new RecurringSchedule('en', new MockClock('2024-01-01'), $translator)->getFrequency($options));
+        self::assertSame('invoice.recurring.days.' . $day, new RecurringSchedule(new MockClock('2024-01-01'), $translator)->getFrequency($options));
     }
 
     /**
@@ -368,7 +471,7 @@ final class RecurringScheduleTest extends TestCase
 
                 return $recurringOptions;
             })(),
-            'expected' => '2027-04-01',
+            'expected' => '2027-03-01',
         ];
         yield 'yearly schedule ending on a specific date' => [
             'options' => (static function () {
