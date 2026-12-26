@@ -149,7 +149,8 @@ final class Prepare
                 'send_receipt' => $this->config->get(ConfigProvider::RECEIPT_AUTO_SEND) === '1',
             ],
             [
-                'user' => $this->getUser(),
+                // A login waiting for its second factor has a user too, but must pay as a client would.
+                'user' => $isAuthenticated ? $this->getUser() : null,
                 'currency' => $invoice->getCurrency(),
                 'preferred_choices' => $preferredChoices,
                 'client_credit' => $invoice->canUseClientCredit(),
