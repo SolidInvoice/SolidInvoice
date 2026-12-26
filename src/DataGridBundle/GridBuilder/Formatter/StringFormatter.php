@@ -20,6 +20,7 @@ use Symfony\Contracts\Translation\TranslatableInterface;
 use Twig\Environment;
 use Twig\Error\LoaderError;
 use Twig\Error\SyntaxError;
+use Twig\Markup;
 use function is_bool;
 use function is_numeric;
 use function is_object;
@@ -41,12 +42,12 @@ final readonly class StringFormatter implements FormatterInterface
     /**
      * @throws SyntaxError|LoaderError
      */
-    public function format(Column $column, mixed $value): string | TranslatableInterface
+    public function format(Column $column, mixed $value): string | Markup | TranslatableInterface
     {
         assert($column instanceof StringColumn);
 
         if (null !== ($function = $column->getTwigFunction())) {
-            return $this->twig->createTemplate(sprintf('{{ %s(value) }}', $function))->render(['value' => $value]);
+            return new Markup($this->twig->createTemplate(sprintf('{{ %s(value) }}', $function))->render(['value' => $value]), 'UTF-8');
         }
 
         if (is_string($value) || $value instanceof TranslatableInterface) {

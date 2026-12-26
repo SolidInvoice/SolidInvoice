@@ -26,6 +26,7 @@ use Symfony\Contracts\Translation\TranslatorInterface;
 use Twig\Environment;
 use Twig\Error\LoaderError;
 use Twig\Error\SyntaxError;
+use Twig\Markup;
 
 class GridFieldRenderer
 {
@@ -44,7 +45,7 @@ class GridFieldRenderer
      * @throws LoaderError
      * @throws SyntaxError
      */
-    public function render(Column $column, object $entity): string
+    public function render(Column $column, object $entity): Markup
     {
         try {
             $value = $this->propertyAccessor->getValue($entity, $column->getField());
@@ -55,21 +56,29 @@ class GridFieldRenderer
         $value = $this->columnFormatter->format($column, $column->getFormatValue()($value, $entity));
 
         if ($value instanceof TranslatableInterface) {
-            return $value->trans($this->translator);
+            return $this->escape($value->trans($this->translator));
         }
 
         if ($column->getLink() === null && $column->getLinkRoute() === null) {
-            return $value;
+            return $value instanceof Markup ? $value : $this->escape($value);
         }
 
         return $this->renderLink($column, $entity, $value);
     }
 
     /**
+     * Existing entities are kept: forms with sanitize_html store "&" as "&amp;".
+     */
+    private function escape(string $value): Markup
+    {
+        return new Markup(htmlspecialchars($value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8', false), 'UTF-8');
+    }
+
+    /**
      * @throws SyntaxError
      * @throws LoaderError
      */
-    private function renderLink(Column $column, object $entity, string $value): string
+    private function renderLink(Column $column, object $entity, string | Markup $value): Markup
     {
         $url = $column->getLink();
 
@@ -87,6 +96,6 @@ class GridFieldRenderer
             $url = $this->router->generate($route, $parameters);
         }
 
-        return $this->twig->createTemplate('<a href="{{ url }}" target="_blank">{{ value }}</a>')->render(['url' => $url, 'value' => $value]);
+        return new Markup($this->twig->createTemplate('<a href="{{ url }}" target="_blank">{{ value }}</a>')->render(['url' => $url, 'value' => $value]), 'UTF-8');
     }
 }

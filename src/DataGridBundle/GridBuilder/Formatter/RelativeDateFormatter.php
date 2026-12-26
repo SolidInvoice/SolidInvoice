@@ -23,6 +23,7 @@ use SolidInvoice\DataGridBundle\GridBuilder\Column\Column;
 use SolidInvoice\DataGridBundle\GridBuilder\Column\RelativeDateColumn;
 use SolidWorx\Platform\PlatformBundle\Localization\UserClock;
 use Symfony\Contracts\Translation\TranslatableInterface;
+use Twig\Markup;
 use function htmlspecialchars;
 use function sprintf;
 
@@ -40,7 +41,7 @@ final readonly class RelativeDateFormatter implements FormatterInterface
     ) {
     }
 
-    public function format(Column $column, mixed $value): string | TranslatableInterface
+    public function format(Column $column, mixed $value): string | Markup | TranslatableInterface
     {
         if (! $column instanceof RelativeDateColumn) {
             return (string) $value;
@@ -77,19 +78,19 @@ final readonly class RelativeDateFormatter implements FormatterInterface
 
         // If beyond threshold, show absolute date
         if ($diff->days > $column->getThreshold()) {
-            return sprintf(
+            return new Markup(sprintf(
                 '<time datetime="%s" title="%s">%s</time>',
                 htmlspecialchars($isoDate, ENT_QUOTES, 'UTF-8'),
                 htmlspecialchars($absoluteDate, ENT_QUOTES, 'UTF-8'),
                 htmlspecialchars($absoluteDate, ENT_QUOTES, 'UTF-8')
-            );
+            ), 'UTF-8');
         }
 
-        return sprintf(
+        return new Markup(sprintf(
             '<time class="datagrid-relative-date" datetime="%s" title="%s">%s</time>',
             htmlspecialchars($isoDate, ENT_QUOTES, 'UTF-8'),
             htmlspecialchars($absoluteDate, ENT_QUOTES, 'UTF-8'),
             htmlspecialchars($diff->locale(Locale::getDefault())->forHumans(syntax: CarbonInterface::DIFF_RELATIVE_TO_NOW, parts: 1), ENT_QUOTES, 'UTF-8')
-        );
+        ), 'UTF-8');
     }
 }

@@ -35,13 +35,13 @@ final class UrlFormatterTest extends TestCase
     {
         $column = UrlColumn::new('url');
 
-        self::assertSame('<a href="https://example.com" target="_blank">https://example.com</a>', $this->formatter->format($column, 'https://example.com'));
+        self::assertSame('<a href="https://example.com" target="_blank">https://example.com</a>', (string) $this->formatter->format($column, 'https://example.com'));
     }
 
     public function testFormatReturnsEmptyUrlForNullValue(): void
     {
         $column = UrlColumn::new('url');
 
-        self::assertSame('<a href="" target="_blank"></a>', $this->formatter->format($column, null));
+        self::assertSame('<a href="" target="_blank"></a>', (string) $this->formatter->format($column, null));
     }
 }

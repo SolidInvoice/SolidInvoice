@@ -14,10 +14,10 @@ declare(strict_types=1);
 namespace SolidInvoice\DataGridBundle\GridBuilder\Formatter;
 
 use SolidInvoice\DataGridBundle\GridBuilder\Column\Column;
-use Symfony\Component\Translation\TranslatableMessage;
 use Twig\Environment;
 use Twig\Error\LoaderError;
 use Twig\Error\SyntaxError;
+use Twig\Markup;
 
 /**
  * @see \SolidInvoice\DataGridBundle\Tests\GridBuilder\Formatter\UrlFormatterTest
@@ -32,8 +32,8 @@ final readonly class UrlFormatter implements FormatterInterface
     /**
      * @throws SyntaxError|LoaderError
      */
-    public function format(Column $column, mixed $value): string | TranslatableMessage
+    public function format(Column $column, mixed $value): Markup
     {
-        return $this->twig->createTemplate('<a href="{{ value }}" target="_blank">{{ value }}</a>')->render(['value' => $value ?? '']);
+        return new Markup($this->twig->createTemplate('<a href="{{ value }}" target="_blank">{{ value }}</a>')->render(['value' => $value ?? '']), 'UTF-8');
     }
 }

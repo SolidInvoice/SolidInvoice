@@ -40,21 +40,21 @@ final class StatusFormatterTest extends TestCase
     {
         $column = StringColumn::new('name');
 
-        self::assertSame('test value', $this->formatter->format($column, 'test value'));
+        self::assertSame('test value', (string) $this->formatter->format($column, 'test value'));
     }
 
     public function testFormatReturnsEmptyStringForNullValue(): void
     {
         $column = StatusColumn::new('status');
 
-        self::assertSame('', $this->formatter->format($column, null));
+        self::assertSame('', (string) $this->formatter->format($column, null));
     }
 
     public function testFormatReturnsEmptyStringForEmptyValue(): void
     {
         $column = StatusColumn::new('status');
 
-        self::assertSame('', $this->formatter->format($column, ''));
+        self::assertSame('', (string) $this->formatter->format($column, ''));
     }
 
     public function testFormatReturnsStyledBadge(): void
@@ -62,7 +62,7 @@ final class StatusFormatterTest extends TestCase
         $column = StatusColumn::new('status')
             ->statusMap(['paid' => 'success']);
 
-        $result = $this->formatter->format($column, 'paid');
+        $result = (string) $this->formatter->format($column, 'paid');
 
         self::assertStringContainsString('class="datagrid-status status-success"', $result);
         self::assertStringContainsString('Paid', $result);
@@ -74,7 +74,7 @@ final class StatusFormatterTest extends TestCase
             ->statusMap(['paid' => 'success'])
             ->variant('info');
 
-        $result = $this->formatter->format($column, 'unknown');
+        $result = (string) $this->formatter->format($column, 'unknown');
 
         self::assertStringContainsString('status-info', $result);
     }
@@ -84,7 +84,7 @@ final class StatusFormatterTest extends TestCase
         $column = StatusColumn::new('status')
             ->titleCase(true);
 
-        $result = $this->formatter->format($column, 'pending_approval');
+        $result = (string) $this->formatter->format($column, 'pending_approval');
 
         self::assertStringContainsString('Pending Approval', $result);
     }
@@ -94,7 +94,7 @@ final class StatusFormatterTest extends TestCase
         $column = StatusColumn::new('status')
             ->titleCase(false);
 
-        $result = $this->formatter->format($column, 'PENDING');
+        $result = (string) $this->formatter->format($column, 'PENDING');
 
         self::assertStringContainsString('PENDING', $result);
     }
@@ -103,7 +103,7 @@ final class StatusFormatterTest extends TestCase
     {
         $column = StatusColumn::new('status');
 
-        $result = $this->formatter->format($column, '<script>alert("xss")</script>');
+        $result = (string) $this->formatter->format($column, '<script>alert("xss")</script>');
 
         self::assertStringNotContainsString('<script>', $result);
         self::assertStringContainsString('&lt;script&gt;', $result);
@@ -121,7 +121,7 @@ final class StatusFormatterTest extends TestCase
         $formatter = new StatusFormatter($this->translator);
         $column = StatusColumn::new('status');
 
-        $result = $formatter->format($column, 'paid');
+        $result = (string) $formatter->format($column, 'paid');
 
         self::assertStringContainsString('Bezahlt', $result);
     }
@@ -131,7 +131,7 @@ final class StatusFormatterTest extends TestCase
         $column = StatusColumn::new('status')
             ->titleCase(true);
 
-        $result = $this->formatter->format($column, 'in-progress');
+        $result = (string) $this->formatter->format($column, 'in-progress');
 
         self::assertStringContainsString('In Progress', $result);
     }

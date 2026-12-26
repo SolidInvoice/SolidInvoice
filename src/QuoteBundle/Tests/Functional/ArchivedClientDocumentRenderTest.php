@@ -157,9 +157,8 @@ final class ArchivedClientDocumentRenderTest extends KernelTestCase
         $renderer = self::getContainer()->get(GridFieldRenderer::class);
 
         foreach ($grid->columns() as $column) {
-            $rendered = $renderer->render($column, $row);
-
-            self::assertIsString($rendered);
+            $renderer->render($column, $row);
+            $this->addToAssertionCount(1);
         }
     }
 

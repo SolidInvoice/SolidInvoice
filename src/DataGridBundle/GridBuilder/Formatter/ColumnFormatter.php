@@ -27,6 +27,7 @@ use Symfony\Component\DependencyInjection\ServiceLocator;
 use Symfony\Contracts\Service\ServiceProviderInterface;
 use Symfony\Contracts\Service\ServiceSubscriberInterface;
 use Symfony\Contracts\Translation\TranslatableInterface;
+use Twig\Markup;
 
 /**
  * @see \SolidInvoice\DataGridBundle\Tests\GridBuilder\Formatter\ColumnFormatterTest
@@ -45,7 +46,7 @@ final readonly class ColumnFormatter implements ServiceSubscriberInterface, Form
      * @throws NotFoundExceptionInterface
      * @throws ContainerExceptionInterface
      */
-    public function format(Column $column, mixed $value): string | TranslatableInterface
+    public function format(Column $column, mixed $value): string | Markup | TranslatableInterface
     {
         if (! $this->locator->has($column::class)) {
             // @phpstan-ignore-next-line

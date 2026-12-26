@@ -48,6 +48,7 @@ use Symfony\UX\TwigComponent\Attribute\ExposeInTemplate;
 use Symfony\UX\TwigComponent\Attribute\PostMount;
 use Twig\Error\LoaderError;
 use Twig\Error\SyntaxError;
+use Twig\Markup;
 use function explode;
 
 /**
@@ -230,7 +231,7 @@ class DataGrid extends AbstractController
      * @throws ContainerExceptionInterface
      * @throws LoaderError
      */
-    public function renderField(Column $column, object $entity): string
+    public function renderField(Column $column, object $entity): Markup
     {
         return $this->fieldRenderer->render($column, $entity);
     }

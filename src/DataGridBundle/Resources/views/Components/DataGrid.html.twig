@@ -364,7 +364,7 @@
 
                                 {# Data Cells #}
                                 {% for column in this.getVisibleColumns() %}
-                                    <td{% if column.getCellClass() %} class="{{ column.getCellClass() }}"{% endif %}>{{ this.renderfield(column, row)|raw }}</td>
+                                    <td{% if column.getCellClass() %} class="{{ column.getCellClass() }}"{% endif %}>{{ this.renderfield(column, row) }}</td>
                                 {% endfor %}
 
                                 {# Row Actions #}

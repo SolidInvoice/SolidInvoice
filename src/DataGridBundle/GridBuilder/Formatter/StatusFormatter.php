@@ -16,6 +16,7 @@ namespace SolidInvoice\DataGridBundle\GridBuilder\Formatter;
 use SolidInvoice\DataGridBundle\GridBuilder\Column\Column;
 use SolidInvoice\DataGridBundle\GridBuilder\Column\StatusColumn;
 use Symfony\Contracts\Translation\TranslatorInterface;
+use Twig\Markup;
 use function htmlspecialchars;
 use function sprintf;
 use function strtolower;
@@ -35,7 +36,7 @@ final readonly class StatusFormatter implements FormatterInterface
     ) {
     }
 
-    public function format(Column $column, mixed $value): string
+    public function format(Column $column, mixed $value): string | Markup
     {
         if (! $column instanceof StatusColumn) {
             return (string) $value;
@@ -62,10 +63,10 @@ final readonly class StatusFormatter implements FormatterInterface
 
         $escapedLabel = htmlspecialchars($translatedLabel, ENT_QUOTES, 'UTF-8');
 
-        return sprintf(
+        return new Markup(sprintf(
             '<span class="datagrid-status status-%s">%s</span>',
             htmlspecialchars($variant, ENT_QUOTES, 'UTF-8'),
             $escapedLabel
-        );
+        ), 'UTF-8');
     }
 }

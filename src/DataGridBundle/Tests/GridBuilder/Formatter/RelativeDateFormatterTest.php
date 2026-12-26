@@ -44,14 +44,14 @@ final class RelativeDateFormatterTest extends TestCase
     {
         $column = StringColumn::new('name');
 
-        self::assertSame('test value', $this->formatter->format($column, 'test value'));
+        self::assertSame('test value', (string) $this->formatter->format($column, 'test value'));
     }
 
     public function testFormatReturnsEmptyStringForNullValue(): void
     {
         $column = RelativeDateColumn::new('created');
 
-        self::assertSame('', $this->formatter->format($column, null));
+        self::assertSame('', (string) $this->formatter->format($column, null));
     }
 
     public function testFormatReturnsTimeElementForRecentDate(): void
@@ -59,7 +59,7 @@ final class RelativeDateFormatterTest extends TestCase
         $column = RelativeDateColumn::new('created')->threshold(7);
         $date = CarbonImmutable::now()->subDays(2);
 
-        $result = $this->formatter->format($column, $date);
+        $result = (string) $this->formatter->format($column, $date);
 
         self::assertStringContainsString('<time', (string) $result);
         self::assertStringContainsString('class="datagrid-relative-date"', (string) $result);
@@ -73,7 +73,7 @@ final class RelativeDateFormatterTest extends TestCase
         $column = RelativeDateColumn::new('created')->threshold(7);
         $date = CarbonImmutable::now()->subDays(10);
 
-        $result = $this->formatter->format($column, $date);
+        $result = (string) $this->formatter->format($column, $date);
 
         self::assertStringContainsString('<time', (string) $result);
         self::assertStringNotContainsString('class="datagrid-relative-date"', (string) $result);
@@ -94,7 +94,7 @@ final class RelativeDateFormatterTest extends TestCase
         $column = RelativeDateColumn::new('created')->threshold(30);
         $date = CarbonImmutable::now()->subDays(15);
 
-        $result = $this->formatter->format($column, $date);
+        $result = (string) $this->formatter->format($column, $date);
 
         // 15 days is within 30-day threshold, should show relative
         self::assertStringContainsString('class="datagrid-relative-date"', (string) $result);
@@ -108,7 +108,7 @@ final class RelativeDateFormatterTest extends TestCase
             ->absoluteFormat('Y-m-d');
         $date = CarbonImmutable::now()->subDays(5);
 
-        $result = $this->formatter->format($column, $date);
+        $result = (string) $this->formatter->format($column, $date);
 
         // Should show the custom format
         self::assertStringContainsString('2025-12-28', (string) $result);
@@ -119,7 +119,7 @@ final class RelativeDateFormatterTest extends TestCase
         $column = RelativeDateColumn::new('created');
         $date = CarbonImmutable::parse('2026-01-01 10:00:00');
 
-        $result = $this->formatter->format($column, $date);
+        $result = (string) $this->formatter->format($column, $date);
 
         self::assertStringContainsString('<time', (string) $result);
         self::assertStringContainsString('datetime="', (string) $result);
@@ -130,7 +130,7 @@ final class RelativeDateFormatterTest extends TestCase
         $column = RelativeDateColumn::new('created');
         $dateString = '2026-01-01 10:00:00';
 
-        $result = $this->formatter->format($column, $dateString);
+        $result = (string) $this->formatter->format($column, $dateString);
 
         self::assertStringContainsString('<time', (string) $result);
     }
@@ -139,7 +139,7 @@ final class RelativeDateFormatterTest extends TestCase
     {
         $column = RelativeDateColumn::new('created');
 
-        $result = $this->formatter->format($column, 'not a valid date');
+        $result = (string) $this->formatter->format($column, 'not a valid date');
 
         // Should return the original value as string
         self::assertSame('not a valid date', $result);
@@ -151,7 +151,7 @@ final class RelativeDateFormatterTest extends TestCase
             ->absoluteFormat('<script>d M Y</script>');
         $date = CarbonImmutable::now()->subDays(10);
 
-        $result = $this->formatter->format($column, $date);
+        $result = (string) $this->formatter->format($column, $date);
 
         self::assertStringNotContainsString('<script>', (string) $result);
     }
@@ -161,7 +161,7 @@ final class RelativeDateFormatterTest extends TestCase
         $column = RelativeDateColumn::new('due');
         $date = CarbonImmutable::now()->addDays(3);
 
-        $result = $this->formatter->format($column, $date);
+        $result = (string) $this->formatter->format($column, $date);
 
         self::assertStringContainsString('class="datagrid-relative-date"', (string) $result);
         self::assertStringContainsString('3 days', (string) $result);
