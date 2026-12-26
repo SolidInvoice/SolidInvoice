@@ -2256,6 +2256,10 @@ search:
     supports_operators: 'Obsługuje operatory porównania i przedziały (patrz niżej)'
     values_syntax: 'Wartości / składnia'
 security:
+    invitation:
+        intro: 'Utwórz konto dla adresu %email%, aby dołączyć.'
+        submit: 'Utwórz konto i dołącz'
+        title: 'Dołącz do %company%'
     login:
         login: 'Zaloguj się'
         login_with_google: 'Zaloguj się przez Google'
@@ -2632,20 +2636,12 @@ users:
         invitation:
             actions:
                 resend: 'Wyślij zaproszenie ponownie'
-            batch_delete_confirm: 'Czy na pewno chcesz usunąć zaznaczone zaproszenia?'
             delete_confirm: 'Czy na pewno chcesz usunąć to zaproszenie?'
             expires: 'Wygasa'
             invited: 'Data zaproszenia'
             invited_by: 'Zaproszenie od'
         joined: 'Data dołączenia'
         never_logged_in: 'Nigdy'
-    invitation:
-        accept:
-            success: 'Zaproszenie zostało przyjęte! Możesz się teraz zalogować.'
-        already_member: 'Użytkownik ma już dostęp do tej firmy.'
-        delete:
-            success: 'Zaproszenie zostało usunięte!'
-        success: 'Zaproszenie zostało wysłane!'
     invitations:
         empty:
             description: 'Wszystkie zaproszenia zostały przyjęte lub żadne nie oczekuje na odpowiedź.'
@@ -2657,6 +2653,7 @@ users:
         email:
             help: 'Użytkownik otrzyma e-mail z zaproszeniem i instrukcją założenia konta'
             label: 'Adres e-mail'
+            placeholder: example@company.com
         info: 'Zaproszona osoba otrzyma e-mail z linkiem, który pozwoli jej przyjąć zaproszenie i założyć konto. Link jest ważny przez 7 dni.'
         send: 'Wyślij zaproszenie'
         subtitle: 'Wyślij nowemu użytkownikowi zaproszenie do Twojej organizacji'

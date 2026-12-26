@@ -110,8 +110,6 @@ tax:
 user:
     email:
         throwaway: 'Jednorazowe i tymczasowe adresy e-mail są niedozwolone. Podaj stały adres.'
-    invitation:
-        exists: 'Na ten adres e-mail wysłano już zaproszenie'
     password:
         compromised: 'To hasło wyciekło w wyniku naruszenia danych. Użyj innego hasła.'
         min_length: 'Hasło jest za krótkie. Minimalna liczba znaków: {{ limit }}'

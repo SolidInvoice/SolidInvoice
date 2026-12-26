@@ -2256,6 +2256,10 @@ search:
     supports_operators: '比較演算子と範囲指定に対応しています（下記参照）'
     values_syntax: '値 / 構文'
 security:
+    invitation:
+        intro: '参加するには、%email% のアカウントを作成してください。'
+        submit: 'アカウントを作成して参加'
+        title: '%company%に参加'
     login:
         login: 'ログイン'
         login_with_google: 'Google でログイン'
@@ -2632,20 +2636,12 @@ users:
         invitation:
             actions:
                 resend: '招待を再送信'
-            batch_delete_confirm: '選択した招待を削除しますか？'
             delete_confirm: 'この招待を削除しますか？'
             expires: '有効期限'
             invited: '招待日'
             invited_by: '招待者'
         joined: '参加日'
         never_logged_in: 'なし'
-    invitation:
-        accept:
-            success: '招待を承諾しました。ログインできます。'
-        already_member: 'このユーザーはすでに会社にアクセスできます。'
-        delete:
-            success: '招待を削除しました。'
-        success: '招待を送信しました。'
     invitations:
         empty:
             description: 'すべての招待が承諾済みか、招待がまだ送信されていません。'
@@ -2657,6 +2653,7 @@ users:
         email:
             help: 'アカウントの設定方法を記載した招待メールが届きます'
             label: 'メールアドレス'
+            placeholder: example@company.com
         info: '招待されたユーザーには、招待を承諾してアカウントを設定するためのリンクがメールで届きます。招待リンクの有効期間は 7 日間です。'
         send: '招待を送信'
         subtitle: '新しいユーザーに、組織への招待を送信します'

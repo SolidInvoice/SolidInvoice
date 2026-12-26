@@ -110,8 +110,6 @@ tax:
 user:
     email:
         throwaway: '일회용 또는 임시 이메일 주소는 사용할 수 없습니다. 평소 사용하는 이메일 주소를 입력하세요.'
-    invitation:
-        exists: '이 이메일 주소로 보낸 초대가 이미 있습니다'
     password:
         compromised: '데이터 유출로 노출된 비밀번호입니다. 다른 비밀번호를 사용하세요.'
         min_length: '비밀번호는 {{ limit }}자 이상이어야 합니다'

@@ -110,8 +110,6 @@ tax:
 user:
     email:
         throwaway: 'No se admiten direcciones de correo electrónico temporales o desechables. Use una dirección permanente.'
-    invitation:
-        exists: 'Ya existe una invitación para esta dirección de correo electrónico'
     password:
         compromised: 'Esta contraseña ha aparecido en una filtración de datos. Use otra contraseña.'
         min_length: 'La contraseña debe tener al menos {{ limit }} caracteres'

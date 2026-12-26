@@ -2256,6 +2256,10 @@ search:
     supports_operators: '비교 연산자와 범위를 지원합니다. 아래를 참고하세요'
     values_syntax: '값/구문'
 security:
+    invitation:
+        intro: '참여하려면 %email% 계정을 만드세요.'
+        submit: '계정 만들고 참여하기'
+        title: '%company% 팀 참여'
     login:
         login: 로그인
         login_with_google: 'Google로 로그인'
@@ -2632,20 +2636,12 @@ users:
         invitation:
             actions:
                 resend: '초대 다시 보내기'
-            batch_delete_confirm: '선택한 초대를 삭제하시겠습니까?'
             delete_confirm: '이 초대를 삭제하시겠습니까?'
             expires: 만료일
             invited: 초대일
             invited_by: '초대한 사용자'
         joined: 가입일
         never_logged_in: 없음
-    invitation:
-        accept:
-            success: '초대를 수락했습니다. 이제 로그인할 수 있습니다.'
-        already_member: '이미 회사에 액세스할 수 있는 사용자입니다.'
-        delete:
-            success: '초대가 삭제되었습니다.'
-        success: '초대를 보냈습니다.'
     invitations:
         empty:
             description: '모든 초대가 수락되었거나 대기 중인 초대가 없습니다.'
@@ -2657,6 +2653,7 @@ users:
         email:
             help: '계정 설정 방법이 담긴 초대 이메일이 전송됩니다'
             label: '이메일 주소'
+            placeholder: example@company.com
         info: '초대받은 사용자에게 초대를 수락하고 계정을 설정할 수 있는 링크가 이메일로 전송됩니다. 초대 링크는 7일 후에 만료됩니다.'
         send: '초대 보내기'
         subtitle: '새 사용자를 조직에 초대하세요'
