@@ -2256,6 +2256,10 @@ search:
     supports_operators: 'Mendukung operator perbandingan dan rentang, lihat di bawah'
     values_syntax: 'Nilai / sintaks'
 security:
+    invitation:
+        intro: 'Buat akun Anda untuk %email% agar dapat bergabung.'
+        submit: 'Buat akun dan bergabung'
+        title: 'Bergabung dengan %company%'
     login:
         login: Masuk
         login_with_google: 'Masuk dengan Google'
@@ -2632,20 +2636,12 @@ users:
         invitation:
             actions:
                 resend: 'Kirim ulang undangan'
-            batch_delete_confirm: 'Yakin ingin menghapus undangan yang dipilih?'
             delete_confirm: 'Yakin ingin menghapus undangan ini?'
             expires: 'Berlaku sampai'
             invited: Diundang
             invited_by: 'Diundang oleh'
         joined: Bergabung
         never_logged_in: 'Belum pernah'
-    invitation:
-        accept:
-            success: 'Undangan berhasil diterima! Sekarang Anda dapat masuk.'
-        already_member: 'Pengguna ini sudah memiliki akses ke perusahaan.'
-        delete:
-            success: 'Undangan berhasil dihapus!'
-        success: 'Undangan berhasil dikirim!'
     invitations:
         empty:
             description: 'Semua undangan sudah diterima atau tidak ada undangan yang masih terbuka.'
@@ -2657,6 +2653,7 @@ users:
         email:
             help: 'Pengguna akan menerima email undangan berisi petunjuk untuk menyiapkan akunnya'
             label: 'Alamat email'
+            placeholder: example@company.com
         info: 'Pengguna yang diundang akan menerima email berisi link untuk menerima undangan dan menyiapkan akunnya. Link undangan berlaku selama 7 hari.'
         send: 'Kirim undangan'
         subtitle: 'Kirim undangan kepada pengguna baru untuk bergabung dengan organisasi Anda'

@@ -2256,6 +2256,10 @@ search:
     supports_operators: 支持比较运算符和范围，见下文
     values_syntax: '值 / 语法'
 security:
+    invitation:
+        intro: '请为 %email% 创建账号以加入。'
+        submit: '创建账号并加入'
+        title: '加入 %company%'
     login:
         login: 登录
         login_with_google: '使用 Google 账号登录'
@@ -2632,20 +2636,12 @@ users:
         invitation:
             actions:
                 resend: 重新发送邀请
-            batch_delete_confirm: 确定要删除所选邀请吗？
             delete_confirm: 确定要删除此邀请吗？
             expires: 到期时间
             invited: 邀请时间
             invited_by: 邀请人
         joined: 加入时间
         never_logged_in: 从未登录
-    invitation:
-        accept:
-            success: 已接受邀请！现在可以登录了。
-        already_member: 该用户已经可以访问此公司。
-        delete:
-            success: 邀请已删除！
-        success: 邀请已发送！
     invitations:
         empty:
             description: 所有邀请均已被接受，或没有待处理的邀请。
@@ -2657,6 +2653,7 @@ users:
         email:
             help: 对方会收到一封邀请邮件，其中包含设置账号的说明
             label: 邮箱地址
+            placeholder: example@company.com
         info: '受邀用户会收到一封邮件，通过其中的链接即可接受邀请并设置账号。邀请链接的有效期为 7 天。'
         send: 发送邀请
         subtitle: 邀请新用户加入您的组织

@@ -110,8 +110,6 @@ tax:
 user:
     email:
         throwaway: 'Tek kullanımlık veya geçici e-posta adresleri kullanılamaz. Lütfen kalıcı bir e-posta adresi kullanın.'
-    invitation:
-        exists: 'Bu e-posta adresi için zaten bir davet var'
     password:
         compromised: 'Bu şifre bir veri ihlalinde sızdırılmış, lütfen başka bir şifre kullanın.'
         min_length: 'Şifreniz en az {{ limit }} karakter olmalıdır'

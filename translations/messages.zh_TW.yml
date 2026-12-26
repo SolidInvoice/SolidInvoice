@@ -2256,6 +2256,10 @@ search:
     supports_operators: '支援比較運算子和範圍，請見下方說明'
     values_syntax: '值 / 語法'
 security:
+    invitation:
+        intro: '請為 %email% 建立帳號以加入。'
+        submit: '建立帳號並加入'
+        title: '加入 %company%'
     login:
         login: '登入'
         login_with_google: '使用 Google 帳號登入'
@@ -2632,20 +2636,12 @@ users:
         invitation:
             actions:
                 resend: '重新寄送邀請'
-            batch_delete_confirm: '確定要刪除所選的邀請嗎？'
             delete_confirm: '確定要刪除此邀請嗎？'
             expires: '到期時間'
             invited: '邀請時間'
             invited_by: '邀請人'
         joined: '加入時間'
         never_logged_in: '從未登入'
-    invitation:
-        accept:
-            success: '您已接受邀請，現在可以登入。'
-        already_member: '此使用者已有該公司的存取權限。'
-        delete:
-            success: '邀請已刪除！'
-        success: '邀請已寄出！'
     invitations:
         empty:
             description: '所有邀請都已接受，或目前沒有待處理的邀請。'
@@ -2657,6 +2653,7 @@ users:
         email:
             help: '對方會收到邀請郵件，內含設定帳號的說明'
             label: '電子郵件地址'
+            placeholder: example@company.com
         info: '受邀者會收到一封附有連結的郵件，可接受邀請並設定帳號。邀請連結的有效期限為 7 天。'
         send: '寄送邀請'
         subtitle: '邀請新使用者加入您的組織'

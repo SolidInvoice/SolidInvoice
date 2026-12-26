@@ -2256,6 +2256,10 @@ search:
     supports_operators: 'Aceita operadores de comparação e intervalos (veja abaixo)'
     values_syntax: 'Valores / sintaxe'
 security:
+    invitation:
+        intro: 'Crie sua conta para %email% para participar.'
+        submit: 'Criar conta e participar'
+        title: 'Participar de %company%'
     login:
         login: Entrar
         login_with_google: 'Entrar com o Google'
@@ -2632,20 +2636,12 @@ users:
         invitation:
             actions:
                 resend: 'Reenviar convite'
-            batch_delete_confirm: 'Tem certeza de que deseja excluir os convites selecionados?'
             delete_confirm: 'Tem certeza de que deseja excluir este convite?'
             expires: 'Expira em'
             invited: 'Data do convite'
             invited_by: 'Convidado por'
         joined: 'Data de entrada'
         never_logged_in: Nunca
-    invitation:
-        accept:
-            success: 'Convite aceito. Agora você já pode entrar.'
-        already_member: 'O usuário já tem acesso à empresa.'
-        delete:
-            success: 'Convite excluído.'
-        success: 'Convite enviado.'
     invitations:
         empty:
             description: 'Todos os convites foram aceitos ou não há convites pendentes.'
@@ -2657,6 +2653,7 @@ users:
         email:
             help: 'A pessoa receberá um e-mail de convite com instruções para configurar a conta'
             label: 'Endereço de e-mail'
+            placeholder: example@company.com
         info: 'A pessoa convidada receberá um e-mail com um link para aceitar o convite e configurar a conta. O link do convite expira após 7 dias.'
         send: 'Enviar convite'
         subtitle: 'Envie um convite para uma nova pessoa entrar na sua organização'

@@ -2256,6 +2256,10 @@ search:
     supports_operators: 'Hỗ trợ toán tử so sánh và khoảng giá trị (xem bên dưới)'
     values_syntax: 'Giá trị / Cú pháp'
 security:
+    invitation:
+        intro: 'Tạo tài khoản cho %email% để tham gia.'
+        submit: 'Tạo tài khoản và tham gia'
+        title: 'Tham gia %company%'
     login:
         login: 'Đăng nhập'
         login_with_google: 'Đăng nhập bằng Google'
@@ -2632,20 +2636,12 @@ users:
         invitation:
             actions:
                 resend: 'Gửi lại lời mời'
-            batch_delete_confirm: 'Bạn có chắc muốn xóa các lời mời đã chọn không?'
             delete_confirm: 'Bạn có chắc muốn xóa lời mời này không?'
             expires: 'Hết hạn'
             invited: 'Ngày mời'
             invited_by: 'Người mời'
         joined: 'Ngày tham gia'
         never_logged_in: 'Chưa từng'
-    invitation:
-        accept:
-            success: 'Bạn đã chấp nhận lời mời! Giờ đây, bạn có thể đăng nhập.'
-        already_member: 'Người dùng này đã có quyền truy cập vào công ty.'
-        delete:
-            success: 'Đã xóa lời mời!'
-        success: 'Đã gửi lời mời!'
     invitations:
         empty:
             description: 'Tất cả lời mời đã được chấp nhận hoặc hiện không có lời mời nào đang chờ.'
@@ -2657,6 +2653,7 @@ users:
         email:
             help: 'Người dùng sẽ nhận được email mời kèm hướng dẫn thiết lập tài khoản'
             label: 'Địa chỉ email'
+            placeholder: example@company.com
         info: 'Người được mời sẽ nhận được email có liên kết để chấp nhận lời mời và thiết lập tài khoản. Liên kết sẽ hết hạn sau 7 ngày.'
         send: 'Gửi lời mời'
         subtitle: 'Gửi lời mời để người dùng mới tham gia tổ chức của bạn'

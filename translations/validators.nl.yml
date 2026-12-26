@@ -110,8 +110,6 @@ tax:
 user:
     email:
         throwaway: 'Tijdelijke e-mailadressen en wegwerpadressen zijn niet toegestaan. Gebruik een permanent e-mailadres.'
-    invitation:
-        exists: 'Er is al een uitnodiging voor dit e-mailadres'
     password:
         compromised: 'Dit wachtwoord is bij een datalek uitgelekt. Gebruik een ander wachtwoord.'
         min_length: 'Je wachtwoord moet minimaal {{ limit }} tekens lang zijn'

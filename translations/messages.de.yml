@@ -2256,6 +2256,10 @@ search:
     supports_operators: 'Unterstützt Vergleichsoperatoren und Bereiche (siehe unten)'
     values_syntax: 'Werte / Syntax'
 security:
+    invitation:
+        intro: 'Erstellen Sie Ihr Konto für %email%, um beizutreten.'
+        submit: 'Konto erstellen und beitreten'
+        title: '%company% beitreten'
     login:
         login: Anmelden
         login_with_google: 'Mit Google anmelden'
@@ -2632,20 +2636,12 @@ users:
         invitation:
             actions:
                 resend: 'Einladung erneut senden'
-            batch_delete_confirm: 'Möchten Sie die ausgewählten Einladungen wirklich löschen?'
             delete_confirm: 'Möchten Sie diese Einladung wirklich löschen?'
             expires: 'Läuft ab'
             invited: 'Eingeladen am'
             invited_by: 'Eingeladen von'
         joined: 'Beigetreten am'
         never_logged_in: Nie
-    invitation:
-        accept:
-            success: 'Sie haben die Einladung angenommen und können sich jetzt anmelden.'
-        already_member: 'Diese Person hat bereits Zugriff auf das Unternehmen.'
-        delete:
-            success: 'Die Einladung wurde gelöscht.'
-        success: 'Die Einladung wurde gesendet.'
     invitations:
         empty:
             description: 'Alle Einladungen wurden angenommen oder es gibt keine offenen Einladungen.'
@@ -2657,6 +2653,7 @@ users:
         email:
             help: 'Die Person erhält eine Einladung per E-Mail mit einer Anleitung zum Einrichten ihres Kontos'
             label: E-Mail-Adresse
+            placeholder: example@company.com
         info: 'Die eingeladene Person erhält eine E-Mail mit einem Link, über den sie die Einladung annehmen und ihr Konto einrichten kann. Der Einladungslink läuft nach 7 Tagen ab.'
         send: 'Einladung senden'
         subtitle: 'Laden Sie eine weitere Person in Ihr Unternehmen ein'

@@ -2256,6 +2256,10 @@ search:
     supports_operators: 'Werkt met vergelijkingsoperatoren en bereiken (zie hieronder)'
     values_syntax: 'Waarden / syntaxis'
 security:
+    invitation:
+        intro: 'Maak je account aan voor %email% om lid te worden.'
+        submit: 'Account aanmaken en lid worden'
+        title: 'Lid worden van %company%'
     login:
         login: Inloggen
         login_with_google: 'Inloggen met Google'
@@ -2632,20 +2636,12 @@ users:
         invitation:
             actions:
                 resend: 'Uitnodiging opnieuw versturen'
-            batch_delete_confirm: 'Weet je zeker dat je de geselecteerde uitnodigingen wilt verwijderen?'
             delete_confirm: 'Weet je zeker dat je deze uitnodiging wilt verwijderen?'
             expires: Verloopt
             invited: Uitgenodigd
             invited_by: 'Uitgenodigd door'
         joined: 'Lid sinds'
         never_logged_in: Nooit
-    invitation:
-        accept:
-            success: 'Je hebt de uitnodiging geaccepteerd. Je kunt nu inloggen.'
-        already_member: 'Deze gebruiker heeft al toegang tot het bedrijf.'
-        delete:
-            success: 'De uitnodiging is verwijderd.'
-        success: 'De uitnodiging is verstuurd.'
     invitations:
         empty:
             description: 'Alle uitnodigingen zijn geaccepteerd of er zijn geen openstaande uitnodigingen.'
@@ -2657,6 +2653,7 @@ users:
         email:
             help: 'De gebruiker krijgt een e-mail met een uitnodiging en uitleg om een account in te stellen'
             label: E-mailadres
+            placeholder: example@company.com
         info: 'De uitgenodigde gebruiker krijgt een e-mail met een link om de uitnodiging te accepteren en een account in te stellen. De link verloopt na 7 dagen.'
         send: 'Uitnodiging versturen'
         subtitle: 'Nodig een nieuwe gebruiker uit voor je organisatie'

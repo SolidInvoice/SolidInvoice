@@ -110,8 +110,6 @@ tax:
 user:
     email:
         throwaway: 不允许使用一次性或临时邮箱地址，请使用长期有效的邮箱地址。
-    invitation:
-        exists: 此邮箱地址已有邀请
     password:
         compromised: 此密码曾在数据泄露事件中出现过，请使用其他密码。
         min_length: '密码至少需要 {{ limit }} 个字符'

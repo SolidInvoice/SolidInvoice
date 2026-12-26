@@ -110,8 +110,6 @@ tax:
 user:
     email:
         throwaway: 'Gli indirizzi email temporanei o usa e getta non sono ammessi. Usa un indirizzo email permanente.'
-    invitation:
-        exists: 'Esiste già un invito per questo indirizzo email'
     password:
         compromised: "Questa password è comparsa in una violazione di dati. Scegline un'altra."
         min_length: 'La password deve contenere almeno {{ limit }} caratteri'

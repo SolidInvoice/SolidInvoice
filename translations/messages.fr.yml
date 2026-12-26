@@ -2256,6 +2256,10 @@ search:
     supports_operators: 'Accepte les opérateurs de comparaison et les intervalles (voir ci-dessous)'
     values_syntax: 'Valeurs / syntaxe'
 security:
+    invitation:
+        intro: 'Créez votre compte pour %email% afin d’accepter l’invitation.'
+        submit: 'Créer un compte et rejoindre'
+        title: 'Rejoindre %company%'
     login:
         login: 'Se connecter'
         login_with_google: 'Se connecter avec Google'
@@ -2632,20 +2636,12 @@ users:
         invitation:
             actions:
                 resend: 'Renvoyer l’invitation'
-            batch_delete_confirm: 'Voulez-vous vraiment supprimer les invitations sélectionnées ?'
             delete_confirm: 'Voulez-vous vraiment supprimer cette invitation ?'
             expires: 'Expiration'
             invited: 'Envoi'
             invited_by: 'Invité par'
         joined: 'Arrivée'
         never_logged_in: 'Jamais'
-    invitation:
-        accept:
-            success: 'L’invitation a été acceptée. Vous pouvez maintenant vous connecter.'
-        already_member: 'Cet utilisateur a déjà accès à l’entreprise.'
-        delete:
-            success: 'L’invitation a été supprimée'
-        success: 'L’invitation a été envoyée'
     invitations:
         empty:
             description: 'Toutes les invitations ont été acceptées ou il n’y en a aucune en attente.'
@@ -2657,6 +2653,7 @@ users:
         email:
             help: 'L’utilisateur recevra par e-mail une invitation avec les instructions pour créer son compte'
             label: 'Adresse e-mail'
+            placeholder: example@company.com
         info: 'L’utilisateur recevra un e-mail contenant un lien pour accepter l’invitation et créer son compte. Ce lien expirera après 7 jours.'
         send: 'Envoyer l’invitation'
         subtitle: 'Invitez une nouvelle personne à rejoindre votre organisation'

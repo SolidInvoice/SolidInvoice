@@ -110,8 +110,6 @@ tax:
 user:
     email:
         throwaway: 'Les adresses e-mail jetables ou temporaires ne sont pas autorisées. Veuillez utiliser une adresse e-mail permanente.'
-    invitation:
-        exists: 'Une invitation existe déjà pour cette adresse e-mail'
     password:
         compromised: 'Ce mot de passe figure dans une fuite de données. Veuillez en utiliser un autre.'
         min_length: 'Votre mot de passe doit comporter au moins {{ limit }} caractères'
