@@ -61,6 +61,7 @@ final class Version30200_23 extends AbstractMigration
             $table->addColumn('created_at', Types::DATETIME_IMMUTABLE);
             $table->addColumn('accepted_at', Types::DATETIME_IMMUTABLE, ['notnull' => false]);
             $table->addColumn('revoked_at', Types::DATETIME_IMMUTABLE, ['notnull' => false]);
+            $table->addColumn('expired_at', Types::DATETIME_IMMUTABLE, ['notnull' => false]);
             $table->addColumn('email', Types::STRING, ['length' => 255]);
             $table->addColumn('role', Types::STRING, ['length' => 64]);
             $table->addColumn('token_hash', Types::STRING, ['length' => 64]);
