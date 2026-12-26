@@ -1,0 +1,125 @@
+client:
+    constraint:
+        contacts:
+            min: '이 고객에게 연락처를 하나 이상 추가해야 합니다'
+        plan_limit: '현재 요금제에서 허용되는 최대 고객 수에 도달했습니다.'
+        unique_name: '이름이 "{{ value }}"인 고객이 이미 있습니다.'
+core:
+    company:
+        name:
+            max_length: '회사 이름은 {{ limit }}자를 넘을 수 없습니다.'
+            min_length: '회사 이름은 {{ limit }}자 이상이어야 합니다.'
+            no_url: '회사 이름에는 웹사이트 주소를 포함할 수 없습니다.'
+            not_blank: '회사 이름을 입력하세요.'
+            too_many_digits: '회사 이름에는 숫자를 5개까지만 사용할 수 있습니다.'
+    constraint:
+        application_url_host: '기본 애플리케이션 URL에 예약된 도메인입니다.'
+    custom_field:
+        field_key: '필드 키는 영문 소문자로 시작해야 하며 영문 소문자, 숫자, 밑줄만 포함할 수 있습니다.'
+        options_required: '선택 필드에는 옵션이 하나 이상 필요합니다.'
+        similar_label: '선택한 대상에 이름이 비슷한 사용자 지정 필드가 이미 있습니다.'
+        unique_label: '선택한 대상에 이름이 같은 사용자 지정 필드가 이미 있습니다.'
+        visibility_not_supported: '표시 범위는 청구서와 견적서의 사용자 지정 필드에만 적용됩니다.'
+        visibility_required: '청구서와 견적서의 사용자 지정 필드에는 표시 범위를 지정해야 합니다.'
+    image_upload:
+        invalid_image: '업로드한 파일이 올바른 이미지가 아닙니다.'
+        invalid_mime_type: 'JPEG, PNG, GIF 또는 WebP 이미지만 업로드할 수 있습니다.'
+document:
+    mark_sent:
+        channel_email: '문서를 이메일로 보내려면 send 엔드포인트를 사용하세요.'
+    send:
+        no_recipients: '받을 사람이 없습니다. 이메일 주소가 있는 연락처를 추가하세요.'
+        unknown_contact: '이 문서의 고객에게 등록된 연락처가 아닙니다.'
+install:
+    database:
+        driver:
+            not_blank: '데이터베이스 드라이버를 선택하세요.'
+    requirements:
+        not_met: '시스템이 SolidInvoice 실행을 위한 최소 요구사항을 충족하지 않습니다. 아래 문제를 해결하세요.'
+    user_account:
+        email:
+            not_blank: '이메일을 입력하세요'
+        first_name:
+            not_blank: '이름을 입력하세요'
+        last_name:
+            not_blank: '성을 입력하세요'
+        locale:
+            not_blank: '언어를 선택하세요'
+        password:
+            not_blank: '안전한 비밀번호를 입력하세요'
+invoice:
+    invoice_id:
+        unique: '이미 사용 중인 청구서 번호입니다.'
+    lines:
+        min: '청구서에 항목을 하나 이상 추가해야 합니다'
+    plan_limit: '현재 요금제에서 이번 달에 만들 수 있는 최대 청구서 수에 도달했습니다.'
+    users:
+        min: '이 청구서를 받을 사람을 선택하세요. 고객에게 연락처가 없다면 이메일 주소가 있는 연락처를 추가하세요.'
+notification:
+    constraint:
+        transport_setting:
+            unique_name: '이미 사용 중인 이름입니다'
+payment:
+    amount:
+        greater_than_zero: '{{ compared_value }}보다 큰 값을 입력하세요.'
+product:
+    price:
+        negative: '가격은 0보다 작을 수 없습니다.'
+        too_large: '가격이 너무 큽니다. 소수점 앞은 최대 13자리까지 입력할 수 있습니다.'
+        too_many_decimals: '가격은 소수점 이하 6자리까지 입력할 수 있습니다.'
+    quantity:
+        not_positive: '수량은 0보다 커야 합니다.'
+        too_large: '수량이 너무 큽니다. 소수점 앞은 최대 14자리까지 입력할 수 있습니다.'
+quote:
+    lines:
+        min: '견적서에 항목을 하나 이상 추가해야 합니다'
+    quote_id:
+        unique: '이미 사용 중인 견적서 번호입니다.'
+    users:
+        min: '이 견적서를 받을 사람을 선택하세요. 고객에게 연락처가 없다면 이메일 주소가 있는 연락처를 추가하세요.'
+    validity:
+        date_required: '이 견적서의 유효 기한을 선택하세요.'
+recurring_invoice:
+    end_date:
+        future: '종료일은 미래 날짜여야 합니다'
+    lines:
+        min: '청구서에 항목을 하나 이상 추가해야 합니다'
+    schedule:
+        days:
+            monthly_required: '매월 반복하려면 날짜를 하나 이상 선택해야 합니다'
+            weekly_required: '매주 반복하려면 요일을 하나 이상 선택해야 합니다'
+            yearly_required: '매년 반복하려면 달을 하나 이상 선택해야 합니다'
+        end_date:
+            required: '종료일을 지정해야 합니다'
+        end_occurrence:
+            required: '반복 횟수를 지정해야 합니다'
+        end_type:
+            required: '반복 종료 방식을 선택해야 합니다'
+        type:
+            required: '반복 유형을 선택해야 합니다'
+    users:
+        min: '청구서를 받을 사람을 한 명 이상 선택해야 합니다'
+tax:
+    constraint:
+        exactly_one_document: 'InvoiceTax에는 청구서, 견적서, 정기 청구서 중 정확히 하나만 설정해야 합니다.'
+        exactly_one_line: 'LineTax에는 invoiceLine과 quoteLine 중 정확히 하나만 설정해야 합니다.'
+        incompatible:
+            flat_rate_compound: '정액 세금은 복합세로 설정할 수 없습니다.'
+            inclusive_compound: '세금 포함과 복합세를 함께 설정할 수 없습니다.'
+        same_company_as_client: '납세자 번호의 고객은 같은 회사에 속해 있어야 합니다.'
+user:
+    email:
+        throwaway: '일회용 또는 임시 이메일 주소는 사용할 수 없습니다. 평소 사용하는 이메일 주소를 입력하세요.'
+    invitation:
+        exists: '이 이메일 주소로 보낸 초대가 이미 있습니다'
+    password:
+        compromised: '데이터 유출로 노출된 비밀번호입니다. 다른 비밀번호를 사용하세요.'
+        min_length: '비밀번호는 {{ limit }}자 이상이어야 합니다'
+        min_length_long: '비밀번호는 {{ limit }}자 이상이어야 합니다'
+        mismatch: '비밀번호가 일치하지 않습니다.'
+        not_blank: '비밀번호를 입력하세요'
+        weak: '비밀번호가 너무 약합니다. 문자, 숫자, 기호를 조합하여 더 강력한 비밀번호를 사용하세요.'
+    register:
+        accept_terms: '가입하려면 이용약관에 동의해야 합니다'
+    turnstile:
+        failed: '보안 문자를 확인하지 못했습니다. 다시 시도하세요.'

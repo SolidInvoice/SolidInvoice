@@ -164,9 +164,14 @@ templates are named `*.txt.twig`: Twig does not HTML-escape that extension, so `
 
 **Dates** — month and day names are text too. In Twig use `twig/intl-extra`
 (`value|format_date('long')`, `|format_datetime('medium', 'short')`, or
-`|format_date(pattern: 'MMMM d')` when no style fits), never `|date('F j, Y')`. In PHP use
-`CarbonImmutable::instance($date)->locale(Locale::getDefault())->translatedFormat('F j')`.
+`|format_date(pattern: date_pattern('MMMMd'))` when no style fits), never `|date('F j, Y')`. In
+PHP use `LocalizedDate::format($date, 'MMMMd')`. Both take the ICU fields to show and put them in the
+order the language uses ("December 24", "24. Dezember", "12月24日"); a fixed pattern keeps the English order.
 Numeric formats (`Y-m-d`) are fine as they are.
+
+**PDFs and emails** — put `{{ html_language() }}` on the `<html>` tag (and on `<body>` in a PDF), so
+that Arabic reads from right to left. The inline `left` and `right` styles are then swapped for you.
+Wrap a phone number in `<span dir="ltr">`.
 
 **JavaScript** — there is no client-side translator. Pass translated strings to Stimulus
 controllers as values from the template that mounts them:
@@ -184,7 +189,7 @@ CI (`.github/workflows/translations-lint.yml`) runs:
 bin/console lint:yaml translations
 bin/console lint:translations                 # message syntax (incl. ICU) for framework.enabled_locales
 bin/console lint:twig src templates
-bin/phpunit src/CoreBundle/Tests/Translation/TranslationCatalogTest.php
+bin/phpunit src/CoreBundle/Tests/Translation
 ```
 
 `TranslationCatalogTest` fails when:
@@ -198,13 +203,19 @@ bin/phpunit src/CoreBundle/Tests/Translation/TranslationCatalogTest.php
 - a catalog key is not referenced anywhere. Keys built at runtime (`'status.' ~ value`) are
   covered by its `DYNAMIC_PREFIXES` list — add the prefix there when you introduce one.
 
+`LanguageCatalogTest` checks every other language and fails when a text lost a placeholder, is empty or
+lacks a plural form that language needs. A text that is not translated yet does not fail: it shows in English.
+
 ## Adding a new language
 
 1. Add the locale to the provider list (`$locales`) in `config/packages/translation.php`.
 2. Provide the translated catalogs (or let the translation provider pull them — see below).
    Missing strings fall back to English automatically.
 3. Once its catalogs are in the repo, add it to `enabled_locales` in the same file, so
-   `lint:translations` checks it and the translator warms it up.
+   `lint:translations` checks it, the translator warms it up, and users can choose it under
+   Profile > Preferences.
+4. Look for texts from dependencies that lack the language. Symfony has no Bengali and no Hindi, so
+   `validators.bn.yml`, `validators.hi.yml` and `AutocompleteBundle.*.yml` hold those, with the English text as key.
 
 ## Keeping the English catalog in sync
 

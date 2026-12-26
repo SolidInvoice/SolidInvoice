@@ -13,10 +13,12 @@ declare(strict_types=1);
 
 namespace SolidInvoice\CoreBundle\Pdf;
 
+use Mpdf\Config\FontVariables;
 use Mpdf\Mpdf;
 use Mpdf\MpdfException;
 use Mpdf\Output\Destination;
 use Psr\Log\LoggerInterface;
+use SolidInvoice\CoreBundle\Util\TextDirection;
 
 /**
  * @see \SolidInvoice\CoreBundle\Tests\Pdf\GeneratorTest
@@ -43,6 +45,15 @@ class Generator
             'margin_header' => 10,
             'margin_footer' => 10,
             'default_font' => 'helvetica',
+            // The default font has no Chinese, Japanese, Korean, Hindi or Bengali letters: mPDF
+            // picks a font that has them for each run of text in such a script.
+            'autoScriptToLang' => true,
+            'autoLangToFont' => true,
+            'languageToFont' => new LanguageToFont(),
+            'fontdata' => new FontVariables()->getDefaults()['fontdata'] + [
+                // FreeSerif's bold file lacks Bengali, so this family has none and mPDF thickens the regular one.
+                LanguageToFont::BENGALI => ['R' => 'FreeSerif.ttf', 'useOTL' => 0xFF, 'useKashida' => 75],
+            ],
         ]);
 
         $mpdf->allow_charset_conversion = false;
@@ -50,7 +61,26 @@ class Generator
         $mpdf->SetDisplayMode('fullpage');
         $mpdf->SetProtection(['print']);
         $mpdf->setLogger($this->logger);
-        $mpdf->WriteHTML($html);
+
+        $language = preg_match('/<html\b[^>]*\blang="([\w-]+)"/', $html, $match) === 1 ? $match[1] : 'en';
+        [$coreFont, $font] = new LanguageToFont()->getLanguageOptions($language, false);
+
+        // The watermark is a single text in a single font: nothing picks another one for its script.
+        if (! $coreFont && $font !== '') {
+            $mpdf->watermark_font = $font;
+        }
+
+        if (preg_match('/^(bn|hi)\b/', $language) === 1) {
+            // The letters of a word hang from one line, which letter-spacing cuts up.
+            $html = (string) preg_replace('/letter-spacing:[^;"}]*/i', 'letter-spacing: 0', $html);
+        }
+
+        if ($language === 'tr') {
+            // mPDF would capitalise the Turkish i as I instead of İ, which is another letter.
+            $html = (string) preg_replace('/text-transform:\s*uppercase/i', 'text-transform: none', $html);
+        }
+
+        $mpdf->WriteHTML(TextDirection::mirrorDocument($html));
 
         return $mpdf->Output(null, Destination::STRING_RETURN);
     }

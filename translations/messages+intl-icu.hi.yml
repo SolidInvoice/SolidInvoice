@@ -1,0 +1,64 @@
+client:
+    stats:
+        paid_count: '{count, plural, one {# चुकता} other {# चुकता}}'
+        pending_count: '{count, plural, one {# पेंडिंग} other {# पेंडिंग}}'
+company:
+    create:
+        trial_duration: '{years, plural, =0 {} one {# साल } other {# साल }}{months, plural, =0 {} one {# महीना } other {# महीने }}{days, plural, =0 {} one {# दिन} other {# दिन}}'
+custom_field:
+    delete_confirm: '{count, plural, =0 {{label} को मिटाएं?} one {{label} को मिटाएं? # रिकॉर्ड में इस फ़ील्ड की वैल्यू मौजूद है। यह वैल्यू हमेशा के लिए मिट जाएगी।} other {{label} को मिटाएं? # रिकॉर्ड में इस फ़ील्ड की वैल्यू मौजूद है। ये सभी वैल्यू हमेशा के लिए मिट जाएंगी।}}'
+    form:
+        type:
+            locked: '{count, plural, one {इस फ़ील्ड में # वैल्यू मौजूद है, इसलिए टाइप नहीं बदला जा सकता। टाइप बदलने के लिए फ़ील्ड मिटाकर नया बनाएं।} other {इस फ़ील्ड में # वैल्यू मौजूद हैं, इसलिए टाइप नहीं बदला जा सकता। टाइप बदलने के लिए फ़ील्ड मिटाकर नया बनाएं।}}'
+    values: '{count, plural, one {# वैल्यू} other {# वैल्यू}}'
+dashboard:
+    charts:
+        revenue_subtitle: '{count, plural, one {पिछला महीना} other {पिछले # महीने}}'
+    checklist:
+        tasks_remaining: '{count, plural, one {# चरण बाकी है, जब समय मिले तब पूरा करें} other {# चरण बाकी हैं, जब समय मिले तब पूरे करें}}'
+    hero:
+        currency_breakdown: '{count, plural, one {1 मुद्रा में} other {हर मुद्रा की राशि अलग लाइन में}}'
+datagrid:
+    selected: '{count, plural, one {चुना गया} other {चुने गए}}'
+feature:
+    trial_start: '{count, plural, one {{plan} को # दिन मुफ़्त आज़माएं} other {{plan} को # दिन मुफ़्त आज़माएं}}'
+invoice:
+    pdf:
+        due_in_days: '{days, plural, one {# दिन में देय} other {# दिन में देय}}'
+        overdue_by: '{days, plural, one {# दिन से ओवरड्यू} other {# दिन से ओवरड्यू}}'
+    recurring:
+        schedule_summary:
+            after: '{frequency}, {start} से {end} तक ({count, plural, one {# बार} other {# बार}})'
+            never: '{frequency}, {start} से'
+            'on': '{frequency}, {start} से {end} तक'
+        view_all: '{count, plural, one {# इनवॉइस देखें} other {सभी # इनवॉइस देखें}}'
+    reminder_email:
+        overdue_14: '{days, plural, one {इनवॉइस {invoice} की देय तारीख निकले # दिन हो चुका है और इसका पेमेंट अब भी बाकी है।} other {इनवॉइस {invoice} की देय तारीख निकले # दिन हो चुके हैं और इसका पेमेंट अब भी बाकी है।}} यह हमारा आखिरी ऑटोमैटिक रिमाइंडर है। सेवा में रुकावट से बचने के लिए कृपया तुरंत पेमेंट करें। अगर आप पेमेंट की व्यवस्था के बारे में बात करना चाहें, तो कृपया हमसे संपर्क करें।'
+        overdue_7: '{days, plural, one {इनवॉइस {invoice} की देय तारीख निकले # दिन हो चुका है।} other {इनवॉइस {invoice} की देय तारीख निकले # दिन हो चुके हैं।}} कृपया जल्द से जल्द पेमेंट करें। अगर पेमेंट करने में कोई दिक्कत आ रही हो, तो कृपया हमसे संपर्क करें, ताकि हम उसे हल करने में मदद कर सकें।'
+        pre_due: '{days, plural, one {आपको याद दिलाना था कि इनवॉइस {invoice} की देय तारीख में # दिन बाकी है।} other {आपको याद दिलाना था कि इनवॉइस {invoice} की देय तारीख में # दिन बाकी हैं।}} हम पहले से सूचना दे रहे हैं, ताकि आपको पेमेंट की व्यवस्था करने में आसानी हो।'
+        stopped_days_overdue: '{days, plural, one {इनवॉइस {invoice} का आखिरी ऑटोमैटिक पेमेंट रिमाइंडर भेज दिया गया है। इसकी देय तारीख निकले # दिन हो चुका है।} other {इनवॉइस {invoice} का आखिरी ऑटोमैटिक पेमेंट रिमाइंडर भेज दिया गया है। इसकी देय तारीख निकले # दिन हो चुके हैं।}} शेड्यूल किए गए सभी रिमाइंडर भेजे जा चुके हैं। हमारा सुझाव है कि यह बकाया राशि पाने के लिए अब आप खुद फ़ॉलो-अप करें।'
+    stats:
+        overdue: '{count, plural, one {# ओवरड्यू} other {# ओवरड्यू}}'
+notifications:
+    integrations_count: '{count, plural, one {आपने # इंटिग्रेशन कॉन्फ़िगर किया है} other {आपने # इंटिग्रेशन कॉन्फ़िगर किए हैं}}'
+quote:
+    pdf:
+        valid_for_days: '{days, plural, one {# दिन तक मान्य} other {# दिन तक मान्य}}'
+saas:
+    overview:
+        trial_days_left: '{count, plural, one {आपके ट्रायल का # दिन बाकी है} other {आपके ट्रायल के # दिन बाकी हैं}}'
+    plan:
+        start_trial: '{count, plural, one {# दिन का ट्रायल शुरू करें} other {# दिन का ट्रायल शुरू करें}}'
+    trial_expired:
+        subtitle: 'आपका {days} दिन का ट्रायल {date} को खत्म हो गया। SolidInvoice का इस्तेमाल जारी रखने के लिए {price}/महीना पर अपनी सदस्यता ऐक्टिवेट करें।'
+    welcome:
+        cta_trial: '{count, plural, one {मेरा # दिन का मुफ़्त ट्रायल शुरू करें} other {मेरा # दिन का मुफ़्त ट्रायल शुरू करें}}'
+        plan_free_for: '{count, plural, one {# दिन मुफ़्त} other {# दिन मुफ़्त}}'
+        subtitle: '{count, plural, one {अपना कार्ड जोड़ें और SolidInvoice की सभी सुविधाएं पूरे # दिन मुफ़्त इस्तेमाल करें। ट्रायल खत्म होने तक आपसे कोई पैसा नहीं लिया जाएगा और उससे पहले इसे कभी भी रद्द किया जा सकता है।} other {अपना कार्ड जोड़ें और SolidInvoice की सभी सुविधाएं # दिन मुफ़्त इस्तेमाल करें। ट्रायल खत्म होने तक आपसे कोई पैसा नहीं लिया जाएगा और उससे पहले इसे कभी भी रद्द किया जा सकता है।}}'
+security:
+    two_factor:
+        settings:
+            backup:
+                available: '{count, plural, one {# कोड उपलब्ध} other {# कोड उपलब्ध}}'
+tax:
+    choice_label: '{name} ({rate}{compound, select, yes {, कंपाउंड} other {}}){category, select, Exempt { [टैक्स से छूट]} OutOfScope { [दायरे से बाहर]} ZeroRated { [ज़ीरो-रेटेड]} ReverseCharge { [रिवर्स चार्ज]} other {}}'

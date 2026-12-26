@@ -7,7 +7,7 @@
  # with this source code in the file LICENSE.
  #}
 
-{{ 'invoice.manual_reminder.heading'|trans({}, 'email')|upper }}
+{{ 'invoice.manual_reminder.heading'|trans({}, 'email')|upper_text }}
 
 {{ 'invoice.manual_reminder.message'|trans({'%invoice%': invoice.invoiceId}, 'email') }}
 

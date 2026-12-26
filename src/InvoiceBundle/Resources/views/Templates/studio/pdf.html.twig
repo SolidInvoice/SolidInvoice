@@ -24,7 +24,7 @@
 
 <div style="background-color: #f8fafc; padding: 24px 28px; margin-bottom: 24px; border-left: 4px solid #2e963a;">
     <div style="font-size: 9pt; color: #64748b; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 6px;">{{ 'invoice.template.studio.project_label'|trans }}</div>
-    <div style="font-size: 24pt; font-weight: bold; color: #0f172a; line-height: 1.1;">{{ invoice.client }} {{ 'invoice.template.studio.engagement'|trans }}</div>
+    <div style="font-size: 24pt; font-weight: bold; color: #0f172a; line-height: 1.1;">{{ 'invoice.template.studio.engagement'|trans({'%client%': invoice.client}) }}</div>
 </div>
 
 <table cellpadding="0" cellspacing="0" style="width: 100%; margin-bottom: 24px;">

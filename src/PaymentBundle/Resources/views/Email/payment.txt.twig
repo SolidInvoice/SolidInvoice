@@ -24,7 +24,7 @@
 
 {{ 'payment.details.method'|trans({}, 'email') }}: {{ payment.method.name ?? payment.method }}
 {{ 'payment.details.date'|trans({}, 'email') }}: {{ payment.created|format_datetime('long', 'short') }}
-{{ 'payment.details.status'|trans({}, 'email') }}: {{ payment.status.label }}
+{{ 'payment.details.status'|trans({}, 'email') }}: {{ payment.status.label|trans }}
 
 {% if payment.invoice is not empty %}
 {{ '-'|repeat(60) }}

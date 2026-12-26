@@ -37,7 +37,6 @@ use function min;
 readonly class RecurringSchedule
 {
     public function __construct(
-        private string $locale,
         private ClockInterface $clock,
         private TranslatorInterface $translator,
     ) {
@@ -79,7 +78,7 @@ readonly class RecurringSchedule
 
             if (match ($options->getType()) {
                 ScheduleRecurringType::DAILY => true,
-                ScheduleRecurringType::WEEKLY => in_array($date->dayOfWeek, $options->getDays(), true),
+                ScheduleRecurringType::WEEKLY => in_array($date->dayOfWeekIso - 1, $options->getDays(), true),
                 ScheduleRecurringType::MONTHLY => in_array($date->day, $options->getDays(), true),
                 ScheduleRecurringType::YEARLY => in_array($date->month, $options->getDays(), true),
             }) {
@@ -200,7 +199,10 @@ readonly class RecurringSchedule
             return '';
         }
 
-        $formatter = new NumberFormatter($this->locale, NumberFormatter::ORDINAL);
+        $locale = $this->translator->getLocale();
+        // These languages write a day of the month as a plain number: 毎月1日, not 毎月第1日.
+        $plainNumbers = in_array(explode('_', $locale)[0], ['bn', 'hi', 'id', 'ja', 'ko', 'ru', 'uk', 'vi', 'zh'], true);
+        $formatter = new NumberFormatter($locale, $plainNumbers ? NumberFormatter::DECIMAL : NumberFormatter::ORDINAL);
         $join = fn (array $items): string => Arr::join(
             $items,
             $this->translator->trans('invoice.recurring.frequency_summary.list_separator'),
@@ -210,7 +212,7 @@ readonly class RecurringSchedule
         return match ($type) {
             ScheduleRecurringType::DAILY => $this->translator->trans('invoice.recurring.frequency_summary.daily'),
             ScheduleRecurringType::WEEKLY => $this->translator->trans('invoice.recurring.frequency_summary.weekly', [
-                '%days%' => $join(array_map(fn ($day): string => $this->translator->trans('invoice.recurring.days.' . strtolower(($day instanceof WeekDay ? $day : WeekDay::from((int) $day))->name)), $days)),
+                '%days%' => $join(array_map(fn (int $day): string => $this->translator->trans('invoice.recurring.days.' . strtolower(WeekDay::from(($day + 1) % 7)->name)), $days)),
             ]),
             ScheduleRecurringType::MONTHLY => $this->translator->trans('invoice.recurring.frequency_summary.monthly', [
                 '%days%' => $join(array_map(static fn ($day): string => (string) $formatter->format((int) $day), $days)),

@@ -1,0 +1,64 @@
+client:
+    stats:
+        paid_count: '{count, plural, one {# đã thanh toán} other {# đã thanh toán}}'
+        pending_count: '{count, plural, one {# đang chờ} other {# đang chờ}}'
+company:
+    create:
+        trial_duration: '{years, plural, =0 {} one {# năm } other {# năm }}{months, plural, =0 {} one {# tháng } other {# tháng }}{days, plural, =0 {} one {# ngày} other {# ngày}}'
+custom_field:
+    delete_confirm: '{count, plural, =0 {Xóa {label}?} one {Xóa {label}? Có # bản ghi đang chứa giá trị của trường này. Các giá trị đó sẽ bị xóa vĩnh viễn.} other {Xóa {label}? Có # bản ghi đang chứa giá trị của trường này. Các giá trị đó sẽ bị xóa vĩnh viễn.}}'
+    form:
+        type:
+            locked: '{count, plural, one {Trường này đã có # giá trị nên không thể đổi loại. Nếu muốn đổi loại, hãy xóa rồi tạo lại trường.} other {Trường này đã có # giá trị nên không thể đổi loại. Nếu muốn đổi loại, hãy xóa rồi tạo lại trường.}}'
+    values: '{count, plural, one {# giá trị} other {# giá trị}}'
+dashboard:
+    charts:
+        revenue_subtitle: '{count, plural, one {# tháng gần nhất} other {# tháng gần nhất}}'
+    checklist:
+        tasks_remaining: '{count, plural, one {Còn # bước, bạn có thể làm khi nào rảnh} other {Còn # bước, bạn có thể làm khi nào rảnh}}'
+    hero:
+        currency_breakdown: '{count, plural, =1 {theo 1 loại tiền} other {tính riêng, mỗi loại tiền một dòng}}'
+datagrid:
+    selected: '{count, plural, one {mục đã chọn} other {mục đã chọn}}'
+feature:
+    trial_start: '{count, plural, one {Dùng thử {plan} miễn phí trong # ngày} other {Dùng thử {plan} miễn phí trong # ngày}}'
+invoice:
+    pdf:
+        due_in_days: '{days, plural, one {Đến hạn sau # ngày} other {Đến hạn sau # ngày}}'
+        overdue_by: '{days, plural, one {QUÁ HẠN # NGÀY} other {QUÁ HẠN # NGÀY}}'
+    recurring:
+        schedule_summary:
+            after: '{frequency}, từ {start} đến {end} ({count, plural, one {# lần} other {# lần}})'
+            never: '{frequency}, từ {start}'
+            'on': '{frequency}, từ {start} đến {end}'
+        view_all: '{count, plural, =1 {Xem # hóa đơn} other {Xem tất cả # hóa đơn}}'
+    reminder_email:
+        overdue_14: '{days, plural, one {Hóa đơn {invoice} đã quá hạn # ngày nhưng vẫn chưa được thanh toán.} other {Hóa đơn {invoice} đã quá hạn # ngày nhưng vẫn chưa được thanh toán.}} Đây là lời nhắc tự động cuối cùng của chúng tôi. Quý khách vui lòng thanh toán ngay để dịch vụ không bị gián đoạn. Nếu cần trao đổi về phương án thanh toán, xin quý khách liên hệ với chúng tôi.'
+        overdue_7: '{days, plural, one {Hóa đơn {invoice} hiện đã quá hạn # ngày.} other {Hóa đơn {invoice} hiện đã quá hạn # ngày.}} Kính mong quý khách thu xếp thanh toán trong thời gian sớm nhất. Nếu gặp vướng mắc trong việc thanh toán, xin quý khách liên hệ để chúng tôi hỗ trợ.'
+        pre_due: '{days, plural, one {Chúng tôi xin nhắc quý khách rằng hóa đơn {invoice} sẽ đến hạn thanh toán sau # ngày.} other {Chúng tôi xin nhắc quý khách rằng hóa đơn {invoice} sẽ đến hạn thanh toán sau # ngày.}} Chúng tôi gửi thông báo sớm để quý khách thuận tiện thu xếp thanh toán.'
+        stopped_days_overdue: '{days, plural, one {Lời nhắc thanh toán tự động cuối cùng đã được gửi cho hóa đơn {invoice}, hiện đã quá hạn # ngày.} other {Lời nhắc thanh toán tự động cuối cùng đã được gửi cho hóa đơn {invoice}, hiện đã quá hạn # ngày.}} Tất cả lời nhắc theo lịch đã được gửi. Bạn nên trực tiếp liên hệ với khách hàng để giải quyết khoản chưa thanh toán này.'
+    stats:
+        overdue: '{count, plural, one {# quá hạn} other {# quá hạn}}'
+notifications:
+    integrations_count: '{count, plural, one {Bạn đã cấu hình # tích hợp} other {Bạn đã cấu hình # tích hợp}}'
+quote:
+    pdf:
+        valid_for_days: '{days, plural, one {Có hiệu lực trong # ngày} other {Có hiệu lực trong # ngày}}'
+saas:
+    overview:
+        trial_days_left: '{count, plural, one {Còn # ngày dùng thử} other {Còn # ngày dùng thử}}'
+    plan:
+        start_trial: '{count, plural, one {Bắt đầu dùng thử # ngày} other {Bắt đầu dùng thử # ngày}}'
+    trial_expired:
+        subtitle: 'Thời gian dùng thử {days} ngày của bạn đã kết thúc vào ngày {date}. Hãy kích hoạt gói đăng ký với giá {price}/tháng để tiếp tục dùng SolidInvoice.'
+    welcome:
+        cta_trial: '{count, plural, one {Bắt đầu dùng thử miễn phí # ngày} other {Bắt đầu dùng thử miễn phí # ngày}}'
+        plan_free_for: '{count, plural, one {Miễn phí # ngày} other {Miễn phí # ngày}}'
+        subtitle: '{count, plural, one {Thêm thẻ để dùng miễn phí mọi tính năng của SolidInvoice trong # ngày. Chúng tôi chỉ tính phí khi hết thời gian dùng thử, và bạn có thể hủy bất cứ lúc nào trước đó.} other {Thêm thẻ để dùng miễn phí mọi tính năng của SolidInvoice trong # ngày. Chúng tôi chỉ tính phí khi hết thời gian dùng thử, và bạn có thể hủy bất cứ lúc nào trước đó.}}'
+security:
+    two_factor:
+        settings:
+            backup:
+                available: '{count, plural, one {Còn # mã} other {Còn # mã}}'
+tax:
+    choice_label: '{name} ({rate}{compound, select, yes {, tính chồng thuế} other {}}){category, select, Exempt { [không chịu thuế]} OutOfScope { [ngoài phạm vi tính thuế]} ZeroRated { [thuế suất 0%]} ReverseCharge { [bên mua nộp thuế]} other {}}'

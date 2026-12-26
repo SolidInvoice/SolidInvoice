@@ -1,0 +1,64 @@
+client:
+    stats:
+        paid_count: '{count, plural, one {#টি পরিশোধিত} other {#টি পরিশোধিত}}'
+        pending_count: '{count, plural, one {#টি অপেক্ষমাণ} other {#টি অপেক্ষমাণ}}'
+company:
+    create:
+        trial_duration: '{years, plural, =0 {} one {# বছর } other {# বছর }}{months, plural, =0 {} one {# মাস } other {# মাস }}{days, plural, =0 {} one {# দিন} other {# দিন}}'
+custom_field:
+    delete_confirm: '{count, plural, =0 {{label}: মুছে ফেলবেন?} one {{label}: মুছে ফেলবেন? #টি রেকর্ডে এই ফিল্ডের তথ্য আছে। তা স্থায়ীভাবে মুছে যাবে।} other {{label}: মুছে ফেলবেন? #টি রেকর্ডে এই ফিল্ডের তথ্য আছে। সেগুলি স্থায়ীভাবে মুছে যাবে।}}'
+    form:
+        type:
+            locked: '{count, plural, one {এই ফিল্ডে #টি তথ্য আছে, তাই ধরন বদলানো যাবে না। ধরন বদলাতে ফিল্ডটি মুছে আবার তৈরি করুন।} other {এই ফিল্ডে #টি তথ্য আছে, তাই ধরন বদলানো যাবে না। ধরন বদলাতে ফিল্ডটি মুছে আবার তৈরি করুন।}}'
+    values: '{count, plural, one {#টি তথ্য} other {#টি তথ্য}}'
+dashboard:
+    charts:
+        revenue_subtitle: '{count, plural, one {গত মাস} other {গত # মাস}}'
+    checklist:
+        tasks_remaining: '{count, plural, one {আর #টি ধাপ বাকি, সময় পেলে সেরে নিন} other {আর #টি ধাপ বাকি, সময় পেলে সেরে নিন}}'
+    hero:
+        currency_breakdown: '{count, plural, one {একটি মুদ্রায়} other {প্রতিটি মুদ্রা আলাদা লাইনে দেখানো হয়েছে}}'
+datagrid:
+    selected: '{count, plural, one {টি বেছে নেওয়া হয়েছে} other {টি বেছে নেওয়া হয়েছে}}'
+feature:
+    trial_start: '{count, plural, one {# দিন বিনামূল্যে {plan} ব্যবহার করুন} other {# দিন বিনামূল্যে {plan} ব্যবহার করুন}}'
+invoice:
+    pdf:
+        due_in_days: '{days, plural, one {পরিশোধের আর # দিন বাকি} other {পরিশোধের আর # দিন বাকি}}'
+        overdue_by: '{days, plural, one {# দিন ওভারডিউ} other {# দিন ওভারডিউ}}'
+    recurring:
+        schedule_summary:
+            after: '{start} থেকে {end} পর্যন্ত {frequency} ({count, plural, one {মোট # বার} other {মোট # বার}})'
+            never: '{start} থেকে {frequency}'
+            'on': '{start} থেকে {end} পর্যন্ত {frequency}'
+        view_all: '{count, plural, one {#টি ইনভয়েস দেখুন} other {সব #টি ইনভয়েস দেখুন}}'
+    reminder_email:
+        overdue_14: '{days, plural, one {ইনভয়েস {invoice} পরিশোধের শেষ তারিখ # দিন আগে পেরিয়ে গেছে, কিন্তু এখনো তা পরিশোধ করা হয়নি।} other {ইনভয়েস {invoice} পরিশোধের শেষ তারিখ # দিন আগে পেরিয়ে গেছে, কিন্তু এখনো তা পরিশোধ করা হয়নি।}} এটিই আমাদের শেষ স্বয়ংক্রিয় রিমাইন্ডার। সেবা যাতে বন্ধ না হয়, সেজন্য অবিলম্বে পেমেন্ট করা প্রয়োজন। পেমেন্টের ব্যবস্থা নিয়ে কথা বলতে চাইলে অনুগ্রহ করে আমাদের সঙ্গে যোগাযোগ করুন।'
+        overdue_7: '{days, plural, one {ইনভয়েস {invoice} পরিশোধের শেষ তারিখ # দিন আগে পেরিয়ে গেছে।} other {ইনভয়েস {invoice} পরিশোধের শেষ তারিখ # দিন আগে পেরিয়ে গেছে।}} অনুগ্রহ করে যত তাড়াতাড়ি সম্ভব পেমেন্ট করুন। পেমেন্ট করতে কোনো সমস্যা হলে আমাদের জানান, আমরা সমাধানে সাহায্য করব।'
+        pre_due: '{days, plural, one {মনে করিয়ে দিচ্ছি, ইনভয়েস {invoice} পরিশোধের আর # দিন বাকি।} other {মনে করিয়ে দিচ্ছি, ইনভয়েস {invoice} পরিশোধের আর # দিন বাকি।}} আপনি যাতে সুবিধামতো পেমেন্টের ব্যবস্থা করতে পারেন, তাই আগেই জানিয়ে রাখলাম।'
+        stopped_days_overdue: '{days, plural, one {ইনভয়েস {invoice} পরিশোধের শেষ তারিখ # দিন আগে পেরিয়ে গেছে এবং এর শেষ স্বয়ংক্রিয় পেমেন্ট রিমাইন্ডার পাঠানো হয়েছে।} other {ইনভয়েস {invoice} পরিশোধের শেষ তারিখ # দিন আগে পেরিয়ে গেছে এবং এর শেষ স্বয়ংক্রিয় পেমেন্ট রিমাইন্ডার পাঠানো হয়েছে।}} নির্ধারিত আর কোনো রিমাইন্ডার বাকি নেই। এই বকেয়া আদায়ে নিজে যোগাযোগ করার পরামর্শ দেওয়া হচ্ছে।'
+    stats:
+        overdue: '{count, plural, one {#টি ওভারডিউ} other {#টি ওভারডিউ}}'
+notifications:
+    integrations_count: '{count, plural, one {আপনার #টি ইন্টিগ্রেশন সেট আপ করা আছে} other {আপনার #টি ইন্টিগ্রেশন সেট আপ করা আছে}}'
+quote:
+    pdf:
+        valid_for_days: '{days, plural, one {আর # দিন বৈধ} other {আর # দিন বৈধ}}'
+saas:
+    overview:
+        trial_days_left: '{count, plural, one {আপনার ট্রায়ালের আর # দিন বাকি} other {আপনার ট্রায়ালের আর # দিন বাকি}}'
+    plan:
+        start_trial: '{count, plural, one {# দিনের ট্রায়াল শুরু করুন} other {# দিনের ট্রায়াল শুরু করুন}}'
+    trial_expired:
+        subtitle: 'আপনার {days} দিনের ট্রায়াল {date} তারিখে শেষ হয়েছে। SolidInvoice ব্যবহার চালিয়ে যেতে মাসে {price} দিয়ে সাবস্ক্রিপশন সক্রিয় করুন।'
+    welcome:
+        cta_trial: '{count, plural, one {আমার # দিনের ফ্রি ট্রায়াল শুরু করুন} other {আমার # দিনের ফ্রি ট্রায়াল শুরু করুন}}'
+        plan_free_for: '{count, plural, one {# দিন বিনামূল্যে} other {# দিন বিনামূল্যে}}'
+        subtitle: '{count, plural, one {কার্ড যোগ করুন আর SolidInvoice-এর সব ফিচার # দিন বিনামূল্যে ব্যবহার করুন। ট্রায়াল শেষ না হওয়া পর্যন্ত কোনো টাকা কাটা হবে না, আর তার আগে যেকোনো সময় বাতিল করতে পারবেন।} other {কার্ড যোগ করুন আর SolidInvoice-এর সব ফিচার # দিন বিনামূল্যে ব্যবহার করুন। ট্রায়াল শেষ না হওয়া পর্যন্ত কোনো টাকা কাটা হবে না, আর তার আগে যেকোনো সময় বাতিল করতে পারবেন।}}'
+security:
+    two_factor:
+        settings:
+            backup:
+                available: '{count, plural, one {#টি কোড আছে} other {#টি কোড আছে}}'
+tax:
+    choice_label: '{name} ({rate}{compound, select, yes {, চক্রবৃদ্ধি} other {}}){category, select, Exempt { [অব্যাহতিপ্রাপ্ত]} OutOfScope { [আওতার বাইরে]} ZeroRated { [শূন্য হার]} ReverseCharge { [রিভার্স চার্জ]} other {}}'

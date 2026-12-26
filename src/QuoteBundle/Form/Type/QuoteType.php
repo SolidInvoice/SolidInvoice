@@ -91,6 +91,7 @@ class QuoteType extends AbstractType
                 $field->add(
                     ClientAutocompleteType::class,
                     [
+                        'label' => 'label.client',
                         'attr' => [
                             'class' => 'client-select',
                         ],
@@ -219,7 +220,7 @@ class QuoteType extends AbstractType
         ]);
 
         $builder->add('terms');
-        $builder->add('notes', null, ['help' => 'billing.notes_help']);
+        $builder->add('notes', null, ['label' => 'quote.notes', 'help' => 'billing.notes_help']);
         $builder->add('total', HiddenMoneyType::class, ['currency' => $options['currency']]);
         $builder->add('baseTotal', HiddenMoneyType::class, ['currency' => $options['currency']]);
         $builder->add('tax', HiddenMoneyType::class, ['currency' => $options['currency']]);

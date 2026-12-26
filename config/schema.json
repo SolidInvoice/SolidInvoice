@@ -14841,7 +14841,7 @@
                                 "default": [
                                     "%kernel.project_dir%",
                                     ".",
-                                    "/usr/share/php"
+                                    "/opt/homebrew/Cellar/php@8.5/8.5.13/share/php@8.5/pear"
                                 ]
                             },
                             "sample_rate": {
@@ -15131,7 +15131,7 @@
                                         "default": [
                                             "%kernel.project_dir%",
                                             ".",
-                                            "/usr/share/php"
+                                            "/opt/homebrew/Cellar/php@8.5/8.5.13/share/php@8.5/pear"
                                         ]
                                     }
                                 ]
@@ -15143,7 +15143,7 @@
                             "prefixes": [
                                 "%kernel.project_dir%",
                                 ".",
-                                "/usr/share/php"
+                                "/opt/homebrew/Cellar/php@8.5/8.5.13/share/php@8.5/pear"
                             ],
                             "log_flush_threshold": null,
                             "metric_flush_threshold": null,

@@ -11,19 +11,22 @@ declare(strict_types=1);
  * with this source code in the file LICENSE.
  */
 
-use PHPUnit\Framework\TestCase;
 use SolidInvoice\CoreBundle\Feature\UpgradePromptProvider;
 use SolidInvoice\CoreBundle\Tests\Licensing\TestLicenseKeys;
 use SolidInvoice\SaasBundle\Feature\RequiredPlanLabelProvider;
 use SolidInvoice\SaasBundle\Form\Extension\FeatureRestrictedExtension as SaasFeatureRestrictedExtension;
 use SolidWorx\Platform\LicensingBundle\Client\LicensingClient;
 use SolidWorx\Platform\LicensingBundle\Token\TokenVerifier;
+use SolidWorx\Platform\NotificationBundle\Remote\FeedClient;
+use SolidWorx\Platform\NotificationBundle\Remote\FeedSynchronizer;
 use SolidWorx\Platform\PlatformBundle\Feature\FeatureGate;
 use SolidWorx\Platform\PlatformBundle\Feature\SubscriberResolver;
 use SolidWorx\Platform\SaasBundle\Feature\FeatureConfigRegistry;
 use Symfony\Component\DependencyInjection\Compiler\CompilerPassInterface;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
 use Symfony\Component\DependencyInjection\Loader\Configurator\ContainerConfigurator;
+use Symfony\Component\DependencyInjection\Reference;
+use Symfony\Component\HttpClient\MockHttpClient;
 
 return static function (ContainerConfigurator $containerConfigurator, ContainerBuilder $container): void {
     $parameters = $containerConfigurator->parameters();
@@ -54,9 +57,24 @@ return static function (ContainerConfigurator $containerConfigurator, ContainerB
         $services->alias('test.' . SaasFeatureRestrictedExtension::class, SaasFeatureRestrictedExtension::class);
     }
 
-    // TestLicenseKeys' secret key is public, so trusting it must never be one APP_ENV=test away on a real
-    // install: release builds are installed with --no-dev and have no PHPUnit.
-    if ($container->getParameter('app_mode') !== 'saas' && class_exists(TestCase::class)) {
+    // The notification feed is always on; in tests its client answers from this mock and trusts the test key.
+    // Fresh defaults: the $projectDir binding above would be reported unused by these services.
+    $services = $containerConfigurator->services();
+    $services->defaults()->public();
+    $services->set('test.notification.http_client', MockHttpClient::class);
+    $services->alias('test.' . FeedSynchronizer::class, FeedSynchronizer::class);
+
+    $container->addCompilerPass(new class() implements CompilerPassInterface {
+        public function process(ContainerBuilder $container): void
+        {
+            $container->getDefinition(FeedClient::class)->setArgument('$httpClient', new Reference('test.notification.http_client'));
+            $container->getDefinition('solidworx_platform.notification.payload_verifier')->setArgument('$publicKeys', [
+                TestLicenseKeys::KID => TestLicenseKeys::PUBLIC_KEY,
+            ]);
+        }
+    });
+
+    if ($container->getParameter('app_mode') !== 'saas') {
         // The licensing bundle's extension defines these services; a pass changes only the
         // arguments under test, so the rest of the bundle's wiring stays authoritative.
         $container->addCompilerPass(new class() implements CompilerPassInterface {

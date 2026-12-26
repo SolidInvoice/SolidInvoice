@@ -1,0 +1,2672 @@
+action:
+    activate: 'Kích hoạt'
+    archive: 'Lưu trữ'
+    back: 'Quay lại'
+    cancel: Hủy
+    change: 'Thay đổi'
+    close: Đóng
+    confirm: 'Xác nhận'
+    create: Tạo
+    delete: Xóa
+    edit: 'Chỉnh sửa'
+    reactivate: 'Kích hoạt lại'
+    save: Lưu
+    view: Xem
+affiliate:
+    card:
+        text: 'Nhận đến %earnings% mỗi năm cho mỗi khách hàng bạn giới thiệu.'
+        title: 'Giới thiệu nhận thưởng'
+    footer_link: 'Giới thiệu nhận thưởng'
+    page:
+        details:
+            commission:
+                text: 'Bạn nhận %commission% trên mọi khoản thanh toán cho SolidInvoice Cloud của khách hàng do bạn giới thiệu, không chỉ khoản đầu tiên. Với gói Business, mức thưởng lên đến %earnings% mỗi năm cho mỗi khách hàng. Người đăng ký nhưng không trả phí sẽ không được tính.'
+                title: 'Bạn nhận được gì'
+            payout:
+                text: 'Lemon Squeezy vận hành chương trình này thay chúng tôi: theo dõi lượt giới thiệu, hiển thị thu nhập trên trang tiếp thị liên kết và chi trả cho bạn.'
+                title: 'Bạn được chi trả như thế nào'
+            terms:
+                link: 'Đọc điều khoản tiếp thị liên kết'
+            title: 'Cách thức hoạt động của chương trình'
+            who:
+                text: 'Bất kỳ ai, dù bạn dùng SolidInvoice Cloud hay tự lưu trữ SolidInvoice.'
+                title: 'Ai có thể tham gia'
+    pitch:
+        cta: 'Tham gia chương trình tiếp thị liên kết'
+        lead: 'Giới thiệu khách hàng mới cho SolidInvoice Cloud và nhận %commission% trên mọi khoản thanh toán của họ, hết tháng này sang tháng khác. Người dùng tự lưu trữ cũng có thể tham gia.'
+        steps:
+            earn: 'Nhận %commission% trên mọi khoản thanh toán của họ'
+            join: 'Tham gia chương trình tiếp thị liên kết'
+            share: 'Chia sẻ liên kết giới thiệu của bạn'
+        title: 'Nhận đến %earnings% mỗi năm cho mỗi khách hàng bạn giới thiệu'
+    prompt:
+        not_now: 'Để sau'
+billing:
+    discount: 'Giảm giá'
+    due_date: 'Hạn thanh toán'
+    notes_help: 'Khách hàng sẽ không nhìn thấy ghi chú'
+    subtotal: 'Tạm tính'
+    tax: Thuế
+    total: 'Tổng cộng'
+    withholding: 'Khấu trừ và điều chỉnh'
+change_password:
+    form:
+        confirm_password: 'Nhập lại mật khẩu mới'
+        current_password: 'Mật khẩu hiện tại'
+        new_password: 'Mật khẩu mới'
+    requirements:
+        breach: 'Tránh dùng mật khẩu từng bị lộ trong các vụ rò rỉ dữ liệu'
+        length: 'Có ít nhất 8 ký tự'
+        mix: 'Kết hợp chữ cái, số và ký hiệu để tăng độ bảo mật'
+        title: 'Yêu cầu đối với mật khẩu'
+    section:
+        description: 'Nhập mật khẩu hiện tại rồi chọn mật khẩu mới'
+        title: 'Cập nhật mật khẩu'
+    subtitle: 'Cập nhật mật khẩu để giữ an toàn cho tài khoản'
+client:
+    address:
+        add: 'Thêm địa chỉ'
+        city: 'Thành phố'
+        country:
+            label: 'Quốc gia'
+            select: 'Chọn quốc gia'
+        delete: 'Xóa địa chỉ'
+        delete_confirm: 'Bạn có chắc muốn xóa địa chỉ này không?'
+        delete_confirm_inline: 'Bạn có chắc muốn xóa địa chỉ này không?'
+        edit: 'Chỉnh sửa địa chỉ'
+        empty_hint: 'Chưa có địa chỉ nào. Nhấp vào nút bên dưới để thêm.'
+        info: 'Thông tin địa chỉ'
+        label: 'Địa chỉ'
+        state: 'Tỉnh/Bang'
+        street1: 'Địa chỉ dòng 1'
+        street2: 'Địa chỉ dòng 2'
+        view_map: 'Xem bản đồ'
+        zip: 'Mã bưu chính'
+    addresses:
+        empty:
+            description: 'Thêm địa chỉ thanh toán hoặc giao hàng cho khách hàng này.'
+            title: 'Chưa có địa chỉ nào'
+    contact:
+        add: 'Thêm người liên hệ'
+        delete: 'Xóa người liên hệ'
+        delete_confirm: 'Bạn có chắc muốn xóa người liên hệ này không?'
+        delete_confirm_inline: 'Bạn có chắc muốn xóa người liên hệ này không?'
+        details:
+            email: Email
+        edit: 'Chỉnh sửa người liên hệ'
+        email:
+            label: Email
+        empty_hint: 'Nhấp vào nút bên dưới để thêm người liên hệ đầu tiên'
+        first_name:
+            label: Tên
+            placeholder: An
+        info: 'Thông tin liên hệ'
+        label: 'Người liên hệ'
+        last_name:
+            label: Họ
+            placeholder: Nguyễn
+    contacts:
+        empty:
+            description: 'Thêm người liên hệ để gửi hóa đơn và báo giá cho khách hàng này.'
+            title: 'Chưa có người liên hệ nào'
+        info:
+            list: 'Chọn người liên hệ để gửi %type%'
+    create:
+        success: 'Đã lưu khách hàng!'
+    custom_fields: 'Trường tùy chỉnh'
+    delete:
+        confirm:
+            message: 'Khách hàng này cùng mọi dữ liệu liên quan, bao gồm hóa đơn, báo giá và thanh toán, sẽ bị xóa vĩnh viễn. Không thể hoàn tác thao tác này.'
+            title: 'Xóa %name%?'
+    delete_invalid_csrf: 'Mã CSRF không hợp lệ'
+    delete_success: 'Đã xóa khách hàng'
+    form:
+        address_description: 'Thêm địa chỉ thanh toán hoặc giao hàng cho khách hàng này'
+        contact_description: 'Thêm ít nhất một người liên hệ cho khách hàng này'
+        currency:
+            empty_value: 'Mặc định của hệ thống'
+        currency_code:
+            label: 'Mã tiền tệ'
+        feature_gated:
+            generic: 'Tính năng này cần gói cao hơn. Nâng cấp ngay để sử dụng.'
+            upgrade: 'Nâng cấp ngay'
+            with_plan: 'Tính năng này có trong gói %plan%. Hãy nâng cấp để sử dụng.'
+        info_description: 'Thông tin cơ bản về doanh nghiệp của khách hàng'
+        name:
+            label: Tên
+            placeholder: 'Công ty ABC'
+        payment_terms:
+            help: 'Dùng để tính hạn thanh toán trên hóa đơn mới của khách hàng này.'
+            label: 'Điều khoản thanh toán'
+            placeholder: 'Mặc định của công ty (%terms%)'
+        subtitle: 'Thêm khách hàng mới để bắt đầu lập hóa đơn và báo giá'
+        tax_identifiers_description: 'Các mã số thuế của khách hàng (VAT, GSTIN, TIN, ABN...). Những mã này xuất hiện trên hóa đơn và báo giá bạn lập cho khách hàng.'
+        title:
+            add: 'Thêm khách hàng'
+            edit: 'Chỉnh sửa khách hàng - %client%'
+        website:
+            label: Website
+    grid:
+        create: 'Tạo khách hàng'
+        currency: 'Loại tiền'
+        outstanding_balance: 'Số tiền chưa thanh toán'
+        total_balance: 'Tổng số tiền'
+        website: Website
+    heading:
+        addresses: 'Địa chỉ'
+        contacts: 'Người liên hệ'
+    info: 'Thông tin khách hàng'
+    invoices:
+        empty:
+            description: 'Tạo hóa đơn khi bạn cần tính tiền với khách hàng này.'
+            title: 'Chưa có hóa đơn nào'
+    menu:
+        add: 'Thêm khách hàng'
+        create:
+            invoice: 'Tạo hóa đơn'
+            quote: 'Tạo báo giá'
+        list: 'Danh sách khách hàng'
+        main: 'Khách hàng'
+    modal:
+        add_contact: 'Thêm người liên hệ'
+        add_credit: 'Thêm số dư có'
+        credit:
+            amount: 'Số tiền'
+            tip: '<strong>Mẹo:</strong> Để trừ bớt, hãy thêm dấu “-” trước số tiền, ví dụ <code>%amount%</code>'
+    name: 'Tên khách hàng'
+    quotes:
+        empty:
+            description: 'Tạo báo giá để gửi mức giá đề xuất cho khách hàng này.'
+            title: 'Chưa có báo giá nào'
+    save: 'Lưu khách hàng'
+    stats:
+        active_clients: 'Khách hàng đang hoạt động'
+        archived_clients: 'Khách hàng đã lưu trữ'
+        credit: 'Số dư có'
+        income: 'Tổng thu nhập'
+        invoices: 'Hóa đơn'
+        outstanding: 'Chưa thanh toán'
+        outstanding_balance: 'Số tiền chưa thanh toán'
+        quotes: 'Báo giá'
+        tooltip:
+            total_outstanding: 'Tổng số hóa đơn chưa thanh toán của khách hàng này'
+            total_paid: 'Tổng số hóa đơn đã thanh toán của khách hàng này'
+        total_contacts: 'Tổng số người liên hệ'
+    tabs:
+        active: 'Đang hoạt động'
+        archived: 'Đã lưu trữ'
+    tax_identifiers:
+        add: 'Thêm mã số thuế'
+        info: 'Mã số thuế'
+    view:
+        actions:
+            add_contact: 'Thêm người liên hệ'
+            add_credit: 'Thêm số dư có'
+            create_invoice: 'Tạo hóa đơn'
+            create_quote: 'Tạo báo giá'
+        more_actions: 'Thao tác khác'
+        tabs:
+            info: 'Thông tin'
+            invoices: 'Hóa đơn'
+            payments: 'Thanh toán'
+            quotes: 'Báo giá'
+            receipts: 'Biên nhận'
+company:
+    country:
+        help: 'Nơi doanh nghiệp của bạn đặt trụ sở.'
+        label: 'Quốc gia'
+        placeholder: 'Chọn quốc gia'
+    create:
+        back: 'Quay lại'
+        cancel_anytime: 'Hủy bất cứ lúc nào'
+        checkout_after_create: 'Sau khi tạo công ty này, bạn sẽ chọn gói và tiến hành thanh toán.'
+        create_button: 'Tạo công ty'
+        currency_help: 'Tất cả hóa đơn và khoản thanh toán sẽ dùng loại tiền này'
+        free_title: 'Miễn phí mãi mãi. Không cần thẻ tín dụng.'
+        name_help: 'Tên này sẽ hiển thị trên hóa đơn và báo giá của bạn'
+        name_placeholder: 'ví dụ: Công ty ABC'
+        need_help: 'Bạn cần trợ giúp?'
+        payment_after_create: 'Bạn cần thanh toán để tạo công ty này.'
+        payment_required_title: 'Cần thanh toán'
+        self_hosted_text: 'Tạo bao nhiêu công ty tùy thích mà không tốn thêm chi phí. Dữ liệu của bạn, do bạn kiểm soát.'
+        self_hosted_title: 'Tự lưu trữ, tự làm chủ'
+        subtitle: 'Thiết lập không gian làm việc và bắt đầu quản lý việc kinh doanh chỉ trong vài phút'
+        then: 'Sau đó'
+        then_per_month: 'Sau đó %price%/tháng'
+        title: 'Tạo công ty của bạn'
+        trial_text: 'Dùng đầy đủ tính năng trong %duration%, hoàn toàn miễn phí. Không cần thẻ tín dụng.'
+        trial_text_paid: 'Dùng đầy đủ tính năng trong %duration%. Bạn cần nhập thông tin thanh toán để bắt đầu, nhưng sẽ không bị tính phí nếu hủy trước khi hết thời gian dùng thử.'
+        trial_title: 'Bắt đầu dùng thử miễn phí'
+        trial_title_paid: 'Bắt đầu dùng thử'
+        trial_used: 'Bạn đã sử dụng lượt dùng thử miễn phí.'
+        view_docs: 'Xem tài liệu hướng dẫn'
+    select:
+        click_to_access: 'Nhấp để truy cập'
+        create_button: 'Tạo công ty'
+        create_new: 'Tạo công ty mới'
+        create_new_help: 'Thiết lập thêm một không gian làm việc để quản lý doanh nghiệp khác'
+        subtitle: 'Chọn một công ty để tiếp tục'
+        welcome_back: 'Chào mừng %name% quay trở lại'
+contact:
+    email: Email
+custom_field:
+    add: 'Thêm trường'
+    badge:
+        client_visible: 'Khách hàng thấy được'
+        internal: 'Nội bộ'
+    empty: 'Chưa có trường tùy chỉnh nào. Hãy nhấp vào “Thêm trường” để tạo.'
+    flash:
+        created: 'Đã tạo trường tùy chỉnh.'
+        deleted: 'Đã xóa trường tùy chỉnh.'
+        invalid_csrf: 'Mã CSRF không hợp lệ. Vui lòng thử lại.'
+        updated: 'Đã cập nhật trường tùy chỉnh.'
+    form:
+        default_value:
+            help: 'Không bắt buộc. Giá trị này được điền sẵn vào bản ghi mới. Để trống nếu không cần giá trị mặc định.'
+            label: 'Giá trị mặc định'
+            placeholder: 'Không có giá trị mặc định'
+        field_label:
+            label: 'Tên trường'
+        option:
+            add: 'Thêm lựa chọn'
+            delete: 'Xóa lựa chọn'
+            hint: '(dùng cho trường chọn một và chọn nhiều)'
+            placeholder: 'Tên lựa chọn'
+        target:
+            help: 'Chọn nơi trường này xuất hiện.'
+            label: 'Áp dụng cho'
+        type:
+            label: Loại
+        visibility:
+            help: 'Trường nội bộ chỉ hiển thị trong trang quản lý. Trường mà khách hàng thấy được sẽ hiển thị cả trên PDF và bản xem trực tuyến.'
+            label: 'Chế độ hiển thị'
+    page:
+        edit_title: 'Chỉnh sửa trường tùy chỉnh'
+        new_title: 'Trường tùy chỉnh mới'
+    reorder:
+        handle: 'Kéo để sắp xếp lại'
+        hint: 'Kéo biểu tượng ở đầu mỗi dòng để sắp xếp lại các trường.'
+    tab:
+        client: 'Trường của khách hàng'
+        contact: 'Trường của người liên hệ'
+        invoice: 'Trường của hóa đơn'
+        quote: 'Trường của báo giá'
+    target:
+        client: 'Khách hàng'
+        contact: 'Người liên hệ'
+        invoice: 'Hóa đơn'
+        quote: 'Báo giá'
+    title: 'Trường tùy chỉnh'
+    type:
+        checkbox: 'Hộp kiểm'
+        date: Ngày
+        email: Email
+        multi_select: 'Chọn nhiều'
+        number: Số
+        select: 'Chọn một'
+        text: 'Văn bản'
+        textarea: 'Văn bản dài'
+        url: URL
+    visibility:
+        client_visible: 'Khách hàng thấy được'
+        internal: 'Chỉ nội bộ'
+custom_fields:
+    label: 'Trường tùy chỉnh'
+dashboard:
+    actions:
+        add_client: 'Thêm khách hàng'
+        create_invoice: 'Hóa đơn mới'
+        create_quote: 'Báo giá mới'
+        title: 'Thao tác nhanh'
+        view_payments: 'Thanh toán'
+    activity:
+        generated_from_recurring: '%invoice% đã được tạo tự động'
+        label:
+            invoice: 'Hóa đơn'
+            payment: 'Thanh toán'
+            quote: 'Báo giá'
+            recurring: 'Định kỳ'
+        no_activity: 'Chưa có hoạt động nào gần đây'
+        payment_for_invoice: 'đã nhận cho %invoice%'
+        sent_to_client: '%invoice% đã được gửi cho khách hàng'
+        title: 'Hoạt động gần đây'
+        view_all: 'Xem tất cả'
+        was_accepted: '%quote% đã được chấp nhận'
+        was_created: '%invoice% đã được tạo'
+        was_declined: '%quote% đã bị từ chối'
+    attention:
+        draft_invoices: 'Hóa đơn nháp'
+        draft_label: 'Bản nháp'
+        expiring_quotes: 'Báo giá sắp hết hạn'
+        no_items: 'Mọi việc đã xong! Hiện không có gì cần bạn xử lý.'
+        overdue_invoices: 'Hóa đơn quá hạn'
+        pending_quotes: 'Báo giá đang chờ'
+        showing: '%shown%/%total%'
+        title: 'Cần xử lý'
+        upcoming_recurring: 'Hóa đơn định kỳ sắp tới'
+        valid_until: 'Đến %date%'
+        view_all: 'Xem tất cả'
+    charts:
+        distribution_title: 'Trạng thái hóa đơn'
+        invoices: 'Hóa đơn'
+        no_data: 'Chưa có dữ liệu doanh thu'
+        no_data_hint: 'Khoản thanh toán bạn nhận được sẽ hiển thị tại đây'
+        no_invoices: 'Chưa có hóa đơn nào'
+        revenue_title: 'Xu hướng doanh thu'
+    checklist:
+        activate_subscription:
+            description: 'Chọn gói để duy trì tài khoản'
+            name: 'Kích hoạt gói đăng ký'
+        add_product:
+            description: 'Thêm sản phẩm hoặc dịch vụ để dùng lại trên hóa đơn và báo giá'
+            name: 'Thêm sản phẩm'
+        add_tax_rate:
+            description: 'Thiết lập thuế suất cho hóa đơn'
+            name: 'Thêm thuế suất'
+        banner_description: 'Các bước này giúp bạn thiết lập thông tin công ty, logo, thuế suất và phương thức thanh toán. Bạn có thể bỏ qua bước bất kỳ và quay lại sau.'
+        banner_title: 'Một vài mục cần thiết lập'
+        complete: 'Hoàn tất'
+        completed: 'Đã hoàn tất'
+        configure_payment_gateway:
+            description: 'Nhận thanh toán trực tuyến từ khách hàng'
+            name: 'Cấu hình cổng thanh toán'
+        create_client:
+            description: 'Thêm khách hàng để bắt đầu lập hóa đơn'
+            name: 'Tạo khách hàng đầu tiên'
+        create_company:
+            description: 'Đã lưu thông tin doanh nghiệp của bạn'
+            name: 'Tạo công ty của bạn'
+        customize_settings:
+            description: 'Thiết lập thông tin doanh nghiệp và các tùy chọn'
+            name: 'Tùy chỉnh cài đặt công ty'
+        dismiss: 'Ẩn danh sách'
+        dismiss_confirm: 'Danh sách này sẽ bị ẩn vĩnh viễn và không xuất hiện lại. Nếu cần, bạn vẫn có thể mở các trang thiết lập trong phần cài đặt.'
+        dismiss_confirm_title: 'Ẩn danh sách việc cần thiết lập?'
+        dismissed_message: 'Đã ẩn danh sách việc cần thiết lập.'
+        items_title: 'Việc cần thiết lập'
+        percent_complete: 'Đã hoàn tất %percentage% phần trăm'
+        remaining: 'Còn lại'
+        send_invoice:
+            description: 'Tạo và gửi hóa đơn cho khách hàng'
+            name: 'Gửi hóa đơn đầu tiên'
+        status:
+            completed: 'Đã hoàn tất'
+            not_started: 'Chưa bắt đầu'
+        subtitle: 'Đã hoàn tất %completed%/%total% việc'
+        success_message: 'Bạn đã thiết lập xong mọi thứ và thông tin đã được lưu. Từ giờ, bạn chỉ việc lập hóa đơn.'
+        success_title: 'Mọi thứ đã sẵn sàng'
+        title: 'Bắt đầu với SolidInvoice'
+        upload_logo:
+            description: 'Thêm logo của bạn vào hóa đơn và báo giá'
+            name: 'Tải logo công ty lên'
+        view_checklist: 'Xem danh sách việc cần thiết lập'
+        view_progress: 'Xem tiến độ thiết lập'
+    create:
+        client: 'Khách hàng'
+        invoice: 'Hóa đơn'
+        quote: 'Báo giá'
+    distribution:
+        status:
+            cancelled: 'Đã hủy'
+            draft: 'Bản nháp'
+            overdue: 'Quá hạn'
+            paid: 'Đã thanh toán'
+            pending: 'Đang chờ'
+    error:
+        body: 'Không tải được dữ liệu này nên các con số tại đây chưa đầy đủ. Hóa đơn và khoản thanh toán của bạn vẫn an toàn. Hãy thử lại sau giây lát; nếu vẫn không được, hãy xem chi tiết trong nhật ký máy chủ.'
+        retry: 'Thử lại'
+        title: 'Không tải được nội dung này'
+    hero:
+        outstanding: 'Chưa thanh toán'
+        overdue: 'Quá hạn'
+        this_month: 'Tháng này'
+        total_revenue: 'Tổng doanh thu'
+    title: 'Tổng quan'
+datagrid:
+    actions: 'Thao tác'
+    all: 'Tất cả'
+    apply: 'Áp dụng'
+    bulk_actions: 'Thao tác hàng loạt'
+    clear: 'Xóa bộ lọc'
+    clear_selection: 'Bỏ chọn'
+    columns:
+        label: Cột
+        reset: 'Khôi phục mặc định'
+        toggle: 'Hiện/ẩn cột'
+    confirm:
+        batch: 'Bạn có chắc muốn thực hiện thao tác này với các mục đã chọn không?'
+        single: 'Bạn có chắc muốn thực hiện thao tác này không?'
+    currency:
+        system_default: 'Mặc định của hệ thống (%currency%)'
+    current_page: '(trang hiện tại)'
+    empty:
+        client:
+            description: 'Thêm những cá nhân và công ty bạn cần tính tiền. Khi đã có khách hàng, bạn có thể gửi hóa đơn hoặc báo giá cho họ chỉ trong vài giây.'
+            title: 'Chưa có khách hàng nào'
+        invoice:
+            description: 'Tạo và gửi hóa đơn đầu tiên trong chưa đầy một phút. Khi bật thanh toán trực tuyến, khách hàng có thể trả tiền ngay trên hóa đơn.'
+            title: 'Chưa có hóa đơn nào'
+        payment:
+            create: 'Tạo hóa đơn'
+            description: 'Khoản thanh toán sẽ xuất hiện tại đây khi khách hàng trả tiền hóa đơn. Hãy gửi hóa đơn để bắt đầu nhận tiền.'
+            title: 'Chưa có khoản thanh toán nào'
+        product:
+            description: 'Lưu sản phẩm, dịch vụ của bạn một lần, sau đó thêm vào hóa đơn và báo giá chỉ bằng một cú nhấp.'
+            title: 'Chưa có sản phẩm nào'
+        quote:
+            description: 'Gửi một báo giá chỉn chu để giành được công việc. Khi khách hàng chấp nhận, báo giá trở thành hóa đơn chỉ bằng một cú nhấp.'
+            title: 'Chưa có báo giá nào'
+    expand: 'Mở rộng'
+    expand_row: 'Mở rộng hàng'
+    export:
+        format:
+            csv:
+                hint: 'Mở được bằng bảng tính'
+                label: CSV
+            json:
+                hint: 'Dành cho máy đọc'
+                label: JSON
+            xml:
+                hint: 'Đánh dấu có cấu trúc'
+                label: XML
+        label: 'Xuất dữ liệu'
+        subtitle: 'Chọn định dạng để tải xuống kết quả đã lọc.'
+    filter:
+        choose: 'Chọn một giá trị'
+        date_range:
+            end: 'Ngày kết thúc'
+            from: 'Từ: %date%'
+            start: 'Ngày bắt đầu'
+            to: 'Đến: %date%'
+        remove: 'Nhấp để xóa'
+    filters: 'Bộ lọc'
+    flash:
+        not_found: 'Không tìm thấy thao tác.'
+        not_implemented: 'Thao tác chưa được hỗ trợ.'
+        select_one: 'Vui lòng chọn ít nhất một mục.'
+        success: 'Thành công'
+    footer:
+        showing: 'Hiển thị %start% - %end% trong tổng số %total% kết quả'
+    items_per_page: 'Số mục mỗi trang'
+    more_actions: 'Thao tác khác'
+    no_results:
+        empty: 'Hãy bắt đầu bằng cách tạo mục đầu tiên.'
+        filtered: 'Hãy thử thay đổi từ khóa tìm kiếm hoặc bộ lọc.'
+        label: 'Không tìm thấy kết quả nào'
+    per_page: 'Hiển thị'
+    search:
+        label: 'Tìm kiếm'
+        placeholder: 'Tìm kiếm...'
+    select_all: 'Chọn tất cả'
+    select_row: 'Chọn hàng'
+email_verification:
+    banner:
+        message: 'Một số tính năng (gửi hóa đơn, kích hoạt hóa đơn định kỳ) sẽ bị tắt cho đến khi bạn xác minh địa chỉ email. Hãy tìm liên kết xác minh trong hộp thư đến.'
+        title: 'Xác minh email của bạn'
+    blocked:
+        activate_recurring_invoice: 'Vui lòng xác minh địa chỉ email trước khi kích hoạt hóa đơn định kỳ này.'
+    flash:
+        send_invoice: 'Vui lòng xác minh địa chỉ email trước khi gửi hóa đơn. Hãy tìm liên kết xác minh trong hộp thư đến.'
+        send_quote: 'Vui lòng xác minh địa chỉ email trước khi gửi báo giá. Hãy tìm liên kết xác minh trong hộp thư đến.'
+        send_receipt: 'Vui lòng xác minh địa chỉ email trước khi gửi biên nhận. Hãy tìm liên kết xác minh trong hộp thư đến.'
+        send_reminder: 'Vui lòng xác minh địa chỉ email trước khi gửi lời nhắc thanh toán. Hãy tìm liên kết xác minh trong hộp thư đến.'
+    tooltip:
+        send_invoice: 'Vui lòng xác minh địa chỉ email trước khi gửi hóa đơn này.'
+exception:
+    403:
+        text: 'Bạn không có quyền xem trang này.'
+        title: 'Truy cập bị từ chối'
+    404:
+        text: 'Chúng tôi không tìm thấy trang bạn cần.'
+        title: 'Không tìm thấy trang'
+    500:
+        text: 'Hệ thống của chúng tôi đang gặp sự cố. Vui lòng thử lại sau giây lát.'
+        title: 'Lỗi máy chủ nội bộ'
+    action:
+        dashboard: 'Đến trang tổng quan'
+        sign_in: 'Đăng nhập'
+    generic:
+        text: 'Đã xảy ra lỗi ngoài dự kiến. Vui lòng thử lại.'
+        title: 'Rất tiếc, đã xảy ra lỗi'
+export:
+    actions: 'Thao tác'
+    completed: 'Hoàn tất'
+    download: 'Tải xuống'
+    email:
+        archive_size: 'Dung lượng tệp nén'
+        archive_size_value: '%size% MB'
+        auth_note: 'Để dùng liên kết tải xuống này, bạn cần đăng nhập bằng tài khoản đã yêu cầu xuất dữ liệu.'
+        details: 'Chi tiết'
+        download_export: 'Tải dữ liệu xuống'
+        download_link: 'Tải xuống dữ liệu đã xuất'
+        ready: 'Dữ liệu bạn yêu cầu xuất đã sẵn sàng'
+        ready_body: 'Toàn bộ dữ liệu bạn yêu cầu đã được xuất xong. Tệp nén gồm một tệp cho mỗi loại dữ liệu và một tệp kê khai mô tả nội dung.'
+        ready_heading: 'Dữ liệu đã sẵn sàng để tải xuống'
+        requested: 'Thời điểm yêu cầu'
+    empty: 'Bạn chưa yêu cầu xuất dữ liệu lần nào.'
+    failed_generic: 'Không xuất được dữ liệu. Vui lòng thử lại hoặc liên hệ với bộ phận hỗ trợ nếu lỗi vẫn tiếp diễn.'
+    format: 'Định dạng'
+    history_title: 'Lịch sử xuất dữ liệu'
+    request_button: 'Yêu cầu xuất dữ liệu'
+    request_help: 'Dữ liệu được xuất ở chế độ nền. Bạn sẽ nhận được email kèm liên kết tải xuống khi tệp nén đã sẵn sàng.'
+    request_title: 'Yêu cầu xuất dữ liệu mới'
+    requested: 'Thời điểm yêu cầu'
+    size: 'Dung lượng'
+    title: 'Xuất dữ liệu'
+feature:
+    automated_reminders:
+        bullets:
+            1: 'Tùy chỉnh tần suất nhắc'
+            2: 'Nội dung email riêng cho từng giai đoạn'
+            3: 'Tự động dừng khi khách thanh toán'
+        description: 'Không còn phải tự mình đòi tiền từng hóa đơn. SolidInvoice nhắc khách hàng theo lịch bạn chọn cho đến khi họ thanh toán.'
+        headline: 'Nhắc thanh toán tự động'
+    available_on_plan: 'Có trong gói %plan% trở lên.'
+    contact_admin: 'Hãy liên hệ với quản trị viên để bật tính năng này.'
+    custom_branding:
+        bullets:
+            1: 'Logo riêng trên báo giá, hóa đơn và email'
+            2: 'Ẩn dòng “Được cung cấp bởi SolidInvoice”'
+            3: 'Cổng khách hàng mang thương hiệu của bạn'
+        description: 'Thay thương hiệu SolidInvoice trên cổng khách hàng, PDF và email để khách hàng luôn thấy thương hiệu của bạn.'
+        headline: 'Mang thương hiệu của riêng bạn'
+    custom_domain:
+        bullets:
+            1: 'Trỏ CNAME từ bất kỳ tên miền nào của bạn'
+            2: 'Chứng chỉ TLS tự động'
+            3: 'Cổng khách hàng và liên kết email mang thương hiệu của bạn'
+        description: 'Mở cổng khách hàng từ billing.yourcompany.com thay vì tên miền phụ của SolidInvoice. Khách hàng sẽ nhận ra sự chuyên nghiệp này.'
+        headline: 'Dùng tên miền của riêng bạn'
+    custom_fields:
+        bullets:
+            1: 'Trường tùy chỉnh cho khách hàng, người liên hệ, hóa đơn và báo giá'
+            2: 'Chỉ dùng nội bộ hoặc hiển thị cho khách hàng trên PDF'
+            3: 'Tự động sao chép sang hóa đơn định kỳ và khi chuyển báo giá thành hóa đơn'
+        description: 'Thêm trường riêng cho khách hàng, người liên hệ, hóa đơn và báo giá để theo dõi mã dự án, số đơn đặt hàng hay bất kỳ thông tin nào bạn cần khi lập hóa đơn.'
+        headline: 'Lưu những dữ liệu quan trọng với bạn'
+    custom_templates:
+        bullets:
+            1: 'Bộ sưu tập mẫu thiết kế ngày càng phong phú'
+            2: 'Chọn một lần, áp dụng cho cả hóa đơn và báo giá'
+            3: 'Đồng nhất trên PDF, email và trang web'
+        description: 'Chọn một mẫu thiết kế chuyên nghiệp cho hóa đơn và báo giá. Mẫu được áp dụng ở mọi nơi khách hàng nhìn thấy: PDF, email và cổng khách hàng.'
+        headline: 'Nổi bật với các mẫu thiết kế chuyên nghiệp'
+    invoices_per_month:
+        bullets:
+            1: 'Nhiều hóa đơn hơn mỗi tháng (hoặc không giới hạn)'
+            2: 'Không bị chặn vào cuối tháng'
+            3: 'Hóa đơn định kỳ vẫn chạy đều'
+        description: 'Lập hóa đơn không gián đoạn. Các gói cao hơn nâng giới hạn hằng tháng để dòng tiền của bạn không phải chờ đợi.'
+        headline: 'Đã đạt giới hạn hóa đơn hằng tháng'
+    mcp_access:
+        bullets:
+            1: 'Máy chủ Model Context Protocol tích hợp sẵn'
+            2: 'Cấp quyền cho tác nhân theo phạm vi, kiểu OAuth'
+            3: 'Hoạt động với Claude, Cursor, Cline và nhiều công cụ khác'
+        description: 'Cho phép Claude, Cursor hoặc bất kỳ tác nhân nào hỗ trợ MCP truy cập an toàn vào dữ liệu SolidInvoice để lập báo giá, hóa đơn và báo cáo thay bạn.'
+        headline: 'Để tác nhân AI làm việc cho bạn'
+    multi_currency:
+        bullets:
+            1: 'Chọn loại tiền riêng cho từng khách hàng'
+            2: 'Tính tiền chính xác, không sai số dấu phẩy động'
+            3: 'Báo cáo được quy đổi về loại tiền chính của bạn'
+        description: 'Lập báo giá và hóa đơn theo loại tiền của từng khách hàng, với số tiền luôn được xử lý chính xác từ đầu đến cuối.'
+        headline: 'Lập hóa đơn bằng loại tiền của khách hàng'
+    online_payments:
+        bullets:
+            1: 'Stripe, PayPal và các cổng thanh toán khác của Payum'
+            2: 'Dùng khóa thanh toán của chính bạn'
+            3: 'Tự động đánh dấu hóa đơn đã thanh toán khi nhận được tiền'
+        description: 'Thêm nút “Thanh toán ngay” vào mọi hóa đơn bằng khóa Stripe hoặc PayPal của chính bạn. Bạn vẫn trực tiếp làm việc với nhà cung cấp dịch vụ thanh toán.'
+        headline: 'Nhận thanh toán trực tuyến'
+    products:
+        bullets:
+            1: 'Chỉ cần lưu tên, mô tả và giá một lần'
+            2: 'Thêm vào hóa đơn và báo giá bằng một cú nhấp'
+            3: 'Sửa sản phẩm mà không ảnh hưởng đến chứng từ cũ'
+        description: 'Lưu sản phẩm, dịch vụ của bạn rồi thêm vào hóa đơn và báo giá bằng một cú nhấp, thay vì lần nào cũng nhập lại.'
+        headline: 'Lập hóa đơn nhanh hơn với sản phẩm đã lưu'
+    quotes:
+        bullets:
+            1: 'Báo giá PDF mang thương hiệu của bạn'
+            2: 'Chuyển thành hóa đơn bằng một cú nhấp'
+            3: 'Theo dõi báo giá đã gửi, đã xem và đã chấp nhận'
+        description: 'Giành được nhiều việc hơn với báo giá chỉn chu, mang thương hiệu của bạn và trở thành hóa đơn ngay khi được chấp nhận.'
+        headline: 'Gửi báo giá chuyên nghiệp'
+    recurring_invoices:
+        bullets:
+            1: 'Lịch hằng ngày, hằng tuần, hằng tháng hoặc tùy chỉnh'
+            2: 'Tự động gửi ngay trong ngày tạo'
+            3: 'Tạm dừng, tiếp tục hoặc kết thúc bất cứ lúc nào'
+        description: 'Thiết lập một lần, nhận tiền mỗi tháng. Hóa đơn định kỳ phù hợp với hợp đồng dài hạn, gói thuê bao và mọi công việc lặp lại.'
+        headline: 'Hóa đơn định kỳ hoàn toàn tự động'
+    rest_api_access:
+        bullets:
+            1: 'REST API đầy đủ (JSON-LD, HAL, JSON, XML)'
+            2: 'Token API có thể thu hồi'
+            3: 'Tích hợp với Zapier, n8n hoặc mã của riêng bạn'
+        description: 'Kết nối SolidInvoice với hệ thống của bạn: đồng bộ khách hàng, đẩy hóa đơn và tự động hóa việc lập hóa đơn từ bất cứ đâu.'
+        headline: 'Truy cập bằng mã lệnh qua REST API'
+    team_seats:
+        bullets:
+            1: 'Nhiều người dùng, phân quyền theo vai trò'
+            2: 'Dùng chung lịch sử khách hàng và hóa đơn'
+            3: 'Nhật ký hoạt động của từng người dùng'
+        description: 'Mời đồng nghiệp vào SolidInvoice để việc báo giá, lập hóa đơn và theo dõi không còn dồn lên một người.'
+        headline: 'Mời đội ngũ của bạn'
+    total_clients:
+        bullets:
+            1: 'Nhiều khách hàng hơn (hoặc không giới hạn)'
+            2: 'Cách làm việc như cũ, không cần chuyển dữ liệu'
+            3: 'Nâng hoặc hạ cấp gói bất cứ lúc nào'
+        description: 'Quản lý nhiều khách hàng hơn mà không cần tách thành nhiều tài khoản. Hãy nâng cấp để tiếp tục thêm khách hàng khi doanh nghiệp phát triển.'
+        headline: 'Đã đạt giới hạn khách hàng'
+    trial_move_up: 'Thêm %plan% vào thời gian dùng thử'
+    trial_start_short: 'Dùng thử %plan% miễn phí'
+    upgrade_required: 'Cần nâng cấp để dùng tính năng này'
+    upgrade_to: 'Nâng cấp lên %plan%'
+    view_all_plans: 'Xem tất cả các gói'
+flash:
+    company_deleted: 'Đã xóa công ty.'
+    template_already_unlocked: 'Mẫu này đã được mở khóa.'
+forgot_password:
+    check_email:
+        content: "Chúng tôi đã gửi cho bạn một email. Hãy nhấp vào liên kết trong email để đặt lại mật khẩu.\n\nNếu không nhận được email, hãy kiểm tra thư mục thư rác hoặc thử lại.\n"
+        expiry: 'Liên kết này sẽ hết hạn sau %tokenLifetime%'
+        heading: 'Kiểm tra email của bạn'
+        title: 'Đã gửi email'
+    request:
+        back_to_login: 'Quay lại trang đăng nhập'
+        description: 'Bạn quên mật khẩu? Hãy nhập email để đặt lại mật khẩu.'
+        heading: 'Bạn quên mật khẩu?'
+        submit: 'Đặt lại mật khẩu'
+        title: 'Bạn quên mật khẩu?'
+        username: 'Địa chỉ email'
+    reset:
+        heading: 'Đặt lại mật khẩu của bạn'
+        title: 'Đặt lại mật khẩu'
+form:
+    address: 'Địa chỉ'
+    placeholder:
+        address_line: 'Căn hộ, phòng, tòa nhà...'
+        choose: Chọn...
+        choose_currency: 'Chọn loại tiền'
+        city: 'Thành phố'
+        postal_code: 'Mã bưu chính'
+        state_province: Tỉnh/Bang
+        street: '123 đường Lê Lợi'
+        vat_example: 'ví dụ: GB123456789'
+    validate: 'Kiểm tra'
+    validate_vat: 'Kiểm tra mã số VAT (chỉ các nước EU)'
+installation:
+    already_installed: 'Ứng dụng đã được cài đặt'
+    database:
+        choose:
+            message: 'Nếu bạn không chắc nên dùng cơ sở dữ liệu nào, chúng tôi khuyên dùng %sqlite%. Loại này không cần cài đặt hay cấu hình thêm và phù hợp với các doanh nghiệp vừa và nhỏ.'
+            title: 'Chọn kết nối cơ sở dữ liệu'
+        driver: 'Trình điều khiển'
+        drivers:
+            sqlite: 'Cơ sở dữ liệu nhúng (SQLite)'
+        host: 'Máy chủ'
+        name: 'Tên cơ sở dữ liệu'
+        password: 'Mật khẩu'
+        port: Cổng
+        recommended: 'Khuyên dùng'
+        select_driver: 'Chọn trình điều khiển cơ sở dữ liệu'
+        type: 'Loại cơ sở dữ liệu'
+        user: 'Tên người dùng'
+    finish_page:
+        add_clients:
+            description: 'Bắt đầu bằng việc thêm khách hàng và thông tin liên hệ của họ'
+            title: 'Thêm khách hàng'
+        all_set: 'Mọi thứ đã sẵn sàng! Hãy bắt đầu quản lý hóa đơn của bạn.'
+        configure_settings:
+            description: 'Tùy chỉnh thông tin công ty và các tùy chọn'
+            title: 'Cấu hình cài đặt'
+        create_invoice:
+            description: 'Tạo hóa đơn chuyên nghiệp đầu tiên chỉ trong vài giây'
+            title: 'Tạo hóa đơn'
+        launch: 'Mở SolidInvoice'
+        subtitle: 'Chúc mừng! SolidInvoice đã được cài đặt và cấu hình thành công.'
+        summary:
+            admin: 'Tài khoản quản trị viên của bạn đã sẵn sàng'
+            database: 'Cơ sở dữ liệu đã được tạo và cấu hình'
+            migrations: 'Đã chạy tất cả migration cần thiết'
+            secret: 'Ứng dụng được bảo mật bằng một khóa bí mật riêng'
+            title: 'Tóm tắt cài đặt'
+        title: 'Cài đặt hoàn tất!'
+        whats_next: 'Tiếp theo là gì?'
+    flow:
+        database_config: 'Cơ sở dữ liệu'
+        finish: 'Hoàn tất'
+        install: 'Cài đặt'
+        review: 'Xem lại'
+        start: 'Bắt đầu'
+        system_requirements: 'Yêu cầu hệ thống'
+        user_account: 'Tài khoản người dùng'
+    label: 'Cài đặt'
+    process:
+        step:
+            admin_user: 'Đang tạo tài khoản quản trị'
+            build_id: 'Đang tạo mã bản dựng'
+            createdb: 'Đang tạo cơ sở dữ liệu'
+            migrations: 'Đang tạo lược đồ cơ sở dữ liệu'
+            secret: 'Đang tạo khóa bí mật'
+        title:
+            busy: 'Đang cài đặt...'
+            complete: 'Cài đặt hoàn tất'
+    process_page:
+        connection_lost: 'Mất kết nối hoặc có bước không hoàn tất được'
+        error: 'Lỗi: %message%'
+        hide_logs: 'Ẩn nhật ký'
+        retry: 'Thử lại'
+        view_logs: 'Xem nhật ký'
+    progress_complete: 'Hoàn thành %progress%%'
+    progress_log:
+        admin_user_created: 'Đã tạo tài khoản quản trị'
+        admin_user_exists: 'Tài khoản quản trị đã tồn tại, bỏ qua bước tạo'
+        build_id_generated: 'Đã tạo mã bản dựng: %build_id%'
+        database_created: 'Đã tạo cơ sở dữ liệu “%database%”'
+        schema_up_to_date: 'Lược đồ cơ sở dữ liệu đã là bản mới nhất.'
+    requirements:
+        all_met: 'Hệ thống đáp ứng mọi yêu cầu'
+        all_met_message: 'Bạn có thể tiếp tục cài đặt.'
+        mandatory: 'Bắt buộc'
+        message: 'Vui lòng đảm bảo hệ thống đáp ứng các yêu cầu tối thiểu trước khi tiếp tục.'
+        not_met: 'Một số yêu cầu chưa được đáp ứng'
+        optional: 'Khuyên dùng'
+    requirements_check:
+        gd:
+            help: 'Cài đặt phần mở rộng PHP GD'
+            test: 'Cần có phần mở rộng GD để tạo hóa đơn và báo giá PDF'
+        mbstring:
+            help: 'Cài đặt phần mở rộng PHP mbstring'
+            test: 'Cần có phần mở rộng mbstring để tạo hóa đơn và báo giá PDF'
+        openssl:
+            help: 'Cài đặt và bật phần mở rộng <strong>Openssl</strong>.'
+            test: 'Phải nạp openssl'
+        php_version:
+            help: 'Bạn đang chạy PHP phiên bản “<strong>%installed%</strong>”, nhưng SolidInvoice cần tối thiểu PHP “<strong>%required%</strong>”. Trước khi dùng SolidInvoice, hãy nâng cấp PHP, tốt nhất là lên phiên bản mới nhất.'
+            test: 'Phiên bản PHP phải từ %required% trở lên (đang cài %installed%)'
+        writable_dir:
+            help: 'Cấp quyền ghi vào thư mục “%dir%” cho người dùng của máy chủ web.'
+            test: 'Thư mục “%dir%” phải cho phép ghi'
+    requirements_page:
+        cache_directory: 'Thư mục bộ nhớ đệm'
+        config_directory: 'Thư mục cấu hình'
+        current_user: 'Người dùng hiện tại'
+        edit_config_hint: 'Chỉnh sửa tệp này để thay đổi cài đặt PHP'
+        log_directory: 'Thư mục nhật ký'
+        max_execution_time: 'Thời gian thực thi tối đa'
+        memory_limit: 'Giới hạn bộ nhớ'
+        operating_system: 'Hệ điều hành'
+        php_config_file: 'Tệp cấu hình PHP'
+        php_version: 'Phiên bản PHP'
+        recommended: 'Khuyên dùng'
+        required: 'Bắt buộc'
+        status:
+            failed: 'Không đạt'
+            passed: Đạt
+            warning: 'Cảnh báo'
+        system_information: 'Thông tin hệ thống'
+        upload_max_size: 'Dung lượng tải lên tối đa'
+        web_server: 'Máy chủ web'
+    review:
+        admin_account: 'Tài khoản quản trị viên'
+        disabled: 'Đã tắt'
+        enabled: 'Đã bật'
+        language: 'Ngôn ngữ'
+        message: 'Vui lòng xem lại thông tin bên dưới. Khi bạn tiếp tục, quá trình cài đặt sẽ bắt đầu với các thiết lập này.'
+        telemetry: 'Thống kê sử dụng'
+        title: 'Xem lại cấu hình cài đặt'
+    start:
+        begin: 'Bắt đầu cài đặt'
+        feature:
+            clients:
+                description: 'Theo dõi khách hàng, người liên hệ và lịch sử trao đổi'
+                title: 'Quản lý khách hàng'
+            insights:
+                description: 'Theo dõi thanh toán, chi phí và xem báo cáo tài chính chi tiết'
+                title: 'Phân tích tài chính'
+            invoicing:
+                description: 'Tạo hóa đơn và báo giá đẹp mắt, theo ý bạn chỉ trong vài giây'
+                title: 'Hóa đơn chuyên nghiệp'
+            payments:
+                description: 'Nhận thanh toán trực tuyến qua nhiều cổng thanh toán'
+                title: 'Thanh toán trực tuyến'
+        intro: 'Bạn sắp thiết lập một nền tảng lập hóa đơn mã nguồn mở mạnh mẽ, giúp quản lý tài chính doanh nghiệp thật dễ dàng.'
+        ready: 'Sẵn sàng bắt đầu?'
+        screenshot_placeholder: '[Ảnh chụp màn hình - Xem trước trang tổng quan]'
+        setup:
+            line1: 'Trình cài đặt này sẽ hướng dẫn bạn qua từng bước thiết lập.'
+            line2: 'Bạn chỉ mất vài phút để cấu hình cơ sở dữ liệu, thiết lập tài khoản và bắt đầu dùng SolidInvoice.'
+            title: 'Thiết lập nhanh chóng, dễ dàng'
+        tagline: 'Giải pháp trọn vẹn cho hóa đơn và thanh toán'
+        thank_you: 'Cảm ơn bạn đã chọn SolidInvoice!'
+        welcome: 'Chào mừng bạn đến với'
+    step:
+        database_configuration: 'Cấu hình cơ sở dữ liệu'
+    telemetry:
+        details_toggle: 'Chúng tôi thu thập những gì?'
+        never_sent:
+            heading: 'Những gì chúng tôi không bao giờ gửi:'
+            items:
+                1: 'Hóa đơn, báo giá, khách hàng, số tiền thanh toán hay bất kỳ dữ liệu kinh doanh nào'
+                2: 'Tên, địa chỉ email, địa chỉ IP hay bất kỳ thông tin nhận dạng cá nhân nào'
+        sent:
+            heading: 'Những gì chúng tôi gửi (ẩn danh, tổng hợp):'
+            items:
+                1: 'Mã cài đặt ngẫu nhiên (không gắn với bạn hay dữ liệu của bạn)'
+                2: 'Phiên bản SolidInvoice và kiểu cài đặt (thủ công, Docker...)'
+                3: 'Phiên bản PHP, hệ điều hành và phiên bản hệ điều hành'
+                4: 'Loại và phiên bản cơ sở dữ liệu, cùng ngôn ngữ đã cấu hình'
+                5: 'Sự kiện sử dụng tính năng, ở dạng ẩn danh (ví dụ: “đã tạo một hóa đơn”), không bao giờ kèm nội dung'
+    title: 'Cài đặt %app_name%'
+    user_account:
+        application_url: 'URL của ứng dụng'
+        application_url_help: 'URL dùng để truy cập bản cài đặt SolidInvoice này. Hãy ghi cả giao thức (http:// hoặc https://).'
+        email_address: 'Địa chỉ email'
+        first_name: Tên
+        last_name: Họ
+        locale: 'Ngôn ngữ'
+        locale_help: 'Hiện chỉ hỗ trợ ngôn ngữ “en”. Để chọn ngôn ngữ khác, vui lòng cài đặt phần mở rộng “intl”'
+        locale_label: 'Ngôn ngữ và khu vực'
+        locale_placeholder: 'Vui lòng chọn ngôn ngữ và khu vực'
+        name: Tên
+        password: 'Mật khẩu'
+        telemetry: 'Gửi thống kê sử dụng ẩn danh'
+        telemetry_help: 'Giúp chúng tôi cải thiện SolidInvoice bằng cách chia sẻ dữ liệu sử dụng ẩn danh. Chúng tôi không bao giờ thu thập thông tin cá nhân hay thông tin kinh doanh.'
+invoice:
+    action:
+        create: 'Tạo hóa đơn'
+        create_recurring: 'Tạo hóa đơn định kỳ'
+        edit: 'Chỉnh sửa hóa đơn'
+        pay_now: 'Thanh toán ngay'
+        pdf: PDF
+        print: In
+    amount_payable: 'Số tiền phải trả'
+    balance: 'Số tiền chưa thanh toán'
+    balance_due: 'Số tiền còn phải trả'
+    client:
+        choose: 'Chọn khách hàng'
+        create: 'Thêm khách hàng ngay'
+        create_new: 'Thông tin khách hàng mới'
+        empty: 'Bạn chưa tạo khách hàng nào.'
+        inline:
+            currency_note: 'Khách hàng này sẽ dùng loại tiền mặc định của hệ thống.'
+    clone:
+        success: 'Đã nhân bản hóa đơn'
+    create:
+        new: 'Tạo hóa đơn'
+        subtitle: 'Lập hóa đơn chuyên nghiệp cho khách hàng của bạn'
+        success: 'Đã tạo hóa đơn'
+        title: 'Tạo hóa đơn'
+    custom_fields: 'Trường tùy chỉnh'
+    date: 'Ngày hóa đơn'
+    edit:
+        paid: 'Không thể chỉnh sửa hóa đơn đã thanh toán'
+        success: 'Đã cập nhật hóa đơn'
+        title: 'Chỉnh sửa hóa đơn'
+    email:
+        send_failed: 'Không gửi được email hóa đơn. Vui lòng kiểm tra cấu hình email trong phần Cài đặt.'
+    external:
+        footer:
+            cta: 'Gửi hóa đơn của riêng bạn, miễn phí'
+            description: 'Phần mềm hóa đơn cho người làm tự do và doanh nghiệp nhỏ'
+            powered_by: 'Được cung cấp bởi'
+        tagline: 'Lập hóa đơn chuyên nghiệp thật đơn giản'
+    from: 'Người gửi'
+    grid:
+        balance: 'Còn phải trả'
+        invoice_number: 'Số hóa đơn'
+        next_run_date: 'Ngày tạo tiếp theo'
+        payable: 'Phải trả'
+    id:
+        cancel: 'Hủy chỉnh sửa số hóa đơn'
+        edit: 'Chỉnh sửa số hóa đơn'
+        save: 'Lưu số hóa đơn'
+    invoice_status:
+        overdue: 'Quá hạn'
+    invoice_taxes:
+        add: 'Thêm thuế cho hóa đơn'
+        heading:
+            direction: 'Cách áp dụng'
+            note: 'Ghi chú'
+        informational: 'Chỉ để tham khảo'
+        remove: 'Xóa thuế khỏi hóa đơn'
+        subtitle: 'Thêm các khoản tính trên toàn hóa đơn, như thuế khấu trừ tại nguồn (TDS) hoặc phụ phí cố định.'
+    item:
+        add: 'Thêm hạng mục'
+        description:
+            add: 'Thêm mô tả'
+            label: 'Mô tả hạng mục'
+            placeholder: 'Mô tả dịch vụ hoặc sản phẩm...'
+        heading:
+            name: 'Hạng mục'
+            price: 'Đơn giá'
+            qty: SL
+        name:
+            label: 'Tên hạng mục'
+            placeholder: 'ví dụ: Thiết kế website'
+        remove: 'Xóa hạng mục'
+        reorder: 'Sắp xếp lại hạng mục: kéo hoặc di chuyển bằng phím mũi tên lên và xuống'
+        reordered: 'Đã chuyển hạng mục đến vị trí %position% trong tổng số %total%'
+        tax:
+            add: '+ Thêm thuế'
+            remove: 'Xóa thuế'
+    items:
+        empty:
+            description: 'Thêm hạng mục đầu tiên để bắt đầu'
+            title: 'Chưa có hạng mục nào'
+        title: 'Các hạng mục'
+    label: 'Số hóa đơn'
+    line_tax: 'Thuế theo hạng mục'
+    list:
+        recurring_title: 'Hóa đơn định kỳ'
+        title: 'Hóa đơn'
+    manual_reminder:
+        error:
+            invalid_csrf: 'Mã CSRF không hợp lệ'
+            no_contacts: 'Không thể gửi lời nhắc: hóa đơn không có người liên hệ'
+            send_failed: 'Không gửi được lời nhắc thanh toán'
+        success: 'Đã gửi lời nhắc thanh toán'
+    menu:
+        list: 'Danh sách hóa đơn'
+        main: 'Hóa đơn'
+        recurring:
+            create: 'Tạo hóa đơn định kỳ'
+            list: 'Danh sách hóa đơn định kỳ'
+            main: 'Hóa đơn định kỳ'
+    modal:
+        send_paid:
+            confirm: 'Gửi hóa đơn'
+            heading: 'Gửi lại hóa đơn đã thanh toán?'
+            message: 'Email của hóa đơn %invoice_id% sẽ được gửi lại cho những người liên hệ bên dưới.'
+            recipients: 'Email sẽ được gửi đến:'
+            title: 'Gửi hóa đơn đã thanh toán'
+        send_reminder:
+            confirm: 'Gửi lời nhắc'
+            heading: 'Gửi lời nhắc thanh toán?'
+            message: 'Email nhắc thanh toán hóa đơn %invoice_id% sẽ được gửi cho những người liên hệ bên dưới.'
+            recipients: 'Email sẽ được gửi đến:'
+            title: 'Gửi lời nhắc thanh toán'
+    notes: 'Ghi chú'
+    number_prefix: Số
+    paid_date: 'Ngày thanh toán'
+    payment:
+        label: 'Thanh toán'
+    payment_terms:
+        due_help: 'Được tính theo điều khoản thanh toán. Chọn “Tùy chỉnh” để tự chọn ngày.'
+        label: 'Điều khoản thanh toán'
+        recurring_help: 'Hạn thanh toán của mỗi hóa đơn được tạo sẽ tính theo điều khoản này, kể từ ngày phát hành.'
+    pdf:
+        due_today: 'ĐẾN HẠN HÔM NAY'
+        payment_description: 'Nhấp vào nút hoặc truy cập URL bên dưới để thanh toán trực tuyến an toàn.'
+        payment_title: 'Thanh toán trực tuyến hóa đơn này'
+        payment_url_label: 'URL thanh toán'
+        title: 'HÓA ĐƠN'
+    recurring:
+        activate_start: 'Kích hoạt và bắt đầu'
+        create:
+            subtitle: 'Thiết lập tạo hóa đơn tự động'
+            title: 'Tạo hóa đơn định kỳ'
+        date_start: 'Ngày bắt đầu'
+        day_of_month:
+            label: 'Ngày trong tháng'
+            placeholder: 'Chọn ngày'
+        days:
+            friday: 'Thứ Sáu'
+            monday: 'Thứ Hai'
+            saturday: 'Thứ Bảy'
+            sunday: 'Chủ Nhật'
+            thursday: 'Thứ Năm'
+            tuesday: 'Thứ Ba'
+            wednesday: 'Thứ Tư'
+        days_of_month: 'Các ngày trong tháng'
+        edit:
+            title: 'Chỉnh sửa hóa đơn định kỳ'
+        end_after_occurrences: 'Kết thúc sau (số lần)'
+        end_date: 'Ngày kết thúc'
+        end_occurrence_placeholder: 'Số lượng hóa đơn'
+        end_type: 'Kết thúc lặp lại'
+        end_type_option:
+            after: 'Sau x lần'
+            never: 'Không bao giờ'
+            'on': 'Vào ngày cụ thể'
+        frequency: 'Tần suất'
+        frequency_summary:
+            daily: 'Hằng ngày'
+            list_last_separator: ' và '
+            list_separator: ', '
+            monthly: 'Ngày %days% hằng tháng'
+            weekly: '%days% hằng tuần'
+            yearly: '%months% hằng năm'
+        generated: 'Hóa đơn đã tạo'
+        months:
+            april: 'Tháng 4'
+            august: 'Tháng 8'
+            december: 'Tháng 12'
+            february: 'Tháng 2'
+            january: 'Tháng 1'
+            july: 'Tháng 7'
+            june: 'Tháng 6'
+            march: 'Tháng 3'
+            may: 'Tháng 5'
+            november: 'Tháng 11'
+            october: 'Tháng 10'
+            september: 'Tháng 9'
+        pause: 'Tạm dừng'
+        repeats_in_months: 'Lặp lại vào các tháng'
+        repeats_on: 'Lặp lại vào'
+        resume: 'Tiếp tục'
+        schedule:
+            description: 'Cấu hình thời điểm tự động tạo hóa đơn'
+            title: 'Lịch định kỳ'
+        start_date: 'Ngày bắt đầu'
+        total_generated: 'Tổng số hóa đơn đã tạo'
+        type:
+            daily: 'Hằng ngày'
+            label: 'Kiểu lặp lại'
+            monthly: 'Hằng tháng'
+            placeholder: 'Chọn kiểu lặp lại'
+            weekly: 'Hằng tuần'
+            yearly: 'Hằng năm'
+        upcoming: 'Các lần sắp tới'
+        variables:
+            day: 'Ngày của hóa đơn (ví dụ: “15”)'
+            day_name: 'Tên của ngày trong tuần (ví dụ: “Thứ Tư”)'
+            example_input: 'Phí thuê bao {month}'
+            example_label: 'Ví dụ'
+            example_output: 'Phí thuê bao %month%'
+            help_button: 'Các biến dùng được trong mô tả'
+            month: 'Tên tháng (ví dụ: “Tháng 1”)'
+            text: 'Bạn có thể dùng các biến sau trong mô tả hạng mục. Chúng sẽ được thay bằng giá trị thực khi tạo hóa đơn:'
+            year: 'Năm (ví dụ: “2026”)'
+    save:
+        draft: 'Lưu bản nháp'
+        publish: 'Phát hành'
+        publish_only: 'Phát hành mà không gửi'
+        send: 'Gửi cho khách hàng'
+        update: 'Lưu thay đổi'
+    send:
+        invalid_csrf: 'Mã CSRF không hợp lệ'
+        no_recipients: 'Hóa đơn này chưa có người nhận. Hãy chỉnh sửa hóa đơn và chọn một người liên hệ có địa chỉ email.'
+        resend_link: 'gửi liên kết mới'
+        verify_hint: 'Hãy xác nhận địa chỉ email để gửi hóa đơn. Không tìm thấy email? Hãy kiểm tra thư mục thư rác hoặc'
+    send_to: 'Gửi hóa đơn đến:'
+    stats:
+        active_recurring: 'Hóa đơn định kỳ đang hoạt động'
+        outstanding_balance: 'Chưa thanh toán'
+        pending_invoices: 'Đang chờ'
+        status_breakdown: 'Phân theo trạng thái'
+        status_format: '%active% đang hoạt động, %draft% bản nháp, %paused% tạm dừng'
+        total_generated: 'Tổng số hóa đơn đã tạo'
+        total_income: 'Tổng thu nhập'
+        total_invoices: 'Tổng số hóa đơn'
+        upcoming_7_days: 'Trong 7 ngày tới'
+    subtotal: 'Tạm tính'
+    summary: 'Tóm tắt hóa đơn'
+    tabs:
+        active: 'Đang hoạt động'
+        archived: 'Đã lưu trữ'
+        label: 'Điều hướng danh sách hóa đơn'
+        recurring_active: 'Đang hoạt động'
+        recurring_archived: 'Đã lưu trữ'
+        recurring_completed: 'Hoàn tất'
+    template:
+        compact:
+            label: 'HÓA ĐƠN'
+        default:
+            contact_email: 'Email: %email%'
+            from: 'Người gửi:'
+            payment: 'Thanh toán:'
+            to: 'Người nhận:'
+        editorial:
+            heading: 'Bảng kê thanh toán'
+            signoff: 'Trân trọng cảm ơn,'
+        friendly:
+            greeting: 'Chào %name%,'
+            intro: 'Cảm ơn quý khách đã tiếp tục hợp tác cùng chúng tôi. Đây là hóa đơn cho công việc đã thực hiện. Nếu có điểm nào chưa đúng, xin cứ trao đổi với chúng tôi.'
+            signoff: 'Thân mến và hẹn sớm gặp lại.'
+        modern:
+            label: 'Bảng kê'
+        photographer:
+            client_label: 'Khách hàng'
+            intro_title: 'Cảm ơn quý khách đã hợp tác'
+            signoff: 'Mong được tiếp tục đồng hành cùng quý khách,'
+            studio_label: 'Thực hiện bởi'
+            subtitle: 'Nhiếp ảnh và kể chuyện bằng hình ảnh'
+        studio:
+            client: 'Khách hàng'
+            deliverable: 'Sản phẩm bàn giao'
+            engagement: 'Dự án cho %client%'
+            project_label: 'Dự án'
+            studio: Studio
+    terms: 'Điều khoản và điều kiện'
+    terms_notes:
+        title: 'Điều khoản và ghi chú'
+        toggle: 'Ẩn hoặc hiện phần điều khoản và ghi chú'
+    test_copy:
+        button: 'Gửi bản thử đến email của tôi'
+        sent: 'Đã gửi bản thử. Hãy mở trong hộp thư đến và xác nhận email để bắt đầu gửi hóa đơn.'
+        too_many: 'Bạn đã dùng hết số bản thử. Hãy xác nhận email qua liên kết chúng tôi đã gửi để bắt đầu gửi hóa đơn.'
+    title: 'Hóa đơn #%id%'
+    to: 'Người nhận'
+    total_due: 'Tổng số tiền phải trả'
+    totals:
+        title: 'Tóm tắt'
+    transition:
+        action:
+            accept: 'Hóa đơn đã được chấp nhận'
+            archive: 'Đã lưu trữ hóa đơn'
+            cancel: 'Đã hủy hóa đơn'
+            edit: 'Đã chuyển hóa đơn về bản nháp'
+            new: 'Hóa đơn hiện là bản nháp'
+            overdue: 'Hóa đơn đã quá hạn'
+            pay: 'Hóa đơn đã được thanh toán'
+            reopen: 'Đã mở lại hóa đơn'
+            sent: 'Đã gửi hóa đơn'
+        exception:
+            accept: 'Không thể chấp nhận hóa đơn'
+            archive: 'Không thể lưu trữ hóa đơn'
+            cancel: 'Không thể hủy hóa đơn'
+            pay: 'Không thể thanh toán hóa đơn'
+            reopen: 'Không thể mở lại hóa đơn'
+            sent: 'Không thể gửi hóa đơn'
+        recurring:
+            action:
+                activate: 'Đã kích hoạt hóa đơn định kỳ'
+                archive: 'Đã lưu trữ hóa đơn định kỳ'
+                cancel: 'Đã hủy hóa đơn định kỳ'
+                complete: 'Hóa đơn định kỳ đã chạy hết lịch'
+                edit: 'Đã chuyển hóa đơn định kỳ về bản nháp'
+                new: 'Hóa đơn định kỳ hiện là bản nháp'
+                pause: 'Đã tạm dừng hóa đơn định kỳ'
+                resume: 'Đã tiếp tục hóa đơn định kỳ'
+    view:
+        online: 'Xem hóa đơn này trực tuyến tại: %url%'
+        payments: 'Thanh toán'
+        related_quote: 'Báo giá liên quan'
+        toolbar:
+            cancel: 'Hủy hóa đơn'
+            clone: 'Nhân bản'
+            copy_link: 'Sao chép liên kết cho khách hàng'
+            link_copied: 'Đã sao chép liên kết'
+            more_actions: 'Thao tác khác'
+            pay_now: 'Thanh toán ngay'
+            reopen: 'Mở lại'
+            send: Gửi
+            send_reminder: 'Gửi lời nhắc'
+            toggle_dropdown: 'Mở hoặc đóng menu'
+            view_quote: 'Xem báo giá'
+    withholding: 'Thuế khấu trừ'
+label:
+    client: 'Khách hàng'
+    created: 'Ngày tạo'
+    description: 'Mô tả'
+    email_address: 'Địa chỉ email'
+    invoice: 'Hóa đơn'
+    loading: 'Đang tải...'
+    name: Tên
+    'no': 'Không'
+    optional: 'Không bắt buộc'
+    options: 'Tùy chọn'
+    quote: 'Báo giá'
+    required: 'Bắt buộc'
+    search: 'Tìm kiếm'
+    status: 'Trạng thái'
+    'yes': 'Có'
+layout:
+    add_company: 'Thêm công ty'
+    api_keys: 'Khóa API'
+    aria:
+        logo: Tabler
+        open_create_menu: 'Mở menu tạo mới'
+        open_user_menu: 'Mở menu người dùng'
+    data_export: 'Xuất dữ liệu'
+    documentation: 'Tài liệu hướng dẫn'
+    feedback: 'Gửi góp ý'
+    powered_by: 'Được cung cấp bởi'
+    profile: 'Hồ sơ'
+    sponsor: 'Tài trợ'
+    unsplash_credit: 'Tải xuống miễn phí ảnh độ phân giải cao của Julian Zett để dùng tùy ý'
+licensing:
+    product:
+        remove_branding:
+            description: 'Xóa thương hiệu SolidInvoice khỏi hóa đơn, báo giá, email và cổng khách hàng của bạn.'
+            label: 'Xóa thương hiệu'
+        template:
+            description: 'Mở khóa vĩnh viễn một mẫu thiết kế cho một công ty.'
+            label: 'Mẫu hóa đơn'
+mcp:
+    connected_apps:
+        empty: 'Bạn chưa kết nối tác nhân AI nào.'
+        last_used: 'Lần dùng gần nhất'
+        never_used: 'Chưa từng dùng'
+        revoke: 'Thu hồi quyền'
+        scopes: 'Phạm vi quyền'
+        title: 'Ứng dụng đã kết nối'
+    consent:
+        authorize: 'Cấp quyền'
+        company: 'Công ty'
+        heading: '%client% muốn truy cập vào tài khoản SolidInvoice của bạn'
+        permissions: 'Các quyền được yêu cầu'
+        redirect: 'URL gọi lại: %uri%'
+        remember: 'Không hỏi lại với ứng dụng và công ty này'
+        revoke_hint: 'Bạn có thể thu hồi quyền của ứng dụng này bất cứ lúc nào trong mục'
+        revoke_hint_link: 'ứng dụng đã kết nối'
+        scope:
+            read: 'Đọc hóa đơn, báo giá, khách hàng, thanh toán, thuế, sản phẩm và số liệu phân tích của bạn'
+            write: 'Tạo và chỉnh sửa hóa đơn, báo giá, khách hàng, thanh toán, thuế và sản phẩm'
+        title: 'Cấp quyền cho ứng dụng'
+    error:
+        title: 'Lỗi cấp quyền'
+    upgrade:
+        contact_admin: 'Hãy liên hệ với quản trị viên để nâng cấp gói và bật quyền truy cập MCP.'
+        description: 'Gói hiện tại của bạn không có quyền truy cập MCP. Hãy nâng cấp gói đăng ký để cấp quyền cho các tác nhân và công cụ AI.'
+        title: 'Chưa có quyền truy cập MCP'
+menu:
+    addons: 'Tiện ích bổ sung'
+    products: 'Sản phẩm'
+    top:
+        api: 'Token API'
+        custom_fields: 'Trường tùy chỉnh'
+        integrations: 'Tích hợp'
+        logout: 'Đăng xuất'
+        profile: 'Hồ sơ'
+        settings: 'Cài đặt'
+        system: 'Hệ thống'
+        tax: 'Thuế suất'
+        users: 'Người dùng'
+notification:
+    flash:
+        added: 'Đã thêm tích hợp'
+        deleted: 'Đã xóa tích hợp'
+        no_delete_permission: 'Bạn không có quyền xóa tích hợp này'
+        not_exist: 'Tích hợp không tồn tại'
+        updated: 'Đã cập nhật tích hợp'
+        validation_errors: 'Vui lòng sửa các lỗi trong biểu mẫu'
+    integration:
+        add: 'Thêm tích hợp %type%'
+        configure_credentials: 'Cấu hình thông tin xác thực cho tích hợp thông báo'
+        delete: 'Xóa tích hợp'
+        delete_confirm: 'Bạn có chắc muốn xóa %name% không?'
+        delete_title: 'Xóa tích hợp'
+        delete_undone: 'Không thể hoàn tác thao tác này'
+        delete_warning: 'Tích hợp thông báo này sẽ bị xóa và không thể khôi phục.'
+        save: 'Lưu tích hợp'
+        save_button: 'Lưu tích hợp'
+    marketplace:
+        all_providers: 'Tất cả nhà cung cấp'
+        browse: 'Xem các tích hợp'
+        clear_search: 'Xóa từ khóa tìm kiếm'
+        close_esc: 'Đóng (Esc)'
+        configure: 'Cấu hình'
+        configured: 'Đã cấu hình'
+        configured_title: 'Tích hợp đã cấu hình'
+        edit: 'Chỉnh sửa %name%'
+        empty_subtitle: 'Cấu hình tích hợp thông báo đầu tiên để bắt đầu gửi thông báo qua SMS hoặc chat.'
+        empty_title: 'Chưa cấu hình tích hợp nào'
+        featured_providers: 'Nhà cung cấp nổi bật'
+        heading: 'Tích hợp thông báo'
+        modal_title: 'Cấu hình tích hợp thông báo'
+        no_results: 'Không tìm thấy tích hợp nào phù hợp'
+        search_aria: 'Tìm kiếm tích hợp thông báo'
+        search_placeholder: 'Tìm kiếm tích hợp...'
+        subtitle: 'Gửi thông báo qua SMS hoặc các nền tảng chat'
+        title: 'Kho tích hợp'
+    provider:
+        amazon_sns: 'Gửi SMS và thông báo đẩy bằng Amazon SNS'
+        discord: 'Gửi tin nhắn đến máy chủ Discord'
+        fake_chat: 'Thử thông báo chat trong môi trường phát triển'
+        fake_sms: 'Thử thông báo SMS mà không gửi tin nhắn thật'
+        generic: 'Gửi thông báo %type% qua %name%'
+        google_chat: 'Gửi thông báo đến không gian Google Chat'
+        mattermost: 'Nền tảng giao tiếp nhóm tự lưu trữ'
+        message_bird: 'Nền tảng nhắn tin SMS toàn cầu'
+        microsoft_teams: 'Đăng tin nhắn lên kênh Microsoft Teams'
+        rocket_chat: 'Nền tảng chat nhóm mã nguồn mở'
+        sinch: 'Dịch vụ truyền thông đám mây để gửi SMS'
+        slack: 'Gửi thông báo đến kênh Slack'
+        telegram: 'Gửi thông báo qua bot Telegram'
+        twilio: 'Gửi thông báo SMS bằng Twilio'
+        type_chat: chat
+        vonage: 'Gửi SMS ổn định qua Vonage (trước đây là Nexmo)'
+    send_failed: 'Không gửi được thông báo. Vui lòng kiểm tra cấu hình email trong phần Cài đặt.'
+    type:
+        chat: Chat
+        sms: SMS
+        unknown: 'Không xác định'
+notifications:
+    categories:
+        client: 'Thông báo về khách hàng'
+        invoice: 'Thông báo về hóa đơn'
+        other: 'Thông báo khác'
+        payment: 'Thông báo về thanh toán'
+        quote: 'Thông báo về báo giá'
+    email_always_available: 'Bạn luôn nhận được thông báo qua email. Hãy thêm tích hợp để nhận thông báo qua các kênh khác.'
+    email_channel: Email
+    empty:
+        description: 'Các sự kiện thông báo sẽ xuất hiện tại đây khi có trong hệ thống'
+        title: 'Không có thông báo nào'
+    events:
+        client_created:
+            description: 'Khi có khách hàng mới được thêm vào tài khoản của bạn'
+            title: 'Đã tạo khách hàng'
+        invoice_overdue:
+            description: 'Khi hóa đơn quá hạn (đã qua hạn thanh toán nhưng vẫn đang chờ)'
+            title: 'Hóa đơn quá hạn'
+        invoice_reminder:
+            description: 'Lời nhắc gửi cho khách hàng về hóa đơn sắp đến hạn hoặc quá hạn'
+            title: 'Nhắc thanh toán hóa đơn'
+        invoice_reminder_stopped:
+            description: 'Báo cho người dùng khi lời nhắc tự động cuối cùng của một hóa đơn quá hạn đã được gửi'
+            title: 'Hóa đơn cần theo dõi thủ công'
+        invoice_status_changed:
+            description: 'Khi trạng thái hóa đơn thay đổi (bản nháp, đã gửi, đã thanh toán...)'
+            title: 'Trạng thái hóa đơn thay đổi'
+        payment_received:
+            description: 'Khi nhận được khoản thanh toán cho hóa đơn'
+            title: 'Đã nhận thanh toán'
+        quote_status_changed:
+            description: 'Khi trạng thái báo giá thay đổi (bản nháp, đã gửi, đã chấp nhận...)'
+            title: 'Trạng thái báo giá thay đổi'
+        recurring_invoice_created:
+            description: 'Khi hóa đơn được tạo tự động từ hóa đơn định kỳ'
+            title: 'Đã tạo hóa đơn từ hóa đơn định kỳ'
+    flash:
+        saved: 'Đã lưu cài đặt thông báo!'
+    manage_integrations: 'Quản lý tích hợp'
+    notification_channels: 'Kênh thông báo'
+    save_preferences: 'Lưu tùy chọn'
+    subtitle: 'Chọn sự kiện bạn muốn được thông báo và nơi nhận thông báo'
+    title: 'Tùy chọn thông báo'
+onboarding:
+    company:
+        description: 'Thêm tên doanh nghiệp và loại tiền của bạn. Tiếp theo, bạn sẽ lập và gửi hóa đơn đầu tiên.'
+        fields:
+            currency:
+                help: 'Loại tiền bạn sẽ dùng cho hóa đơn và báo giá'
+                label: 'Loại tiền'
+            heard_about:
+                choices:
+                    ai_assistant: 'ChatGPT / Claude / trợ lý AI'
+                    colleague: 'Đồng nghiệp hoặc khách hàng'
+                    github: 'GitHub / tự lưu trữ'
+                    google: 'Tìm kiếm trên Google'
+                    invoice_received: 'Hóa đơn tôi nhận được'
+                    launch: 'Product Hunt / Hacker News'
+                    other: Khác
+                    review_site: 'Trang đánh giá (G2, Capterra)'
+                label: 'Bạn biết đến SolidInvoice qua đâu? (không bắt buộc)'
+                other_placeholder: 'Bạn biết đến chúng tôi từ đâu?'
+                placeholder: 'Chọn một mục'
+            name:
+                help: 'Tên doanh nghiệp hiển thị trên hóa đơn và báo giá'
+                label: 'Tên công ty'
+                placeholder: 'Công ty ABC'
+        submit: 'Tiếp tục lập hóa đơn đầu tiên'
+        title: 'Ai là người gửi hóa đơn?'
+        welcome: 'Chào mừng bạn đến với %app_name%!'
+    flash:
+        first_invoice: 'Công ty của bạn đã được thiết lập. Bước cuối cùng: thêm khách hàng và gửi hóa đơn đầu tiên.'
+    page_title: 'Bắt đầu - %app_name%'
+payment:
+    action:
+        pay: 'Thanh toán ngay'
+    amount:
+        help: 'Nhập số tiền quý khách muốn thanh toán'
+        label: 'Số tiền thanh toán'
+    balance_remaining: 'Số tiền còn lại'
+    capture_online:
+        help: 'Khi bật, bạn sẽ được chuyển đến cổng thanh toán để hoàn tất giao dịch'
+        label: 'Xử lý thanh toán trực tuyến'
+    create:
+        credit: 'Số dư có:'
+        exception:
+            amount_exceeds_balance: 'Số tiền thu vượt quá số tiền chưa thanh toán'
+            invoice_cannot_be_paid: 'Không thể thanh toán hóa đơn này'
+            no_payment_methods: 'Hiện không có phương thức thanh toán nào'
+            not_enough_credit: 'Số dư có không đủ'
+        invoice_date: 'Ngày hóa đơn'
+        payment_label: 'Thanh toán'
+        subtitle: 'Hoàn tất thanh toán một cách an toàn'
+        title: 'Thanh toán hóa đơn #%id%'
+    details: 'Chi tiết thanh toán'
+    flash:
+        status:
+            authorized: 'Khoản thanh toán đã được cấp phép'
+            cancelled: 'Khoản thanh toán đã bị hủy'
+            credit: 'Khoản thanh toán này đã được chuyển vào số dư có của tài khoản.'
+            expired: 'Khoản thanh toán đã hết hạn'
+            failed: 'Thanh toán không thành công'
+            new: 'Đã tạo khoản thanh toán mới'
+            pending: 'Khoản thanh toán đang chờ xử lý'
+            refunded: 'Khoản thanh toán đã được hoàn tiền'
+            success: 'Thanh toán đã hoàn tất'
+            suspended: 'Khoản thanh toán đã bị tạm ngưng'
+            unconfirmed: 'Chúng tôi chưa xác nhận được khoản thanh toán này. Vui lòng kiểm tra lại sau ít phút hoặc liên hệ với nhà cung cấp dịch vụ thanh toán.'
+            unknown: 'Đã xảy ra lỗi không xác định'
+    form:
+        help:
+            internal: 'Khi chọn mục này, phương thức thanh toán chỉ dùng được trong nội bộ. Khách hàng sẽ không thể chọn phương thức này để thanh toán.'
+        label:
+            internal: 'Chỉ dùng nội bộ'
+        payment_method:
+            placeholder: 'Chọn phương thức thanh toán'
+    gateway:
+        _fallback:
+            tagline: 'Nhận thanh toán qua cổng này.'
+        about:
+            title: 'Giới thiệu về cổng này'
+        authorize_net_aim:
+            display_name: 'Authorize.Net (AIM)'
+            tagline: 'Tích hợp Authorize.Net AIM kiểu cũ.'
+        badge:
+            advanced: 'Nâng cao'
+            recommended: 'Khuyên dùng'
+        bank_transfer:
+            display_name: 'Chuyển khoản ngân hàng'
+            overview: 'Ghi nhận các khoản khách hàng chuyển khoản qua ngân hàng (EFT). Hãy ghi thông tin tài khoản ngân hàng trên hóa đơn để khách biết nơi chuyển tiền, rồi đánh dấu hóa đơn đã thanh toán khi tiền về.'
+            tagline: 'Ghi nhận các khoản chuyển khoản trực tiếp qua ngân hàng.'
+        be2bill_direct:
+            display_name: 'Be2Bill Direct'
+            tagline: 'Tích hợp Be2Bill trực tiếp kiểu cũ.'
+        be2bill_offsite:
+            display_name: 'Be2Bill Offsite'
+            tagline: 'Tích hợp Be2Bill trên trang thanh toán riêng, kiểu cũ.'
+        card_terminal:
+            display_name: 'Máy quẹt thẻ'
+            overview: 'Ghi nhận các khoản khách trả bằng thẻ trực tiếp trên máy quẹt thẻ của bạn. SolidInvoice không trừ tiền trên thẻ. Bạn đánh dấu hóa đơn đã thanh toán sau khi máy chấp nhận giao dịch.'
+            tagline: 'Ghi nhận thanh toán bằng thẻ trên máy quẹt thẻ của bạn.'
+        cash:
+            display_name: 'Tiền mặt'
+            overview: 'Ghi nhận tiền mặt bạn nhận từ khách hàng. Không có khoản nào được thu trực tuyến. Bạn đánh dấu hóa đơn đã thanh toán sau khi nhận tiền.'
+            tagline: 'Ghi nhận tiền mặt nhận trực tiếp.'
+        cheque:
+            display_name: Séc
+            overview: 'Ghi nhận séc bạn nhận từ khách hàng. Không có khoản nào được thu trực tuyến. Bạn đánh dấu hóa đơn đã thanh toán sau khi séc được thanh toán.'
+            tagline: 'Ghi nhận các khoản thanh toán bằng séc.'
+        compare:
+            title: 'Chưa biết nên chọn loại nào?'
+        custom:
+            display_name: 'Phương thức tùy chỉnh'
+            overview: 'Thiết lập phương thức thanh toán của riêng bạn, chẳng hạn ví điện tử trong nước hoặc một cổng không có trong danh sách của SolidInvoice. Các khoản thanh toán được ghi nhận thủ công.'
+            tagline: 'Tạo phương thức thanh toán riêng, ghi nhận thủ công.'
+        field:
+            enabled:
+                help: 'Bật để phương thức thanh toán này sẵn sàng sử dụng. Hãy để tắt trong khi bạn chưa thiết lập xong.'
+                label: 'Đã bật'
+            name:
+                help: 'Tên giúp bạn nhận ra phương thức này trong SolidInvoice. Chỉ bạn thấy tên này, khách hàng thì không. Ví dụ: “Stripe - tài khoản chính”.'
+                label: 'Tên hiển thị'
+                placeholder: 'ví dụ: Stripe - tài khoản chính'
+            paypal:
+                partner:
+                    help: 'Đối tác Payflow của bạn, thường là “PayPal”.'
+                    label: 'Đối tác'
+                password:
+                    help: 'Lấy từ cùng trang thông tin xác thực API của PayPal. Khi chỉnh sửa, hãy để trống nếu muốn giữ giá trị đã lưu.'
+                    label: 'Mật khẩu API'
+                signature:
+                    help: 'Chuỗi chữ ký dài nằm cùng thông tin xác thực API PayPal của bạn.'
+                    label: 'Chữ ký API'
+                username:
+                    help: 'Lấy từ tài khoản PayPal của bạn, trong mục Account Settings > API access > NVP/SOAP API credentials.'
+                    label: 'Tên người dùng API'
+                vendor:
+                    help: 'Mã đăng nhập người bán (vendor) Payflow của bạn.'
+                    label: 'Vendor / mã đăng nhập người bán'
+            sandbox:
+                help: 'Dùng môi trường thử nghiệm của cổng thanh toán với thông tin xác thực thử nghiệm, không có tiền thật được giao dịch. Hãy tắt chế độ này để nhận thanh toán thật.'
+                label: 'Chế độ thử nghiệm (sandbox)'
+            stripe:
+                publishable_key:
+                    help: 'Bắt đầu bằng “pk_”. Khóa này có thể chia sẻ công khai vì chỉ dùng để nhận diện tài khoản Stripe của bạn trên trình duyệt.'
+                    label: 'Khóa công khai (publishable key)'
+                secret_key:
+                    help: 'Bắt đầu bằng “sk_”. Hãy giữ kín khóa này vì nó cho phép thu tiền qua tài khoản của bạn. Tuyệt đối không chia sẻ.'
+                    label: 'Khóa bí mật (secret key)'
+        klarna_checkout:
+            display_name: 'Klarna Checkout'
+            tagline: 'Tích hợp Klarna Checkout kiểu cũ.'
+        klarna_invoice:
+            display_name: 'Klarna Invoice'
+            tagline: 'Tích hợp Klarna Invoice kiểu cũ.'
+        marketplace:
+            subtitle: 'Chọn cách bạn muốn nhận thanh toán từ khách hàng hoặc ghi nhận các khoản nhận ngoài hệ thống.'
+        offline:
+            display_name: 'Thanh toán ngoại tuyến'
+            overview: 'Dùng để ghi nhận các khoản bạn nhận bên ngoài ứng dụng: séc, thẻ quẹt trực tiếp hoặc bất kỳ hình thức nào khác. Không có khoản nào được thu tự động, bạn chỉ cần đánh dấu hóa đơn đã thanh toán.'
+            tagline: 'Ghi nhận khoản thanh toán thực hiện bên ngoài SolidInvoice.'
+        payex:
+            display_name: PayEx
+            tagline: 'Tích hợp PayEx kiểu cũ.'
+        paypal:
+            comparison: 'PayPal Express Checkout (khuyên dùng): hoạt động với tài khoản PayPal Business thông thường và phù hợp với hầu hết mọi người. PayPal Pro (Payflow): giữ khách hàng ở lại trang của bạn nhưng cần có tài khoản PayPal Payments Pro / Payflow trả phí. Chỉ chọn Pro nếu PayPal đã thiết lập riêng dịch vụ này cho bạn.'
+            setup_label: 'Lấy thông tin xác thực API PayPal'
+        paypal_express_checkout:
+            display_name: 'PayPal Express Checkout'
+            overview: 'PayPal Express Checkout chuyển khách hàng đến PayPal để duyệt khoản thanh toán, rồi đưa họ trở lại SolidInvoice. Khách hàng có thể trả bằng số dư PayPal hoặc thẻ tín dụng/thẻ ghi nợ. Không cần có tài khoản PayPal khi trả bằng thẻ.'
+            tagline: 'Cho phép khách hàng trả bằng tài khoản PayPal hoặc thẻ.'
+        paypal_pro_checkout:
+            display_name: 'PayPal Pro (Payflow)'
+            overview: 'PayPal Pro (Payflow) xử lý thanh toán bằng thẻ mà không chuyển khách hàng sang PayPal. Bạn cần có tài khoản PayPal Payments Pro hoặc Payflow trả phí. Nếu không có, hãy dùng PayPal Express Checkout.'
+            tagline: 'Nhận thanh toán bằng thẻ ngay trên trang (cần tài khoản PayPal Pro).'
+        section:
+            credentials:
+                subtitle: 'Kết nối tài khoản của bạn. Các khóa này nằm trong trang quản trị của nhà cung cấp.'
+                title: 'Thông tin xác thực'
+            details:
+                subtitle: 'Cách nhận diện phương thức thanh toán này trong SolidInvoice.'
+                title: 'Chi tiết'
+            more:
+                subtitle: 'Các nhà cung cấp bổ sung và kiểu cũ. Chỉ dùng nếu bạn đã có tài khoản với họ.'
+                title: 'Cổng thanh toán khác'
+            offline:
+                subtitle: 'Ghi nhận các khoản bạn nhận bên ngoài SolidInvoice, như tiền mặt hoặc chuyển khoản ngân hàng.'
+                title: 'Phương thức ngoại tuyến và thủ công'
+            online:
+                subtitle: 'Tự động thu tiền qua thẻ. Khách hàng thanh toán trên trang thanh toán an toàn.'
+                title: 'Cổng thanh toán trực tuyến'
+        setup:
+            default_label: 'Cách lấy khóa API'
+        stripe:
+            comparison: 'Stripe Checkout (khuyên dùng): Stripe vận hành trang thanh toán, dễ thiết lập nhất và an toàn nhất, bạn không phải làm thêm việc gì để tuân thủ quy định. Stripe.js: các ô nhập thẻ được nhúng thẳng vào SolidInvoice để giao diện liền mạch hơn, nhưng bạn phải chịu nhiều trách nhiệm hơn về việc tuân thủ PCI. Nếu chưa chắc chắn, hãy chọn Stripe Checkout.'
+            setup_label: 'Lấy khóa API Stripe'
+        stripe_checkout:
+            display_name: 'Stripe Checkout'
+            overview: 'Stripe chuyển khách hàng đến trang thanh toán an toàn do Stripe vận hành, rồi đưa họ trở lại sau khi thanh toán. Đây là cách nhận thẻ nhanh nhất và an toàn nhất, vì Stripe xử lý toàn bộ dữ liệu thẻ nhạy cảm thay bạn.'
+            tagline: 'Nhận thẻ trên trang thanh toán an toàn do Stripe vận hành.'
+        stripe_js:
+            display_name: Stripe.js
+            overview: 'Stripe.js nhúng các ô nhập thẻ thẳng vào SolidInvoice thay vì chuyển hướng sang Stripe. Quá trình thanh toán liền mạch hơn, nhưng bạn phải chịu nhiều trách nhiệm hơn về việc tuân thủ PCI. Hầu hết doanh nghiệp nên dùng Stripe Checkout.'
+            tagline: 'Nhúng ô nhập thẻ thẳng vào SolidInvoice (nâng cao).'
+    history:
+        title: 'Lịch sử thanh toán'
+    invoice_details: 'Chi tiết hóa đơn'
+    invoice_summary: 'Tóm tắt hóa đơn'
+    line_items: 'Các hạng mục'
+    list:
+        grid:
+            amount: 'Số tiền'
+            completed_date: 'Ngày hoàn tất'
+            invoice: 'Hóa đơn'
+            invoice_number: 'Số hóa đơn'
+            message: 'Nội dung'
+            method: 'Phương thức thanh toán'
+        title: 'Thanh toán'
+    marketplace:
+        action:
+            configure: 'Cấu hình'
+        active:
+            title: 'Phương thức thanh toán đang hoạt động'
+        badge:
+            configured: 'Đã cấu hình'
+            disabled: 'Đã tắt'
+            enabled: 'Đã bật'
+            test_mode: 'Chế độ thử nghiệm'
+        edit_aria: 'Chỉnh sửa %name%'
+        empty:
+            browse: 'Xem các cổng thanh toán'
+            no_gateways: 'Không tìm thấy cổng thanh toán nào phù hợp'
+            no_methods: 'Chưa cấu hình phương thức thanh toán nào'
+            no_methods_hint: 'Để bắt đầu, hãy chọn một cổng trong danh sách bên trái.'
+        gateways:
+            title: 'Cổng thanh toán'
+        modal:
+            close_title: 'Đóng (Esc)'
+            title: 'Cấu hình cổng thanh toán'
+        search:
+            aria: 'Tìm kiếm cổng thanh toán'
+            clear: 'Xóa từ khóa tìm kiếm'
+            placeholder: 'Tìm kiếm cổng...'
+        tab:
+            active: 'Đang hoạt động'
+            marketplace: 'Tất cả cổng'
+    menu:
+        main: 'Thanh toán'
+        methods: 'Phương thức thanh toán'
+        receipts: 'Biên nhận'
+    method:
+        add: 'Thêm phương thức thanh toán'
+        credit: 'Số dư có'
+        delete_has_payments: 'Không thể xóa phương thức thanh toán này vì đã có khoản thanh toán sử dụng'
+        deleted: 'Đã xóa phương thức thanh toán'
+        invalid_gateway_name: 'Định dạng tên cổng không hợp lệ'
+        label: 'Phương thức thanh toán'
+        not_found: 'Phương thức thanh toán không tồn tại'
+        offline: 'Ngoại tuyến'
+        online: 'Trực tuyến'
+        updated: 'Đã cập nhật phương thức thanh toán!'
+        validation_errors: 'Vui lòng sửa các lỗi trong biểu mẫu'
+    method_settings:
+        choice:
+            placeholder: 'Vui lòng chọn'
+    methods:
+        available: 'Phương thức thanh toán có sẵn'
+        title: 'Phương thức thanh toán'
+    notes:
+        help: 'Những ghi chú này chỉ dùng trong nội bộ'
+        label: 'Ghi chú'
+        placeholder: 'Thêm ghi chú về khoản thanh toán này...'
+    receipt:
+        action:
+            download: 'Tải biên nhận xuống'
+            send: 'Gửi biên nhận'
+            view: 'Xem biên nhận'
+        amount_paid: 'Số tiền đã thanh toán'
+        balance: 'Số tiền còn lại'
+        confirm_send: 'Gửi email biên nhận của từng khoản thanh toán đã chọn cho những người liên hệ trên hóa đơn tương ứng?'
+        description: 'Thanh toán cho hóa đơn #%invoice%'
+        empty:
+            description: 'Mỗi khoản thanh toán bạn nhận được đều có biên nhận.'
+            title: 'Chưa có biên nhận nào'
+        flash:
+            no_contacts: 'Hóa đơn không có người liên hệ để gửi biên nhận.'
+            send_failed: 'Không gửi được biên nhận. Vui lòng thử lại.'
+            sent: 'Đã gửi biên nhận.'
+        form:
+            send:
+                help: 'Gửi email biên nhận của khoản thanh toán này cho những người liên hệ trên hóa đơn'
+                label: 'Gửi biên nhận điện tử'
+        invoice_total: 'Tổng tiền hóa đơn'
+        list:
+            title: 'Biên nhận'
+        modal:
+            recipients: 'Biên nhận kèm bản PDF sẽ được gửi qua email đến:'
+        never_sent: 'Chưa gửi'
+        number: 'Số biên nhận'
+        payment_date: 'Ngày thanh toán'
+        pdf:
+            title: 'Biên nhận'
+        received_from: 'Nhận từ'
+        sent_at: 'Lần gửi biên nhận gần nhất'
+        thank_you: 'Cảm ơn quý khách đã thanh toán.'
+    record:
+        error:
+            amount_invalid: 'Số tiền phải là số thập phân, ví dụ “150.00”.'
+            amount_not_positive: 'Số tiền phải lớn hơn 0.'
+            amount_too_large: 'Số tiền quá lớn.'
+            amount_too_precise: 'Số tiền có nhiều chữ số thập phân hơn mức %currency% cho phép.'
+            currency_mismatch: 'Loại tiền thanh toán %currency% không khớp với loại tiền của hóa đơn %invoice_currency%.'
+            invoice_not_issued: 'Hóa đơn chưa được phát hành nên chưa thể nhận thanh toán.'
+            invoice_not_payable: 'Hóa đơn ở trạng thái “%status%” không thể nhận thanh toán.'
+            method_unavailable: 'Phương thức thanh toán “%method%” không tồn tại, đã tắt hoặc là cổng thanh toán trực tuyến.'
+            no_client: 'Hóa đơn không có khách hàng.'
+            no_method: 'Chưa có phương thức thanh toán ngoại tuyến nào được bật.'
+            paid_at_future: 'Ngày thanh toán không được ở tương lai.'
+            paid_at_too_old: 'Ngày thanh toán không được sớm hơn ngày hóa đơn quá một năm.'
+    reference:
+        help: 'Số tham chiếu của khoản thanh toán này (không bắt buộc)'
+        label: 'Tham chiếu'
+        placeholder: 'ví dụ: mã giao dịch, số séc'
+    settings:
+        delete_aria: 'Xóa phương thức thanh toán'
+        delete_modal:
+            confirm: 'Bạn có chắc muốn xóa %name% không?'
+            subtitle: 'Không thể hoàn tác thao tác này'
+            title: 'Xóa phương thức thanh toán'
+            warning: 'Phương thức thanh toán này sẽ bị xóa và không thể khôi phục.'
+        save: 'Lưu phương thức thanh toán'
+        save_aria: 'Lưu phương thức thanh toán'
+    stats:
+        failed: 'Không thành công'
+        pending: 'Đang chờ'
+        this_month: 'Tháng này'
+        total_received: 'Tổng tiền đã nhận'
+    view:
+        title: 'Khoản thanh toán %amount%'
+    void:
+        error:
+            credit_spent: 'Khách hàng đã dùng số dư có từ khoản thanh toán này nên không thể hủy khoản thanh toán.'
+            not_captured: 'Chỉ có thể hủy khoản thanh toán đã hoàn tất.'
+            not_manual: 'Chỉ có thể hủy khoản thanh toán ghi nhận thủ công. Với khoản thanh toán trực tuyến, hãy hoàn tiền qua cổng thanh toán tương ứng.'
+            too_old: 'Chỉ có thể hủy khoản thanh toán trong vòng %days% ngày kể từ khi thanh toán.'
+payment_terms:
+    custom: 'Tùy chỉnh'
+    due_on_receipt: 'Thanh toán ngay khi nhận hóa đơn'
+    end_of_month: 'Cuối tháng'
+    end_of_next_month: 'Cuối tháng sau'
+    net_14: 'Trong vòng 14 ngày'
+    net_15: 'Trong vòng 15 ngày'
+    net_30: 'Trong vòng 30 ngày'
+    net_45: 'Trong vòng 45 ngày'
+    net_60: 'Trong vòng 60 ngày'
+    net_7: 'Trong vòng 7 ngày'
+    net_90: 'Trong vòng 90 ngày'
+pdf:
+    additional_information: 'Thông tin bổ sung'
+    page: 'Trang %page%/%total%'
+product:
+    add: 'Thêm sản phẩm'
+    details: 'Chi tiết sản phẩm'
+    edit: 'Chỉnh sửa sản phẩm'
+    flash:
+        saved: 'Đã lưu sản phẩm'
+    form:
+        description: 'Đặt tên, mô tả, giá và thuế mặc định cho sản phẩm này'
+        no_tax: 'Không có thuế'
+        price: Giá
+        quantity: 'Số lượng'
+        subtitle: 'Lưu sản phẩm để thêm vào hóa đơn và báo giá bằng một cú nhấp'
+        tax: Thuế
+    grid:
+        create: 'Thêm sản phẩm'
+        delete_confirm: 'Bạn có chắc muốn xóa các sản phẩm đã chọn không? Hóa đơn và báo giá đang dùng những sản phẩm này sẽ không bị ảnh hưởng.'
+        price: Giá
+        quantity: 'Số lượng'
+        tax: Thuế
+    picker:
+        manage: 'Quản lý sản phẩm'
+        no_results: 'Không tìm thấy sản phẩm nào'
+        placeholder: '+ Thêm sản phẩm…'
+        upgrade: '+ Thêm sản phẩm'
+    title: 'Sản phẩm'
+profile:
+    api:
+        create: 'Tạo token'
+        doc_link: 'Tài liệu API'
+        doc_notice: 'Để xem tài liệu API, hãy truy cập trang %link%.'
+        flash:
+            created: 'Đã tạo token API'
+            revoked: 'Đã thu hồi token API'
+        form:
+            description_placeholder: 'Mô tả cho token này (không bắt buộc)...'
+            title: 'Tạo token API'
+            title_created: 'Đã tạo token API'
+            title_new: 'Tạo token API mới'
+            token_confirmed: 'Tôi đã sao chép token'
+            token_copied: 'Đã sao chép!'
+            token_copy: 'Sao chép'
+            token_copy_warning: 'Hãy sao chép token này ngay. Vì lý do bảo mật, token sẽ không hiển thị lại.'
+            token_important: 'Quan trọng!'
+            token_name: 'Tên token'
+            token_usage: 'Dùng token này trong header X-API-TOKEN khi gửi yêu cầu API.'
+            token_value: 'Giá trị token'
+        grid:
+            last_used: 'Lần dùng gần nhất'
+            usage_count: 'Số lần sử dụng'
+        history:
+            description: 'Các yêu cầu API được thực hiện bằng token này.'
+            list:
+                date: Ngày
+                endpoint: Endpoint
+                ip: 'Địa chỉ IP'
+                method: 'Phương thức'
+                user_agent: 'User agent'
+            modal_title: 'Lịch sử yêu cầu API - %name%'
+            status_code:
+                client_error: '4xx Lỗi phía máy khách'
+                redirect: '3xx Chuyển hướng'
+                server_error: '5xx Lỗi máy chủ'
+                success: '2xx Thành công'
+        stats:
+            active_tokens: 'Token đang hoạt động'
+            calls_month: 'Lượt gọi API trong tháng này'
+            last_activity: 'Hoạt động gần nhất'
+            most_used: 'Token dùng nhiều nhất'
+        title: 'Token API'
+        tokens:
+            history: 'Xem lịch sử'
+            revoke: 'Thu hồi'
+            used:
+                never: 'Chưa từng dùng'
+    edit:
+        section:
+            personal:
+                description: 'Tên và thông tin liên hệ của bạn'
+                title: 'Thông tin cá nhân'
+        subtitle: 'Cập nhật thông tin cá nhân và thông tin liên hệ của bạn'
+        success: 'Đã cập nhật hồ sơ của bạn'
+        title: 'Cập nhật hồ sơ'
+    nav:
+        api_keys: 'Khóa API'
+        change_password: 'Đổi mật khẩu'
+        connected_apps: 'Ứng dụng đã kết nối'
+        data_export: 'Xuất dữ liệu'
+        notifications: 'Thông báo'
+        preferences: 'Tùy chọn'
+        profile: 'Hồ sơ'
+        refer_and_earn: 'Giới thiệu nhận thưởng'
+        two_factor: 'Xác thực hai yếu tố'
+    password_change:
+        success: 'Đã đổi mật khẩu của bạn'
+    show:
+        email: Email
+        first_name: Tên
+        last_login: 'Lần đăng nhập gần nhất'
+        last_name: Họ
+        mobile: 'Di động'
+        personal:
+            description: 'Thông tin liên hệ và thông tin tài khoản của bạn'
+            title: 'Thông tin cá nhân'
+        security:
+            2fa_enabled: 'Đã bật xác thực hai yếu tố'
+            description: 'Quản lý cài đặt bảo mật của tài khoản'
+            enable: Bật
+            google:
+                badge: 'Đã liên kết'
+                link: 'Liên kết tài khoản với Google để đăng nhập dễ dàng hơn'
+                linked: 'Tài khoản của bạn đã được liên kết với Google'
+                sign_in: 'Đăng nhập bằng Google'
+                title: 'Tài khoản Google'
+            manage: 'Quản lý'
+            password:
+                description: 'Đổi mật khẩu để giữ an toàn cho tài khoản'
+                title: 'Mật khẩu'
+            title: 'Bảo mật'
+        title: 'Hồ sơ - %username%'
+        update_profile: 'Cập nhật hồ sơ'
+quote:
+    action:
+        create:
+            success: 'Đã tạo báo giá'
+        edit:
+            success: 'Đã cập nhật báo giá'
+        pdf: PDF
+        print: In
+    amount_payable: 'Số tiền phải trả'
+    client:
+        choose: 'Chọn khách hàng'
+        create: 'Thêm khách hàng ngay'
+        create_new: 'Thông tin khách hàng mới'
+        empty: 'Bạn chưa tạo khách hàng nào.'
+        inline:
+            currency_note: 'Khách hàng này sẽ dùng loại tiền mặc định của hệ thống.'
+    clone:
+        success: 'Đã nhân bản báo giá'
+    create:
+        new: 'Tạo báo giá'
+        subtitle: 'Lập báo giá chuyên nghiệp cho khách hàng của bạn'
+        title: 'Tạo báo giá'
+    custom_fields:
+        title: 'Trường tùy chỉnh'
+    edit:
+        title: 'Chỉnh sửa báo giá'
+    email:
+        send_failed: 'Không gửi được email báo giá. Vui lòng kiểm tra cấu hình email trong phần Cài đặt.'
+    external:
+        footer:
+            cta: 'Gửi hóa đơn của riêng bạn, miễn phí'
+            description: 'Phần mềm hóa đơn cho người làm tự do và doanh nghiệp nhỏ'
+            powered_by: 'Được cung cấp bởi'
+        tagline: 'Lập hóa đơn chuyên nghiệp thật đơn giản'
+    from: 'Người gửi'
+    grid:
+        quote_number: 'Số báo giá'
+    id:
+        cancel: 'Hủy chỉnh sửa số báo giá'
+        edit: 'Chỉnh sửa số báo giá'
+        save: 'Lưu số báo giá'
+    invoice_taxes:
+        add: 'Thêm thuế'
+        heading:
+            direction: 'Cách áp dụng'
+            note: 'Ghi chú'
+        informational: 'Chỉ để tham khảo'
+        remove: 'Xóa thuế'
+        subtitle: 'Thêm các khoản tính trên toàn báo giá, như thuế khấu trừ tại nguồn hoặc phụ phí cố định.'
+    item:
+        add: 'Thêm hạng mục'
+        description:
+            add: 'Thêm mô tả'
+            label: 'Mô tả hạng mục'
+            placeholder: 'Mô tả dịch vụ hoặc sản phẩm...'
+        heading:
+            name: 'Hạng mục'
+            price: 'Đơn giá'
+            qty: SL
+        name:
+            label: 'Tên hạng mục'
+            placeholder: 'ví dụ: Thiết kế website'
+        remove: 'Xóa hạng mục'
+        reorder: 'Sắp xếp lại hạng mục: kéo hoặc di chuyển bằng phím mũi tên lên và xuống'
+        reordered: 'Đã chuyển hạng mục đến vị trí %position% trong tổng số %total%'
+        tax:
+            add: '+ Thêm thuế'
+            remove: 'Xóa thuế'
+    items:
+        empty:
+            description: 'Thêm hạng mục đầu tiên để bắt đầu'
+            title: 'Chưa có hạng mục nào'
+        title: 'Các hạng mục'
+    label: 'Số báo giá'
+    line_tax: 'Thuế theo hạng mục'
+    list:
+        title: 'Báo giá'
+    menu:
+        list: 'Danh sách báo giá'
+        main: 'Báo giá'
+    notes: 'Ghi chú'
+    pdf:
+        date: 'Ngày báo giá'
+        expired: 'ĐÃ HẾT HẠN'
+        expires_today: 'HẾT HẠN HÔM NAY'
+        prepared_for: 'Khách hàng'
+        title: 'BÁO GIÁ'
+        total: 'Tổng giá trị báo giá'
+        valid_until: 'Có hiệu lực đến'
+    save:
+        draft: 'Lưu bản nháp'
+        publish: 'Phát hành'
+        send: 'Lưu và gửi'
+        update: 'Cập nhật'
+    send:
+        verify_hint: 'Hãy xác nhận địa chỉ email để gửi báo giá. Không tìm thấy email? Hãy kiểm tra thư mục thư rác hoặc'
+    send_to: 'Gửi báo giá đến:'
+    stats:
+        accepted_quotes: 'Đã chấp nhận'
+        declined_quotes: 'Đã từ chối'
+        pending_quotes: 'Đang chờ'
+        total_quotes: 'Tổng số báo giá'
+    subtotal: 'Tạm tính'
+    summary: 'Tóm tắt báo giá'
+    tabs:
+        active: 'Đang hoạt động'
+        archived: 'Đã lưu trữ'
+        label: 'Điều hướng danh sách báo giá'
+    template:
+        friendly:
+            greeting: 'Chào %name%,'
+            intro: 'Cảm ơn quý khách đã quan tâm đến việc hợp tác cùng chúng tôi. Đây là báo giá cho công việc dự kiến. Nếu có điểm nào chưa phù hợp, xin cứ trao đổi với chúng tôi.'
+            signoff: 'Thân mến và hẹn sớm gặp lại.'
+    terms: 'Điều khoản'
+    terms_notes:
+        title: 'Điều khoản và ghi chú'
+        toggle: 'Ẩn hoặc hiện phần điều khoản và ghi chú'
+    title: 'Báo giá #%id%'
+    to: 'Người nhận'
+    totals:
+        title: 'Tóm tắt'
+    transition:
+        action:
+            accept: 'Báo giá đã được chấp nhận và một hóa đơn đã được tạo'
+            archive: 'Đã lưu trữ báo giá'
+            cancel: 'Đã hủy báo giá'
+            decline: 'Báo giá đã bị từ chối'
+            expire: 'Báo giá đã hết hạn'
+            new: 'Báo giá hiện là bản nháp'
+            publish: 'Đã phát hành báo giá'
+            reopen: 'Đã mở lại báo giá'
+            send: 'Đã gửi báo giá'
+            sent: 'Đã gửi báo giá'
+        exception:
+            accept: 'Không thể chấp nhận báo giá'
+            archive: 'Không thể lưu trữ báo giá'
+    valid_until: 'Có hiệu lực đến'
+    validity:
+        date_help: 'Được tính theo thời hạn hiệu lực. Chọn “Ngày tùy chọn” để tự chọn ngày.'
+        label: 'Có hiệu lực trong'
+        period:
+            14_days: '14 ngày'
+            30_days: '30 ngày'
+            60_days: '60 ngày'
+            7_days: '7 ngày'
+            90_days: '90 ngày'
+            custom: 'Ngày tùy chọn'
+            none: 'Không thời hạn'
+    view:
+        related_invoice: 'Hóa đơn liên quan'
+        toolbar:
+            accept: 'Chấp nhận'
+            cancel: 'Hủy báo giá'
+            clone: 'Nhân bản'
+            decline: 'Từ chối'
+            more_actions: 'Thao tác khác'
+            publish_and_send: 'Phát hành và gửi'
+            reopen: 'Mở lại'
+            send: Gửi
+            toggle_dropdown: 'Mở hoặc đóng menu'
+            view_invoice: 'Xem hóa đơn'
+    withholding: 'Thuế khấu trừ'
+saas:
+    action:
+        back: 'Quay lại'
+        contact_support: 'Liên hệ hỗ trợ'
+        contact_support_short: 'Liên hệ hỗ trợ'
+    cancelled:
+        changed_mind: 'Bạn đã đổi ý?'
+        data_safe: 'Chúng tôi rất mong bạn quay lại! Dữ liệu của bạn vẫn an toàn và sẵn sàng khi bạn kích hoạt lại.'
+        feature_clients: 'Quản lý khách hàng và người liên hệ'
+        feature_history: 'Xem lịch sử thanh toán và báo cáo'
+        feature_invoices: 'Tạo hóa đơn và báo giá mới'
+        feature_payments: 'Nhận thanh toán trực tuyến từ khách hàng'
+        feature_recurring: 'Hóa đơn định kỳ và gói thuê bao'
+        features_heading: 'Các tính năng cần kích hoạt lại để dùng:'
+        reactivate: 'Kích hoạt lại gói đăng ký'
+        subtitle: 'Gói đăng ký của bạn đã bị hủy. Bạn có thể quay lại bất cứ khi nào sẵn sàng, với giá %price%/tháng.'
+        title: 'Thật tiếc khi bạn rời đi'
+    change:
+        description: 'Chọn gói khác. Việc nâng cấp có hiệu lực ngay. Việc hạ xuống gói miễn phí có hiệu lực khi kết thúc kỳ thanh toán hiện tại.'
+        heading: 'Đổi gói của bạn'
+        title: 'Đổi gói'
+    company:
+        access_other: 'Bạn có quyền truy cập vào các công ty khác.'
+        switch_to: 'Chuyển sang %company%'
+    confirm:
+        feature: 'Tính năng'
+        free_notice: 'Gói trả phí của bạn vẫn hoạt động đến hết kỳ thanh toán hiện tại, sau đó tự động chuyển sang gói miễn phí.'
+        heading: 'Xác nhận hạ xuống gói %plan%'
+        paid_notice: 'Gói của bạn sẽ chuyển sang %plan% ngay lập tức. Nhà cung cấp dịch vụ thanh toán của chúng tôi sẽ xử lý thay đổi này. Phần chênh lệch tính theo số ngày sử dụng, nếu có, sẽ được áp dụng vào hóa đơn tiếp theo.'
+        title: 'Xác nhận hạ cấp'
+        what_changes: 'Những gì sẽ thay đổi'
+    feature:
+        approaching_limit: 'Sắp đạt giới hạn của gói'
+        available_on_plan: 'Tính năng này có trong gói %plan%.'
+        remaining: 'Còn lại %remaining%/%total%.'
+        upgrade_required: 'Cần nâng cấp'
+        upgrade_to: 'Nâng cấp lên %plan%'
+    flash:
+        checkout_failed: 'Không tạo được phiên thanh toán. Vui lòng thử lại sau.'
+        downgrade_cancel_failed: 'Không hủy được thay đổi đã lên lịch: %error%'
+        downgrade_cancelled: 'Đã hủy lịch đổi gói.'
+        downgrade_scheduled: 'Gói của bạn sẽ được hạ cấp khi kết thúc kỳ thanh toán hiện tại.'
+        free_plan_active: 'Gói miễn phí của bạn đã được kích hoạt.'
+        invalid_plan: 'Gói đã chọn không hợp lệ.'
+        invalid_token: 'Mã bảo mật không hợp lệ, vui lòng thử lại.'
+        no_plans_available: 'Hiện không có gói đăng ký nào.'
+        no_subscription: 'Không tìm thấy gói đăng ký nào.'
+        no_subscription_short: 'Không tìm thấy gói đăng ký nào'
+        plan_changed: 'Đã đổi gói của bạn.'
+        plan_update_failed: 'Không cập nhật được gói của bạn: %error%'
+        plan_updated: 'Đã cập nhật gói của bạn.'
+        subscription_activated: 'Đã kích hoạt gói đăng ký của bạn.'
+        trial_ended_on_free: 'Thời gian dùng thử đã kết thúc nên tài khoản của bạn hiện dùng gói Free. Mọi thứ bạn đã tạo vẫn còn nguyên.'
+        trial_started: 'Bạn có thể dùng %plan% đến ngày %date%. Không cần thẻ.'
+        trial_upgraded: 'Bản dùng thử của bạn giờ đã có %plan%. Thời gian dùng thử vẫn kết thúc vào ngày %date%.'
+    menu:
+        billing: 'Gói đăng ký'
+    overview:
+        cancel_change: 'Hủy thay đổi'
+        change_plan: 'Đổi gói'
+        choose_to_continue: 'Chọn một gói để tiếp tục.'
+        current_plan: 'Gói hiện tại'
+        free: 'Miễn phí'
+        manage_payment_method: 'Quản lý phương thức thanh toán'
+        next_renewal: 'Lần gia hạn tiếp theo'
+        past_due_message: 'Vui lòng cập nhật thông tin thanh toán để duy trì gói đăng ký.'
+        past_due_title: 'Thanh toán quá hạn'
+        paused_message: 'Gói đăng ký của bạn đang tạm dừng.'
+        pending_change_message: 'Bạn sẽ được chuyển sang gói %plan% vào ngày %date%.'
+        pending_change_title: 'Đã lên lịch đổi gói'
+        plan_features: 'Tính năng của gói'
+        renewal: 'Gia hạn'
+        renewal_none: —
+        started: 'Ngày bắt đầu'
+        status:
+            active: 'Đang hoạt động'
+            cancelled: 'Đã hủy'
+            expired: 'Đã hết hạn'
+            inactive: 'Không hoạt động'
+            past_due: 'Quá hạn'
+            paused: 'Tạm dừng'
+            pending: 'Đang chờ'
+            trial: 'Dùng thử'
+            unpaid: 'Chưa thanh toán'
+        title: 'Gói đăng ký'
+        trial_ended: 'Thời gian dùng thử của bạn đã kết thúc.'
+        trial_ends: 'Kết thúc dùng thử'
+        trial_keep_features: 'Hãy đăng ký để tiếp tục dùng mọi tính năng sau khi hết thời gian dùng thử.'
+    paused:
+        feature_clients: 'Quản lý khách hàng và người liên hệ'
+        feature_invoices: 'Hóa đơn và báo giá không giới hạn'
+        feature_payments: 'Xử lý thanh toán chuyên nghiệp'
+        feature_recurring: 'Hóa đơn định kỳ và gói thuê bao'
+        feature_reports: 'Báo cáo và phân tích tài chính'
+        features_heading: 'Tiếp tục gói đăng ký để dùng các tính năng sau:'
+        resume: 'Tiếp tục gói đăng ký'
+        subtitle: 'Bạn không bị tính phí trong khi gói đăng ký tạm dừng. Bạn có thể tiếp tục bất cứ lúc nào với giá %price%/tháng để dùng lại mọi tính năng.'
+        title: 'Gói đăng ký của bạn đang tạm dừng'
+        while_paused: 'Trong thời gian tạm dừng'
+        while_paused_message: 'Dữ liệu của bạn vẫn an toàn và được giữ nguyên. Bạn không bị tính phí trong thời gian này, nhưng cũng không dùng được các tính năng cho đến khi tiếp tục gói.'
+    pending:
+        activate: 'Bắt đầu'
+        already_activated: 'Bạn đã kích hoạt?'
+        just_completed_message: 'Nếu bạn vừa thanh toán xong, gói đăng ký có thể cần một lát để kích hoạt. Hãy tải lại trang này hoặc đợi vài giây.'
+        just_completed_title: 'Bạn vừa thanh toán xong?'
+        need_help: 'Bạn cần trợ giúp?'
+        secure_checkout: 'Thanh toán an toàn · Hủy bất cứ lúc nào · Không có phí ẩn'
+        secure_checkout_paid_trial: 'Thanh toán an toàn · Hủy bất cứ lúc nào trong thời gian dùng thử · Không có phí ẩn'
+        subtitle: 'Chọn một gói để lập hóa đơn, nhận thanh toán trực tuyến và xem báo cáo, giúp công việc của bạn luôn trôi chảy. Bạn có thể đổi gói hoặc hủy bất cứ lúc nào.'
+        subtitle_paid_trial: 'Chọn một gói và thêm thông tin thanh toán để bắt đầu. Bạn có thể hủy bất cứ lúc nào.'
+        switch_company: 'Chuyển sang công ty khác'
+        title: 'Sử dụng đầy đủ SolidInvoice'
+        title_paid_trial: 'Chọn gói của bạn'
+    plan:
+        choose: 'Chọn gói'
+        continue_free: 'Tiếp tục với gói Free'
+        current: 'Gói hiện tại'
+        included: 'Có trong gói'
+        just_getting_started: 'Bạn mới bắt đầu?'
+        no_credit_card: 'Không cần thẻ tín dụng'
+        not_included: 'Không có trong gói'
+        per_month: /tháng
+        recommended: 'Khuyên dùng'
+        subscribe: 'Đăng ký'
+        subscribe_to: 'Đăng ký gói %plan%'
+        unlimited: 'Không giới hạn'
+        your_current_plan: 'Gói hiện tại của bạn'
+    pricing:
+        subtitle: 'Chọn gói phù hợp với nhu cầu của bạn. Bạn có thể đổi gói sau.'
+        title: 'Chọn gói của bạn'
+    recurring:
+        feature_blocked: 'Gói hiện tại của bạn không có hóa đơn định kỳ.'
+        feature_blocked_upgrade: 'Gói hiện tại của bạn không có hóa đơn định kỳ. Hãy nâng cấp lên %plan% để kích hoạt hóa đơn định kỳ này.'
+    trial_banner:
+        cancelled:
+            cta: 'Gia hạn gói đăng ký'
+            message: 'Gói đăng ký của bạn đã bị hủy. Bạn sẽ mất quyền truy cập vào ngày %date%.'
+            title: 'Đã hủy gói đăng ký'
+        coupon:
+            cta: 'Giữ gói %plan%'
+            message: 'Thời gian dùng thử của bạn kết thúc vào ngày %date%. Tiếp tục dùng %plan% và được giảm %percent%% trong 3 tháng đầu với mã %code%.'
+            title: 'Giảm %percent%% cho gói %plan%'
+        ending:
+            cta: 'Giữ gói %plan%'
+            message: 'Giữ gói %plan% để tiếp tục dùng mọi thứ bạn đang trải nghiệm.'
+            title: 'Bản dùng thử %plan% kết thúc vào ngày %date%'
+    trial_expired:
+        activate: 'Kích hoạt gói đăng ký'
+        activate_save: 'Kích hoạt và tiết kiệm %percent%%'
+        feature_clients: 'Quản lý khách hàng và người liên hệ'
+        feature_invoices: 'Hóa đơn và báo giá không giới hạn'
+        feature_payments: 'Xử lý thanh toán chuyên nghiệp'
+        feature_recurring: 'Hóa đơn định kỳ và gói thuê bao'
+        feature_reports: 'Báo cáo và phân tích tài chính'
+        features_heading: 'Tiếp tục dùng các tính năng sau:'
+        promo_code: 'Mã khuyến mãi'
+        promo_heading: 'Khoan đã, bạn được giảm %percent%%'
+        promo_message: 'Kích hoạt gói đăng ký ngay và nhập mã <strong>%code%</strong> khi thanh toán để được <strong>giảm %percent%% trong 3 tháng đầu</strong>. Việc lập hóa đơn của bạn sẽ không bị gián đoạn.'
+        title: 'Thời gian dùng thử của bạn đã kết thúc'
+    trial_start:
+        after: 'Khi hết thời gian dùng thử, bạn sẽ quay lại gói %plan% và giữ nguyên mọi dữ liệu.'
+        button: 'Bắt đầu dùng thử %plan%'
+        move_up:
+            body: 'Bản dùng thử của bạn sẽ chuyển sang %plan% và vẫn kết thúc vào ngày %date%. Không cần thẻ.'
+            button: 'Chuyển bản dùng thử sang %plan%'
+            heading: 'Thêm %plan% vào thời gian dùng thử'
+        no_card: 'Không cần thẻ.'
+        title: 'Dùng thử %plan%'
+    welcome:
+        cancel_anytime: 'Hủy bất cứ lúc nào'
+        cancel_anytime_detail: 'Nếu đổi ý trước khi hết thời gian dùng thử, bạn không phải trả đồng nào.'
+        cta_caption: 'Bạn chỉ bị tính phí khi hết thời gian dùng thử.'
+        cta_no_trial: 'Mở khóa toàn bộ tính năng'
+        included_heading: 'Gói này gồm những gì'
+        just_completed_message: 'Nếu bạn vừa nhập thông tin thanh toán, việc xác nhận có thể mất vài giây. Hãy tải lại trang hoặc chờ một chút, trang sẽ tự cập nhật.'
+        just_completed_title: 'Bạn vừa thanh toán xong?'
+        need_help: 'Bạn có câu hỏi trước khi bắt đầu?'
+        no_charge: 'Hôm nay chưa tính phí'
+        no_charge_detail: 'Chúng tôi chỉ tính phí khi thời gian dùng thử miễn phí kết thúc.'
+        plan_label: 'Gói của bạn'
+        plan_then: 'sau đó %price%/tháng'
+        secure_checkout: 'Thanh toán an toàn'
+        secure_checkout_detail: 'Thông tin thẻ của bạn được mã hóa và do nhà cung cấp dịch vụ thanh toán của chúng tôi xử lý.'
+        subtitle_no_trial: 'Thêm thông tin thanh toán để kích hoạt gói đăng ký, rồi bắt đầu gửi hóa đơn, theo dõi thanh toán và nhận tiền, tất cả ở cùng một nơi.'
+        title: 'Chào mừng bạn, %name%'
+        title_no_name: 'Chào mừng bạn'
+        title_no_trial: 'Chỉ còn một bước để dùng đầy đủ tính năng'
+search:
+    at_least: 'ít nhất'
+    at_most: 'nhiều nhất'
+    available_qualifiers: 'Các từ khóa lọc'
+    between_range: 'trong khoảng'
+    comparison_operators: 'Toán tử so sánh'
+    description: 'Mô tả'
+    error: 'Không tìm kiếm được. Vui lòng thử lại.'
+    exact_match: 'khớp chính xác'
+    example_overdue: 'Tất cả bản ghi quá hạn trong mọi mục'
+    example_paid: 'Hóa đơn đã thanh toán có số tiền trên 500'
+    example_payments: 'Khoản thanh toán xếp theo số tiền từ cao đến thấp'
+    example_pending: 'Các mục đang chờ liên quan đến Acme Corp'
+    example_queries: 'Ví dụ tìm kiếm'
+    example_quotes: 'Báo giá tạo sau ngày 1 tháng 1, 2024'
+    filter_amount: 'Lọc theo số tiền'
+    filter_client: 'Lọc theo tên khách hàng'
+    filter_created: 'Lọc theo ngày tạo'
+    filter_status: 'Lọc theo trạng thái'
+    greater_than: 'lớn hơn'
+    groups:
+        clients: 'Khách hàng'
+        contacts: 'Người liên hệ'
+        invoices: 'Hóa đơn'
+        payments: 'Thanh toán'
+        quotes: 'Báo giá'
+        recurring_invoices: 'Hóa đơn định kỳ'
+    guide: 'Hướng dẫn tìm kiếm'
+    guide_title: 'Hướng dẫn tìm kiếm'
+    intro: 'Nhập để tìm trong tất cả các mục. Dùng từ khóa lọc để thu hẹp kết quả. Bạn có thể kết hợp nhiều từ khóa lọc trong cùng một lần tìm.'
+    less_than: 'nhỏ hơn'
+    limit_section: 'Chỉ tìm trong một mục cụ thể'
+    no_results: 'Không tìm thấy kết quả nào'
+    operators_apply_to: 'Áp dụng cho %amount% và %created%'
+    placeholder: 'Tìm kiếm...'
+    qualifier: 'Từ khóa lọc'
+    qualifiers:
+        amount: 'Số tiền'
+        client: 'Khách hàng'
+        created: 'Ngày tạo'
+        in: 'Phạm vi'
+        sort: 'Sắp xếp'
+        status: 'Trạng thái'
+    remove_filter: Xóa
+    searching: 'Đang tìm kiếm...'
+    sort_results: 'Sắp xếp kết quả'
+    supports_operators: 'Hỗ trợ toán tử so sánh và khoảng giá trị (xem bên dưới)'
+    values_syntax: 'Giá trị / Cú pháp'
+security:
+    login:
+        login: 'Đăng nhập'
+        login_with_google: 'Đăng nhập bằng Google'
+        no_account: 'Bạn chưa có tài khoản?'
+        or: hoặc
+        register_now: 'Đăng ký ngay'
+    register:
+        cta: 'Tạo tài khoản miễn phí'
+        features:
+            clients:
+                description: 'Sắp xếp mọi thông tin khách hàng gọn gàng ở một nơi'
+                title: 'Quản lý khách hàng'
+            invoices:
+                description: 'Tạo hóa đơn đẹp mắt, theo ý bạn chỉ trong vài giây'
+                title: 'Hóa đơn chuyên nghiệp'
+            payments:
+                description: 'Nhận thanh toán trực tuyến và theo dõi mọi giao dịch'
+                title: 'Theo dõi thanh toán'
+            subtitle: 'Cùng hàng nghìn người làm tự do và doanh nghiệp nhỏ quản lý tài chính với SolidInvoice'
+            tax:
+                description: 'Tự động tính thuế và báo cáo chi tiết'
+                title: 'Quản lý thuế'
+            title: 'Bắt đầu lập hóa đơn chỉ trong vài phút'
+        heading: 'Tạo tài khoản miễn phí'
+        links:
+            google: 'Đăng ký bằng Google'
+            login: 'Bạn đã có tài khoản?'
+            signin: 'Đăng nhập'
+        password: 'Mật khẩu'
+        placeholders:
+            email: ban@email.com
+            password: 'Tạo mật khẩu mạnh'
+        show_password: 'Hiện mật khẩu'
+        subheading: 'Bắt đầu dùng SolidInvoice ngay hôm nay'
+        terms_agreement: 'Tôi đồng ý với Điều khoản và điều kiện cùng Chính sách quyền riêng tư'
+        terms_agreement_html: 'Tôi đồng ý với <a href="https://solidinvoice.co/terms-of-service" target="_blank" class="link-primary" rel="external noreferrer noopener">Điều khoản và điều kiện</a> cùng <a href="https://solidinvoice.co/privacy-policy" target="_blank" class="link-primary" rel="external noreferrer noopener">Chính sách quyền riêng tư</a>'
+        title: 'Đăng ký'
+        trust:
+            control: 'Dữ liệu của bạn, do bạn kiểm soát'
+            encryption: 'Mã hóa cấp ngân hàng'
+            opensource: 'Mã nguồn mở'
+    two_factor:
+        code_aria_label: 'Nhập mã xác minh gồm 6 chữ số'
+        code_placeholder: '000000'
+        email:
+            check_inbox: 'Hãy kiểm tra hộp thư đến và thư mục thư rác'
+            description: 'Chúng tôi đã gửi mã xác minh gồm 6 chữ số đến địa chỉ email của bạn'
+            expires: 'Mã sẽ hết hạn sau 10 phút'
+            no_code: 'Bạn chưa nhận được mã?'
+            resend: 'Gửi lại mã'
+            title: 'Xác minh qua email'
+        lost_authenticator: 'Bạn không dùng được ứng dụng xác thực? Hãy dùng %link_start%mã dự phòng%link_end%.'
+        security_notice: 'Đây là bước bảo mật bổ sung để bảo vệ tài khoản của bạn'
+        settings:
+            backup:
+                description: 'Dùng các mã này khi bạn không dùng được thiết bị xác thực'
+                download: 'Tải xuống'
+                download_text: 'Tải xuống dưới dạng tệp văn bản'
+                important: 'Quan trọng:'
+                regenerate: 'Tạo lại mã'
+                save_notice: 'Hãy lưu các mã này ở nơi an toàn. Mỗi mã chỉ dùng được một lần.'
+                store_safely: 'Hãy cất giữ các mã này ở nơi an toàn. Mỗi mã chỉ dùng được một lần'
+                title: 'Mã dự phòng'
+                view: 'Xem mã'
+            disable: Tắt
+            email:
+                codes_sent_to: 'Mã sẽ được gửi đến'
+                description: 'Nhận mã xác minh qua email khi đăng nhập'
+                title: 'Xác thực qua email'
+            enable: Bật
+            modal:
+                enter_code: 'Nhập mã gồm 6 chữ số trong ứng dụng'
+                manual_entry: 'Không quét được? Nhập theo cách thủ công'
+                manual_instruction: 'Nhập mã này vào ứng dụng xác thực:'
+                qr_alt: 'Mã QR'
+                scan_instruction: 'Quét mã QR này bằng ứng dụng xác thực'
+                scan_qr: 'Quét mã QR'
+                setup_title: 'Thiết lập ứng dụng xác thực'
+                verify_code: 'Xác minh mã'
+                verify_enable: 'Xác minh và bật'
+            set_up: 'Thiết lập'
+            status:
+                disabled: 'Đã tắt'
+                enabled: 'Đã bật'
+            totp:
+                configured: 'Ứng dụng xác thực của bạn đã được cấu hình và sẵn sàng sử dụng'
+                description: 'Dùng Google Authenticator, Authy hoặc ứng dụng tương tự để xác minh'
+                not_configured: 'Thiết lập ứng dụng xác thực để tăng cường bảo mật'
+                title: 'Ứng dụng xác thực'
+            trusted:
+                badge: 'Thiết bị đã được tin cậy'
+                description: 'Thiết bị này đáng tin cậy và không cần xác thực hai yếu tố'
+                note: 'Bạn sẽ không phải nhập mã xác minh trên thiết bị này'
+                revoke: 'Ngừng tin cậy'
+                title: 'Thiết bị đáng tin cậy'
+        subtitle: 'Thêm một lớp bảo mật cho tài khoản của bạn'
+        title: 'Xác thực hai yếu tố'
+        totp:
+            description: 'Nhập mã xác minh trong ứng dụng xác thực của bạn'
+        trust_device: 'Tin cậy thiết bị này trong 30 ngày'
+        try_another_method: 'Thử phương thức xác minh khác'
+        use_email: 'Dùng email'
+        use_totp: 'Dùng ứng dụng xác thực'
+        verification_code: 'Mã xác minh'
+        verify_continue: 'Xác minh và tiếp tục'
+settings:
+    address:
+        city: 'Thành phố'
+        city_placeholder: 'Thành phố'
+        country: 'Quốc gia'
+        state: Tỉnh/Bang
+        state_placeholder: 'Tỉnh hoặc bang'
+        street1: 'Địa chỉ'
+        street1_placeholder: 'Địa chỉ dòng 1'
+        street2: 'Địa chỉ dòng 2'
+        street2_placeholder: 'Căn hộ, phòng, tòa nhà... (không bắt buộc)'
+        zip: 'Mã bưu chính'
+        zip_placeholder: 'Mã bưu chính'
+    bcc_address:
+        help: 'Nhận bản sao ẩn (BCC) của mọi email gửi đi thuộc mục “%type%”.'
+    description:
+        design:
+            template: 'Mẫu thiết kế dùng cho hóa đơn và báo giá ở mọi nơi khách hàng nhìn thấy: tệp PDF tải xuống, email và cổng khách hàng.'
+        invoice:
+            bcc_address: 'Gửi bản sao ẩn (BCC) của hóa đơn đến địa chỉ này'
+            email_subject: 'Để đưa số hóa đơn vào tiêu đề, hãy đặt {id} tại vị trí bạn muốn hiển thị số'
+            id_generation:
+                id_prefix: 'Ví dụ: INV-'
+                id_suffix: 'Ví dụ: -INV'
+            payment_terms: 'Điều khoản thanh toán mặc định cho hóa đơn mới. Bạn có thể đặt điều khoản riêng cho từng khách hàng.'
+            reminder:
+                enabled: 'Bật tính năng tự động nhắc thanh toán hóa đơn'
+                pre_due_days: 'Số ngày trước hạn thanh toán để gửi lời nhắc (0 để tắt)'
+                pre_due_enabled: 'Gửi lời nhắc trước khi hóa đơn đến hạn'
+            watermark: 'Hiển thị hình mờ trạng thái trên hóa đơn'
+        payment:
+            receipt:
+                auto_send: 'Gửi email biên nhận cho khách hàng mỗi khi nhận được khoản thanh toán'
+        quote:
+            bcc_address: 'Gửi bản sao ẩn (BCC) của báo giá đến địa chỉ này'
+            email_subject: 'Để đưa số báo giá vào tiêu đề, hãy đặt {id} tại vị trí bạn muốn hiển thị số'
+            id_generation:
+                id_prefix: 'Ví dụ: QUOT-'
+                id_suffix: 'Ví dụ: -QUOT'
+            watermark: 'Hiển thị hình mờ trạng thái trên báo giá'
+        system:
+            domain:
+                custom_domain: 'Tên miền tùy chỉnh cho công ty này (để trống để dùng URL mặc định).'
+    email_subject:
+        help: 'Dùng {id} để chèn số của chứng từ. Ví dụ: “%type% mới - #{id}”'
+        placeholder: '%type% mới - #{id}'
+    logo:
+        help: 'Khuyên dùng: ảnh vuông, tối thiểu 200x200px, định dạng PNG hoặc JPG.'
+    mail_transport:
+        provider:
+            label: 'Nhà cung cấp dịch vụ email'
+            placeholder: 'Chọn nhà cung cấp dịch vụ email'
+    numbering:
+        description: 'Cấu hình cách đánh số cho mục “%type%”.'
+    numbering_strategy:
+        help: 'Chọn cách tạo số cho mục “%type%”.'
+    page:
+        company:
+            business_address: 'Địa chỉ doanh nghiệp'
+            business_details: 'Thông tin doanh nghiệp'
+            contact_details: 'Thông tin liên hệ'
+            contact_email: 'Email liên hệ'
+            contact_email_placeholder: contact@yourcompany.com
+            contact_help: 'Thông tin này sẽ xuất hiện trên hóa đơn và báo giá của bạn.'
+            currency: 'Loại tiền mặc định'
+            currency_help: 'Loại tiền mặc định cho hóa đơn và báo giá mới. Hóa đơn và báo giá đã phát hành vẫn giữ loại tiền ban đầu.'
+            logo: 'Logo công ty'
+            name: 'Tên công ty'
+            name_placeholder: 'Tên công ty của bạn'
+            phone: 'Số điện thoại'
+            phone_placeholder: '+84 24 1234 5678'
+            profile: 'Hồ sơ công ty'
+        danger:
+            delete: 'Xóa công ty'
+            delete_help: 'Xóa vĩnh viễn công ty của bạn và mọi dữ liệu liên quan. Không thể hoàn tác thao tác này.'
+            modal:
+                company_name_aria: 'Tên công ty cần nhập'
+                confirm_prompt: 'Để xác nhận xóa, vui lòng nhập chính xác tên công ty như bên dưới:'
+                input_placeholder: 'Nhập tên công ty để xác nhận'
+                title: 'Xác nhận xóa công ty'
+                warning: 'Cảnh báo!'
+                warning_help: 'Thao tác này sẽ xóa vĩnh viễn công ty của bạn cùng mọi dữ liệu liên quan, bao gồm hóa đơn, báo giá, khách hàng và thanh toán. Bạn không thể hoàn tác.'
+            title: 'Vùng nguy hiểm'
+        design:
+            template:
+                available: 'Mẫu của bạn'
+                default: 'Mặc định'
+                more: 'Mẫu khác'
+                more_help: 'Mỗi mẫu là một lần mua duy nhất cho công ty này. Hãy mở khóa mẫu để sử dụng.'
+                preview_full: 'Mở bản xem trước đầy đủ'
+                preview_title: 'Xem trước mẫu'
+                subtitle: 'Chọn thiết kế cho hóa đơn và báo giá ở mọi nơi khách hàng nhìn thấy: tệp PDF tải xuống, email và cổng khách hàng.'
+                title: 'Mẫu hóa đơn và báo giá'
+                unlock: 'Mở khóa'
+                unlock_continue: 'Tiếp tục thanh toán'
+                unlock_price: '%price%, trả một lần.'
+                unlock_scope: 'Chỉ mở khóa mẫu này cho %company%, bao gồm cả các bản cập nhật sau này. Các công ty khác cần giấy phép riêng.'
+                unlock_title: 'Mở khóa “%template%” cho %company%'
+        display:
+            title: 'Cài đặt hiển thị'
+            watermark: 'Hiện hình mờ trạng thái'
+        domain:
+            custom_domain: 'Tên miền tùy chỉnh'
+            dns_footer: 'Khi đã có bản ghi CNAME, tên miền của bạn sẽ tự động trỏ đến SolidInvoice. Bạn không cần làm gì thêm.'
+            dns_help: 'Sau khi lưu, hãy thêm bản ghi CNAME tại nhà cung cấp DNS để tên miền của bạn trỏ đến SolidInvoice. Thay đổi DNS có thể mất đến 24 giờ để có hiệu lực.'
+            dns_name: 'Tên / Host'
+            dns_title: 'Cần thiết lập DNS'
+            dns_type: Loại
+            dns_value: 'Giá trị / Đích'
+            subtitle: 'Chạy SolidInvoice trên tên miền của riêng bạn (ví dụ: invoices.yourcompany.com) thay vì URL mặc định.'
+            title: 'Tên miền'
+        email:
+            bcc: 'Địa chỉ email BCC'
+            delivery:
+                subtitle: 'Chọn và cấu hình dịch vụ gửi email.'
+                title: 'Dịch vụ gửi email'
+            notifications: 'Thông báo qua email'
+            sender:
+                from_address: 'Địa chỉ email người gửi'
+                from_address_help: 'Thư trả lời sẽ được gửi đến địa chỉ này.'
+                from_name: 'Tên người gửi'
+                from_name_help: 'Tên hiển thị ở mục “Từ” của email.'
+                from_name_placeholder: 'Tên công ty của bạn'
+                subtitle: 'Cấu hình cách email của bạn hiển thị với người nhận.'
+                title: 'Thông tin người gửi'
+            subject: 'Tiêu đề email'
+        general:
+            title: 'Cài đặt chung'
+        numbering:
+            example: 'Ví dụ:'
+            prefix: 'Tiền tố'
+            prefix_help: 'Thêm vào trước số. Ví dụ: “INV-” cho kết quả INV-001'
+            strategy: 'Cách đánh số'
+            suffix: 'Hậu tố'
+            suffix_help: 'Thêm vào sau số. Ví dụ: “-2024” cho kết quả 001-2024'
+            title: 'Quy tắc đánh số'
+        payment_terms:
+            help: 'Hóa đơn mới sẽ dùng điều khoản này. Mỗi khách hàng có thể có điều khoản riêng. Nếu chọn “Tùy chỉnh”, bạn tự điền hạn thanh toán.'
+            label: 'Điều khoản thanh toán mặc định'
+            title: 'Điều khoản thanh toán'
+        receipt:
+            auto_send: 'Tự động gửi biên nhận'
+            auto_send_help: 'Gửi email biên nhận kèm bản PDF cho những người liên hệ trên hóa đơn mỗi khi nhận được khoản thanh toán: trực tuyến, ghi nhận trong ứng dụng hoặc qua API. Khi tự ghi nhận một khoản thanh toán, bạn vẫn có thể chọn không gửi.'
+            title: 'Biên nhận thanh toán'
+        reminder:
+            enable: 'Bật lời nhắc tự động'
+            enable_help: 'Khi bật, lời nhắc thanh toán sẽ được gửi tự động theo lịch bên dưới.'
+            how_help: 'Lời nhắc được gửi hằng ngày lúc 9 giờ sáng. Mỗi hóa đơn nhận tối đa 4 lời nhắc tự động (1 trước hạn + 3 sau khi quá hạn). Sau lời nhắc cuối cùng, bạn sẽ nhận được thông báo để tự xử lý hóa đơn. Hóa đơn đã thanh toán sẽ không bị nhắc.'
+            how_label: 'Cách hoạt động:'
+            overdue:
+                subtitle: 'Lời nhắc tự động được gửi sau khi hóa đơn quá hạn 1, 7 và 14 ngày. Sau lời nhắc cuối cùng (14 ngày), người dùng nội bộ sẽ nhận được thông báo để theo dõi thủ công.'
+                title: 'Lịch nhắc hóa đơn quá hạn'
+                tone_help: 'Lời nhắc sẽ gấp dần: lịch sự khi quá hạn 1 ngày, dứt khoát khi quá hạn 7 ngày và khẩn cấp khi quá hạn 14 ngày.'
+                tone_label: 'Mức độ tăng dần:'
+            pre_due:
+                days: 'Số ngày trước hạn thanh toán'
+                days_help: 'Gửi lời nhắc trước hạn thanh toán của hóa đơn bấy nhiêu ngày (0 để gửi đúng ngày đến hạn).'
+                enable: 'Bật lời nhắc trước hạn'
+                subtitle: 'Gửi lời nhắc nhẹ nhàng trước hạn thanh toán để giúp khách hàng trả đúng hạn.'
+                title: 'Lời nhắc trước hạn'
+            subtitle: 'Tự động gửi lời nhắc thanh toán cho khách hàng có hóa đơn đang chờ. Lời nhắc được gửi trước hạn thanh toán và theo từng mốc sau khi hóa đơn quá hạn.'
+            title: 'Nhắc thanh toán'
+        save: 'Lưu cài đặt'
+        tab:
+            design: 'Thiết kế'
+            email: Email
+            invoice: 'Hóa đơn'
+            payment: 'Thanh toán'
+            quote: 'Báo giá'
+            system: 'Công ty'
+    save: Lưu
+    saved:
+        success: 'Đã lưu cài đặt!'
+    upgrade:
+        activate: 'Kích hoạt gói đăng ký'
+        activate_tooltip: 'Kích hoạt gói đăng ký để dùng tính năng này'
+        label: 'Nâng cấp gói'
+        label_plan: 'Nâng cấp lên %plan%'
+        tooltip: 'Nâng cấp gói để dùng tính năng này'
+        tooltip_plan: 'Nâng cấp lên %plan% để dùng tính năng này'
+    watermark:
+        help: 'Hiển thị hình mờ (ví dụ: ĐÃ THANH TOÁN, BẢN NHÁP) trên chứng từ “%type%”.'
+status:
+    accepted: 'Đã chấp nhận'
+    active: 'Đang hoạt động'
+    archived: 'Đã lưu trữ'
+    authorized: 'Đã cấp phép'
+    cancelled: 'Đã hủy'
+    captured: 'Đã thu tiền'
+    complete: 'Hoàn tất'
+    completed: 'Hoàn tất'
+    credit: 'Số dư có'
+    declined: 'Đã từ chối'
+    disabled: 'Đã tắt'
+    draft: 'Bản nháp'
+    expired: 'Đã hết hạn'
+    failed: 'Không thành công'
+    inactive: 'Không hoạt động'
+    issued: 'Đã phát hành'
+    new: Mới
+    overdue: 'Quá hạn'
+    paid: 'Đã thanh toán'
+    paused: 'Tạm dừng'
+    pending: 'Đang chờ'
+    processing: 'Đang xử lý'
+    refunded: 'Đã hoàn tiền'
+    suspended: 'Tạm ngưng'
+    unknown: 'Không xác định'
+tax:
+    category:
+        exempt: 'Không chịu thuế'
+        out_of_scope: 'Ngoài phạm vi tính thuế'
+        reverse_charge: 'Bên mua nộp thuế'
+        standard: 'Thuế suất phổ thông'
+        zero_rated: 'Thuế suất 0%'
+    company_identifiers:
+        add: 'Thêm mã số thuế'
+        description: 'Thêm các mã số thuế (VAT, GST, TIN, ABN...) của doanh nghiệp bạn. Những mã này sẽ xuất hiện trên hóa đơn và báo giá bạn phát hành.'
+        empty: 'Chưa có mã số thuế nào. Hãy thêm mã số thuế để hiển thị trên hóa đơn.'
+        label: Loại
+        other: Khác
+        primary: Chính
+        remove: 'Xóa mã số thuế'
+        save: 'Lưu mã số thuế'
+        title: 'Mã số thuế của công ty'
+        value: Số
+    default_rate:
+        gst: 'GST %rate%%'
+        vat: 'VAT %rate%%'
+    direction:
+        additive: 'Cộng thêm'
+        deductive: 'Khấu trừ'
+        informational: 'Tham khảo'
+    exclusive: 'Chưa gồm thuế'
+    flat_rate: 'Số tiền cố định'
+    grid:
+        category: 'Phân loại'
+        delete_confirm: "Bạn có chắc muốn xóa các thuế suất đã chọn không?\n\nLưu ý: khi bị xóa, thuế suất sẽ bị gỡ khỏi mọi hóa đơn và báo giá đang dùng, làm thay đổi tổng tiền."
+        rate: 'Thuế suất'
+        type: Loại
+    inclusive: 'Đã gồm thuế'
+    invoice_tax:
+        note:
+            label: 'Ghi chú'
+            placeholder: 'Ghi chú không bắt buộc (ví dụ: bên mua tự kê khai và nộp VAT)'
+        tax:
+            placeholder: 'Chọn loại thuế'
+    line_tax:
+        tax:
+            placeholder: 'Không có thuế'
+    rates:
+        add: 'Thêm thuế suất'
+        details: 'Chi tiết thuế'
+        edit: 'Chỉnh sửa thuế suất'
+        explanation: "<b>Đã gồm thuế</b>: Thuế đã nằm trong đơn giá của hạng mục<br />\n<b>Chưa gồm thuế</b>: Thuế được cộng thêm vào đơn giá của hạng mục<br />\n<b>Số tiền cố định</b>: Thu một khoản cố định, không phụ thuộc vào đơn giá của hạng mục<br />\n"
+        flash:
+            saved: 'Đã lưu thuế suất'
+        form:
+            description: 'Thiết lập chi tiết thuế suất và cách tính'
+            subtitle: 'Cấu hình thuế suất cho hóa đơn và báo giá'
+        title: 'Thuế suất'
+        type:
+            select: Chọn
+users:
+    empty:
+        description: 'Hãy mời thành viên đầu tiên vào nhóm để cùng làm việc.'
+        title: 'Chưa có người dùng nào'
+    grid:
+        invitation:
+            actions:
+                resend: 'Gửi lại lời mời'
+            batch_delete_confirm: 'Bạn có chắc muốn xóa các lời mời đã chọn không?'
+            delete_confirm: 'Bạn có chắc muốn xóa lời mời này không?'
+            expires: 'Hết hạn'
+            invited: 'Ngày mời'
+            invited_by: 'Người mời'
+        joined: 'Ngày tham gia'
+        never_logged_in: 'Chưa từng'
+    invitation:
+        accept:
+            success: 'Bạn đã chấp nhận lời mời! Giờ đây, bạn có thể đăng nhập.'
+        already_member: 'Người dùng này đã có quyền truy cập vào công ty.'
+        delete:
+            success: 'Đã xóa lời mời!'
+        success: 'Đã gửi lời mời!'
+    invitations:
+        empty:
+            description: 'Tất cả lời mời đã được chấp nhận hoặc hiện không có lời mời nào đang chờ.'
+            title: 'Không có lời mời nào đang chờ'
+    invite:
+        details:
+            description: 'Nhập địa chỉ email của người bạn muốn mời'
+            title: 'Chi tiết lời mời'
+        email:
+            help: 'Người dùng sẽ nhận được email mời kèm hướng dẫn thiết lập tài khoản'
+            label: 'Địa chỉ email'
+        info: 'Người được mời sẽ nhận được email có liên kết để chấp nhận lời mời và thiết lập tài khoản. Liên kết sẽ hết hạn sau 7 ngày.'
+        send: 'Gửi lời mời'
+        subtitle: 'Gửi lời mời để người dùng mới tham gia tổ chức của bạn'
+        title: 'Mời người dùng'
+    invite_user: 'Mời người dùng'
+    stats:
+        active_users: 'Người dùng đang hoạt động'
+        pending_invitations: 'Lời mời đang chờ'
+        recently_joined: 'Mới tham gia (30 ngày)'
+    tabs:
+        active_users: 'Người dùng đang hoạt động'
+        pending_invitations: 'Lời mời đang chờ'
+    title: 'Người dùng'

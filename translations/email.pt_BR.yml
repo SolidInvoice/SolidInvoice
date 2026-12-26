@@ -1,0 +1,362 @@
+client:
+    create:
+        contacts:
+            heading: Contatos
+            name: Nome
+        details:
+            email: E-mail
+            name: 'Nome do cliente'
+            website: Site
+        heading: 'Um novo cliente foi criado.'
+        message: 'Um novo cliente foi adicionado.'
+        subject: 'Um novo cliente foi criado'
+        view_client: 'Ver cliente'
+email:
+    confirmation:
+        alternative: 'Se o botão acima não funcionar, copie e cole este link no seu navegador:'
+        button: 'Confirmar endereço de e-mail'
+        message: 'Confirme seu endereço de e-mail clicando no botão abaixo. Isso nos ajuda a garantir a segurança da sua conta.'
+        security: 'Se você não criou uma conta, ignore este e-mail.'
+        title: 'Confirme seu endereço de e-mail'
+export:
+    ready:
+        subject: 'Sua exportação de dados está pronta'
+invitation:
+    accept: 'Aceitar convite'
+    alternative: 'Se o botão acima não funcionar, copie e cole este link no seu navegador:'
+    company: Empresa
+    email: 'Seu e-mail'
+    info: 'Se você não esperava este convite, pode ignorar este e-mail.'
+    instructions: 'Clique no botão abaixo para definir sua senha e entrar na equipe.'
+    message: 'Você foi convidado para participar de %company% no SolidInvoice.'
+    reminder:
+        expires: 'Expira em'
+        info: 'Se você não quer mais participar, pode ignorar este e-mail. O convite expirará automaticamente.'
+        instructions: 'Clique no botão abaixo para aceitar o convite antes que ele expire.'
+        message: 'Seu convite para participar de %company% no SolidInvoice expira em breve.'
+        title: 'Seu convite para participar de %company% está prestes a expirar'
+    title: 'Convite para participar de %company%'
+invoice:
+    amount_payable: 'Valor a pagar'
+    balance: 'Saldo a pagar'
+    created: 'Data de criação'
+    discount: Desconto
+    due: 'Data de vencimento'
+    info: 'Você recebeu uma fatura de %company%, gerada em %created%'
+    line_tax: 'Impostos dos itens'
+    manual_reminder:
+        closing: 'Agradecemos pela preferência e pela atenção a esta fatura.'
+        heading: 'Lembrete de pagamento de fatura'
+        message: 'Este é um lembrete sobre a fatura %invoice%. Pedimos que confira os detalhes abaixo e providencie o pagamento assim que possível.'
+        subject: 'Lembrete de pagamento: fatura %id%'
+        title: 'Lembrete de pagamento'
+    notification_overdue:
+        alert: 'Fatura marcada como vencida'
+        client: Cliente
+        due_date: 'Data de vencimento'
+        heading: 'Alerta de fatura vencida'
+        invoice_number: 'Número da fatura'
+        message: 'Uma fatura foi marcada automaticamente como vencida porque a data de vencimento passou sem o pagamento total.'
+        outstanding_balance: 'Saldo em aberto'
+        status: Status
+        view_invoice: 'Ver detalhes da fatura'
+    number: 'Nº da fatura'
+    overdue:
+        invoice_number: 'Número da fatura'
+    pay_now: 'Pagar agora'
+    payment_method: 'Pagamento (%method%)'
+    recurring_created:
+        heading: 'Uma nova fatura recorrente foi criada'
+        message: 'Uma fatura foi criada automaticamente a partir de uma fatura recorrente.'
+        subject: 'A fatura %id% foi criada a partir de uma fatura recorrente'
+        view_invoice: 'Ver fatura'
+    reminder:
+        amount_due: 'Valor a pagar'
+        closing:
+            overdue: 'Agradecemos sua atenção imediata a este assunto.'
+            pre_due: 'Agradecemos pela preferência e pela pontualidade no pagamento.'
+        contact: 'Se tiver alguma dúvida ou observação sobre esta fatura, entre em contato conosco.'
+        details: 'Detalhes da fatura'
+        heading:
+            overdue_1: 'Lembrete de pagamento'
+            overdue_14: 'Urgente: ação imediata necessária'
+            overdue_7: 'Pagamento em atraso'
+            pre_due: 'Lembrete de vencimento'
+        invoice_date: 'Data da fatura'
+        message:
+            default: 'Este é um lembrete sobre a fatura %invoice%.'
+            overdue_1: 'A fatura %invoice% venceu ontem. Se você já fez o pagamento, desconsidere este lembrete. Caso contrário, pedimos que regularize esta fatura o quanto antes.'
+        subject:
+            default: 'Lembrete de pagamento de fatura: %id%'
+            overdue_1: 'Lembrete de pagamento: fatura %id%'
+            overdue_14: 'URGENTE: fatura %id% - ação imediata necessária'
+            overdue_7: 'Pagamento em atraso: fatura %id%'
+            pre_due: 'Vencimento próximo: fatura %id%'
+        title:
+            default: 'Lembrete de fatura'
+            overdue_1: 'Lembrete de pagamento'
+            overdue_14: 'Urgente: pagamento necessário'
+            overdue_7: 'Pagamento em atraso'
+            pre_due: 'Vencimento próximo'
+        view_and_pay: 'Ver fatura e pagar'
+    reminder_stopped:
+        actions:
+            contact: 'Entre em contato diretamente com o cliente por telefone ou e-mail'
+            heading: 'Ações recomendadas'
+            history: 'Consulte o histórico de pagamentos e a situação da conta do cliente'
+            payment_plan: 'Se necessário, considere propor um parcelamento'
+            services: 'Avalie se os serviços devem continuar sendo prestados'
+        days_overdue: 'Dias de atraso'
+        footer: 'Esta é uma notificação automática. Nenhum outro lembrete desta fatura será enviado ao cliente por e-mail, a menos que você o envie manualmente.'
+        heading: 'Último lembrete enviado - acompanhamento manual necessário'
+        message: 'O último lembrete automático de pagamento da fatura %invoice% foi enviado. Todos os lembretes programados foram concluídos. Recomendamos o acompanhamento manual para resolver este pagamento em aberto.'
+        outstanding_amount: 'Valor em aberto'
+        subject: 'Último lembrete da fatura %id% enviado - acompanhamento manual necessário'
+        title: 'Acompanhamento manual necessário'
+    schema:
+        view: 'Ver fatura'
+    status:
+        subject: 'Alteração no status da fatura'
+    status_change:
+        client: Cliente
+        heading: 'O status de uma fatura mudou'
+        id: Fatura
+        message: 'O status de uma fatura foi atualizado.'
+        new_status: 'Novo status'
+        view_invoice: 'Ver fatura'
+    subtotal: Subtotal
+    tax: Imposto
+    terms: 'Termos e condições'
+    test_copy:
+        button: 'Confirmar meu e-mail'
+        message: 'Esta é a fatura %id% exatamente como %client% a receberá, com o PDF anexado. Confirme seu endereço de e-mail para poder enviá-la.'
+        only_you: 'Só você recebeu esta cópia de teste. Nada foi enviado para %client%.'
+        subject: 'Cópia de teste: fatura %id%'
+        title: 'Cópia de teste da fatura %id%'
+    title: 'Fatura %id%'
+    total: Total
+    view:
+        online: 'Veja on-line em %url%'
+    withholding: Retenção
+layout:
+    powered_by: 'Com tecnologia'
+    powered_by_cta: 'Envie suas próprias faturas grátis'
+notification:
+    preferences: 'Preferências de notificação'
+    sent_for: 'Esta notificação é referente a %company%.'
+onboarding:
+    coupon:
+        desc: '%percent%% de desconto nos três primeiros meses. Insira este código no pagamento antes de %date%, quando seu período de teste termina.'
+        heading: 'Seu código de desconto'
+    feedback:
+        cta: 'Enviar feedback'
+        eyebrow: 'Uma pergunta rápida'
+        heading: 'Como está sendo sua experiência com o SolidInvoice?'
+        lede: 'Você já usa o SolidInvoice há algum tempo. Queremos saber o que funciona bem, o que atrapalha e o que está faltando.'
+        note: 'Leva cerca de 5 minutos. Todas as perguntas são opcionais, e o formulário é anônimo.'
+        ps: 'o formulário está sempre a um clique, em “Enviar feedback”, no menu do usuário.'
+        subject: 'Como está sendo sua experiência com o SolidInvoice?'
+    footer:
+        reason: 'Você está recebendo este e-mail porque se cadastrou no SolidInvoice.'
+        tagline: 'Faturamento para autônomos e pequenas empresas.'
+    send_first_invoice:
+        cta: 'Criar sua primeira fatura'
+        eyebrow: 'Sua primeira fatura'
+        heading: 'Sua primeira fatura leva uns dois minutos.'
+        included_body: 'Itens, impostos, descontos, faturas recorrentes e datas de vencimento já vêm prontos para usar. Adicione uma forma de pagamento, e seu cliente também terá um botão “Pagar agora”.'
+        included_heading: 'Incluído em todas as faturas, sem nenhuma configuração extra'
+        lede: 'Escolha o cliente, adicione um item e clique em Enviar. Ainda não tem um cliente? Adicione um direto no formulário da fatura. O SolidInvoice cuida da formatação, do envio e do acompanhamento.'
+        mock:
+            billed_to: 'Cobrado de'
+            client_email: hello@northbeam.co
+            client_name: 'Northbeam Design Studio'
+            col_amount: Valor
+            col_desc: Descrição
+            col_qty: Qtd.
+            col_rate: Preço
+            due: Vencimento
+            due_date: '8 de maio de 2026'
+            due_terms: 'Prazo de 14 dias'
+            item1: 'Identidade visual · pesquisa inicial'
+            item2: 'Design de logotipo e revisões'
+            label: Fatura
+            status_sent: Enviada
+            total_due: 'Total a pagar'
+        ps: 'um rascunho continua sendo rascunho até você clicar em Enviar. Seu cliente só vê a fatura depois do envio.'
+        subject: 'Sua primeira fatura leva 2 minutos'
+    signature:
+        greeting: 'Até breve,'
+        team: '— Equipe do SolidInvoice'
+    trial_about_to_end:
+        charged:
+            body: 'Seu espaço de trabalho continua funcionando sem interrupção. Se quiser alterar o plano ou cancelar, faça isso antes de %date% e nada será cobrado.'
+            cta: 'Revisar seu plano'
+            eyebrow: 'Aviso · Cobrança próxima'
+            heading: 'Seu cartão será cobrado em %date%.'
+            lede: '[0,0]Seu teste do %plan% termina hoje, e o cartão que você adicionou será cobrado em %date%.|[1,1]Seu teste do %plan% termina amanhã, e o cartão que você adicionou será cobrado em %date%.|]1,Inf[Seu teste do %plan% termina em %days% dias, e o cartão que você adicionou será cobrado em %date%.'
+            subject: 'Seu cartão será cobrado em %date%'
+        cta:
+            upgrade: 'Continuar com o %plan%'
+        days_label: 'Dias restantes'
+        eyebrow: 'Aviso · Fim do período de teste'
+        fine_print: 'Dúvidas sobre a cobrança ou sobre o que vai acontecer? Responda a este e-mail. Nós lemos todas as mensagens.'
+        heading: '[0,0]Seu período de teste termina hoje.|[1,1]Seu período de teste termina amanhã.|]1,Inf[Seu período de teste termina em %days% dias.'
+        keep:
+            1: 'Seus clientes, faturas e histórico de pagamentos, exatamente como estão'
+            2: 'Faturas ilimitadas para até 3 clientes ativos'
+            3: 'Pagamentos on-line, para que seus clientes continuem pagando com cartão'
+        keep_heading: 'O que você mantém no Free'
+        lede: 'Em %date%, sua conta passa para o plano Free. Nada será excluído, e você pode continuar faturando.'
+        paid:
+            1: 'Mais de 3 clientes ativos'
+            2: 'Faturas recorrentes com qualquer frequência'
+            3: 'Lembretes automáticos para faturas vencidas'
+            4: 'Membros da equipe na mesma conta'
+            5: 'Sua própria marca, sem o rodapé do SolidInvoice'
+        paid_heading: 'O que o %plan% acrescenta'
+        subject: '[0,0]Seu período de teste termina hoje. Veja o que você mantém|[1,1]Seu período de teste termina amanhã. Veja o que você mantém|]1,Inf[Seu período de teste termina em %days% dias. Veja o que você mantém'
+        trial_ends: 'O teste termina em <b style="color: #475569;">%date%</b>'
+        usage:
+            clients: 'Clientes adicionados'
+            collected: 'Faturas pagas'
+            invoices: 'Faturas enviadas'
+        usage_heading: 'Seu espaço de trabalho até agora'
+    turn_invoices_into_payments:
+        callout:
+            sub: 'Quando pagar é fácil, os clientes pagam. Facilite.'
+            title: 'Faturas com opção de pagamento on-line são pagas bem mais rápido do que as que só aceitam transferência bancária'
+        cta: 'Conectar uma forma de pagamento'
+        eyebrow: 'Fatura enviada'
+        heading: 'Sua primeira fatura foi enviada. Agora, aceite pagamentos com cartão.'
+        how:
+            1: 'Acesse Configurações → Formas de pagamento e conecte a Stripe ou o PayPal (30 segundos).'
+            2: 'Cada fatura que você envia passa a incluir automaticamente um botão “Pagar agora”.'
+            3: 'Seu cliente paga. Você recebe um aviso na hora. O status da fatura muda para <b style="color: #2e963a;">Pago</b>.'
+        how_heading: 'Como funciona'
+        lede: 'Conecte a Stripe ou o PayPal uma única vez, e cada fatura que você enviar terá um botão “Pagar agora”. Seu cliente paga em segundos, de qualquer dispositivo, e você recebe um aviso assim que o pagamento é concluído.'
+        method:
+            bank: Banco
+            cards: Cartões
+            eu_bank: 'Banco da UE'
+            wallet: 'Carteira digital'
+        ps: 'o SolidInvoice não cobra nenhuma taxa além das do seu provedor de pagamento. Você paga apenas o que a Stripe ou o PayPal cobram.'
+        subject: 'Fatura enviada. Agora, aceite pagamentos com cartão'
+    upgrade_offer:
+        cta: 'Quero %percent%% de desconto'
+        eyebrow: 'Um presente para você'
+        fine_print: 'Cancele quando quiser. Sem taxas inesperadas.'
+        heading: '%percent%% de desconto no %plan%, antes que seu teste termine.'
+        lede: 'Seu período de teste termina em %date%, e depois sua conta passa para o plano Free. Se você quiser manter tudo, aqui está um código para pagar menos.'
+        per: '/ mês'
+        ps: 'se o Free é suficiente para você, não é preciso fazer nada. Seus clientes e suas faturas continuam onde estão.'
+        subject: 'Um presente antes do fim do seu teste: %percent%% de desconto no %plan%'
+    verify:
+        body: 'Enviamos um link de confirmação para %email%. Até você clicar nele, é possível criar rascunhos de faturas, mas não enviá-las.'
+        cta: 'Confirmar meu e-mail'
+        eyebrow: 'Falta uma etapa'
+        title: 'Confirme seu e-mail para começar a enviar faturas'
+        why: 'Em toda conta nova, pedimos a confirmação do endereço de e-mail antes do envio de faturas aos clientes. Isso evita que o SolidInvoice seja usado para enviar faturas falsas, e basta um clique.'
+        wrong_address: 'Endereço errado? Altere-o no seu perfil e depois use o link de reenvio no aviso exibido no SolidInvoice.'
+    verify_email_final_reminder:
+        heading: 'Suas faturas dependem de um clique.'
+        lede: 'Já se passaram alguns dias, e %email% ainda não foi confirmado. Por isso, nada do que você cria pode ser enviado aos clientes.'
+        subject: 'Suas faturas só poderão ser enviadas quando você confirmar seu e-mail'
+    verify_email_reminder:
+        heading: 'Confirme seu e-mail para enviar sua primeira fatura.'
+        lede: 'Sua conta está pronta. Para que sua primeira fatura possa chegar a um cliente, só falta confirmar %email%.'
+        subject: 'Confirme seu e-mail para enviar faturas'
+    welcome:
+        closing: 'O melhor jeito de começar é criar sua primeira fatura. Leva só alguns minutos.'
+        cta: 'Criar sua primeira fatura'
+        eyebrow: 'Sua conta está pronta'
+        feature:
+            dashboard:
+                desc: 'O painel mostra o que está em aberto, o que está vencido e o que já foi pago.'
+                title: 'Veja quem está devendo'
+            invoices:
+                desc: 'Adicione seu cliente enquanto cria a fatura. Itens, impostos e data de vencimento já estão incluídos.'
+                title: 'Envie sua primeira fatura'
+            payments:
+                desc: 'Conecte a Stripe ou o PayPal, e seus clientes poderão pagar com cartão direto pela fatura.'
+                title: 'Receba on-line'
+            quotes:
+                desc: 'Envie primeiro um orçamento. Quando o cliente aceita, ele vira uma fatura.'
+                title: 'Faça um orçamento antes de cobrar'
+        heading: 'É bom ter você aqui, %name%.'
+        intro: 'É por aqui que a maioria das pessoas começa:'
+        lede: 'Sua conta está configurada e pronta para uso.'
+        ps: 'dúvidas? É só responder a este e-mail. Uma pessoa de verdade responde.'
+        subject: 'Sua conta do SolidInvoice está pronta'
+payment:
+    description: 'Um novo pagamento foi feito'
+    details:
+        amount: Valor
+        client: Cliente
+        date: Data
+        invoice: Fatura
+        method: 'Forma de pagamento'
+        status: Status
+    notification:
+        message: 'Um pagamento foi recebido.'
+        subject: 'Um pagamento foi recebido'
+    receipt:
+        amount_paid: 'Valor pago'
+        balance: 'Saldo restante'
+        info: 'Agradecemos pelo seu pagamento. %company% recebeu %amount% referente à fatura nº %invoice%.'
+        number: 'Nº do recibo'
+        reference: Referência
+        subject: 'Recibo de pagamento %number%'
+        title: 'Recibo %number%'
+    view_invoice: 'Ver fatura'
+quote:
+    amount_payable: 'Valor a pagar'
+    created: 'Data de criação'
+    discount: Desconto
+    expires: 'Válido até'
+    info: 'Você recebeu um orçamento de %company%, gerado em %created%'
+    number: 'Nº do orçamento'
+    schema:
+        view: 'Ver orçamento'
+    status:
+        subject: 'Alteração no status do orçamento'
+    status_change:
+        client: Cliente
+        heading: 'O status de um orçamento mudou'
+        id: Orçamento
+        message: 'O status de um orçamento foi atualizado.'
+        new_status: 'Novo status'
+        view_quote: 'Ver orçamento'
+    subtotal: Subtotal
+    tax: Imposto
+    terms: 'Termos e condições'
+    title: 'Orçamento %id%'
+    total: Total
+    view: 'Ver orçamento'
+    withholding: Retenção
+reset_password:
+    alternative: 'Se o botão acima não funcionar, copie e cole este link no seu navegador:'
+    button_text: 'Redefinir senha'
+    expires: 'Este link é válido por %resetTimestamp%.'
+    message_html: "Recebemos um pedido para redefinir a senha do usuário <strong>%username%</strong>.\n\nSe você não pediu para redefinir a senha, ignore esta mensagem.\n\nPara redefinir sua senha, acesse o link abaixo\n"
+    security: 'Se você não pediu para redefinir a senha, ignore este e-mail. Sua senha não será alterada.'
+    subject: 'Redefina a senha de %username%'
+trial_downgraded:
+    closing: 'Dúvidas sobre o que o Free inclui? Responda a este e-mail e nós ajudaremos.'
+    cta: 'Comparar planos pagos'
+    greeting: 'Olá!'
+    heading: 'Você agora está no plano Free'
+    intro: 'Seu período de teste do SolidInvoice terminou, e sua conta passou para o plano Free. Seus clientes, suas faturas e seu histórico de pagamentos continuam aqui, e você pode seguir enviando faturas normalmente.'
+    keep:
+        clients: 'Até 3 clientes ativos'
+        heading: 'Incluído no Free'
+        invoices: 'Faturas ilimitadas'
+        payments: 'Pagamentos on-line, para que os clientes paguem direto pela fatura'
+    lost:
+        branding: 'Remover o rodapé “Com tecnologia SolidInvoice” das suas faturas'
+        clients: 'Mais de 3 clientes ativos'
+        heading: 'Exige um plano pago'
+        recurring: 'Faturas recorrentes'
+        reminders: 'Lembretes automáticos de pagamento'
+        seats: 'Convidar membros para a equipe'
+    subject: 'Seu período de teste terminou, e você está no plano Free'
+    upsell: 'O upgrade leva cerca de um minuto, e tudo o que você já criou continua com você.'

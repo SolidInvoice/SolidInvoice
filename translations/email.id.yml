@@ -1,0 +1,362 @@
+client:
+    create:
+        contacts:
+            heading: Kontak
+            name: Nama
+        details:
+            email: Email
+            name: 'Nama klien'
+            website: 'Situs web'
+        heading: 'Klien baru telah dibuat.'
+        message: 'Klien baru telah ditambahkan.'
+        subject: 'Klien baru telah dibuat'
+        view_client: 'Lihat klien'
+email:
+    confirmation:
+        alternative: 'Jika tombol di atas tidak berfungsi, salin dan tempel link ini di browser Anda:'
+        button: 'Konfirmasi alamat email'
+        message: 'Klik tombol di bawah ini untuk mengonfirmasi alamat email Anda. Langkah ini membantu kami menjaga keamanan akun Anda.'
+        security: 'Jika Anda tidak membuat akun, abaikan saja email ini.'
+        title: 'Konfirmasi alamat email Anda'
+export:
+    ready:
+        subject: 'Ekspor data Anda sudah siap'
+invitation:
+    accept: 'Terima undangan'
+    alternative: 'Jika tombol di atas tidak berfungsi, salin dan tempel link ini di browser Anda:'
+    company: Perusahaan
+    email: 'Email Anda'
+    info: 'Jika Anda tidak merasa diundang, abaikan saja email ini.'
+    instructions: 'Klik tombol di bawah ini untuk membuat kata sandi dan bergabung dengan tim.'
+    message: 'Anda diundang untuk bergabung dengan %company% di SolidInvoice.'
+    reminder:
+        expires: 'Berlaku sampai'
+        info: 'Jika Anda tidak ingin bergabung lagi, abaikan saja email ini. Undangan akan berakhir dengan sendirinya.'
+        instructions: 'Klik tombol di bawah ini untuk menerima undangan sebelum masa berlakunya habis.'
+        message: 'Undangan Anda untuk bergabung dengan %company% di SolidInvoice akan segera berakhir.'
+        title: 'Undangan Anda untuk bergabung dengan %company% segera berakhir'
+    title: 'Undangan bergabung dengan %company%'
+invoice:
+    amount_payable: 'Jumlah yang harus dibayar'
+    balance: 'Sisa tagihan'
+    created: Dibuat
+    discount: Diskon
+    due: 'Tanggal jatuh tempo'
+    info: 'Anda menerima invoice dari %company% yang dibuat pada %created%'
+    line_tax: 'Pajak per item'
+    manual_reminder:
+        closing: 'Terima kasih atas kerja sama Anda. Kami menghargai perhatian Anda terhadap invoice ini.'
+        heading: 'Pengingat pembayaran invoice'
+        message: 'Kami ingin mengingatkan Anda tentang invoice %invoice%. Mohon periksa detail invoice di bawah ini dan lakukan pembayaran secepatnya.'
+        subject: 'Pengingat pembayaran: Invoice %id%'
+        title: 'Pengingat pembayaran'
+    notification_overdue:
+        alert: 'Invoice ditandai lewat jatuh tempo'
+        client: Klien
+        due_date: 'Tanggal jatuh tempo'
+        heading: 'Pemberitahuan invoice lewat jatuh tempo'
+        invoice_number: 'Nomor invoice'
+        message: 'Sebuah invoice otomatis ditandai lewat jatuh tempo karena belum lunas hingga tanggal jatuh temponya terlewati.'
+        outstanding_balance: 'Tagihan belum lunas'
+        status: Status
+        view_invoice: 'Lihat detail invoice'
+    number: 'No. invoice'
+    overdue:
+        invoice_number: 'Nomor invoice'
+    pay_now: 'Bayar sekarang'
+    payment_method: 'Pembayaran (%method%)'
+    recurring_created:
+        heading: 'Invoice berulang baru telah dibuat'
+        message: 'Sebuah invoice telah dibuat secara otomatis dari invoice berulang.'
+        subject: 'Invoice %id% dibuat dari invoice berulang'
+        view_invoice: 'Lihat invoice'
+    reminder:
+        amount_due: 'Jumlah tagihan'
+        closing:
+            overdue: 'Kami menghargai perhatian Anda untuk segera menyelesaikan hal ini.'
+            pre_due: 'Terima kasih atas kerja sama Anda. Kami menghargai pembayaran yang tepat waktu.'
+        contact: 'Jika Anda memiliki pertanyaan atau kendala mengenai invoice ini, jangan ragu untuk menghubungi kami.'
+        details: 'Detail invoice'
+        heading:
+            overdue_1: 'Pengingat pembayaran'
+            overdue_14: 'Mendesak: perlu tindakan segera'
+            overdue_7: 'Pembayaran lewat jatuh tempo'
+            pre_due: 'Sekadar mengingatkan'
+        invoice_date: 'Tanggal invoice'
+        message:
+            default: 'Ini adalah pengingat untuk invoice %invoice%.'
+            overdue_1: 'Invoice %invoice% telah jatuh tempo kemarin. Jika Anda sudah melakukan pembayaran, abaikan pengingat ini. Jika belum, mohon segera lunasi invoice ini.'
+        subject:
+            default: 'Pengingat pembayaran invoice: %id%'
+            overdue_1: 'Pengingat pembayaran: Invoice %id%'
+            overdue_14: 'MENDESAK: Invoice %id% - Perlu tindakan segera'
+            overdue_7: 'Pembayaran lewat jatuh tempo: Invoice %id%'
+            pre_due: 'Pembayaran segera jatuh tempo: Invoice %id%'
+        title:
+            default: 'Pengingat invoice'
+            overdue_1: 'Pengingat pembayaran'
+            overdue_14: 'Mendesak: mohon segera dibayar'
+            overdue_7: 'Pembayaran lewat jatuh tempo'
+            pre_due: 'Pembayaran segera jatuh tempo'
+        view_and_pay: 'Lihat invoice & bayar'
+    reminder_stopped:
+        actions:
+            contact: 'Hubungi klien langsung lewat telepon atau email'
+            heading: 'Tindakan yang disarankan'
+            history: 'Periksa riwayat pembayaran dan status akun klien'
+            payment_plan: 'Pertimbangkan pembayaran secara bertahap jika diperlukan'
+            services: 'Pertimbangkan apakah layanan berikutnya masih perlu diberikan'
+        days_overdue: 'Hari keterlambatan'
+        footer: 'Ini adalah notifikasi otomatis. Klien tidak akan menerima email pengingat lagi untuk invoice ini, kecuali jika dikirim secara manual.'
+        heading: 'Pengingat terakhir terkirim - Perlu tindak lanjut manual'
+        message: 'Pengingat pembayaran otomatis terakhir telah dikirim untuk invoice %invoice%. Semua pengingat terjadwal sudah selesai. Sebaiknya tindak lanjuti secara manual agar tagihan ini diselesaikan.'
+        outstanding_amount: 'Jumlah belum lunas'
+        subject: 'Pengingat terakhir terkirim untuk invoice %id% - Perlu tindak lanjut manual'
+        title: 'Perlu tindak lanjut manual'
+    schema:
+        view: 'Lihat invoice'
+    status:
+        subject: 'Perubahan status invoice'
+    status_change:
+        client: Klien
+        heading: 'Status invoice telah berubah'
+        id: Invoice
+        message: 'Status sebuah invoice telah diperbarui.'
+        new_status: 'Status baru'
+        view_invoice: 'Lihat invoice'
+    subtotal: Subtotal
+    tax: Pajak
+    terms: 'Syarat & ketentuan'
+    test_copy:
+        button: 'Konfirmasi email saya'
+        message: 'Beginilah invoice %id% akan diterima oleh %client%, lengkap dengan lampiran PDF. Konfirmasi alamat email Anda agar bisa mengirimkannya.'
+        only_you: 'Hanya Anda yang menerima salinan uji ini. Belum ada yang dikirim ke %client%.'
+        subject: 'Salinan uji: invoice %id%'
+        title: 'Salinan uji invoice %id%'
+    title: 'Invoice %id%'
+    total: Total
+    view:
+        online: 'Lihat secara online di %url%'
+    withholding: 'Pemotongan pajak'
+layout:
+    powered_by: 'Didukung oleh'
+    powered_by_cta: 'Kirim invoice Anda sendiri, gratis'
+notification:
+    preferences: 'Preferensi notifikasi'
+    sent_for: 'Anda menerima notifikasi ini untuk %company%.'
+onboarding:
+    coupon:
+        desc: 'Diskon %percent%% untuk tiga bulan pertama Anda. Masukkan kode ini saat checkout sebelum %date%, saat masa uji coba Anda berakhir.'
+        heading: 'Kode diskon Anda'
+    feedback:
+        cta: 'Beri masukan'
+        eyebrow: 'Pertanyaan singkat'
+        heading: 'Bagaimana pengalaman Anda dengan SolidInvoice?'
+        lede: 'Anda sudah beberapa waktu menggunakan SolidInvoice. Kami ingin tahu apa yang sudah baik, apa yang menghambat, dan apa yang masih kurang.'
+        note: 'Hanya perlu sekitar 5 menit. Semua pertanyaan bersifat opsional dan formulirnya anonim.'
+        ps: 'Formulir ini selalu bisa dibuka lewat "Beri masukan" di menu pengguna Anda.'
+        subject: 'Bagaimana pengalaman Anda dengan SolidInvoice?'
+    footer:
+        reason: 'Anda menerima email ini karena mendaftar di SolidInvoice.'
+        tagline: 'Aplikasi invoice untuk pekerja lepas dan bisnis kecil.'
+    send_first_invoice:
+        cta: 'Buat invoice pertama Anda'
+        eyebrow: 'Invoice pertama Anda'
+        heading: 'Invoice pertama Anda selesai dalam sekitar dua menit.'
+        included_body: 'Item, pajak, diskon, jadwal berulang, dan tanggal jatuh tempo sudah tersedia. Tambahkan metode pembayaran, dan klien Anda juga mendapat tombol "Bayar sekarang".'
+        included_heading: 'Sudah termasuk di setiap invoice, tanpa pengaturan tambahan'
+        lede: 'Pilih klien, tambahkan item, lalu tekan Kirim. Belum punya klien? Tambahkan langsung di formulir invoice. SolidInvoice mengurus format, pengiriman, dan pemantauannya.'
+        mock:
+            billed_to: 'Ditagihkan kepada'
+            client_email: hello@northbeam.co
+            client_name: 'Northbeam Design Studio'
+            col_amount: Jumlah
+            col_desc: Deskripsi
+            col_qty: Qty
+            col_rate: Harga
+            due: 'Jatuh tempo'
+            due_date: '8 Mei 2026'
+            due_terms: 'Net 14 hari'
+            item1: 'Identitas merek · riset awal'
+            item2: 'Desain logo & revisi'
+            label: Invoice
+            status_sent: Terkirim
+            total_due: 'Total tagihan'
+        ps: 'Draf tetap menjadi draf sampai Anda menekan Kirim. Klien baru bisa melihat invoice setelah dikirim.'
+        subject: 'Invoice pertama Anda selesai dalam 2 menit'
+    signature:
+        greeting: 'Sampai jumpa di SolidInvoice,'
+        team: '— Tim SolidInvoice'
+    trial_about_to_end:
+        charged:
+            body: 'Ruang kerja Anda tetap berjalan tanpa gangguan. Jika ingin mengganti paket atau membatalkan, lakukan sebelum %date% dan Anda tidak akan ditagih.'
+            cta: 'Tinjau paket Anda'
+            eyebrow: 'Pemberitahuan · Tagihan mendatang'
+            heading: 'Kartu Anda akan ditagih pada %date%.'
+            lede: '{1}Uji coba %plan% Anda berakhir besok, dan kartu yang Anda tambahkan akan ditagih pada %date%.|]1,Inf[Uji coba %plan% Anda berakhir dalam %days% hari, dan kartu yang Anda tambahkan akan ditagih pada %date%.'
+            subject: 'Kartu Anda akan ditagih pada %date%'
+        cta:
+            upgrade: 'Tetap di %plan%'
+        days_label: 'Sisa hari'
+        eyebrow: 'Pemberitahuan · Uji coba segera berakhir'
+        fine_print: 'Ada pertanyaan tentang tagihan atau langkah selanjutnya? Balas email ini. Kami membaca semuanya.'
+        heading: '{1}Masa uji coba Anda berakhir besok.|]1,Inf[Masa uji coba Anda berakhir dalam %days% hari.'
+        keep:
+            1: 'Klien, invoice, dan riwayat pembayaran Anda, persis seperti sekarang'
+            2: 'Invoice tanpa batas untuk maksimal 3 klien aktif'
+            3: 'Pembayaran online, jadi klien tetap bisa membayar dengan kartu'
+        keep_heading: 'Yang tetap Anda miliki di Free'
+        lede: 'Pada %date%, akun Anda beralih ke paket Free. Tidak ada yang dihapus, dan Anda tetap bisa membuat invoice.'
+        paid:
+            1: 'Lebih dari 3 klien aktif'
+            2: 'Invoice berulang dengan jadwal apa pun'
+            3: 'Pengingat otomatis untuk invoice yang lewat jatuh tempo'
+            4: 'Anggota tim dalam satu akun'
+            5: 'Merek Anda sendiri, tanpa footer SolidInvoice'
+        paid_heading: 'Yang ditambahkan %plan%'
+        subject: '{1}Masa uji coba Anda berakhir besok. Ini yang tetap Anda miliki|]1,Inf[Masa uji coba Anda berakhir dalam %days% hari. Ini yang tetap Anda miliki'
+        trial_ends: 'Uji coba berakhir <b style="color: #475569;">%date%</b>'
+        usage:
+            clients: 'Klien ditambahkan'
+            collected: 'Invoice lunas'
+            invoices: 'Invoice dikirim'
+        usage_heading: 'Ruang kerja Anda sejauh ini'
+    turn_invoices_into_payments:
+        callout:
+            sub: 'Makin mudah membayar, makin cepat klien membayar.'
+            title: 'Invoice dengan opsi pembayaran online dibayar jauh lebih cepat daripada invoice yang hanya menerima transfer bank'
+        cta: 'Hubungkan metode pembayaran'
+        eyebrow: 'Invoice terkirim'
+        heading: 'Invoice pertama Anda sudah terkirim. Sekarang, biarkan klien membayar dengan kartu.'
+        how:
+            1: 'Buka Pengaturan → Metode pembayaran, lalu hubungkan Stripe atau PayPal (30 detik).'
+            2: 'Setiap invoice yang Anda kirim otomatis memiliki tombol "Bayar sekarang".'
+            3: 'Klien membayar, dan Anda langsung mendapat notifikasi. Status invoice berubah menjadi <b style="color: #2e963a;">Lunas</b>.'
+        how_heading: 'Cara kerjanya'
+        lede: 'Cukup hubungkan Stripe atau PayPal sekali, dan setiap invoice yang Anda kirim akan memiliki tombol "Bayar sekarang". Klien bisa membayar dari perangkat apa pun dalam hitungan detik, dan Anda langsung mendapat notifikasi begitu pembayaran berhasil.'
+        method:
+            bank: Bank
+            cards: Kartu
+            eu_bank: 'Bank Uni Eropa'
+            wallet: 'Dompet digital'
+        ps: 'SolidInvoice tidak mengenakan biaya tambahan di luar biaya penyedia pembayaran Anda. Anda hanya membayar biaya dari Stripe atau PayPal.'
+        subject: 'Invoice terkirim. Sekarang, biarkan klien membayar dengan kartu'
+    upgrade_offer:
+        cta: 'Ambil diskon %percent%% saya'
+        eyebrow: 'Hadiah untuk Anda'
+        fine_print: 'Batalkan kapan saja. Tanpa biaya tak terduga.'
+        heading: 'Diskon %percent%% untuk %plan%, sebelum masa uji coba Anda berakhir.'
+        lede: 'Masa uji coba Anda berakhir pada %date%, lalu akun Anda beralih ke paket Free. Jika ingin mempertahankan semuanya, gunakan kode ini agar lebih hemat.'
+        per: '/ bulan'
+        ps: 'Jika Free sudah cukup untuk Anda, tidak ada yang perlu dilakukan. Klien dan invoice Anda tetap tersimpan.'
+        subject: 'Hadiah sebelum masa uji coba Anda berakhir: diskon %percent%% untuk %plan%'
+    verify:
+        body: 'Kami telah mengirim link konfirmasi ke %email%. Sebelum Anda mengekliknya, invoice hanya bisa dibuat sebagai draf dan belum bisa dikirim.'
+        cta: 'Konfirmasi email saya'
+        eyebrow: 'Satu langkah lagi'
+        title: 'Konfirmasi email Anda untuk mulai mengirim invoice'
+        why: 'Kami meminta setiap akun baru mengonfirmasi alamat emailnya sebelum invoice dikirim ke klien. Langkah ini mencegah SolidInvoice digunakan untuk mengirim invoice palsu, dan hanya perlu satu klik.'
+        wrong_address: 'Alamatnya salah? Ubah di profil Anda, lalu gunakan link kirim ulang di banner dalam SolidInvoice.'
+    verify_email_final_reminder:
+        heading: 'Invoice Anda tinggal menunggu satu klik.'
+        lede: 'Sudah beberapa hari berlalu dan %email% masih belum dikonfirmasi, jadi apa pun yang Anda buat belum bisa dikirim ke klien.'
+        subject: 'Invoice Anda belum bisa dikirim sebelum email dikonfirmasi'
+    verify_email_reminder:
+        heading: 'Konfirmasi email Anda untuk mengirim invoice pertama.'
+        lede: 'Akun Anda sudah siap. Tinggal satu langkah lagi sebelum invoice pertama Anda bisa sampai ke klien: konfirmasi %email%.'
+        subject: 'Konfirmasi email Anda untuk mengirim invoice'
+    welcome:
+        closing: 'Cara terbaik untuk memulai adalah membuat invoice pertama Anda. Hanya perlu beberapa menit.'
+        cta: 'Buat invoice pertama Anda'
+        eyebrow: 'Akun Anda sudah siap'
+        feature:
+            dashboard:
+                desc: 'Dasbor menampilkan tagihan yang belum lunas, yang lewat jatuh tempo, dan yang sudah dibayar.'
+                title: 'Lihat siapa yang belum membayar'
+            invoices:
+                desc: 'Tambahkan klien sambil membuat invoice. Item, pajak, dan tanggal jatuh tempo sudah tersedia.'
+                title: 'Kirim invoice pertama Anda'
+            payments:
+                desc: 'Hubungkan Stripe atau PayPal agar klien bisa membayar dengan kartu langsung dari invoice.'
+                title: 'Terima pembayaran online'
+            quotes:
+                desc: 'Kirim penawaran terlebih dahulu. Setelah diterima klien, penawaran menjadi invoice.'
+                title: 'Buat penawaran sebelum menagih'
+        heading: 'Senang Anda bergabung, %name%.'
+        intro: 'Kebanyakan orang memulai dari sini:'
+        lede: 'Akun Anda sudah disiapkan dan bisa langsung digunakan.'
+        ps: 'Ada pertanyaan? Balas saja email ini. Tim kami akan membalasnya secara langsung.'
+        subject: 'Akun SolidInvoice Anda sudah siap'
+payment:
+    description: 'Pembayaran baru telah dilakukan'
+    details:
+        amount: Jumlah
+        client: Klien
+        date: Tanggal
+        invoice: Invoice
+        method: 'Metode pembayaran'
+        status: Status
+    notification:
+        message: 'Sebuah pembayaran telah diterima.'
+        subject: 'Pembayaran telah diterima'
+    receipt:
+        amount_paid: 'Jumlah dibayar'
+        balance: 'Sisa tagihan'
+        info: 'Terima kasih atas pembayaran Anda. %company% telah menerima %amount% untuk invoice #%invoice%.'
+        number: 'No. kuitansi'
+        reference: Referensi
+        subject: 'Kuitansi pembayaran %number%'
+        title: 'Kuitansi %number%'
+    view_invoice: 'Lihat invoice'
+quote:
+    amount_payable: 'Jumlah yang harus dibayar'
+    created: Dibuat
+    discount: Diskon
+    expires: 'Berlaku sampai'
+    info: 'Anda menerima penawaran dari %company% yang dibuat pada %created%'
+    number: 'No. penawaran'
+    schema:
+        view: 'Lihat penawaran'
+    status:
+        subject: 'Perubahan status penawaran'
+    status_change:
+        client: Klien
+        heading: 'Status penawaran telah berubah'
+        id: Penawaran
+        message: 'Status sebuah penawaran telah diperbarui.'
+        new_status: 'Status baru'
+        view_quote: 'Lihat penawaran'
+    subtotal: Subtotal
+    tax: Pajak
+    terms: 'Syarat & ketentuan'
+    title: 'Penawaran %id%'
+    total: Total
+    view: 'Lihat penawaran'
+    withholding: 'Pemotongan pajak'
+reset_password:
+    alternative: 'Jika tombol di atas tidak berfungsi, salin dan tempel link ini di browser Anda:'
+    button_text: 'Atur ulang kata sandi'
+    expires: 'Link ini berlaku selama %resetTimestamp%.'
+    message_html: "Kami menerima permintaan untuk mengatur ulang kata sandi pengguna <strong>%username%</strong>.\n\nJika Anda tidak memintanya, abaikan saja pesan ini.\n\nUntuk mengatur ulang kata sandi Anda, buka link di bawah ini\n"
+    security: 'Jika Anda tidak meminta pengaturan ulang kata sandi, abaikan saja email ini. Kata sandi Anda tidak akan berubah.'
+    subject: 'Atur ulang kata sandi untuk %username%'
+trial_downgraded:
+    closing: 'Ada pertanyaan tentang isi paket Free? Balas email ini dan kami akan membantu.'
+    cta: 'Bandingkan paket berbayar'
+    greeting: 'Halo,'
+    heading: 'Anda sekarang menggunakan paket Free'
+    intro: 'Masa uji coba SolidInvoice Anda telah berakhir, jadi kami memindahkan akun Anda ke paket Free. Klien, invoice, dan riwayat pembayaran Anda masih lengkap, dan Anda tetap bisa mengirim invoice hari ini.'
+    keep:
+        clients: 'Maksimal 3 klien aktif'
+        heading: 'Termasuk di Free'
+        invoices: 'Invoice tanpa batas'
+        payments: 'Pembayaran online, jadi klien bisa membayar langsung dari invoice'
+    lost:
+        branding: 'Menghapus footer "Didukung oleh SolidInvoice" dari invoice Anda'
+        clients: 'Lebih dari 3 klien aktif'
+        heading: 'Memerlukan paket berbayar'
+        recurring: 'Invoice berulang'
+        reminders: 'Pengingat pembayaran otomatis'
+        seats: 'Mengundang anggota tim'
+    subject: 'Masa uji coba Anda telah berakhir, dan Anda sekarang menggunakan paket Free'
+    upsell: 'Meningkatkan paket hanya perlu sekitar satu menit, dan semua yang sudah Anda buat tetap tersimpan.'

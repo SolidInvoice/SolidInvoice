@@ -84,7 +84,7 @@
                                         'completed':  'status-chip--success',
                                         'failed':     'status-chip--danger',
                                     }[status] %}
-                                    <span class="status-chip {{ chipVariant }}">{{ status|title|trans }}</span>
+                                    <span class="status-chip {{ chipVariant }}">{{ ('status.' ~ status)|trans }}</span>
                                     {% if job.status.value == 'failed' and job.failureReason %}
                                         <div class="small text-muted">{{ job.failureReason|trans }}</div>
                                     {% endif %}

@@ -40,7 +40,10 @@ final class Version30102_3CrossLineageMigrationTest extends MigrationIsIdempoten
             'recurringinvoice_contact',
             'hashed_token',
             'requested_at',
-            'expires_at',
+            // Not the bare name: platform_notification (Version30200_21) has its own expires_at column.
+            'DROP expires_at',
+            'CHANGE expires_at',
+            'RENAME COLUMN expires_at',
             'reminder_sent_at',
         ];
     }

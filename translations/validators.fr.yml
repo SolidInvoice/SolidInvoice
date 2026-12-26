@@ -1,0 +1,125 @@
+client:
+    constraint:
+        contacts:
+            min: 'Ajoutez au moins un contact à ce client'
+        plan_limit: 'Vous avez atteint le nombre maximal de clients autorisé par votre offre actuelle.'
+        unique_name: 'Un client nommé « {{ value }} » existe déjà.'
+core:
+    company:
+        name:
+            max_length: 'Le nom de l’entreprise ne peut pas dépasser {{ limit }} caractères.'
+            min_length: 'Le nom de l’entreprise doit comporter au moins {{ limit }} caractères.'
+            no_url: 'Le nom de l’entreprise ne peut pas contenir une adresse de site web.'
+            not_blank: 'Veuillez saisir un nom d’entreprise.'
+            too_many_digits: 'Le nom de l’entreprise ne peut pas contenir plus de 5 chiffres.'
+    constraint:
+        application_url_host: 'Ce domaine est réservé à l’URL par défaut de l’application.'
+    custom_field:
+        field_key: 'La clé du champ doit commencer par une lettre minuscule et ne contenir que des lettres minuscules, des chiffres et des tirets bas.'
+        options_required: 'Une liste doit comporter au moins une option.'
+        similar_label: 'Un champ personnalisé avec un libellé similaire existe déjà pour l’élément sélectionné.'
+        unique_label: 'Un champ personnalisé avec ce libellé existe déjà pour l’élément sélectionné.'
+        visibility_not_supported: 'La visibilité ne s’applique qu’aux champs personnalisés des factures et des devis.'
+        visibility_required: 'La visibilité est obligatoire pour les champs personnalisés des factures et des devis.'
+    image_upload:
+        invalid_image: 'Le fichier importé n’est pas une image valide.'
+        invalid_mime_type: 'Le fichier importé doit être une image JPEG, PNG, GIF ou WebP.'
+document:
+    mark_sent:
+        channel_email: 'Utilisez le point de terminaison d’envoi pour envoyer un document par e-mail.'
+    send:
+        no_recipients: 'Il n’y a aucun destinataire. Ajoutez un contact avec une adresse e-mail.'
+        unknown_contact: 'Ce contact n’appartient pas au client auquel ce document est destiné.'
+install:
+    database:
+        driver:
+            not_blank: 'Veuillez sélectionner un pilote de base de données.'
+    requirements:
+        not_met: 'Votre système ne dispose pas de la configuration minimale requise pour exécuter SolidInvoice. Corrigez les problèmes ci-dessous.'
+    user_account:
+        email:
+            not_blank: 'Veuillez saisir une adresse e-mail'
+        first_name:
+            not_blank: 'Veuillez saisir un prénom'
+        last_name:
+            not_blank: 'Veuillez saisir un nom'
+        locale:
+            not_blank: 'Veuillez sélectionner une langue'
+        password:
+            not_blank: 'Veuillez saisir un mot de passe sûr'
+invoice:
+    invoice_id:
+        unique: 'Ce numéro de facture est déjà utilisé.'
+    lines:
+        min: 'Ajoutez au moins 1 ligne à la facture'
+    plan_limit: 'Vous avez atteint le nombre maximal de factures autorisé ce mois-ci par votre offre actuelle.'
+    users:
+        min: 'Choisissez les destinataires de cette facture. Si le client n’a pas encore de contact, ajoutez-en un avec une adresse e-mail.'
+notification:
+    constraint:
+        transport_setting:
+            unique_name: 'Ce nom est déjà utilisé'
+payment:
+    amount:
+        greater_than_zero: 'Cette valeur doit être supérieure à {{ compared_value }}.'
+product:
+    price:
+        negative: 'Le prix ne peut pas être négatif.'
+        too_large: 'Le prix est trop élevé. Il peut comporter au maximum 13 chiffres avant la virgule.'
+        too_many_decimals: 'Le prix peut comporter au maximum 6 décimales.'
+    quantity:
+        not_positive: 'La quantité doit être supérieure à zéro.'
+        too_large: 'La quantité est trop élevée. Elle peut comporter au maximum 14 chiffres avant la virgule.'
+quote:
+    lines:
+        min: 'Ajoutez au moins 1 ligne au devis'
+    quote_id:
+        unique: 'Ce numéro de devis est déjà utilisé.'
+    users:
+        min: 'Choisissez les destinataires de ce devis. Si le client n’a pas encore de contact, ajoutez-en un avec une adresse e-mail.'
+    validity:
+        date_required: 'Choisissez la date de fin de validité de ce devis.'
+recurring_invoice:
+    end_date:
+        future: 'La date de fin doit être dans le futur'
+    lines:
+        min: 'Ajoutez au moins 1 ligne à la facture'
+    schedule:
+        days:
+            monthly_required: 'Sélectionnez au moins un jour pour une récurrence mensuelle'
+            weekly_required: 'Sélectionnez au moins un jour pour une récurrence hebdomadaire'
+            yearly_required: 'Sélectionnez au moins un mois pour une récurrence annuelle'
+        end_date:
+            required: 'Indiquez une date de fin'
+        end_occurrence:
+            required: 'Indiquez le nombre d’occurrences'
+        end_type:
+            required: 'Sélectionnez un type de fin'
+        type:
+            required: 'Sélectionnez un type de récurrence'
+    users:
+        min: 'Sélectionnez au moins 1 destinataire pour la facture'
+tax:
+    constraint:
+        exactly_one_document: 'Un InvoiceTax doit être associé à un seul document : une facture, un devis ou une facture récurrente.'
+        exactly_one_line: 'Un LineTax doit définir soit invoiceLine, soit quoteLine, mais pas les deux.'
+        incompatible:
+            flat_rate_compound: 'Une taxe à montant fixe ne peut pas être composée.'
+            inclusive_compound: 'Une taxe ne peut pas être à la fois incluse et composée.'
+        same_company_as_client: 'Le client de l’identifiant fiscal doit appartenir à la même entreprise.'
+user:
+    email:
+        throwaway: 'Les adresses e-mail jetables ou temporaires ne sont pas autorisées. Veuillez utiliser une adresse e-mail permanente.'
+    invitation:
+        exists: 'Une invitation existe déjà pour cette adresse e-mail'
+    password:
+        compromised: 'Ce mot de passe figure dans une fuite de données. Veuillez en utiliser un autre.'
+        min_length: 'Votre mot de passe doit comporter au moins {{ limit }} caractères'
+        min_length_long: 'Votre mot de passe doit comporter au moins {{ limit }} caractères'
+        mismatch: 'Les mots de passe ne correspondent pas.'
+        not_blank: 'Veuillez saisir un mot de passe'
+        weak: 'Votre mot de passe est trop faible. Utilisez-en un plus fort, combinant lettres, chiffres et symboles.'
+    register:
+        accept_terms: 'Vous devez accepter les conditions générales pour vous inscrire'
+    turnstile:
+        failed: 'La vérification du captcha a échoué. Veuillez réessayer.'

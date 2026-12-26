@@ -18,8 +18,8 @@ namespace Symfony\Component\DependencyInjection\Loader\Configurator;
 // pushes/pulls, so adding a language is a one-line change here.
 $locales = [
     'en',
-    'af', 'ar', 'bg', 'ca', 'cs', 'da', 'de', 'el', 'es', 'fa', 'fi', 'fr',
-    'he', 'hu', 'id', 'it', 'ja', 'ko', 'nb', 'nl', 'pl', 'pt', 'pt_BR',
+    'af', 'ar', 'bg', 'bn', 'ca', 'cs', 'da', 'de', 'el', 'es', 'fa', 'fi', 'fr',
+    'he', 'hi', 'hu', 'id', 'it', 'ja', 'ko', 'nb', 'nl', 'pl', 'pt', 'pt_BR',
     'ro', 'ru', 'sk', 'sr', 'sv', 'tr', 'uk', 'vi', 'zh_CN', 'zh_TW',
 ];
 
@@ -28,7 +28,9 @@ return App::config([
         'default_locale' => env('SOLIDINVOICE_LOCALE'),
         // Locales that ship a catalog. lint:translations checks exactly these, and the
         // translator warms only these up; add a locale here once its catalog is complete.
-        'enabled_locales' => ['en'],
+        'enabled_locales' => [
+            'en', 'ar', 'bn', 'de', 'es', 'fr', 'hi', 'id', 'it', 'ja', 'ko', 'nl', 'pl', 'pt_BR', 'ru', 'tr', 'uk', 'vi', 'zh_CN', 'zh_TW',
+        ],
         'translator' => [
             'fallbacks' => ['en'],
             // Provider-agnostic push/pull integration. The DSN selects the provider

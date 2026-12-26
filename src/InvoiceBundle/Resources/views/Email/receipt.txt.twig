@@ -6,7 +6,7 @@
  # This source file is subject to the MIT license that is bundled
  # with this source code in the file LICENSE.
  #}
-{{ 'payment.receipt.title'|trans({'%number%': payment.receiptNumber}, 'email')|upper }}
+{{ 'payment.receipt.title'|trans({'%number%': payment.receiptNumber}, 'email')|upper_text }}
 
 {{ 'payment.receipt.info'|trans({'%company%': company_name(), '%amount%': payment.totalAmount|formatCurrency(invoice.currency), '%invoice%': invoice.invoiceId}, 'email') }}
 

@@ -87,7 +87,7 @@
                     {% if form.navigator.previous is defined %}
                         {{ form_widget(form.navigator.previous, {
                             attr: {class: 'btn-outline-secondary'},
-                            icon: ux_icon('tabler:arrow-left', {width: 20, height: 20}),
+                            icon: ux_icon('tabler:arrow-left', {width: 20, height: 20, class: 'swp-icon-directional'}),
                         }) }}
                     {% endif %}
                 </div>
@@ -95,7 +95,7 @@
                     {% if form.navigator.next is defined %}
                         {{ form_widget(form.navigator.next, {
                             attr: {class: 'btn-primary flex-row-reverse'},
-                            icon: ux_icon('tabler:arrow-right', {width: 20, height: 20}),
+                            icon: ux_icon('tabler:arrow-right', {width: 20, height: 20, class: 'swp-icon-directional'}),
                         }) }}
                     {% endif %}
                     {% if form.navigator.install is defined %}

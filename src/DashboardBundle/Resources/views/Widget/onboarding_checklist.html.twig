@@ -108,7 +108,7 @@
 
             <div class="d-flex align-items-center text-primary">
                 <span class="me-1">{{ 'dashboard.checklist.view_checklist'|trans }}</span>
-                {{ ux_icon('tabler:arrow-right', {width: 16, height: 16}) }}
+                {{ ux_icon('tabler:arrow-right', {width: 16, height: 16, class: 'swp-icon-directional'}) }}
             </div>
         </div>
     </div>
@@ -199,7 +199,7 @@
                 {# No arrow on a completed row: there is nowhere for it to point. #}
                 {% if not item.completed %}
                     <div class="checklist-item-action" aria-hidden="true">
-                        {{ ux_icon('tabler:arrow-right', {width: 18, height: 18}) }}
+                        {{ ux_icon('tabler:arrow-right', {width: 18, height: 18, class: 'swp-icon-directional'}) }}
                     </div>
                 {% endif %}
             </{{ tag }}>

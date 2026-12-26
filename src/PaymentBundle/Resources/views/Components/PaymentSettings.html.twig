@@ -158,8 +158,8 @@
                 </div>
                 <div class="delete-confirmation-body">
                     <p class="mb-0">
-                        {{ 'payment.settings.delete_modal.confirm_prefix'|trans }} <strong>{{ paymentMethod.name }}</strong>?
-                        {{ 'payment.settings.delete_modal.confirm_suffix'|trans }}
+                        {{ 'payment.settings.delete_modal.confirm'|trans({'%name%': '<strong>' ~ paymentMethod.name|e ~ '</strong>'})|raw }}
+                        {{ 'payment.settings.delete_modal.warning'|trans }}
                     </p>
                 </div>
                 <div class="delete-confirmation-footer">

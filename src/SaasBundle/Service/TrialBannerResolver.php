@@ -13,9 +13,8 @@ declare(strict_types=1);
 
 namespace SolidInvoice\SaasBundle\Service;
 
-use Carbon\CarbonImmutable;
-use Locale;
 use Psr\Clock\ClockInterface;
+use SolidInvoice\CoreBundle\Util\LocalizedDate;
 use SolidWorx\Platform\SaasBundle\Entity\Subscription;
 use SolidWorx\Platform\SaasBundle\Enum\SubscriptionStatus;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
@@ -54,7 +53,7 @@ final readonly class TrialBannerResolver
                 'tabler:alert-circle',
                 'saas.trial_banner.cancelled.title',
                 'saas.trial_banner.cancelled.message',
-                ['%date%' => CarbonImmutable::instance($subscription->getEndDate())->locale(Locale::getDefault())->translatedFormat('F j, Y')],
+                ['%date%' => LocalizedDate::format($subscription->getEndDate(), 'yMMMMd')],
                 'saas.trial_banner.cancelled.cta',
             );
         }
@@ -90,7 +89,7 @@ final readonly class TrialBannerResolver
         }
 
         $plan = $subscription->getPlan();
-        $params = ['%plan%' => $plan->getName(), '%date%' => CarbonImmutable::instance($endDate)->locale(Locale::getDefault())->translatedFormat('F j')];
+        $params = ['%plan%' => $plan->getName(), '%date%' => LocalizedDate::format($endDate, 'MMMMd')];
         $couponCode = $this->billingMode->couponCode();
 
         if ($couponCode !== '' && $daysRemaining <= $this->couponDays) {

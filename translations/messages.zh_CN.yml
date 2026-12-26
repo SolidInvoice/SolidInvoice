@@ -1,0 +1,2672 @@
+action:
+    activate: 激活
+    archive: 归档
+    back: 返回
+    cancel: 取消
+    change: 更改
+    close: 关闭
+    confirm: 确认
+    create: 创建
+    delete: 删除
+    edit: 编辑
+    reactivate: 重新激活
+    save: 保存
+    view: 查看
+affiliate:
+    card:
+        text: '每推荐一位客户，每年最高可赚 %earnings%。'
+        title: 推荐有奖
+    footer_link: 推荐有奖
+    page:
+        details:
+            commission:
+                text: '您推荐的客户每次向 SolidInvoice Cloud 付款，您都能获得 %commission% 的佣金，不限于首次付款。按 Business 套餐计算，每位客户每年最高可为您带来 %earnings%。只注册而未付款的客户不计入。'
+                title: 您能赚多少
+            payout:
+                text: '本计划由 Lemon Squeezy 代为运营。Lemon Squeezy 负责跟踪您的推荐记录、在其推广后台中显示您的收入，并向您支付佣金。'
+                title: 如何收款
+            terms:
+                link: 阅读推广计划条款
+            title: 计划运作方式
+            who:
+                text: '任何人都可以参加，无论您使用的是 SolidInvoice Cloud 还是自行托管的 SolidInvoice。'
+                title: 谁可以参加
+    pitch:
+        cta: 加入推广计划
+        lead: '向新客户推荐 SolidInvoice Cloud，客户每次付款您都能获得 %commission% 的佣金，月月如此。自行托管的用户也可以参加。'
+        steps:
+            earn: '客户每次付款，您都能获得 %commission% 的佣金'
+            join: 加入推广计划
+            share: 分享您的推荐链接
+        title: '每推荐一位客户，每年最高可赚 %earnings%'
+    prompt:
+        not_now: 以后再说
+billing:
+    discount: 折扣
+    due_date: 到期日
+    notes_help: 客户看不到备注内容
+    subtotal: 小计
+    tax: 税费
+    total: 总计
+    withholding: 预扣税与调整项
+change_password:
+    form:
+        confirm_password: 再次输入新密码
+        current_password: 当前密码
+        new_password: 新密码
+    requirements:
+        breach: 请勿使用曾在数据泄露事件中出现过的密码
+        length: '至少 8 个字符'
+        mix: 混合使用字母、数字和符号，安全性更高
+        title: 密码要求
+    section:
+        description: 输入当前密码，然后设置新密码
+        title: 更新密码
+    subtitle: 更新密码，保障账号安全
+client:
+    address:
+        add: 添加地址
+        city: 城市
+        country:
+            label: 国家/地区
+            select: 选择国家/地区
+        delete: 删除地址
+        delete_confirm: 确定要删除此地址吗？
+        delete_confirm_inline: 确定要删除此地址吗？
+        edit: 编辑地址
+        empty_hint: 尚未添加地址。点击下方按钮即可添加。
+        info: 地址信息
+        label: 地址
+        state: 省/州
+        street1: '街道地址 1'
+        street2: '街道地址 2'
+        view_map: 查看地图
+        zip: 邮政编码
+    addresses:
+        empty:
+            description: 为此客户添加账单地址或收货地址。
+            title: 暂无地址
+    contact:
+        add: 添加联系人
+        delete: 删除联系人
+        delete_confirm: 确定要删除此联系人吗？
+        delete_confirm_inline: 确定要删除此联系人吗？
+        details:
+            email: 邮箱
+        edit: 编辑联系人
+        email:
+            label: 邮箱
+        empty_hint: 点击下方按钮，添加第一位联系人
+        first_name:
+            label: 名字
+            placeholder: 小明
+        info: 联系人信息
+        label: 联系人
+        last_name:
+            label: 姓氏
+            placeholder: 王
+    contacts:
+        empty:
+            description: 添加联系人后，即可向此客户发送账单和报价单。
+            title: 暂无联系人
+        info:
+            list: '选择接收%type%的联系人'
+    create:
+        success: 客户已保存。
+    custom_fields: 自定义字段
+    delete:
+        confirm:
+            message: 这将永久删除此客户及其所有相关数据，包括账单、报价单和付款记录。此操作无法撤消。
+            title: '要删除 %name% 吗？'
+    delete_invalid_csrf: 'CSRF 令牌无效'
+    delete_success: 客户已删除
+    form:
+        address_description: 为此客户添加账单地址或收货地址
+        contact_description: 为此客户添加至少一位联系人
+        currency:
+            empty_value: 系统默认
+        currency_code:
+            label: 货币代码
+        feature_gated:
+            generic: 此功能需要更高级别的套餐。立即升级即可使用。
+            upgrade: 立即升级
+            with_plan: '此功能包含在 %plan% 套餐中。升级后即可使用。'
+        info_description: 客户企业的基本信息
+        name:
+            label: 名称
+            placeholder: 某某科技有限公司
+        payment_terms:
+            help: 用于确定此客户新账单的到期日。
+            label: 付款条件
+            placeholder: '公司默认（%terms%）'
+        subtitle: 添加新客户，开始创建账单和报价单
+        tax_identifiers_description: '客户的税务登记号码（VAT、GSTIN、TIN、ABN 等），会显示在开具给此客户的账单和报价单上。'
+        title:
+            add: 添加客户
+            edit: '编辑客户 - %client%'
+        website:
+            label: 网站
+    grid:
+        create: 添加客户
+        currency: 货币
+        outstanding_balance: 未付金额
+        total_balance: 总金额
+        website: 网站
+    heading:
+        addresses: 地址
+        contacts: 联系人
+    info: 客户信息
+    invoices:
+        empty:
+            description: 需要向此客户收款时，创建一份账单即可。
+            title: 暂无账单
+    menu:
+        add: 添加客户
+        create:
+            invoice: 创建账单
+            quote: 创建报价单
+        list: 客户列表
+        main: 客户
+    modal:
+        add_contact: 添加联系人
+        add_credit: 增加余额
+        credit:
+            amount: 金额
+            tip: '<strong>提示：</strong>如需扣减余额，请在金额前加上“-”，例如 <code>%amount%</code>'
+    name: 客户名称
+    quotes:
+        empty:
+            description: 创建报价单，向此客户报价。
+            title: 暂无报价单
+    save: 保存客户
+    stats:
+        active_clients: 活跃客户
+        archived_clients: 已归档客户
+        credit: 账户余额
+        income: 总收入
+        invoices: 账单
+        outstanding: 未付
+        outstanding_balance: 未付金额
+        quotes: 报价单
+        tooltip:
+            total_outstanding: 此客户的未付账单总数
+            total_paid: 此客户的已付账单总数
+        total_contacts: 联系人总数
+    tabs:
+        active: 活跃
+        archived: 已归档
+    tax_identifiers:
+        add: 添加税号
+        info: 税号
+    view:
+        actions:
+            add_contact: 添加联系人
+            add_credit: 增加余额
+            create_invoice: 创建账单
+            create_quote: 创建报价单
+        more_actions: 更多操作
+        tabs:
+            info: 信息
+            invoices: 账单
+            payments: 付款
+            quotes: 报价单
+            receipts: 收据
+company:
+    country:
+        help: 您的企业所在地。
+        label: 国家/地区
+        placeholder: 选择国家/地区
+    create:
+        back: 返回
+        cancel_anytime: 随时可取消
+        checkout_after_create: 创建此公司后，您需要选择套餐并完成结账。
+        create_button: 创建公司
+        currency_help: 所有账单和付款都将使用此货币
+        free_title: 永久免费，无需信用卡。
+        name_help: 将显示在您的账单和报价单上
+        name_placeholder: 例如：某某科技有限公司
+        need_help: 需要帮助？
+        payment_after_create: 创建此公司需要付费。
+        payment_required_title: 需要付费
+        self_hosted_text: 可创建任意数量的公司，无需额外付费。您的数据，由您掌控。
+        self_hosted_title: 自行托管，自由掌控
+        subtitle: 几分钟即可设置好工作区，开始管理您的业务
+        then: 之后
+        then_per_month: '之后 %price%/月'
+        title: 创建您的公司
+        trial_text: '%duration%内可使用全部功能，完全免费，无需信用卡。'
+        trial_text_paid: '%duration%内可使用全部功能。开始试用前需要填写付款信息；在试用结束前随时取消，不会产生任何费用。'
+        trial_title: 开始免费试用
+        trial_title_paid: 开始试用
+        trial_used: 您已使用过免费试用。
+        view_docs: 查看文档
+    select:
+        click_to_access: 点击进入
+        create_button: 创建公司
+        create_new: 创建新公司
+        create_new_help: 再设置一个工作区，用于管理其他业务
+        subtitle: 选择公司以继续
+        welcome_back: '%name%，欢迎回来'
+contact:
+    email: 邮箱
+custom_field:
+    add: 添加字段
+    badge:
+        client_visible: 客户可见
+        internal: 内部
+    empty: 暂无自定义字段。点击“添加字段”即可创建。
+    flash:
+        created: 自定义字段已创建。
+        deleted: 自定义字段已删除。
+        invalid_csrf: 'CSRF 令牌无效，请重试。'
+        updated: 自定义字段已更新。
+    form:
+        default_value:
+            help: 可选，会自动填入新记录。留空表示没有默认值。
+            label: 默认值
+            placeholder: 无默认值
+        field_label:
+            label: 字段名称
+        option:
+            add: 添加选项
+            delete: 删除选项
+            hint: （用于单选和多选）
+            placeholder: 选项名称
+        target:
+            help: 选择此字段的显示位置。
+            label: 适用于
+        type:
+            label: 类型
+        visibility:
+            help: '内部字段只在管理页面中显示；客户可见的字段还会显示在 PDF 和在线页面上。'
+            label: 可见范围
+    page:
+        edit_title: 编辑自定义字段
+        new_title: 创建自定义字段
+    reorder:
+        handle: 拖动以调整顺序
+        hint: 拖动每行左侧的手柄，即可调整字段顺序。
+    tab:
+        client: 客户字段
+        contact: 联系人字段
+        invoice: 账单字段
+        quote: 报价单字段
+    target:
+        client: 客户
+        contact: 联系人
+        invoice: 账单
+        quote: 报价单
+    title: 自定义字段
+    type:
+        checkbox: 复选框
+        date: 日期
+        email: 邮箱
+        multi_select: 多选
+        number: 数字
+        select: 单选
+        text: 文本
+        textarea: 长文本
+        url: 网址
+    visibility:
+        client_visible: 客户可见
+        internal: 仅内部可见
+custom_fields:
+    label: 自定义字段
+dashboard:
+    actions:
+        add_client: 添加客户
+        create_invoice: 创建账单
+        create_quote: 创建报价单
+        title: 快捷操作
+        view_payments: 付款
+    activity:
+        generated_from_recurring: '%invoice% 已自动生成'
+        label:
+            invoice: 账单
+            payment: 付款
+            quote: 报价单
+            recurring: 定期账单
+        no_activity: 暂无近期动态
+        payment_for_invoice: '已收到（账单 %invoice%）'
+        sent_to_client: '%invoice% 已发送给客户'
+        title: 近期动态
+        view_all: 查看全部
+        was_accepted: '%quote% 已被接受'
+        was_created: '%invoice% 已创建'
+        was_declined: '%quote% 已被拒绝'
+    attention:
+        draft_invoices: 账单草稿
+        draft_label: 草稿
+        expiring_quotes: 即将过期的报价单
+        no_items: 全部处理完毕，目前没有需要关注的事项。
+        overdue_invoices: 逾期账单
+        pending_quotes: 待处理的报价单
+        showing: '%shown%/%total%'
+        title: 需要关注
+        upcoming_recurring: 即将生成的定期账单
+        valid_until: '有效期至 %date%'
+        view_all: 查看全部
+    charts:
+        distribution_title: 账单状态
+        invoices: 账单
+        no_data: 暂无收入数据
+        no_data_hint: 收到付款后将显示在此处
+        no_invoices: 暂无账单
+        revenue_title: 收入趋势
+    checklist:
+        activate_subscription:
+            description: 选择套餐，让账号保持可用
+            name: 激活订阅
+        add_product:
+            description: 添加可在账单和报价单中重复使用的产品或服务
+            name: 添加产品
+        add_tax_rate:
+            description: 配置账单使用的税率
+            name: 添加税率
+        banner_description: 完成这些步骤，即可设置好公司信息、徽标、税率和付款方式。任何一步都可以跳过，稍后再来设置。
+        banner_title: 还有几项需要设置
+        complete: 完成
+        completed: 已完成
+        configure_payment_gateway:
+            description: 接受客户在线付款
+            name: 配置支付网关
+        create_client:
+            description: 添加客户，开始创建账单
+            name: 添加第一位客户
+        create_company:
+            description: 您的企业信息已保存
+            name: 创建公司
+        customize_settings:
+            description: 设置企业信息和偏好
+            name: 自定义公司设置
+        dismiss: 隐藏清单
+        dismiss_confirm: 清单将永久隐藏，不会再次显示。如果以后需要，仍可在“设置”中找到这些页面。
+        dismiss_confirm_title: 要隐藏设置清单吗？
+        dismissed_message: 设置清单已隐藏。
+        items_title: 设置任务
+        percent_complete: '已完成 %percentage%%'
+        remaining: 剩余
+        send_invoice:
+            description: 创建账单并发送给客户
+            name: 发送第一份账单
+        status:
+            completed: 已完成
+            not_started: 未开始
+        subtitle: '已完成 %completed%/%total% 项任务'
+        success_message: 一切设置完毕，信息也已保存。接下来只需专心处理账单。
+        success_title: 准备就绪
+        title: '开始使用 SolidInvoice'
+        upload_logo:
+            description: 在账单和报价单上添加您的徽标
+            name: 上传公司徽标
+        view_checklist: 查看设置清单
+        view_progress: 查看设置进度
+    create:
+        client: 客户
+        invoice: 账单
+        quote: 报价单
+    distribution:
+        status:
+            cancelled: 已取消
+            draft: 草稿
+            overdue: 已逾期
+            paid: 已付款
+            pending: 待处理
+    error:
+        body: 无法加载这部分数据，因此此处的数字并不完整。您的账单和付款数据是安全的。请稍后重试；如果仍然失败，可在服务器日志中查看详细信息。
+        retry: 重试
+        title: 加载失败
+    hero:
+        outstanding: 未付
+        overdue: 逾期
+        this_month: 本月
+        total_revenue: 总收入
+    title: 仪表盘
+datagrid:
+    actions: 操作
+    all: 全部
+    apply: 应用
+    bulk_actions: 批量操作
+    clear: 清除
+    clear_selection: 清除选择
+    columns:
+        label: 列
+        reset: 恢复默认
+        toggle: 显示/隐藏列
+    confirm:
+        batch: 确定要对所选项目执行此操作吗？
+        single: 确定要执行此操作吗？
+    currency:
+        system_default: '系统默认（%currency%）'
+    current_page: '（当前页）'
+    empty:
+        client:
+            description: 添加需要向其收款的个人和公司。添加后，只需几秒即可向客户发送账单或报价单。
+            title: 暂无客户
+        invoice:
+            description: 创建第一份账单，不到一分钟即可发出。启用在线付款后，客户可以直接通过账单付款。
+            title: 暂无账单
+        payment:
+            create: 创建账单
+            description: 客户支付账单后，付款会显示在此处。发送账单，开始收款吧。
+            title: 暂无付款
+        product:
+            description: 您销售的产品和服务只需保存一次，之后一键即可添加到账单和报价单。
+            title: 暂无产品
+        quote:
+            description: 发送专业的报价单，赢得业务。客户接受后，一键即可转为账单。
+            title: 暂无报价单
+    expand: 展开
+    expand_row: 展开行
+    export:
+        format:
+            csv:
+                hint: 适合电子表格
+                label: CSV
+            json:
+                hint: 便于程序读取
+                label: JSON
+            xml:
+                hint: 结构化标记
+                label: XML
+        label: 导出
+        subtitle: 选择格式，下载筛选后的结果。
+    filter:
+        choose: 选择值
+        date_range:
+            end: 结束日期
+            from: '从：%date%'
+            start: 开始日期
+            to: '至：%date%'
+        remove: 点击移除
+    filters: 筛选
+    flash:
+        not_found: 未找到该操作。
+        not_implemented: 该操作尚未实现。
+        select_one: 请至少选择一项。
+        success: 操作成功
+    footer:
+        showing: '第 %start%–%end% 条，共 %total% 条'
+    items_per_page: 每页条数
+    more_actions: 更多操作
+    no_results:
+        empty: 创建第一条记录，开始使用。
+        filtered: 请尝试调整搜索内容或筛选条件。
+        label: 未找到结果
+    per_page: 每页显示
+    search:
+        label: 搜索
+        placeholder: 搜索…
+    select_all: 全选
+    select_row: 选择行
+email_verification:
+    banner:
+        message: 验证邮箱地址前，部分功能（发送账单、激活定期账单）无法使用。验证链接已发送到您的收件箱，请查收。
+        title: 验证邮箱
+    blocked:
+        activate_recurring_invoice: 激活此定期账单前，请先验证您的邮箱地址。
+    flash:
+        send_invoice: 发送账单前，请先验证您的邮箱地址。验证链接已发送到您的收件箱，请查收。
+        send_quote: 发送报价单前，请先验证您的邮箱地址。验证链接已发送到您的收件箱，请查收。
+        send_receipt: 发送收据前，请先验证您的邮箱地址。验证链接已发送到您的收件箱，请查收。
+        send_reminder: 发送付款提醒前，请先验证您的邮箱地址。验证链接已发送到您的收件箱，请查收。
+    tooltip:
+        send_invoice: 发送此账单前，请先验证您的邮箱地址。
+exception:
+    403:
+        text: 您无权查看此页面。
+        title: 拒绝访问
+    404:
+        text: 找不到您要访问的页面。
+        title: 找不到页面
+    500:
+        text: 服务器出了点问题，请稍后重试。
+        title: 服务器内部错误
+    action:
+        dashboard: 前往仪表盘
+        sign_in: 登录
+    generic:
+        text: 发生意外错误，请重试。
+        title: 抱歉，出了点问题
+export:
+    actions: 操作
+    completed: 完成时间
+    download: 下载
+    email:
+        archive_size: 压缩包大小
+        archive_size_value: '%size% MB'
+        auth_note: 必须使用申请导出时的账号登录，才能通过此链接下载。
+        details: 详情
+        download_export: 下载导出文件
+        download_link: 下载您导出的数据
+        ready: 您的数据导出已完成
+        ready_body: 您申请的完整数据导出已完成。压缩包中每种数据类型各有一个文件，另附一份说明内容的清单文件。
+        ready_heading: 导出文件可以下载了
+        requested: 申请时间
+    empty: 您尚未申请过导出。
+    failed_generic: 导出失败。请重试；如果问题仍然存在，请联系支持人员。
+    format: 格式
+    history_title: 导出历史
+    request_button: 申请导出
+    request_help: 导出在后台进行。压缩包准备好后，您会收到一封带有下载链接的邮件。
+    request_title: 申请新的导出
+    requested: 申请时间
+    size: 大小
+    title: 数据导出
+feature:
+    automated_reminders:
+        bullets:
+            1: 可自定义提醒频率
+            2: 每个阶段的邮件内容均可自定义
+            3: 收到付款后自动停止
+        description: '不必再手动催款。SolidInvoice 会按您设定的时间提醒客户，直到付款为止。'
+        headline: 自动付款提醒
+    available_on_plan: '%plan% 及更高级别的套餐可用。'
+    contact_admin: 如需启用此功能，请联系管理员。
+    custom_branding:
+        bullets:
+            1: 在报价单、账单和邮件中使用自己的徽标
+            2: '隐藏“技术支持：SolidInvoice”'
+            3: 带有自有品牌的客户门户
+        description: '将客户门户、PDF 和邮件中的 SolidInvoice 品牌换成您自己的，让客户看到的每一处都是您的形象。'
+        headline: 打造自己的品牌形象
+    custom_domain:
+        bullets:
+            1: '可通过 CNAME 使用您拥有的任何域名'
+            2: '自动配置 TLS 证书'
+            3: 门户和邮件链接均使用自有域名
+        description: '客户门户可使用 billing.yourcompany.com 这样的域名，而不是 SolidInvoice 的子域名。这样的细节，客户会留意到。'
+        headline: 使用自己的域名
+    custom_fields:
+        bullets:
+            1: 客户、联系人、账单和报价单均可添加自定义字段
+            2: '可设为仅内部可见，或在 PDF 上向客户显示'
+            3: 生成定期账单、报价单转为账单时自动复制
+        description: 为客户、联系人、账单和报价单添加自己的字段，记录项目代码、采购订单号或您业务所需的任何信息。
+        headline: 记录对您重要的数据
+    custom_templates:
+        bullets:
+            1: 设计师模板库，持续更新
+            2: 一次选择，账单和报价单同时生效
+            3: 'PDF、邮件和网页风格一致'
+        description: '为账单和报价单选择专业设计的模板，客户看到的所有地方都会使用该模板，包括 PDF、邮件和客户门户。'
+        headline: 用设计师模板脱颖而出
+    invoices_per_month:
+        bullets:
+            1: 每月账单数量更多，或不限数量
+            2: 月底也不受限制
+            3: 定期账单照常生成
+        description: 让收款不中断。更高级别的套餐会提高每月上限，现金流不受影响。
+        headline: 已达到每月账单上限
+    mcp_access:
+        bullets:
+            1: '原生 Model Context Protocol 服务器'
+            2: '类似 OAuth 的授权，按范围控制智能体权限'
+            3: '支持 Claude、Cursor、Cline 等工具'
+        description: '授权 Claude、Cursor 或任何支持 MCP 的智能体安全访问您的 SolidInvoice 数据，代您报价、开账单和生成报表。'
+        headline: '让 AI 智能体为您工作'
+    multi_currency:
+        bullets:
+            1: 可为每位客户单独设置货币
+            2: 金额计算精确，无浮点误差
+            3: 报表统一换算为您的基准货币
+        description: 按客户习惯的货币创建报价单和账单，全程准确处理金额。
+        headline: 用客户的货币结算
+    online_payments:
+        bullets:
+            1: 'Stripe、PayPal 及其他 Payum 网关'
+            2: 使用您自己的支付密钥
+            3: 款项结算后自动将账单标记为已付款
+        description: '使用您自己的 Stripe 或 PayPal 密钥，为每份账单添加“立即付款”按钮，与支付服务商的关系仍由您直接掌握。'
+        headline: 在线收款
+    products:
+        bullets:
+            1: 名称、描述和价格只需保存一次
+            2: 一键添加到账单和报价单
+            3: 编辑产品不影响以往的单据
+        description: 保存您销售的产品和服务，一键添加到账单和报价单，不必每次重复输入。
+        headline: 使用已保存的产品，更快创建账单
+    quotes:
+        bullets:
+            1: '带有自有品牌的 PDF 报价单'
+            2: 一键转为账单
+            3: 跟踪已发送、已查看和已接受的报价单
+        description: 用专业的品牌报价单赢得更多业务，客户接受后立即转为账单。
+        headline: 发送专业的报价单
+    recurring_invoices:
+        bullets:
+            1: 按日、周、月或自定义周期生成
+            2: 生成当天自动发送
+            3: 随时暂停、恢复或结束
+        description: 设置一次，每月自动收款。长期服务费、订阅费和任何周期性工作，都可以交给定期账单处理。
+        headline: 定期账单，自动运行
+    rest_api_access:
+        bullets:
+            1: '完整的 REST API（JSON-LD、HAL、JSON、XML）'
+            2: '可撤销的 API 令牌'
+            3: '集成：Zapier、n8n 或您自己的代码'
+        description: '将 SolidInvoice 接入您的系统，随时随地同步客户、推送账单、自动处理收款。'
+        headline: '通过 REST API 进行程序化访问'
+    team_seats:
+        bullets:
+            1: 多个席位，按角色控制访问权限
+            2: 共享客户和账单历史记录
+            3: 记录每位用户的操作日志
+        description: '邀请同事加入 SolidInvoice，报价、开账单和跟进不再由一个人承担。'
+        headline: 邀请您的团队
+    total_clients:
+        bullets:
+            1: 客户数量更多，或不限数量
+            2: 工作流程不变，无需迁移
+            3: 随时升级或降级
+        description: 管理更多客户，无需在多个账号之间切换。升级后，业务增长时可以继续添加新客户。
+        headline: 已达到客户数量上限
+    trial_move_up: '将试用升级到 %plan%'
+    trial_start_short: '免费试用 %plan%'
+    upgrade_required: 此功能需要升级套餐
+    upgrade_to: '升级到 %plan%'
+    view_all_plans: 查看所有套餐
+flash:
+    company_deleted: 公司已删除。
+    template_already_unlocked: 此模板已解锁。
+forgot_password:
+    check_email:
+        content: "邮件已发送。请点击邮件中的链接重置密码。\n\n如果没有收到邮件，请检查垃圾邮件文件夹，或重试。\n"
+        expiry: '此链接的有效期为 %tokenLifetime%'
+        heading: 请查收邮件
+        title: 邮件已发送
+    request:
+        back_to_login: 返回登录
+        description: 忘记密码了？请输入您的邮箱地址以重置密码。
+        heading: 忘记密码了？
+        submit: 重置密码
+        title: 忘记密码了？
+        username: 邮箱地址
+    reset:
+        heading: 重置您的密码
+        title: 重置密码
+form:
+    address: 地址
+    placeholder:
+        address_line: 楼栋、单元、门牌号等
+        choose: 请选择…
+        choose_currency: 选择货币
+        city: 城市
+        postal_code: 邮政编码
+        state_province: 省/州
+        street: '中山路 123 号'
+        vat_example: '例如：GB123456789'
+    validate: 验证
+    validate_vat: 验证增值税号（仅限欧盟国家）
+installation:
+    already_installed: 应用已安装
+    database:
+        choose:
+            message: '如果不确定使用哪种数据库，大多数用户使用 %sqlite% 即可。它无需额外安装或配置，完全能满足中小型企业的需要。'
+            title: 选择数据库连接
+        driver: 驱动程序
+        drivers:
+            sqlite: '嵌入式数据库 (SQLite)'
+        host: 主机
+        name: 数据库名称
+        password: 密码
+        port: 端口
+        recommended: 推荐
+        select_driver: 选择数据库驱动程序
+        type: 数据库类型
+        user: 用户名
+    finish_page:
+        add_clients:
+            description: 首先添加客户及其联系信息
+            title: 添加客户
+        all_set: 一切准备就绪！要开始管理账单了吗？
+        configure_settings:
+            description: 自定义公司信息和偏好设置
+            title: 调整设置
+        create_invoice:
+            description: 几秒钟内创建第一份专业账单
+            title: 创建账单
+        launch: '启动 SolidInvoice'
+        subtitle: '恭喜！SolidInvoice 已成功安装并配置。'
+        summary:
+            admin: 管理员账号已可使用
+            database: 数据库已创建并配置
+            migrations: 所需的数据库迁移已全部执行
+            secret: 应用已使用唯一密钥进行保护
+            title: 安装摘要
+        title: 安装完成！
+        whats_next: 接下来做什么？
+    flow:
+        database_config: 数据库配置
+        finish: 完成
+        install: 安装
+        review: 核对
+        start: 开始
+        system_requirements: 系统要求
+        user_account: 用户账号
+    label: 安装
+    process:
+        step:
+            admin_user: 正在创建管理员用户
+            build_id: '正在生成构建 ID'
+            createdb: 正在创建数据库
+            migrations: 正在创建数据库结构
+            secret: 正在生成密钥
+        title:
+            busy: 正在安装…
+            complete: 安装完成
+    process_page:
+        connection_lost: 连接中断或步骤未能完成
+        error: '错误：%message%'
+        hide_logs: 隐藏日志
+        retry: 重试
+        view_logs: 查看日志
+    progress_complete: '已完成 %progress%%'
+    progress_log:
+        admin_user_created: 管理员用户已创建
+        admin_user_exists: 管理员用户已存在，跳过创建
+        build_id_generated: '已生成构建 ID：%build_id%'
+        database_created: '数据库“%database%”已创建'
+        schema_up_to_date: 数据库结构已是最新。
+    requirements:
+        all_met: 已满足所有系统要求
+        all_met_message: 可以继续安装。
+        mandatory: 必需
+        message: 继续之前，请确保您的系统满足最低要求。
+        not_met: 部分要求未满足
+        optional: 推荐
+    requirements_check:
+        gd:
+            help: '请安装 PHP GD 扩展'
+            test: '生成 PDF 账单和报价单需要 GD 扩展'
+        mbstring:
+            help: '请安装 PHP mbstring 扩展'
+            test: '生成 PDF 账单和报价单需要 mbstring 扩展'
+        openssl:
+            help: '请安装并启用 <strong>Openssl</strong> 扩展。'
+            test: '必须加载 openssl'
+        php_version:
+            help: '您当前运行的 PHP 版本为“<strong>%installed%</strong>”，而 SolidInvoice 至少需要 PHP “<strong>%required%</strong>”。使用 SolidInvoice 前，请先升级 PHP，最好升级到最新版本。'
+            test: 'PHP 版本不得低于 %required%（已安装 %installed%）'
+        writable_dir:
+            help: '请将“%dir%”目录设为 Web 服务器用户可写。'
+            test: '“%dir%”目录必须可写'
+    requirements_page:
+        cache_directory: 缓存目录
+        config_directory: 配置目录
+        current_user: 当前用户
+        edit_config_hint: '编辑此文件即可修改 PHP 设置'
+        log_directory: 日志目录
+        max_execution_time: 最长执行时间
+        memory_limit: 内存限制
+        operating_system: 操作系统
+        php_config_file: 'PHP 配置文件'
+        php_version: 'PHP 版本'
+        recommended: 推荐
+        required: 必需
+        status:
+            failed: 未通过
+            passed: 通过
+            warning: 警告
+        system_information: 系统信息
+        upload_max_size: 上传大小上限
+        web_server: 'Web 服务器'
+    review:
+        admin_account: 管理员账号
+        disabled: 已停用
+        enabled: 已启用
+        language: 语言
+        message: 请核对以下信息。继续后，将按照这些设置开始安装。
+        telemetry: 使用情况统计
+        title: 核对安装配置
+    start:
+        begin: 开始安装
+        feature:
+            clients:
+                description: 管理客户、联系人和往来记录
+                title: 客户管理
+            insights:
+                description: 跟踪付款和支出，查看详细的财务报表
+                title: 财务洞察
+            invoicing:
+                description: 几秒钟内创建美观的个性化账单和报价单
+                title: 专业账单
+            payments:
+                description: 集成多种支付网关，接受在线付款
+                title: 在线付款
+        intro: 您即将安装一款功能强大的开源账单平台，轻松管理企业财务。
+        ready: 准备好开始了吗？
+        screenshot_placeholder: '[截图占位 - 仪表盘预览]'
+        setup:
+            line1: 安装向导将引导您完成整个设置过程。
+            line2: '只需几分钟，即可配置好数据库和账号，开始使用 SolidInvoice。'
+            title: 快速设置，轻松上手
+        tagline: 一站式账单与收款解决方案
+        thank_you: '感谢您选择 SolidInvoice！'
+        welcome: 欢迎使用
+    step:
+        database_configuration: 数据库配置
+    telemetry:
+        details_toggle: 我们会收集哪些数据？
+        never_sent:
+            heading: 我们绝不会发送：
+            items:
+                1: 账单、报价单、客户、付款金额或任何业务数据
+                2: '姓名、邮箱地址、IP 地址或任何可识别个人身份的信息'
+        sent:
+            heading: 我们会发送（匿名汇总数据）：
+            items:
+                1: '随机生成的安装 ID（与您或您的数据无关联）'
+                2: 'SolidInvoice 版本和安装方式（手动、Docker 等）'
+                3: 'PHP 版本、操作系统及其版本'
+                4: 数据库类型和版本，以及配置的语言区域
+                5: 匿名的功能使用事件（例如“创建了一份账单”），绝不包含具体内容
+    title: '安装 %app_name%'
+    user_account:
+        application_url: 应用网址
+        application_url_help: '用于访问此 SolidInvoice 实例的网址，需包含协议（http:// 或 https://）。'
+        email_address: 邮箱地址
+        first_name: 名字
+        last_name: 姓氏
+        locale: 语言
+        locale_help: '目前仅支持“en”语言区域。如需选择其他语言区域，请安装“intl”扩展'
+        locale_label: 语言区域
+        locale_placeholder: 请选择语言区域
+        name: 姓名
+        password: 密码
+        telemetry: 发送匿名使用情况统计
+        telemetry_help: '分享匿名使用数据，帮助我们改进 SolidInvoice。我们绝不会收集任何个人或企业信息。'
+invoice:
+    action:
+        create: 创建账单
+        create_recurring: 创建定期账单
+        edit: 编辑账单
+        pay_now: 立即付款
+        pdf: PDF
+        print: 打印
+    amount_payable: 应付金额
+    balance: 未付金额
+    balance_due: 未付金额
+    client:
+        choose: 选择客户
+        create: 立即添加
+        create_new: 新客户信息
+        empty: 您尚未创建任何客户。
+        inline:
+            currency_note: 此客户将使用系统默认货币。
+    clone:
+        success: 账单副本已创建
+    create:
+        new: 创建账单
+        subtitle: 为客户创建专业账单
+        success: 账单已创建
+        title: 创建账单
+    custom_fields: 自定义字段
+    date: 账单日期
+    edit:
+        paid: 已付款的账单无法编辑
+        success: 账单已更新
+        title: 编辑账单
+    email:
+        send_failed: 账单邮件发送失败。请在“设置”中检查邮件配置。
+    external:
+        footer:
+            cta: 免费发送您自己的账单
+            description: 面向自由职业者和小型企业的账单工具
+            powered_by: 技术支持：
+        tagline: 专业账单，简单搞定
+    from: 收款方
+    grid:
+        balance: 未付金额
+        invoice_number: 账单编号
+        next_run_date: 下次生成日期
+        payable: 应付金额
+    id:
+        cancel: 取消编辑账单编号
+        edit: 编辑账单编号
+        save: 保存账单编号
+    invoice_status:
+        overdue: 已逾期
+    invoice_taxes:
+        add: 添加账单税费
+        heading:
+            direction: 计算方向
+            note: 备注
+        informational: 仅供参考
+        remove: 移除账单税费
+        subtitle: '添加针对整份账单的税费，例如预扣税 (TDS) 或固定附加费。'
+    item:
+        add: 添加项目
+        description:
+            add: 添加描述
+            label: 项目描述
+            placeholder: 描述服务或产品…
+        heading:
+            name: 项目
+            price: 单价
+            qty: 数量
+        name:
+            label: 项目名称
+            placeholder: 例如：网站设计
+        remove: 移除项目
+        reorder: 调整项目顺序：拖动，或使用上下方向键移动
+        reordered: '项目已移至第 %position% 位，共 %total% 项'
+        tax:
+            add: '+ 添加税费'
+            remove: 移除税费
+    items:
+        empty:
+            description: 添加第一个项目即可开始
+            title: 暂无项目
+        title: 账单明细
+    label: 账单编号
+    line_tax: 项目税费
+    list:
+        recurring_title: 定期账单
+        title: 账单
+    manual_reminder:
+        error:
+            invalid_csrf: 'CSRF 令牌无效'
+            no_contacts: 无法发送提醒：账单没有联系人
+            send_failed: 付款提醒发送失败
+        success: 付款提醒已发送
+    menu:
+        list: 账单列表
+        main: 账单
+        recurring:
+            create: 创建定期账单
+            list: 定期账单列表
+            main: 定期账单
+    modal:
+        send_paid:
+            confirm: 发送账单
+            heading: 要发送已付款的账单吗？
+            message: '这会将账单 %invoice_id% 的邮件重新发送给以下联系人。'
+            recipients: 邮件将发送给：
+            title: 发送已付款账单
+        send_reminder:
+            confirm: 发送提醒
+            heading: 要发送付款提醒吗？
+            message: '这会将账单 %invoice_id% 的付款提醒邮件发送给以下联系人。'
+            recipients: 邮件将发送给：
+            title: 发送付款提醒
+    notes: 备注
+    number_prefix: 编号
+    paid_date: 付款日期
+    payment:
+        label: 付款
+    payment_terms:
+        due_help: 根据付款条件计算。如需自行指定日期，请选择“自定义”。
+        label: 付款条件
+        recurring_help: 由此生成的每份账单均按此条件确定到期日，从开具当天算起。
+    pdf:
+        due_today: 今日到期
+        payment_description: 点击按钮或访问下方网址，即可安全地在线付款。
+        payment_title: 在线支付此账单
+        payment_url_label: 付款网址
+        title: 账单
+    recurring:
+        activate_start: 激活并开始
+        create:
+            subtitle: 设置自动生成账单
+            title: 创建定期账单
+        date_start: 开始日期
+        day_of_month:
+            label: 每月日期
+            placeholder: 选择日期
+        days:
+            friday: 星期五
+            monday: 星期一
+            saturday: 星期六
+            sunday: 星期日
+            thursday: 星期四
+            tuesday: 星期二
+            wednesday: 星期三
+        days_of_month: 每月日期
+        edit:
+            title: 编辑定期账单
+        end_after_occurrences: 生成次数
+        end_date: 结束日期
+        end_occurrence_placeholder: 账单数量
+        end_type: 结束方式
+        end_type_option:
+            after: 达到指定次数后
+            never: 永不结束
+            'on': 在指定日期
+        frequency: 频率
+        frequency_summary:
+            daily: 每天
+            list_last_separator: 和
+            list_separator: 、
+            monthly: '每月%days%日'
+            weekly: '每%days%'
+            yearly: '每年%months%'
+        generated: 已生成的账单
+        months:
+            april: 四月
+            august: 八月
+            december: 十二月
+            february: 二月
+            january: 一月
+            july: 七月
+            june: 六月
+            march: 三月
+            may: 五月
+            november: 十一月
+            october: 十月
+            september: 九月
+        pause: 暂停
+        repeats_in_months: 重复月份
+        repeats_on: 重复日期
+        resume: 恢复
+        schedule:
+            description: 设置自动生成账单的时间
+            title: 生成计划
+        start_date: 开始日期
+        total_generated: 累计生成
+        type:
+            daily: 每天
+            label: 重复周期
+            monthly: 每月
+            placeholder: 选择重复周期
+            weekly: 每周
+            yearly: 每年
+        upcoming: 即将生成
+        variables:
+            day: 账单日期中的日（例如“15”）
+            day_name: 星期名称（例如“星期三”）
+            example_input: '{month}订阅费'
+            example_label: 示例
+            example_output: '%month%订阅费'
+            help_button: 描述中可用的变量
+            month: 月份名称（例如“一月”）
+            text: 您可以在项目描述中使用以下占位符，生成账单时会自动替换为相应内容：
+            year: 年份（例如“2026”）
+    save:
+        draft: 保存为草稿
+        publish: 发布
+        publish_only: 仅发布，不发送
+        send: 发送给客户
+        update: 保存更改
+    send:
+        invalid_csrf: 'CSRF 令牌无效'
+        no_recipients: 此账单没有可发送的对象。请编辑账单，选择一位有邮箱地址的联系人。
+        resend_link: 重新发送链接
+        verify_hint: 发送账单前，请先验证您的邮箱地址。没有收到邮件？请检查垃圾邮件文件夹，或
+    send_to: 账单发送给：
+    stats:
+        active_recurring: 活跃的定期账单
+        outstanding_balance: 未付
+        pending_invoices: 待处理
+        status_breakdown: 状态分布
+        status_format: '%active% 份活跃，%draft% 份草稿，%paused% 份已暂停'
+        total_generated: 累计生成
+        total_income: 总收入
+        total_invoices: 账单总数
+        upcoming_7_days: '未来 7 天内生成'
+    subtotal: 小计
+    summary: 账单摘要
+    tabs:
+        active: 未归档
+        archived: 已归档
+        label: 账单列表导航
+        recurring_active: 活跃
+        recurring_archived: 已归档
+        recurring_completed: 已完成
+    template:
+        compact:
+            label: 账单
+        default:
+            contact_email: '邮箱：%email%'
+            from: 收款方：
+            payment: 付款：
+            to: 付款方：
+        editorial:
+            heading: 对账单
+            signoff: 谨致谢意
+        friendly:
+            greeting: '%name%，您好！'
+            intro: 再次感谢您与我们合作。以下是本次服务的账单，如有任何疑问，欢迎随时联系我们。
+            signoff: 祝一切顺利，期待下次联系。
+        modern:
+            label: 对账单
+        photographer:
+            client_label: 客户
+            intro_title: 感谢您与我们合作
+            signoff: 期待与您再次合作
+            studio_label: 工作室
+            subtitle: 摄影与视觉叙事
+        studio:
+            client: 客户
+            deliverable: 交付内容
+            engagement: '%client% 合作项目'
+            project_label: 项目
+            studio: 工作室
+    terms: 条款和条件
+    terms_notes:
+        title: 条款和备注
+        toggle: 展开或收起条款和备注
+    test_copy:
+        button: 向我发送测试副本
+        sent: 测试副本已发送。请在收件箱中打开，并验证您的邮箱地址，即可开始发送账单。
+        too_many: 测试副本的发送次数已用完。请通过我们发送的链接验证您的邮箱地址，即可开始发送账单。
+    title: '账单 #%id%'
+    to: 付款方
+    total_due: 应付总额
+    totals:
+        title: 摘要
+    transition:
+        action:
+            accept: 账单已接受
+            archive: 账单已归档
+            cancel: 账单已取消
+            edit: 账单已恢复为草稿
+            new: 账单已存为草稿
+            overdue: 账单已逾期
+            pay: 账单已付款
+            reopen: 账单已重新打开
+            sent: 账单已发送
+        exception:
+            accept: 无法接受此账单
+            archive: 无法归档此账单
+            cancel: 无法取消此账单
+            pay: 无法支付此账单
+            reopen: 无法重新打开此账单
+            sent: 无法发送此账单
+        recurring:
+            action:
+                activate: 定期账单已激活
+                archive: 定期账单已归档
+                cancel: 定期账单已取消
+                complete: 定期账单已完成全部计划
+                edit: 定期账单已恢复为草稿
+                new: 定期账单已存为草稿
+                pause: 定期账单已暂停
+                resume: 定期账单已恢复
+    view:
+        online: '在线查看此账单：%url%'
+        payments: 付款
+        related_quote: 相关报价单
+        toolbar:
+            cancel: 取消
+            clone: 创建副本
+            copy_link: 复制客户链接
+            link_copied: 链接已复制
+            more_actions: 更多操作
+            pay_now: 立即付款
+            reopen: 重新打开
+            send: 发送
+            send_reminder: 发送提醒
+            toggle_dropdown: 展开或收起菜单
+            view_quote: 查看报价单
+    withholding: 预扣税
+label:
+    client: 客户
+    created: 创建时间
+    description: 描述
+    email_address: 邮箱地址
+    invoice: 账单
+    loading: 正在加载…
+    name: 名称
+    'no': 否
+    optional: 可选
+    options: 选项
+    quote: 报价单
+    required: 必填
+    search: 搜索
+    status: 状态
+    'yes': 是
+layout:
+    add_company: 添加公司
+    api_keys: 'API 密钥'
+    aria:
+        logo: Tabler
+        open_create_menu: 打开创建菜单
+        open_user_menu: 打开用户菜单
+    data_export: 数据导出
+    documentation: 文档
+    feedback: 提供反馈
+    powered_by: 技术支持：
+    profile: 个人资料
+    sponsor: 赞助
+    unsplash_credit: '免费下载 Julian Zett 的高分辨率照片，可随意使用'
+licensing:
+    product:
+        remove_branding:
+            description: '从账单、报价单、邮件和客户门户中移除 SolidInvoice 品牌标识。'
+            label: 移除品牌标识
+        template:
+            description: 为一家公司永久解锁一款设计模板。
+            label: 账单模板
+mcp:
+    connected_apps:
+        empty: '您尚未连接任何 AI 智能体。'
+        last_used: 上次使用
+        never_used: 从未使用
+        revoke: 撤销
+        scopes: 权限范围
+        title: 已连接的应用
+    consent:
+        authorize: 授权
+        company: 公司
+        heading: '%client% 请求访问您的 SolidInvoice 账号'
+        permissions: 请求的权限
+        redirect: '回调地址：%uri%'
+        remember: 对此应用和公司不再询问
+        revoke_hint: 如需随时撤销此应用的授权，请前往
+        revoke_hint_link: 已连接的应用
+        scope:
+            read: 读取您的账单、报价单、客户、付款、税费、产品和分析数据
+            write: 创建和修改账单、报价单、客户、付款、税费和产品
+        title: 授权应用
+    error:
+        title: 授权错误
+    upgrade:
+        contact_admin: '如需升级套餐并启用 MCP 访问，请联系管理员。'
+        description: '您当前的套餐不包含 MCP 访问。升级订阅后，即可授权 AI 智能体和工具。'
+        title: 'MCP 访问不可用'
+menu:
+    addons: 附加功能
+    products: 产品
+    top:
+        api: 'API 令牌'
+        custom_fields: 自定义字段
+        integrations: 集成
+        logout: 退出登录
+        profile: 个人资料
+        settings: 设置
+        system: 系统
+        tax: 税率
+        users: 用户
+notification:
+    flash:
+        added: 集成已添加
+        deleted: 集成已删除
+        no_delete_permission: 您无权删除此集成
+        not_exist: 集成不存在
+        updated: 集成已更新
+        validation_errors: 请更正验证错误
+    integration:
+        add: '添加%type%集成'
+        configure_credentials: 配置通知集成的凭据
+        delete: 删除集成
+        delete_confirm: '确定要删除 %name% 吗？'
+        delete_title: 删除集成
+        delete_undone: 此操作无法撤消
+        delete_warning: 这将移除该通知集成，且无法恢复。
+        save: 保存集成
+        save_button: 保存集成
+    marketplace:
+        all_providers: 所有服务商
+        browse: 浏览集成
+        clear_search: 清除搜索
+        close_esc: '关闭 (Esc)'
+        configure: 配置
+        configured: 已配置
+        configured_title: 已配置的集成
+        edit: '编辑 %name%'
+        empty_subtitle: 配置第一个通知集成，开始发送短信或聊天通知。
+        empty_title: 尚未配置集成
+        featured_providers: 精选服务商
+        heading: 通知集成
+        modal_title: 配置通知集成
+        no_results: 没有符合搜索条件的集成
+        search_aria: 搜索通知集成
+        search_placeholder: 搜索集成…
+        subtitle: 通过短信或聊天平台发送通知
+        title: 集成市场
+    provider:
+        amazon_sns: '通过 Amazon SNS 发送短信和推送通知'
+        discord: '向 Discord 服务器发送消息'
+        fake_chat: 在开发环境中测试聊天通知
+        fake_sms: 测试短信通知，不会发送真实短信
+        generic: '通过 %name% 发送%type%通知'
+        google_chat: '向 Google Chat 聊天室发送通知'
+        mattermost: 可自行托管的团队沟通工具
+        message_bird: 全球短信平台
+        microsoft_teams: '向 Microsoft Teams 频道发布消息'
+        rocket_chat: 开源团队聊天平台
+        sinch: 用于发送短信的云通信服务
+        slack: '向 Slack 频道发送通知'
+        telegram: '通过 Telegram 机器人发送通知'
+        twilio: '通过 Twilio 发送短信通知'
+        type_chat: 聊天
+        vonage: '通过 Vonage（原 Nexmo）可靠地发送短信'
+    send_failed: 通知发送失败。请在“设置”中检查邮件配置。
+    type:
+        chat: 聊天
+        sms: 短信
+        unknown: 未知
+notifications:
+    categories:
+        client: 客户通知
+        invoice: 账单通知
+        other: 其他通知
+        payment: 付款通知
+        quote: 报价单通知
+    email_always_available: 邮件通知始终可用。添加集成后，还可以通过其他渠道接收通知。
+    email_channel: 邮件
+    empty:
+        description: 系统中有可用的通知事件时，会显示在此处
+        title: 暂无可用通知
+    events:
+        client_created:
+            description: 您的账号中添加了新客户时
+            title: 客户已创建
+        invoice_overdue:
+            description: 账单逾期时（到期日已过但仍未付款）
+            title: 账单已逾期
+        invoice_reminder:
+            description: 就即将到期或已逾期的账单向客户发送提醒
+            title: 账单付款提醒
+        invoice_reminder_stopped:
+            description: 就逾期账单发送最后一次自动提醒后，通知用户
+            title: 账单需要人工跟进
+        invoice_status_changed:
+            description: 账单状态变更时（草稿、已发送、已付款等）
+            title: 账单状态已变更
+        payment_received:
+            description: 收到账单付款时
+            title: 已收到付款
+        quote_status_changed:
+            description: 报价单状态变更时（草稿、已发送、已接受等）
+            title: 报价单状态已变更
+        recurring_invoice_created:
+            description: 根据定期账单自动创建账单时
+            title: 定期账单已生成
+    flash:
+        saved: 通知设置已保存！
+    manage_integrations: 管理集成
+    notification_channels: 通知渠道
+    save_preferences: 保存偏好设置
+    subtitle: 选择哪些事件会触发通知，以及接收通知的方式
+    title: 通知偏好设置
+onboarding:
+    company:
+        description: 填写您的企业名称和货币。接下来，即可创建并发送第一份账单。
+        fields:
+            currency:
+                help: 用于账单和报价单的货币
+                label: 货币
+            heard_about:
+                choices:
+                    ai_assistant: 'ChatGPT / Claude / AI 助手'
+                    colleague: 同事或客户
+                    github: 'GitHub / 自行托管'
+                    google: 'Google 搜索'
+                    invoice_received: 我收到的账单
+                    launch: 'Product Hunt / Hacker News'
+                    other: 其他
+                    review_site: '测评网站（G2、Capterra）'
+                label: '您是从哪里了解到 SolidInvoice 的？（可选）'
+                other_placeholder: 您是从哪里了解到我们的？
+                placeholder: 请选择
+            name:
+                help: 您的企业将以此名称显示在账单和报价单上
+                label: 公司名称
+                placeholder: 某某科技有限公司
+        submit: 继续创建第一份账单
+        title: 账单由谁发出？
+        welcome: '欢迎使用 %app_name%！'
+    flash:
+        first_invoice: 您的公司已设置完毕。最后一步：添加客户，发送第一份账单。
+    page_title: '开始使用 - %app_name%'
+payment:
+    action:
+        pay: 立即付款
+    amount:
+        help: 输入您要支付的金额
+        label: 付款金额
+    balance_remaining: 剩余未付金额
+    capture_online:
+        help: 启用后，将跳转到支付网关完成付款
+        label: 在线处理付款
+    create:
+        credit: 账户余额：
+        exception:
+            amount_exceeds_balance: 付款金额超过未付金额
+            invoice_cannot_be_paid: 无法支付此账单
+            no_payment_methods: 目前没有可用的付款方式
+            not_enough_credit: 账户余额不足
+        invoice_date: 账单日期
+        payment_label: 付款
+        subtitle: 安全完成付款
+        title: '支付账单 #%id%'
+    details: 付款详情
+    flash:
+        status:
+            authorized: 付款已授权
+            cancelled: 付款已取消
+            credit: 此笔付款已转为账户余额。
+            expired: 付款已过期
+            failed: 付款失败
+            new: 新付款已创建
+            pending: 付款待处理
+            refunded: 付款已退款
+            success: 付款已完成
+            suspended: 付款已中止
+            unconfirmed: 我们暂时无法确认此笔付款。请稍后再查看，或联系您的支付服务商。
+            unknown: 发生未知错误
+    form:
+        help:
+            internal: 选择此选项后，该付款方式仅供内部使用，客户付款时无法选择。
+        label:
+            internal: 仅供内部使用
+        payment_method:
+            placeholder: 选择付款方式
+    gateway:
+        _fallback:
+            tagline: 通过此网关接受付款。
+        about:
+            title: 关于此网关
+        authorize_net_aim:
+            display_name: 'Authorize.Net (AIM)'
+            tagline: '旧版 Authorize.Net AIM 集成。'
+        badge:
+            advanced: 高级
+            recommended: 推荐
+        bank_transfer:
+            display_name: 银行转账
+            overview: '记录客户通过银行转账 (EFT) 支付的款项。在账单上注明您的银行信息，方便客户付款；款项到账后，将账单标记为已付款即可。'
+            tagline: 记录通过银行转账直接支付的款项。
+        be2bill_direct:
+            display_name: 'Be2Bill Direct'
+            tagline: '旧版 Be2Bill 直连集成。'
+        be2bill_offsite:
+            display_name: 'Be2Bill Offsite'
+            tagline: '旧版 Be2Bill 托管页面集成。'
+        card_terminal:
+            display_name: '刷卡机 (POS)'
+            overview: '记录您用自己的刷卡机当面收取的银行卡付款。SolidInvoice 不会从卡中扣款；刷卡机批准付款后，由您将账单标记为已付款。'
+            tagline: 记录用您自己的刷卡机收取的银行卡付款。
+        cash:
+            display_name: 现金
+            overview: 记录从客户处收到的现金。不会在线扣款；收到现金后，由您将账单标记为已付款。
+            tagline: 记录当面收取的现金付款。
+        cheque:
+            display_name: 支票
+            overview: 记录从客户处收到的支票。不会在线扣款；支票兑现后，由您将账单标记为已付款。
+            tagline: 记录通过支票支付的款项。
+        compare:
+            title: 不确定该选哪一种？
+        custom:
+            display_name: 自定义方式
+            overview: '设置您自己的付款方式，例如本地电子钱包，或 SolidInvoice 未列出的网关。付款需手动记录。'
+            tagline: 创建您自己的付款方式，手动记录付款。
+        field:
+            enabled:
+                help: 开启后，此付款方式即可使用。设置完成之前，请保持关闭。
+                label: 启用
+            name:
+                help: '便于您在 SolidInvoice 中识别此付款方式的名称，仅您可见，客户看不到。例如“Stripe - 主账号”。'
+                label: 显示名称
+                placeholder: '例如：Stripe - 主账号'
+            paypal:
+                partner:
+                    help: '您的 Payflow 合作伙伴，通常为“PayPal”。'
+                    label: 合作伙伴
+                password:
+                    help: '来自同一 PayPal API 凭据页面。编辑时留空即保留已保存的值。'
+                    label: 'API 密码'
+                signature:
+                    help: '与 PayPal API 凭据一同列出的长签名字符串。'
+                    label: 'API 签名'
+                username:
+                    help: '在 PayPal 账号的 Account Settings > API access > NVP/SOAP API credentials 中查看。'
+                    label: 'API 用户名'
+                vendor:
+                    help: '您的 Payflow 商户登录 ID (vendor)。'
+                    label: '商户登录 ID (vendor)'
+            sandbox:
+                help: 使用网关的测试环境和测试凭据，不会产生真实的资金往来。关闭后即可接受真实付款。
+                label: 测试（沙盒）模式
+            stripe:
+                publishable_key:
+                    help: '以“pk_”开头。此密钥可以公开，仅用于在浏览器中识别您的 Stripe 账号。'
+                    label: 公钥
+                secret_key:
+                    help: '以“sk_”开头。此密钥可授权通过您的账号扣款，请妥善保管，切勿与他人分享。'
+                    label: 私钥
+        klarna_checkout:
+            display_name: 'Klarna Checkout'
+            tagline: '旧版 Klarna 结账集成。'
+        klarna_invoice:
+            display_name: 'Klarna Invoice'
+            tagline: '旧版 Klarna 账单集成。'
+        marketplace:
+            subtitle: 选择接受客户付款的方式，或记录您在线下收到的款项。
+        offline:
+            display_name: 线下付款
+            overview: 用于记录您在应用之外收到的款项，例如支票、当面刷卡或其他方式。不会自动扣款，您只需将账单标记为已付款。
+            tagline: '记录在 SolidInvoice 之外支付的款项。'
+        payex:
+            display_name: PayEx
+            tagline: '旧版 PayEx 集成。'
+        paypal:
+            comparison: 'PayPal Express Checkout（推荐）：使用标准 PayPal 商家账号即可，几乎适合所有用户。PayPal Pro (Payflow)：客户无需离开您的网站，但需要付费的 PayPal Payments Pro / Payflow 账号。只有在 PayPal 专门为您开通时，才需选择 Pro。'
+            setup_label: '获取 PayPal API 凭据'
+        paypal_express_checkout:
+            display_name: 'PayPal Express Checkout'
+            overview: 'PayPal Express Checkout 会将客户引导至 PayPal 确认付款，然后返回 SolidInvoice。客户可以使用 PayPal 余额、信用卡或借记卡付款；用卡付款时无需 PayPal 账号。'
+            tagline: '客户可使用 PayPal 账号或银行卡付款。'
+        paypal_pro_checkout:
+            display_name: 'PayPal Pro (Payflow)'
+            overview: 'PayPal Pro (Payflow) 处理银行卡付款时，客户无需跳转到 PayPal。此方式需要付费的 PayPal Payments Pro 或 Payflow 账号。如果您没有此类账号，请改用 PayPal Express Checkout。'
+            tagline: '在站内接受银行卡付款（需要 PayPal Pro 账号）。'
+        section:
+            credentials:
+                subtitle: 连接您的账号。您可以在服务商的管理后台中找到这些密钥。
+                title: 凭据
+            details:
+                subtitle: '此付款方式在 SolidInvoice 中的识别信息。'
+                title: 详细信息
+            more:
+                subtitle: 其他服务商和旧版服务商。仅在您已有其账号时使用。
+                title: 更多网关
+            offline:
+                subtitle: '记录您在 SolidInvoice 之外收到的款项，例如现金或银行转账。'
+                title: 线下和手动方式
+            online:
+                subtitle: 自动从银行卡扣款，客户通过安全的结账页面付款。
+                title: 在线支付网关
+        setup:
+            default_label: '如何获取 API 密钥'
+        stripe:
+            comparison: 'Stripe Checkout（推荐）：付款页面由 Stripe 托管，设置最简单，也最安全，您无需处理额外的合规工作。Stripe.js：银行卡字段直接嵌入 SolidInvoice，体验更连贯，但您需要承担更多 PCI 合规责任。如果不确定，请选择 Stripe Checkout。'
+            setup_label: '获取 Stripe API 密钥'
+        stripe_checkout:
+            display_name: 'Stripe Checkout'
+            overview: 'Stripe 会将客户引导至由其托管的安全付款页面，付款后再返回。所有敏感的银行卡数据都由 Stripe 处理，因此这是接受银行卡付款最快捷、最安全的方式。'
+            tagline: '通过 Stripe 托管的安全付款页面接受银行卡付款。'
+        stripe_js:
+            display_name: Stripe.js
+            overview: 'Stripe.js 将银行卡输入字段直接嵌入 SolidInvoice，不会跳转到 Stripe。结账体验更连贯，但您需要承担更多 PCI 合规责任。大多数企业更适合使用 Stripe Checkout。'
+            tagline: '在 SolidInvoice 中直接嵌入银行卡字段（高级）。'
+    history:
+        title: 付款记录
+    invoice_details: 账单详情
+    invoice_summary: 账单摘要
+    line_items: 账单明细
+    list:
+        grid:
+            amount: 金额
+            completed_date: 完成日期
+            invoice: 账单
+            invoice_number: 账单编号
+            message: 消息
+            method: 付款方式
+        title: 付款
+    marketplace:
+        action:
+            configure: 配置
+        active:
+            title: 已启用的付款方式
+        badge:
+            configured: 已配置
+            disabled: 已停用
+            enabled: 已启用
+            test_mode: 测试模式
+        edit_aria: '编辑 %name%'
+        empty:
+            browse: 浏览支付网关
+            no_gateways: 没有符合搜索条件的网关
+            no_methods: 尚未配置付款方式
+            no_methods_hint: 从左侧的网关市场中选择一个网关，开始使用。
+        gateways:
+            title: 支付网关
+        modal:
+            close_title: '关闭 (Esc)'
+            title: 配置支付网关
+        search:
+            aria: 搜索支付网关
+            clear: 清除搜索
+            placeholder: 搜索网关…
+        tab:
+            active: 已启用
+            marketplace: 网关市场
+    menu:
+        main: 付款
+        methods: 付款方式
+        receipts: 收据
+    method:
+        add: 添加付款方式
+        credit: 账户余额
+        delete_has_payments: 此付款方式已有相关付款，无法删除
+        deleted: 付款方式已删除
+        invalid_gateway_name: 网关名称格式无效
+        label: 付款方式
+        not_found: 付款方式不存在
+        offline: 线下
+        online: 在线
+        updated: 付款方式已更新！
+        validation_errors: 请更正验证错误
+    method_settings:
+        choice:
+            placeholder: 请选择
+    methods:
+        available: 可用的付款方式
+        title: 付款方式
+    notes:
+        help: 这些备注仅供内部使用
+        label: 备注
+        placeholder: 添加有关此笔付款的其他备注…
+    receipt:
+        action:
+            download: 下载收据
+            send: 发送收据
+            view: 查看收据
+        amount_paid: 已付金额
+        balance: 剩余未付金额
+        confirm_send: 要通过邮件将所选付款的收据分别发送给对应账单的联系人吗？
+        description: '支付账单 #%invoice%'
+        empty:
+            description: 收到的每笔付款都会有对应的收据。
+            title: 暂无收据
+        flash:
+            no_contacts: 该账单没有可接收收据的联系人。
+            send_failed: 收据发送失败，请重试。
+            sent: 收据已发送。
+        form:
+            send:
+                help: 通过邮件将此笔付款的收据发送给账单联系人
+                label: 发送电子收据
+        invoice_total: 账单总额
+        list:
+            title: 收据
+        modal:
+            recipients: '收据将附上 PDF 副本，通过邮件发送给：'
+        never_sent: 尚未发送
+        number: 收据编号
+        payment_date: 付款日期
+        pdf:
+            title: 收据
+        received_from: 付款方
+        sent_at: 上次发送收据时间
+        thank_you: 感谢您的付款。
+    record:
+        error:
+            amount_invalid: '金额必须是数字，例如“150.00”。'
+            amount_not_positive: 金额必须大于零。
+            amount_too_large: 金额过大。
+            amount_too_precise: '金额的小数位数超过了 %currency% 允许的位数。'
+            currency_mismatch: '付款货币 %currency% 与账单货币 %invoice_currency% 不一致。'
+            invoice_not_issued: 该账单尚未开具，无法接受付款。
+            invoice_not_payable: '状态为“%status%”的账单无法接受付款。'
+            method_unavailable: '付款方式“%method%”不存在、已停用，或属于在线支付网关。'
+            no_client: 该账单没有客户。
+            no_method: 没有已启用的线下付款方式。
+            paid_at_future: 付款日期不能晚于今天。
+            paid_at_too_old: 付款日期不能比账单日期早一年以上。
+    reference:
+        help: 此笔付款的参考号（可选）
+        label: 参考号
+        placeholder: '例如：交易 ID、支票号码'
+    settings:
+        delete_aria: 删除付款方式
+        delete_modal:
+            confirm: '确定要删除 %name% 吗？'
+            subtitle: 此操作无法撤消
+            title: 删除付款方式
+            warning: 这将移除该付款方式，且无法恢复。
+        save: 保存付款方式
+        save_aria: 保存付款方式
+    stats:
+        failed: 失败
+        pending: 待处理
+        this_month: 本月
+        total_received: 累计收款
+    view:
+        title: '付款 %amount%'
+    void:
+        error:
+            credit_spent: 客户已使用此笔付款转入的余额，因此无法作废。
+            not_captured: 只有已完成的付款才能作废。
+            not_manual: 只有手动记录的付款才能作废。在线付款请通过对应的网关退款。
+            too_old: '付款只能在支付后 %days% 天内作废。'
+payment_terms:
+    custom: 自定义
+    due_on_receipt: 收到即付
+    end_of_month: 当月月底
+    end_of_next_month: 次月月底
+    net_14: '14 天内付款'
+    net_15: '15 天内付款'
+    net_30: '30 天内付款'
+    net_45: '45 天内付款'
+    net_60: '60 天内付款'
+    net_7: '7 天内付款'
+    net_90: '90 天内付款'
+pdf:
+    additional_information: 其他信息
+    page: '第 %page% 页，共 %total% 页'
+product:
+    add: 添加产品
+    details: 产品详情
+    edit: 编辑产品
+    flash:
+        saved: 产品已保存
+    form:
+        description: 设置此产品的名称、描述、价格和默认税率
+        no_tax: 不计税
+        price: 价格
+        quantity: 数量
+        subtitle: 保存产品后，一键即可添加到账单和报价单
+        tax: 税费
+    grid:
+        create: 添加产品
+        delete_confirm: 确定要删除所选产品吗？已使用这些产品的账单和报价单不受影响。
+        price: 价格
+        quantity: 数量
+        tax: 税费
+    picker:
+        manage: 管理产品
+        no_results: 未找到产品
+        placeholder: '+ 添加产品…'
+        upgrade: '+ 添加产品'
+    title: 产品
+profile:
+    api:
+        create: 创建令牌
+        doc_link: 'API 文档'
+        doc_notice: '如需查看 API 文档，请访问 %link% 页面。'
+        flash:
+            created: 'API 令牌已创建'
+            revoked: 'API 令牌已撤销'
+        form:
+            description_placeholder: 此令牌的描述（可选）…
+            title: '创建 API 令牌'
+            title_created: 'API 令牌已创建'
+            title_new: '创建新的 API 令牌'
+            token_confirmed: 我已复制令牌
+            token_copied: 已复制！
+            token_copy: 复制
+            token_copy_warning: 请立即复制此令牌。出于安全考虑，它不会再次显示。
+            token_important: 重要提示！
+            token_name: 令牌名称
+            token_usage: '发送 API 请求时，请在 X-API-TOKEN 标头中使用此令牌。'
+            token_value: 令牌值
+        grid:
+            last_used: 上次使用
+            usage_count: 使用次数
+        history:
+            description: '显示使用此令牌发出的 API 请求。'
+            list:
+                date: 日期
+                endpoint: 端点
+                ip: 'IP 地址'
+                method: 方法
+                user_agent: 'User Agent'
+            modal_title: 'API 请求历史 - %name%'
+            status_code:
+                client_error: '4xx 客户端错误'
+                redirect: '3xx 重定向'
+                server_error: '5xx 服务器错误'
+                success: '2xx 成功'
+        stats:
+            active_tokens: 活跃令牌
+            calls_month: '本月 API 调用次数'
+            last_activity: 最近活动
+            most_used: 使用最多的令牌
+        title: 'API 令牌'
+        tokens:
+            history: 查看历史
+            revoke: 撤销
+            used:
+                never: 从未使用
+    edit:
+        section:
+            personal:
+                description: 您的姓名和联系信息
+                title: 个人详细信息
+        subtitle: 更新您的个人信息和联系方式
+        success: 个人资料已更新
+        title: 更新个人资料
+    nav:
+        api_keys: 'API 密钥'
+        change_password: 更改密码
+        connected_apps: 已连接的应用
+        data_export: 数据导出
+        notifications: 通知
+        preferences: 偏好设置
+        profile: 个人资料
+        refer_and_earn: 推荐有奖
+        two_factor: 双重验证
+    password_change:
+        success: 密码已更新
+    show:
+        email: 邮箱
+        first_name: 名字
+        last_login: 上次登录
+        last_name: 姓氏
+        mobile: 手机
+        personal:
+            description: 您的联系方式和账号信息
+            title: 个人信息
+        security:
+            2fa_enabled: 双重验证已启用
+            description: 管理您的账号安全设置
+            enable: 启用
+            google:
+                badge: 已关联
+                link: '将您的账号与 Google 关联，登录更方便'
+                linked: '您的账号已与 Google 关联'
+                sign_in: '使用 Google 账号登录'
+                title: 'Google 账号'
+            manage: 管理
+            password:
+                description: 更改密码，保障账号安全
+                title: 密码
+            title: 安全
+        title: '个人资料 - %username%'
+        update_profile: 更新个人资料
+quote:
+    action:
+        create:
+            success: 报价单已创建
+        edit:
+            success: 报价单已更新
+        pdf: PDF
+        print: 打印
+    amount_payable: 应付金额
+    client:
+        choose: 选择客户
+        create: 立即添加
+        create_new: 新客户信息
+        empty: 您尚未创建任何客户。
+        inline:
+            currency_note: 此客户将使用系统默认货币。
+    clone:
+        success: 报价单副本已创建
+    create:
+        new: 创建报价单
+        subtitle: 为客户创建专业报价单
+        title: 创建报价单
+    custom_fields:
+        title: 自定义字段
+    edit:
+        title: 编辑报价单
+    email:
+        send_failed: 报价单邮件发送失败。请在“设置”中检查邮件配置。
+    external:
+        footer:
+            cta: 免费发送您自己的账单
+            description: 面向自由职业者和小型企业的账单工具
+            powered_by: 技术支持：
+        tagline: 专业账单，简单搞定
+    from: 报价方
+    grid:
+        quote_number: 报价单编号
+    id:
+        cancel: 取消编辑报价单编号
+        edit: 编辑报价单编号
+        save: 保存报价单编号
+    invoice_taxes:
+        add: 添加税费
+        heading:
+            direction: 计算方向
+            note: 备注
+        informational: 仅供参考
+        remove: 移除税费
+        subtitle: 添加针对整份单据的税费，例如预扣税或固定附加费。
+    item:
+        add: 添加项目
+        description:
+            add: 添加描述
+            label: 项目描述
+            placeholder: 描述服务或产品…
+        heading:
+            name: 项目
+            price: 单价
+            qty: 数量
+        name:
+            label: 项目名称
+            placeholder: 例如：网站设计
+        remove: 移除项目
+        reorder: 调整项目顺序：拖动，或使用上下方向键移动
+        reordered: '项目已移至第 %position% 位，共 %total% 项'
+        tax:
+            add: '+ 添加税费'
+            remove: 移除税费
+    items:
+        empty:
+            description: 添加第一个项目即可开始
+            title: 暂无项目
+        title: 报价明细
+    label: 报价单编号
+    line_tax: 项目税费
+    list:
+        title: 报价单
+    menu:
+        list: 报价单列表
+        main: 报价单
+    notes: 备注
+    pdf:
+        date: 报价日期
+        expired: 已过期
+        expires_today: 今日到期
+        prepared_for: 客户
+        title: 报价单
+        total: 报价总额
+        valid_until: 有效期至
+    save:
+        draft: 保存为草稿
+        publish: 发布
+        send: 保存并发送
+        update: 更新
+    send:
+        verify_hint: 发送报价单前，请先验证您的邮箱地址。没有收到邮件？请检查垃圾邮件文件夹，或
+    send_to: 报价单发送给：
+    stats:
+        accepted_quotes: 已接受
+        declined_quotes: 已拒绝
+        pending_quotes: 待处理
+        total_quotes: 报价单总数
+    subtotal: 小计
+    summary: 报价单摘要
+    tabs:
+        active: 未归档
+        archived: 已归档
+        label: 报价单列表导航
+    template:
+        friendly:
+            greeting: '%name%，您好！'
+            intro: 感谢您有意与我们合作。以下是本次服务的报价单，如有任何疑问，欢迎随时联系我们。
+            signoff: 祝一切顺利，期待下次联系。
+    terms: 条款
+    terms_notes:
+        title: 条款和备注
+        toggle: 展开或收起条款和备注
+    title: '报价单 #%id%'
+    to: 客户
+    totals:
+        title: 摘要
+    transition:
+        action:
+            accept: 报价单已接受，并已创建账单
+            archive: 报价单已归档
+            cancel: 报价单已取消
+            decline: 报价单已拒绝
+            expire: 报价单已过期
+            new: 报价单已存为草稿
+            publish: 报价单已发布
+            reopen: 报价单已重新打开
+            send: 报价单已发送
+            sent: 报价单已发送
+        exception:
+            accept: 无法接受此报价单
+            archive: 无法归档此报价单
+    valid_until: 有效期至
+    validity:
+        date_help: 根据有效期计算。如需自行指定日期，请选择“自定义日期”。
+        label: 有效期
+        period:
+            14_days: '14 天'
+            30_days: '30 天'
+            60_days: '60 天'
+            7_days: '7 天'
+            90_days: '90 天'
+            custom: 自定义日期
+            none: 长期有效
+    view:
+        related_invoice: 相关账单
+        toolbar:
+            accept: 接受
+            cancel: 取消
+            clone: 创建副本
+            decline: 拒绝
+            more_actions: 更多操作
+            publish_and_send: 发布并发送
+            reopen: 重新打开
+            send: 发送
+            toggle_dropdown: 展开或收起菜单
+            view_invoice: 查看账单
+    withholding: 预扣税
+saas:
+    action:
+        back: 返回
+        contact_support: 联系支持人员
+        contact_support_short: 联系支持人员
+    cancelled:
+        changed_mind: 改变主意了？
+        data_safe: 随时欢迎您回来！您的数据安全无虞，重新激活后即可继续使用。
+        feature_clients: 管理客户和联系人
+        feature_history: 查看付款记录和报表
+        feature_invoices: 创建新的账单和报价单
+        feature_payments: 接受客户在线付款
+        feature_recurring: 定期账单和订阅
+        features_heading: 重新激活后可使用以下功能：
+        reactivate: 重新激活订阅
+        subtitle: '您的订阅已取消。欢迎随时回来，价格为 %price%/月。'
+        title: 很遗憾您选择了离开
+    change:
+        description: 选择其他套餐。升级立即生效；降级到免费套餐将在当前计费周期结束时生效。
+        heading: 更改您的套餐
+        title: 更改套餐
+    company:
+        access_other: 您还可以访问其他公司。
+        switch_to: '切换到 %company%'
+    confirm:
+        feature: 功能
+        free_notice: 您的付费套餐可继续使用到当前计费周期结束，之后将自动转为免费套餐。
+        heading: '确认降级到 %plan%'
+        paid_notice: '您的套餐将立即切换为 %plan%。此变更由我们的支付服务商处理，按比例折算的金额将计入您的下一份账单。'
+        title: 确认降级
+        what_changes: 变更内容
+    feature:
+        approaching_limit: 即将达到套餐上限
+        available_on_plan: '此功能包含在 %plan% 套餐中。'
+        remaining: '剩余 %remaining%/%total%。'
+        upgrade_required: 需要升级
+        upgrade_to: '升级到 %plan%'
+    flash:
+        checkout_failed: 无法创建结账会话，请稍后重试。
+        downgrade_cancel_failed: '无法取消已安排的变更：%error%'
+        downgrade_cancelled: 已安排的套餐变更已取消。
+        downgrade_scheduled: 您的套餐将在当前计费周期结束时降级。
+        free_plan_active: 您的免费套餐现已生效。
+        invalid_plan: 所选套餐无效。
+        invalid_token: 安全令牌无效，请重试。
+        no_plans_available: 目前没有可用的订阅套餐。
+        no_subscription: 未找到订阅。
+        no_subscription_short: 未找到订阅
+        plan_changed: 您的套餐已更改。
+        plan_update_failed: '无法更新您的套餐：%error%'
+        plan_updated: 您的套餐已更新。
+        subscription_activated: 您的订阅已激活。
+        trial_ended_on_free: '试用已结束，您的账号现已转为 Free 套餐。您创建的所有内容都还在。'
+        trial_started: '%plan% 试用已开通，有效期至 %date%。无需绑定银行卡。'
+        trial_upgraded: '您的试用现已包含 %plan%，结束日期仍为 %date%。'
+    menu:
+        billing: 订阅
+    overview:
+        cancel_change: 取消变更
+        change_plan: 更改套餐
+        choose_to_continue: 请选择套餐以继续使用。
+        current_plan: 当前套餐
+        free: 免费
+        manage_payment_method: 管理付款方式
+        next_renewal: 下次续订
+        past_due_message: 请更新您的付款信息，以免订阅中断。
+        past_due_title: 付款已逾期
+        paused_message: 您的订阅目前已暂停。
+        pending_change_message: '您将于 %date%转为 %plan% 套餐。'
+        pending_change_title: 已安排套餐变更
+        plan_features: 套餐功能
+        renewal: 续订
+        renewal_none: —
+        started: 开始日期
+        status:
+            active: 有效
+            cancelled: 已取消
+            expired: 已过期
+            inactive: 未激活
+            past_due: 已逾期
+            paused: 已暂停
+            pending: 待处理
+            trial: 试用中
+            unpaid: 未付款
+        title: 订阅
+        trial_ended: 您的试用已结束。
+        trial_ends: 试用结束日期
+        trial_keep_features: 订阅后，试用结束也能继续使用全部功能。
+    paused:
+        feature_clients: 管理客户和联系人
+        feature_invoices: 账单和报价单数量不限
+        feature_payments: 专业的付款处理
+        feature_recurring: 定期账单和订阅
+        feature_reports: 财务报表和洞察
+        features_heading: 恢复后可使用以下功能：
+        resume: 恢复订阅
+        subtitle: '订阅暂停期间不会向您收费。您可以随时以 %price%/月的价格恢复订阅，重新使用全部功能。'
+        title: 您的订阅已暂停
+        while_paused: 暂停期间
+        while_paused_message: 您的数据会安全保留。在此期间不会向您收费，但恢复订阅前无法使用各项功能。
+    pending:
+        activate: 开始使用
+        already_activated: 已经激活？
+        just_completed_message: 如果您刚刚完成付款，订阅可能需要片刻才能激活。请刷新此页面或稍等几秒。
+        just_completed_title: 刚刚完成结账？
+        need_help: 需要帮助？
+        secure_checkout: '安全结账 · 随时可取消 · 无隐藏费用'
+        secure_checkout_paid_trial: '安全结账 · 试用期间随时可取消 · 无隐藏费用'
+        subtitle: 选择套餐，即可使用账单、在线付款和报表功能，让业务持续运转。可随时更改或取消。
+        subtitle_paid_trial: 选择套餐并填写付款信息，即可开始使用。您可以随时取消。
+        switch_company: 切换到其他公司
+        title: '使用 SolidInvoice 的全部功能'
+        title_paid_trial: 选择您的套餐
+    plan:
+        choose: 选择套餐
+        continue_free: '继续使用 Free'
+        current: 当前套餐
+        included: 包含
+        just_getting_started: 刚刚起步？
+        no_credit_card: 无需信用卡
+        not_included: 不包含
+        per_month: /月
+        recommended: 推荐
+        subscribe: 订阅
+        subscribe_to: '订阅 %plan%'
+        unlimited: 不限
+        your_current_plan: 您当前的套餐
+    pricing:
+        subtitle: 选择适合您的套餐，以后可随时更改。
+        title: 选择您的套餐
+    recurring:
+        feature_blocked: 您当前的套餐不支持定期账单。
+        feature_blocked_upgrade: '您当前的套餐不支持定期账单。请升级到 %plan% 以激活此定期账单。'
+    trial_banner:
+        cancelled:
+            cta: 续订
+            message: '您的订阅已取消，访问权限将于 %date%终止。'
+            title: 订阅已取消
+        coupon:
+            cta: '继续使用 %plan%'
+            message: '您的试用将于 %date%结束。继续使用 %plan%，输入优惠码 %code%，前 3 个月立减 %percent%%。'
+            title: '%plan% 立减 %percent%%'
+        ending:
+            cta: '继续使用 %plan%'
+            message: '继续使用 %plan%，保留您试用过的所有功能。'
+            title: '您的 %plan% 试用将于 %date%结束'
+    trial_expired:
+        activate: 激活订阅
+        activate_save: '激活并立减 %percent%%'
+        feature_clients: 管理客户和联系人
+        feature_invoices: 账单和报价单数量不限
+        feature_payments: 专业的付款处理
+        feature_recurring: 定期账单和订阅
+        feature_reports: 财务报表和洞察
+        features_heading: 继续使用以下功能：
+        promo_code: 优惠码
+        promo_heading: '先别走，我们为您准备了立减 %percent%% 的优惠'
+        promo_message: '立即激活订阅，结账时输入优惠码 <strong>%code%</strong>，即可享受<strong>前 3 个月立减 %percent%%</strong>。账单业务不中断。'
+        title: 您的试用已结束
+    trial_start:
+        after: '试用结束后将恢复为 %plan%，所有内容都会保留。'
+        button: '开始试用 %plan%'
+        move_up:
+            body: '您的试用将升级到 %plan%，结束日期仍为 %date%。无需绑定银行卡。'
+            button: '将试用升级到 %plan%'
+            heading: '将试用升级到 %plan%'
+        no_card: 无需绑定银行卡。
+        title: '试用 %plan%'
+    welcome:
+        cancel_anytime: 随时可取消
+        cancel_anytime_detail: 试用结束前改变主意，无需支付任何费用。
+        cta_caption: 试用结束前不会向您收费。
+        cta_no_trial: 解锁全部功能
+        included_heading: 包含的功能
+        just_completed_message: 如果您刚刚填写了付款信息，可能需要几秒钟确认。请刷新页面，或稍等片刻，页面会自动更新。
+        just_completed_title: 刚刚完成结账？
+        need_help: 开始前有疑问？
+        no_charge: 今天不收费
+        no_charge_detail: 免费试用结束后才会开始收费。
+        plan_label: 您的套餐
+        plan_then: '之后 %price%/月'
+        secure_checkout: 安全结账
+        secure_checkout_detail: 您的银行卡信息已加密，并由我们的支付服务商处理。
+        subtitle_no_trial: 填写付款信息以激活订阅，即可在一处发送账单、跟踪付款和收款。
+        title: '%name%，欢迎加入'
+        title_no_name: 欢迎加入
+        title_no_trial: 只差一步，即可使用全部功能
+search:
+    at_least: 大于或等于
+    at_most: 小于或等于
+    available_qualifiers: 可用限定符
+    between_range: 介于某个范围
+    comparison_operators: 比较运算符
+    description: 描述
+    error: 搜索失败，请重试。
+    exact_match: 完全匹配
+    example_overdue: 所有板块中的逾期记录
+    example_paid: '金额超过 500 的已付款账单'
+    example_payments: 按金额从高到低排序的付款
+    example_pending: '与 Acme Corp 相关的待处理项目'
+    example_queries: 查询示例
+    example_quotes: '2024年1月1日之后创建的报价单'
+    filter_amount: 按金额筛选
+    filter_client: 按客户名称筛选
+    filter_created: 按创建日期筛选
+    filter_status: 按记录状态筛选
+    greater_than: 大于
+    groups:
+        clients: 客户
+        contacts: 联系人
+        invoices: 账单
+        payments: 付款
+        quotes: 报价单
+        recurring_invoices: 定期账单
+    guide: 搜索指南
+    guide_title: 搜索指南
+    intro: 输入内容即可搜索所有板块。使用限定符可缩小和筛选结果范围，一次查询可组合多个限定符。
+    less_than: 小于
+    limit_section: 仅在特定板块中搜索
+    no_results: 未找到结果
+    operators_apply_to: '适用于 %amount% 和 %created%'
+    placeholder: 搜索…
+    qualifier: 限定符
+    qualifiers:
+        amount: 金额
+        client: 客户
+        created: 创建时间
+        in: 范围
+        sort: 排序
+        status: 状态
+    remove_filter: 移除
+    searching: 正在搜索…
+    sort_results: 对结果排序
+    supports_operators: 支持比较运算符和范围，见下文
+    values_syntax: '值 / 语法'
+security:
+    login:
+        login: 登录
+        login_with_google: '使用 Google 账号登录'
+        no_account: 还没有账号？
+        or: 或
+        register_now: 立即注册
+    register:
+        cta: 创建免费账号
+        features:
+            clients:
+                description: 在一处集中管理所有客户信息
+                title: 客户管理
+            invoices:
+                description: 几秒钟内创建美观、可自定义的账单
+                title: 专业账单
+            payments:
+                description: 接受在线付款，跟踪每一笔交易
+                title: 付款跟踪
+            subtitle: '数千名自由职业者和小型企业正在使用 SolidInvoice 管理财务，欢迎加入'
+            tax:
+                description: 自动计算税费，提供详细报表
+                title: 税务管理
+            title: 几分钟即可开始创建账单
+        heading: 创建免费账号
+        links:
+            google: '使用 Google 账号注册'
+            login: 已有账号？
+            signin: 登录
+        password: 密码
+        placeholders:
+            email: your@email.com
+            password: 设置高强度密码
+        show_password: 显示密码
+        subheading: '立即开始使用 SolidInvoice'
+        terms_agreement: 我同意服务条款和隐私政策
+        terms_agreement_html: '我同意<a href="https://solidinvoice.co/terms-of-service" target="_blank" class="link-primary" rel="external noreferrer noopener">服务条款</a>和<a href="https://solidinvoice.co/privacy-policy" target="_blank" class="link-primary" rel="external noreferrer noopener">隐私政策</a>'
+        title: 注册
+        trust:
+            control: 您的数据，由您掌控
+            encryption: 银行级加密
+            opensource: 开源
+    two_factor:
+        code_aria_label: '输入 6 位验证码'
+        code_placeholder: '000000'
+        email:
+            check_inbox: 请检查收件箱和垃圾邮件文件夹
+            description: '我们已向您的邮箱地址发送 6 位验证码'
+            expires: '验证码将在 10 分钟后过期'
+            no_code: 没有收到验证码？
+            resend: 重新发送验证码
+            title: 邮箱验证
+        lost_authenticator: '无法使用身份验证器？请改用%link_start%备用验证码%link_end%。'
+        security_notice: 这是保护您账号的额外安全步骤
+        settings:
+            backup:
+                description: 无法使用身份验证设备时，可使用这些验证码
+                download: 下载
+                download_text: 下载为文本文件
+                important: 重要提示：
+                regenerate: 重新生成验证码
+                save_notice: 请将这些验证码保存在安全的地方。每个验证码只能使用一次。
+                store_safely: 请妥善保管，每个验证码只能使用一次
+                title: 备用验证码
+                view: 查看验证码
+            disable: 停用
+            email:
+                codes_sent_to: 验证码将发送至
+                description: 登录时通过邮件接收验证码
+                title: 邮箱验证
+            enable: 启用
+            modal:
+                enter_code: '输入应用中显示的 6 位验证码'
+                manual_entry: 无法扫描？手动输入密钥
+                manual_instruction: 在身份验证器应用中输入此密钥：
+                qr_alt: 二维码
+                scan_instruction: 使用身份验证器应用扫描此二维码
+                scan_qr: 扫描二维码
+                setup_title: 设置身份验证器应用
+                verify_code: 验证
+                verify_enable: 验证并启用
+            set_up: 设置
+            status:
+                disabled: 已停用
+                enabled: 已启用
+            totp:
+                configured: 您的身份验证器应用已配置，可以使用
+                description: '使用 Google Authenticator、Authy 或类似应用进行验证'
+                not_configured: 设置身份验证器应用，提升账号安全性
+                title: 身份验证器应用
+            trusted:
+                badge: 设备已受信任
+                description: 此设备受信任，登录时无需双重验证
+                note: 在此设备上登录时无需输入验证码
+                revoke: 取消信任
+                title: 受信任的设备
+        subtitle: 为您的账号增加一层安全保护
+        title: 双重验证
+        totp:
+            description: 请输入身份验证器应用中的验证码
+        trust_device: '信任此设备 30 天'
+        try_another_method: 尝试其他验证方式
+        use_email: 使用邮箱
+        use_totp: 使用身份验证器应用
+        verification_code: 验证码
+        verify_continue: 验证并继续
+settings:
+    address:
+        city: 城市
+        city_placeholder: 城市
+        country: 国家/地区
+        state: 省/州
+        state_placeholder: 省或州
+        street1: 街道地址
+        street1_placeholder: '街道地址第 1 行'
+        street2: '街道地址 2'
+        street2_placeholder: 楼栋、单元、门牌号等（可选）
+        zip: 邮政编码
+        zip_placeholder: 邮政编码
+    bcc_address:
+        help: '发送的每封%type%邮件都会密送一份到此地址。'
+    description:
+        design:
+            template: '账单和报价单使用的设计模板，适用于客户看到的所有地方：PDF 下载、邮件和客户门户。'
+        invoice:
+            bcc_address: 将账单邮件密送到此地址
+            email_subject: '如需在主题中包含账单编号，请在相应位置添加占位符 {id}'
+            id_generation:
+                id_prefix: '示例：INV-'
+                id_suffix: '示例：-INV'
+            payment_terms: 新账单的默认付款条件。可为每位客户单独设置。
+            reminder:
+                enabled: 启用自动账单付款提醒
+                pre_due_days: '在到期日前多少天发送到期前提醒（0 表示停用）'
+                pre_due_enabled: 在账单到期前发送提醒
+            watermark: 在账单上以水印显示状态
+        payment:
+            receipt:
+                auto_send: 每次收到付款时，通过邮件向客户发送收据
+        quote:
+            bcc_address: 将报价单邮件密送到此地址
+            email_subject: '如需在主题中包含报价单编号，请在相应位置添加占位符 {id}'
+            id_generation:
+                id_prefix: '示例：QUOT-'
+                id_suffix: '示例：-QUOT'
+            watermark: 在报价单上以水印显示状态
+        system:
+            domain:
+                custom_domain: 此公司的自定义域名（留空则使用默认网址）。
+    email_subject:
+        help: '使用 {id} 插入%type%编号。示例：“新%type% - #{id}”'
+        placeholder: '新%type% - #{id}'
+    logo:
+        help: '建议使用正方形图片，尺寸至少为 200x200 像素，PNG 或 JPG 格式。'
+    mail_transport:
+        provider:
+            label: 邮件服务商
+            placeholder: 选择邮件服务商
+    numbering:
+        description: '配置%type%编号的生成方式。'
+    numbering_strategy:
+        help: '选择%type%编号的生成方式。'
+    page:
+        company:
+            business_address: 企业地址
+            business_details: 企业信息
+            contact_details: 联系方式
+            contact_email: 联系邮箱
+            contact_email_placeholder: contact@yourcompany.com
+            contact_help: 这些信息将显示在您的账单和报价单上。
+            currency: 默认货币
+            currency_help: 新账单和报价单使用的默认货币。已开具的账单和报价单仍保留开具时的货币。
+            logo: 公司徽标
+            name: 公司名称
+            name_placeholder: 您的公司名称
+            phone: 电话号码
+            phone_placeholder: '+86 10 1234 5678'
+            profile: 公司资料
+        danger:
+            delete: 删除公司
+            delete_help: 永久删除您的公司及所有相关数据。此操作无法撤消。
+            modal:
+                company_name_aria: 需要输入的公司名称
+                confirm_prompt: 如需确认删除，请准确输入下方显示的公司名称：
+                input_placeholder: 输入公司名称以确认
+                title: 确认删除公司
+                warning: 警告！
+                warning_help: 此操作将永久删除您的公司及所有相关数据，包括账单、报价单、客户和付款记录，且无法撤消。
+            title: 危险操作
+        design:
+            template:
+                available: 您的模板
+                default: 默认
+                more: 更多模板
+                more_help: 每款模板均为此公司一次性购买，解锁后即可使用。
+                preview_full: 打开完整预览
+                preview_title: 模板预览
+                subtitle: '选择账单和报价单的设计，适用于客户看到的所有地方：PDF 下载、邮件和客户门户。'
+                title: 账单和报价单模板
+                unlock: 解锁
+                unlock_continue: 继续结账
+                unlock_price: '%price%，一次性付费。'
+                unlock_scope: '仅为 %company% 解锁此模板，包含后续更新。其他公司需另行购买许可证。'
+                unlock_title: '为 %company% 解锁“%template%”'
+        display:
+            title: 显示设置
+            watermark: 显示状态水印
+        domain:
+            custom_domain: 自定义域名
+            dns_footer: 'CNAME 记录生效后，您的自定义域名会自动解析到 SolidInvoice，无需其他操作。'
+            dns_help: '保存后，请在您的 DNS 服务商处添加 CNAME 记录，将域名指向 SolidInvoice。DNS 更改最长可能需要 24 小时才能生效。'
+            dns_name: 名称 / 主机
+            dns_title: '需要设置 DNS'
+            dns_type: 类型
+            dns_value: 值 / 目标
+            subtitle: '通过您自己的域名（例如 invoices.yourcompany.com）访问 SolidInvoice，而不是使用默认网址。'
+            title: 域名
+        email:
+            bcc: 密送邮箱地址
+            delivery:
+                subtitle: 选择并配置邮件发送服务。
+                title: 邮件发送
+            notifications: 邮件通知
+            sender:
+                from_address: 发件人邮箱地址
+                from_address_help: 收件人的回复会发送到此地址。
+                from_name: 发件人名称
+                from_name_help: 显示在“发件人”栏中的名称。
+                from_name_placeholder: 您的公司名称
+                subtitle: 设置收件人看到的发件人信息。
+                title: 发件人信息
+            subject: 邮件主题
+        general:
+            title: 常规设置
+        numbering:
+            example: 示例：
+            prefix: 编号前缀
+            prefix_help: '添加在数字之前。例如，“INV-”会生成 INV-001'
+            strategy: 编号方式
+            suffix: 编号后缀
+            suffix_help: '添加在数字之后。例如，“-2024”会生成 001-2024'
+            title: 编号规则
+        payment_terms:
+            help: 新账单默认采用此条件，也可为客户单独设置。选择“自定义”时，由您自行填写到期日。
+            label: 默认付款条件
+            title: 付款条件
+        receipt:
+            auto_send: 自动发送收据
+            auto_send_help: '每次收到付款时（在线付款、在应用中记录或通过 API），都会将附有 PDF 副本的收据通过邮件发送给账单联系人。手动记录付款时，您仍可另行选择。'
+            title: 付款收据
+        reminder:
+            enable: 启用自动提醒
+            enable_help: 启用后，将按照以下计划自动发送付款提醒。
+            how_help: '提醒于每天上午 9:00 发送。每份账单最多自动发送 4 次提醒（到期前 1 次，逾期后 3 次）。最后一次提醒发出后，您会收到通知，以便人工处理该账单。已付款的账单不会发送提醒。'
+            how_label: 运作方式：
+            overdue:
+                subtitle: '账单逾期后第 1、7 和 14 天自动发送提醒。最后一次（第 14 天）提醒发出后，会通知内部用户进行人工跟进。'
+                title: 逾期提醒计划
+                tone_help: '提醒的措辞会逐步加强：逾期 1 天时语气礼貌，7 天时语气坚定，14 天时语气紧迫。'
+                tone_label: 语气逐步加强：
+            pre_due:
+                days: 到期前天数
+                days_help: '在账单到期前多少天发送提醒（0 表示在到期当天发送）。'
+                enable: 启用到期前提醒
+                subtitle: 在账单到期前发送友好提醒，帮助客户按时付款。
+                title: 到期前提醒
+            subtitle: 针对待处理的账单，自动向客户发送付款提醒。提醒会在到期日前以及账单逾期后按一定间隔发送。
+            title: 付款提醒
+        save: 保存设置
+        tab:
+            design: 设计
+            email: 邮件
+            invoice: 账单
+            payment: 付款
+            quote: 报价单
+            system: 公司
+    save: 保存
+    saved:
+        success: 设置已保存！
+    upgrade:
+        activate: 激活订阅
+        activate_tooltip: 激活订阅以解锁此功能
+        label: 升级套餐
+        label_plan: '升级到 %plan%'
+        tooltip: 升级套餐以解锁此功能
+        tooltip_plan: '升级到 %plan% 以解锁此功能'
+    watermark:
+        help: '在%type%上显示水印（例如“已付款”“草稿”）。'
+status:
+    accepted: 已接受
+    active: 活跃
+    archived: 已归档
+    authorized: 已授权
+    cancelled: 已取消
+    captured: 已收款
+    complete: 已完成
+    completed: 已完成
+    credit: 已转入余额
+    declined: 已拒绝
+    disabled: 已停用
+    draft: 草稿
+    expired: 已过期
+    failed: 失败
+    inactive: 不活跃
+    issued: 已开具
+    new: 新建
+    overdue: 已逾期
+    paid: 已付款
+    paused: 已暂停
+    pending: 待处理
+    processing: 处理中
+    refunded: 已退款
+    suspended: 已中止
+    unknown: 未知
+tax:
+    category:
+        exempt: 免税
+        out_of_scope: 不在征税范围
+        reverse_charge: 反向征收
+        standard: 标准税率
+        zero_rated: 零税率
+    company_identifiers:
+        add: 添加税号
+        description: '添加您自己企业的税号（VAT、GST、TIN、ABN 等），会显示在您开具的账单和报价单上。'
+        empty: 尚未配置税号。添加后即可显示在账单上。
+        label: 类型
+        other: 其他
+        primary: 主要
+        remove: 移除税号
+        save: 保存税号
+        title: 公司税号
+        value: 号码
+    default_rate:
+        gst: 'GST %rate%%'
+        vat: '增值税 %rate%%'
+    direction:
+        additive: 加项
+        deductive: 减项
+        informational: 仅供参考
+    exclusive: 不含税
+    flat_rate: 固定金额
+    grid:
+        category: 类别
+        delete_confirm: "确定要删除所选税率吗？\n\n请注意，删除税率后，它会从所有使用该税率的账单和报价单中移除，并影响总金额。"
+        rate: 税率
+        type: 类型
+    inclusive: 含税
+    invoice_tax:
+        note:
+            label: 备注
+            placeholder: 备注（可选，例如增值税反向征收说明）
+        tax:
+            placeholder: 选择税项
+    line_tax:
+        tax:
+            placeholder: 不计税
+    rates:
+        add: 添加税率
+        details: 税率详情
+        edit: 编辑税率
+        explanation: "<b>含税</b>：项目价格中已包含税费<br />\n<b>不含税</b>：在项目价格之外另计税费<br />\n<b>固定金额</b>：无论项目价格多少，均收取固定金额<br />\n"
+        flash:
+            saved: 税率已保存
+        form:
+            description: 设置税率信息和计算方式
+            subtitle: 配置账单和报价单使用的税率
+        title: 税率
+        type:
+            select: 请选择
+users:
+    empty:
+        description: 邀请第一位团队成员，开始协作。
+        title: 暂无用户
+    grid:
+        invitation:
+            actions:
+                resend: 重新发送邀请
+            batch_delete_confirm: 确定要删除所选邀请吗？
+            delete_confirm: 确定要删除此邀请吗？
+            expires: 到期时间
+            invited: 邀请时间
+            invited_by: 邀请人
+        joined: 加入时间
+        never_logged_in: 从未登录
+    invitation:
+        accept:
+            success: 已接受邀请！现在可以登录了。
+        already_member: 该用户已经可以访问此公司。
+        delete:
+            success: 邀请已删除！
+        success: 邀请已发送！
+    invitations:
+        empty:
+            description: 所有邀请均已被接受，或没有待处理的邀请。
+            title: 没有待处理的邀请
+    invite:
+        details:
+            description: 输入受邀人的邮箱地址
+            title: 邀请详情
+        email:
+            help: 对方会收到一封邀请邮件，其中包含设置账号的说明
+            label: 邮箱地址
+        info: '受邀用户会收到一封邮件，通过其中的链接即可接受邀请并设置账号。邀请链接的有效期为 7 天。'
+        send: 发送邀请
+        subtitle: 邀请新用户加入您的组织
+        title: 邀请用户
+    invite_user: 邀请用户
+    stats:
+        active_users: 活跃用户
+        pending_invitations: 待处理的邀请
+        recently_joined: '最近加入（30 天内）'
+    tabs:
+        active_users: 活跃用户
+        pending_invitations: 待处理的邀请
+    title: 用户

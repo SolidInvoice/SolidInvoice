@@ -54,7 +54,7 @@
                                         </span>
                                         {% if invoice.due %}
                                             <span class="attention-item-date text-danger">
-                                                {{ invoice.due|format_date(pattern: 'MMM d') }}
+                                                {{ invoice.due|format_date(pattern: date_pattern('MMMd')) }}
                                             </span>
                                         {% endif %}
                                     </div>
@@ -124,7 +124,7 @@
                                             {{ money.money(quote.total, quote.currency) }}
                                         </span>
                                         <span class="attention-item-date text-warning">
-                                            {{ 'dashboard.attention.valid_until'|trans({'%date%': quote.due|format_date(pattern: 'MMM d')}) }}
+                                            {{ 'dashboard.attention.valid_until'|trans({'%date%': quote.due|format_date(pattern: date_pattern('MMMd'))}) }}
                                         </span>
                                     </div>
                                 </a>
@@ -153,7 +153,7 @@
                                         <span class="attention-item-amount">
                                             {{ money.money(quote.total, quote.currency) }}
                                         </span>
-                                        <span class="attention-item-date">{{ quote.created|format_date(pattern: 'MMM d') }}</span>
+                                        <span class="attention-item-date">{{ quote.created|format_date(pattern: date_pattern('MMMd')) }}</span>
                                     </div>
                                 </a>
                             {% endfor %}
@@ -181,7 +181,7 @@
                                         <span class="attention-item-amount">
                                             {{ money.money(recurring.total, recurring.currency) }}
                                         </span>
-                                        <span class="attention-item-date">{{ recurring.dateStart|format_date(pattern: 'MMM d') }}</span>
+                                        <span class="attention-item-date">{{ recurring.dateStart|format_date(pattern: date_pattern('MMMd')) }}</span>
                                     </div>
                                 </a>
                             {% endfor %}

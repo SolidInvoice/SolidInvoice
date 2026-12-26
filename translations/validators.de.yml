@@ -1,0 +1,125 @@
+client:
+    constraint:
+        contacts:
+            min: 'Sie müssen diesem Kunden mindestens einen Kontakt hinzufügen'
+        plan_limit: 'Sie haben die maximale Anzahl an Kunden in Ihrem aktuellen Tarif erreicht.'
+        unique_name: 'Ein Kunde mit dem Namen „{{ value }}“ ist bereits vorhanden.'
+core:
+    company:
+        name:
+            max_length: 'Der Name des Unternehmens darf höchstens {{ limit }} Zeichen lang sein.'
+            min_length: 'Der Name des Unternehmens muss mindestens {{ limit }} Zeichen lang sein.'
+            no_url: 'Der Name des Unternehmens darf keine Internetadresse enthalten.'
+            not_blank: 'Bitte geben Sie den Namen des Unternehmens ein.'
+            too_many_digits: 'Der Name des Unternehmens darf höchstens 5 Ziffern enthalten.'
+    constraint:
+        application_url_host: 'Diese Domain ist für die Standard-URL der Anwendung reserviert.'
+    custom_field:
+        field_key: 'Der Feldschlüssel muss mit einem Kleinbuchstaben beginnen und darf nur Kleinbuchstaben, Ziffern und Unterstriche enthalten.'
+        options_required: 'Auswahlfelder benötigen mindestens eine Option.'
+        similar_label: 'Für das ausgewählte Ziel gibt es bereits ein benutzerdefiniertes Feld mit einer ähnlichen Bezeichnung.'
+        unique_label: 'Für das ausgewählte Ziel gibt es bereits ein benutzerdefiniertes Feld mit dieser Bezeichnung.'
+        visibility_not_supported: 'Die Sichtbarkeit gilt nur für benutzerdefinierte Felder von Rechnungen und Angeboten.'
+        visibility_required: 'Für benutzerdefinierte Felder von Rechnungen und Angeboten muss die Sichtbarkeit angegeben werden.'
+    image_upload:
+        invalid_image: 'Die hochgeladene Datei ist kein gültiges Bild.'
+        invalid_mime_type: 'Die hochgeladene Datei muss ein JPEG-, PNG-, GIF- oder WebP-Bild sein.'
+document:
+    mark_sent:
+        channel_email: 'Verwenden Sie den Endpunkt „send“, um ein Dokument per E-Mail zu senden.'
+    send:
+        no_recipients: 'Es gibt keine Empfänger. Fügen Sie einen Kontakt mit E-Mail-Adresse hinzu.'
+        unknown_contact: 'Dieser Kontakt gehört nicht zu dem Kunden, für den dieses Dokument bestimmt ist.'
+install:
+    database:
+        driver:
+            not_blank: 'Bitte wählen Sie einen Datenbanktreiber aus.'
+    requirements:
+        not_met: 'Ihr System erfüllt die Mindestanforderungen für SolidInvoice nicht. Bitte beheben Sie die unten aufgeführten Probleme.'
+    user_account:
+        email:
+            not_blank: 'Bitte geben Sie eine E-Mail-Adresse ein'
+        first_name:
+            not_blank: 'Bitte geben Sie einen Vornamen ein'
+        last_name:
+            not_blank: 'Bitte geben Sie einen Nachnamen ein'
+        locale:
+            not_blank: 'Bitte wählen Sie eine Sprache aus'
+        password:
+            not_blank: 'Sie müssen ein sicheres Passwort eingeben'
+invoice:
+    invoice_id:
+        unique: 'Diese Rechnungsnummer wird bereits verwendet.'
+    lines:
+        min: 'Sie müssen der Rechnung mindestens eine Position hinzufügen'
+    plan_limit: 'Sie haben die maximale Anzahl an Rechnungen für diesen Monat in Ihrem aktuellen Tarif erreicht.'
+    users:
+        min: 'Wählen Sie aus, wer diese Rechnung erhält. Wenn der Kunde noch keine Kontakte hat, fügen Sie einen mit E-Mail-Adresse hinzu.'
+notification:
+    constraint:
+        transport_setting:
+            unique_name: 'Dieser Name wird bereits verwendet'
+payment:
+    amount:
+        greater_than_zero: 'Dieser Wert muss größer als {{ compared_value }} sein.'
+product:
+    price:
+        negative: 'Der Preis darf nicht negativ sein.'
+        too_large: 'Der Preis ist zu hoch. Er darf höchstens 13 Stellen vor dem Komma haben.'
+        too_many_decimals: 'Der Preis darf höchstens 6 Nachkommastellen haben.'
+    quantity:
+        not_positive: 'Die Menge muss größer als null sein.'
+        too_large: 'Die Menge ist zu groß. Sie darf höchstens 14 Stellen vor dem Komma haben.'
+quote:
+    lines:
+        min: 'Sie müssen dem Angebot mindestens eine Position hinzufügen'
+    quote_id:
+        unique: 'Diese Angebotsnummer wird bereits verwendet.'
+    users:
+        min: 'Wählen Sie aus, wer dieses Angebot erhält. Wenn der Kunde noch keine Kontakte hat, fügen Sie einen mit E-Mail-Adresse hinzu.'
+    validity:
+        date_required: 'Wählen Sie das Datum, bis zu dem dieses Angebot gültig ist.'
+recurring_invoice:
+    end_date:
+        future: 'Das Enddatum muss in der Zukunft liegen'
+    lines:
+        min: 'Sie müssen der Rechnung mindestens eine Position hinzufügen'
+    schedule:
+        days:
+            monthly_required: 'Bei monatlicher Wiederholung müssen Sie mindestens einen Tag auswählen'
+            weekly_required: 'Bei wöchentlicher Wiederholung müssen Sie mindestens einen Tag auswählen'
+            yearly_required: 'Bei jährlicher Wiederholung müssen Sie mindestens einen Monat auswählen'
+        end_date:
+            required: 'Sie müssen ein Enddatum angeben'
+        end_occurrence:
+            required: 'Sie müssen die Anzahl der Rechnungen angeben'
+        end_type:
+            required: 'Sie müssen auswählen, wann die Serie endet'
+        type:
+            required: 'Sie müssen ein Intervall auswählen'
+    users:
+        min: 'Sie müssen mindestens einen Empfänger für die Rechnung auswählen'
+tax:
+    constraint:
+        exactly_one_document: 'Bei InvoiceTax muss genau eines von Rechnung, Angebot oder Serienrechnung angegeben sein.'
+        exactly_one_line: 'Bei LineTax muss genau eines von invoiceLine oder quoteLine angegeben sein.'
+        incompatible:
+            flat_rate_compound: 'Eine Steuer mit Festbetrag kann nicht kumulativ sein.'
+            inclusive_compound: 'Eine Steuer kann nicht zugleich inklusive und kumulativ sein.'
+        same_company_as_client: 'Der Kunde der Steuer-ID muss zum selben Unternehmen gehören.'
+user:
+    email:
+        throwaway: 'Wegwerfadressen und temporäre E-Mail-Adressen sind nicht erlaubt. Bitte verwenden Sie eine dauerhafte E-Mail-Adresse.'
+    invitation:
+        exists: 'Für diese E-Mail-Adresse gibt es bereits eine Einladung'
+    password:
+        compromised: 'Dieses Passwort ist aus einem Datenleck bekannt. Bitte verwenden Sie ein anderes Passwort.'
+        min_length: 'Ihr Passwort muss mindestens {{ limit }} Zeichen lang sein'
+        min_length_long: 'Ihr Passwort muss mindestens {{ limit }} Zeichen lang sein'
+        mismatch: 'Die Passwörter stimmen nicht überein.'
+        not_blank: 'Bitte geben Sie ein Passwort ein'
+        weak: 'Ihr Passwort ist zu schwach. Bitte verwenden Sie ein stärkeres Passwort aus Buchstaben, Zahlen und Sonderzeichen.'
+    register:
+        accept_terms: 'Sie müssen den Nutzungsbedingungen zustimmen, um sich zu registrieren'
+    turnstile:
+        failed: 'Die Captcha-Prüfung ist fehlgeschlagen. Bitte versuchen Sie es erneut.'

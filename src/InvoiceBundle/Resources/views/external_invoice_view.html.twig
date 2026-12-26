@@ -61,7 +61,7 @@
 
             {# Main Invoice Card #}
             {% if documentTemplate|default(null) is not empty %}
-                {% include documentTemplate %}
+                {% apply mirror_for_rtl %}{% include documentTemplate %}{% endapply %}
             {% else %}
             <div class="card card-lg">
                 <div class="card-body">
@@ -125,7 +125,7 @@
 
                             {% set phoneNumber = setting('system/company/contact_details/phone_number') %}
                             {% if phoneNumber is not empty %}
-                                <div class="ext-doc-party-detail">{{ phoneNumber }}</div>
+                                <div class="ext-doc-party-detail"><span dir="ltr">{{ phoneNumber }}</span></div>
                             {% endif %}
 
                             {% set address = setting('system/company/contact_details/address', null, true) %}

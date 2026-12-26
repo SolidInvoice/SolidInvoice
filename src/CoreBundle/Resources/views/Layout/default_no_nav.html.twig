@@ -21,6 +21,12 @@
     {{ encore_entry_script_tags('app') }}
 {% endblock javascripts %}
 
+{# The client portal, two-factor, company selection and payment pages: no notification banner or card, even when
+   a user is signed in (or half signed in, during two-factor). #}
+{% block navbar_notifications %}{% endblock %}
+{% block page_banners %}{% endblock %}
+{% block page_toasts %}{% endblock %}
+
 {% block brand %}
     <div class="company-page-logo">
         {{ app_logo('48', showDefault: true, showOnlyAppIcon: true) }}

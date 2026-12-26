@@ -15,4 +15,6 @@ use Symfony\Component\Routing\Loader\Configurator\RoutingConfigurator;
 
 return static function (RoutingConfigurator $routingConfigurator): void {
     $routingConfigurator->import('@SolidWorxPlatformBundle/Resources/config/routing.php');
+    // GET /notifications (history) and POST /notifications/{id}/dismiss.
+    $routingConfigurator->import('@SolidWorxPlatformNotificationBundle/Resources/config/routing.php');
 };

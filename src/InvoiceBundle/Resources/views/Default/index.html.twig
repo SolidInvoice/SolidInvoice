@@ -207,7 +207,7 @@
                                 <div class="fw-medium">
                                     {{ pendingCount }}
                                     {% if overdueCount > 0 %}
-                                        <span class="text-danger ms-1">({{ overdueCount }} {{ 'invoice.stats.overdue'|trans }})</span>
+                                        <span class="text-danger ms-1">({{ 'invoice.stats.overdue'|trans({'%count%': overdueCount}) }})</span>
                                     {% endif %}
                                 </div>
                                 <div class="text-secondary">
