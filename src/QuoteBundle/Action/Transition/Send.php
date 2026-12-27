@@ -16,6 +16,7 @@ namespace SolidInvoice\QuoteBundle\Action\Transition;
 use Generator;
 use JsonException;
 use SolidInvoice\CoreBundle\Response\FlashResponse;
+use SolidInvoice\CoreBundle\Response\InvalidCsrfTokenResponse;
 use SolidInvoice\QuoteBundle\Entity\Quote;
 use SolidInvoice\QuoteBundle\Exception\InvalidTransitionException;
 use SolidInvoice\QuoteBundle\Mailer\QuoteMailer;
@@ -24,6 +25,8 @@ use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\Mailer\Exception\TransportExceptionInterface;
 use Symfony\Component\Routing\RouterInterface;
+use Symfony\Component\Security\Csrf\CsrfToken;
+use Symfony\Component\Security\Csrf\CsrfTokenManagerInterface;
 
 final readonly class Send
 {
@@ -31,11 +34,16 @@ final readonly class Send
         private QuoteMailer $mailer,
         private RouterInterface $router,
         private EmailVerificationGateInterface $emailVerificationGate,
+        private CsrfTokenManagerInterface $csrfTokenManager,
     ) {
     }
 
     public function __invoke(Request $request, Quote $quote): RedirectResponse
     {
+        if (! $this->csrfTokenManager->isTokenValid(new CsrfToken('quote_action', $request->request->getString('_token')))) {
+            return new InvalidCsrfTokenResponse($this->router->generate('_quotes_view', ['id' => $quote->getId()]));
+        }
+
         $route = $this->router->generate('_quotes_view', ['id' => $quote->getId()]);
 
         if ($this->emailVerificationGate->isGated()) {

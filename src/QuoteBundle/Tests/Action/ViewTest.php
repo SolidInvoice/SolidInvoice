@@ -34,6 +34,8 @@ use SolidInvoice\QuoteBundle\Test\Factory\QuoteFactory;
 use Spatie\Snapshots\MatchesSnapshots;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 use Symfony\Component\HttpFoundation\Request;
+use Symfony\Component\Security\Csrf\CsrfToken;
+use Symfony\Component\Security\Csrf\CsrfTokenManagerInterface;
 use Symfony\Component\Uid\Ulid;
 use Symfony\Component\Uid\Uuid;
 use Twig\Environment;
@@ -50,12 +52,26 @@ final class ViewTest extends KernelTestCase
 
     private const string QUOTE_ID = '181aaf4a-0097-11ef-9b64-5a2cf21a5680';
 
+    /**
+     * The page renders a CSRF token, which would otherwise change the snapshot on every run.
+     */
+    private function stubCsrfTokenManager(): void
+    {
+        $csrfTokenManager = $this->createStub(CsrfTokenManagerInterface::class);
+        $csrfTokenManager->method('getToken')
+            ->willReturnCallback(static fn (string $tokenId): CsrfToken => new CsrfToken($tokenId, $tokenId));
+
+        self::getContainer()->set('security.csrf.token_manager', $csrfTokenManager);
+    }
+
     #[DataProvider('quoteStatusProvider')]
     public function testView(QuoteStatus $status): void
     {
         $request = Request::createFromGlobals();
         $requestStack = self::getContainer()->get('request_stack');
         $requestStack->push($request);
+
+        $this->stubCsrfTokenManager();
 
         $twig = self::getContainer()->get(Environment::class);
 
@@ -127,6 +143,8 @@ final class ViewTest extends KernelTestCase
         $requestStack = self::getContainer()->get('request_stack');
         $requestStack->push($request);
 
+        $this->stubCsrfTokenManager();
+
         $twig = self::getContainer()->get(Environment::class);
 
         $action = new View(
@@ -189,6 +207,8 @@ final class ViewTest extends KernelTestCase
         $requestStack = self::getContainer()->get('request_stack');
         $requestStack->push($request);
 
+        $this->stubCsrfTokenManager();
+
         $twig = self::getContainer()->get(Environment::class);
 
         $action = new View(
@@ -246,6 +266,8 @@ final class ViewTest extends KernelTestCase
         $request = Request::createFromGlobals();
         $requestStack = self::getContainer()->get('request_stack');
         $requestStack->push($request);
+
+        $this->stubCsrfTokenManager();
 
         $twig = self::getContainer()->get(Environment::class);
 
@@ -315,6 +337,8 @@ final class ViewTest extends KernelTestCase
         $request = Request::createFromGlobals();
         $requestStack = self::getContainer()->get('request_stack');
         $requestStack->push($request);
+
+        $this->stubCsrfTokenManager();
 
         $twig = self::getContainer()->get(Environment::class);
 

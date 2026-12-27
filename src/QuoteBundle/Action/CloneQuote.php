@@ -15,22 +15,30 @@ namespace SolidInvoice\QuoteBundle\Action;
 
 use Generator;
 use SolidInvoice\CoreBundle\Response\FlashResponse;
+use SolidInvoice\CoreBundle\Response\InvalidCsrfTokenResponse;
 use SolidInvoice\QuoteBundle\Cloner\QuoteCloner;
 use SolidInvoice\QuoteBundle\Entity\Quote;
 use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\Routing\RouterInterface;
+use Symfony\Component\Security\Csrf\CsrfToken;
+use Symfony\Component\Security\Csrf\CsrfTokenManagerInterface;
 
 final readonly class CloneQuote
 {
     public function __construct(
         private QuoteCloner $cloner,
-        private RouterInterface $router
+        private RouterInterface $router,
+        private CsrfTokenManagerInterface $csrfTokenManager,
     ) {
     }
 
     public function __invoke(Request $request, Quote $quote): RedirectResponse
     {
+        if (! $this->csrfTokenManager->isTokenValid(new CsrfToken('quote_action', $request->request->getString('_token')))) {
+            return new InvalidCsrfTokenResponse($this->router->generate('_quotes_view', ['id' => $quote->getId()]));
+        }
+
         $newQuote = $this->cloner->clone($quote);
 
         $route = $this->router->generate('_quotes_view', ['id' => $newQuote->getId()]);

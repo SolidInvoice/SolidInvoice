@@ -47,13 +47,16 @@ return static function (RoutingConfigurator $routingConfigurator): void {
 
     $routingConfigurator
         ->add('_quotes_clone', '/clone/{id}')
+        ->methods(['POST'])
         ->controller(CloneQuote::class);
 
     $routingConfigurator
         ->add('_send_quote', '/action/send/{id}')
+        ->methods(['POST'])
         ->controller(Send::class);
 
     $routingConfigurator
         ->add('_transition_quote', '/action/{action}/{id}')
+        ->methods(['POST'])
         ->controller(Transition::class);
 };

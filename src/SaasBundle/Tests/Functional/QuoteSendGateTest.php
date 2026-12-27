@@ -30,6 +30,7 @@ use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\Mailer\MailerInterface;
 use Symfony\Component\Routing\RouterInterface;
+use Symfony\Component\Security\Csrf\CsrfTokenManagerInterface;
 use Symfony\Component\Workflow\WorkflowInterface;
 
 /**
@@ -103,7 +104,10 @@ final class QuoteSendGateTest extends KernelTestCase
 
         $quoteMailer = new QuoteMailer($workflow, $mailer, $notification);
 
-        return new Send($quoteMailer, $router, $gate);
+        $csrfTokenManager = $this->createStub(CsrfTokenManagerInterface::class);
+        $csrfTokenManager->method('isTokenValid')->willReturn(true);
+
+        return new Send($quoteMailer, $router, $gate, $csrfTokenManager);
     }
 
     private function createPendingQuote(): Quote

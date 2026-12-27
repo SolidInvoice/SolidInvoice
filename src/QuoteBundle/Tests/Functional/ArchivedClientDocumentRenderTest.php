@@ -41,6 +41,8 @@ use SolidInvoice\QuoteBundle\Test\Factory\QuoteFactory;
 use SolidWorx\Platform\PlatformBundle\Security\EmailVerification\EmailVerificationGateInterface;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 use Symfony\Component\HttpFoundation\Request;
+use Symfony\Component\HttpFoundation\Session\Session;
+use Symfony\Component\HttpFoundation\Session\Storage\MockArraySessionStorage;
 use Symfony\Component\Mailer\Envelope;
 use Symfony\Component\Mailer\Event\MessageEvent;
 use Symfony\Component\Routing\RouterInterface;
@@ -59,6 +61,7 @@ final class ArchivedClientDocumentRenderTest extends KernelTestCase
     {
         $quote = $this->reloadQuote($this->createQuoteWithArchivedClient());
         $request = Request::create('/quote/' . $quote->getId());
+        $request->setSession(new Session(new MockArraySessionStorage()));
         self::getContainer()->get('request_stack')->push($request);
 
         $result = self::getContainer()->get(View::class)($request, $quote);
@@ -208,6 +211,7 @@ final class ArchivedClientDocumentRenderTest extends KernelTestCase
 
         $quote = $this->reloadQuote($quoteId);
         $request = Request::create('/quote/' . $quoteId);
+        $request->setSession(new Session(new MockArraySessionStorage()));
         self::getContainer()->get('request_stack')->push($request);
 
         $result = self::getContainer()->get(View::class)($request, $quote);

@@ -15,6 +15,7 @@ namespace SolidInvoice\QuoteBundle\Action;
 
 use Generator;
 use SolidInvoice\CoreBundle\Response\FlashResponse;
+use SolidInvoice\CoreBundle\Response\InvalidCsrfTokenResponse;
 use SolidInvoice\QuoteBundle\Entity\Quote;
 use SolidInvoice\QuoteBundle\Enum\QuoteStatus;
 use SolidInvoice\QuoteBundle\Exception\InvalidTransitionException;
@@ -22,6 +23,8 @@ use SolidInvoice\QuoteBundle\Model\Graph;
 use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\Routing\RouterInterface;
+use Symfony\Component\Security\Csrf\CsrfToken;
+use Symfony\Component\Security\Csrf\CsrfTokenManagerInterface;
 use Symfony\Component\Workflow\WorkflowInterface;
 
 /**
@@ -31,7 +34,8 @@ final readonly class Transition
 {
     public function __construct(
         private WorkflowInterface $quoteStateMachine,
-        private RouterInterface $router
+        private RouterInterface $router,
+        private CsrfTokenManagerInterface $csrfTokenManager,
     ) {
     }
 
@@ -40,6 +44,10 @@ final readonly class Transition
      */
     public function __invoke(Request $request, string $action, Quote $quote): RedirectResponse
     {
+        if (! $this->csrfTokenManager->isTokenValid(new CsrfToken('quote_action', $request->request->getString('_token')))) {
+            return new InvalidCsrfTokenResponse($this->router->generate('_quotes_view', ['id' => $quote->getId()]));
+        }
+
         if (! $this->quoteStateMachine->can($quote, $action)) {
             throw new InvalidTransitionException($action);
         }

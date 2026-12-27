@@ -21,6 +21,7 @@ use SolidInvoice\QuoteBundle\Enum\QuoteStatus;
 use SolidInvoice\QuoteBundle\Model\Graph;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\Routing\RouterInterface;
+use Symfony\Component\Security\Csrf\CsrfTokenManagerInterface;
 use Symfony\Component\Workflow\Marking;
 use Symfony\Component\Workflow\WorkflowInterface;
 
@@ -53,10 +54,18 @@ final class TransitionTest extends TestCase
         $router = $this->createStub(RouterInterface::class);
         $router->method('generate')->willReturn('/quotes/view/123');
 
-        $response = new Transition($workflow, $router)(new Request(), $action, $quote);
+        $response = new Transition($workflow, $router, $this->acceptAnyCsrfToken())(new Request(), $action, $quote);
 
         self::assertInstanceOf(FlashResponse::class, $response);
         $flashes = iterator_to_array($response->getFlash());
         self::assertSame([$expectedSeverity => 'quote.transition.action.' . $action], $flashes);
+    }
+
+    private function acceptAnyCsrfToken(): CsrfTokenManagerInterface
+    {
+        $csrfTokenManager = $this->createStub(CsrfTokenManagerInterface::class);
+        $csrfTokenManager->method('isTokenValid')->willReturn(true);
+
+        return $csrfTokenManager;
     }
 }
