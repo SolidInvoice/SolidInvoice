@@ -15,10 +15,15 @@ interface WebMcpTool {
 }
 
 interface ModelContext {
-    provideContext(context: { tools: WebMcpTool[] }): void;
+    registerTool(tool: WebMcpTool, options?: { signal?: AbortSignal }): void;
+    provideContext?(context: { tools: WebMcpTool[] }): void;
 }
 
 declare global {
+    interface Document {
+        modelContext?: ModelContext;
+    }
+
     interface Navigator {
         modelContext?: ModelContext;
     }
@@ -133,12 +138,26 @@ const tools: WebMcpTool[] = [
     },
 ];
 
+let registration: AbortController | undefined;
+
 export const registerWebMcpTools = (): void => {
-    if (typeof navigator === 'undefined' || ! navigator.modelContext) {
+    const modelContext = (typeof document === 'undefined' ? undefined : document.modelContext)
+        ?? (typeof navigator === 'undefined' ? undefined : navigator.modelContext);
+
+    if (! modelContext) {
         return;
     }
 
-    navigator.modelContext.provideContext({ tools });
+    if (typeof modelContext.registerTool !== 'function') {
+        modelContext.provideContext?.({ tools });
+        return;
+    }
+
+    registration?.abort();
+    registration = new AbortController();
+    const { signal } = registration;
+
+    tools.forEach((tool) => modelContext.registerTool(tool, { signal }));
 };
 
 registerWebMcpTools();
