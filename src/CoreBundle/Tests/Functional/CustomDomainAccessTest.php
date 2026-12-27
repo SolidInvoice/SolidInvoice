@@ -48,9 +48,15 @@ final class CustomDomainAccessTest extends WebTestCase
 
     private Company $other;
 
+    /**
+     * @var array{array<string, mixed>, array<string, mixed>}
+     */
+    private array $environment;
+
     #[Before]
     public function setApplicationUrl(): void
     {
+        $this->environment = [$_SERVER, $_ENV];
         $_SERVER['SOLIDINVOICE_APPLICATION_URL'] = $_ENV['SOLIDINVOICE_APPLICATION_URL'] = 'https://' . self::APP_HOST;
     }
 
@@ -67,7 +73,7 @@ final class CustomDomainAccessTest extends WebTestCase
 
     protected function tearDown(): void
     {
-        unset($_SERVER['SOLIDINVOICE_APPLICATION_URL'], $_ENV['SOLIDINVOICE_APPLICATION_URL']);
+        [$_SERVER, $_ENV] = $this->environment;
 
         parent::tearDown();
     }
