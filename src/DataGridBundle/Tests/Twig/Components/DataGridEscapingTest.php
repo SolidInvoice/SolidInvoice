@@ -14,6 +14,8 @@ declare(strict_types=1);
 namespace SolidInvoice\DataGridBundle\Tests\Twig\Components;
 
 use PHPUnit\Framework\Attributes\DataProvider;
+use SolidInvoice\ClientBundle\DataGrid\ClientGrid;
+use SolidInvoice\ClientBundle\Entity\Client;
 use SolidInvoice\ClientBundle\Test\Factory\ClientFactory;
 use SolidInvoice\DataGridBundle\GridBuilder\Column\Column;
 use SolidInvoice\DataGridBundle\GridBuilder\Column\CurrencyColumn;
@@ -21,8 +23,24 @@ use SolidInvoice\DataGridBundle\GridBuilder\Column\RelativeDateColumn;
 use SolidInvoice\DataGridBundle\GridBuilder\Column\StatusColumn;
 use SolidInvoice\DataGridBundle\GridBuilder\Column\StringColumn;
 use SolidInvoice\DataGridBundle\GridBuilder\Column\UrlColumn;
+use SolidInvoice\DataGridBundle\GridInterface;
 use SolidInvoice\DataGridBundle\Render\GridFieldRenderer;
 use SolidInvoice\InstallBundle\Test\EnsureApplicationInstalled;
+use SolidInvoice\InvoiceBundle\DataGrid\InvoiceGrid;
+use SolidInvoice\InvoiceBundle\DataGrid\ReceiptsGrid;
+use SolidInvoice\InvoiceBundle\Entity\Invoice;
+use SolidInvoice\PaymentBundle\DataGrid\PaymentsGrid;
+use SolidInvoice\PaymentBundle\Entity\Payment;
+use SolidInvoice\ProductBundle\DataGrid\ProductGrid;
+use SolidInvoice\ProductBundle\Entity\Product;
+use SolidInvoice\QuoteBundle\DataGrid\QuoteGrid;
+use SolidInvoice\QuoteBundle\Entity\Quote;
+use SolidInvoice\TaxBundle\DataGrid\TaxGrid;
+use SolidInvoice\TaxBundle\Entity\Tax;
+use SolidInvoice\UserBundle\DataGrid\ApiTokenGrid;
+use SolidInvoice\UserBundle\DataGrid\ApiTokenHistoryGrid;
+use SolidInvoice\UserBundle\Entity\ApiToken;
+use SolidInvoice\UserBundle\Entity\ApiTokenHistory;
 use SolidInvoice\UserBundle\Test\Factory\UserFactory;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 use Symfony\Component\DomCrawler\Crawler;
@@ -87,6 +105,42 @@ final class DataGridEscapingTest extends WebTestCase
 
         $html = (string) self::getContainer()->get(GridFieldRenderer::class)->render($column, $entity);
 
+        self::assertStringNotContainsStringIgnoringCase('<img', $html);
+    }
+
+    /**
+     * @return iterable<string, array{class-string<GridInterface>, object, string}>
+     */
+    public static function userValues(): iterable
+    {
+        $quote = new Quote();
+        $quote->setQuoteId(self::PAYLOAD);
+
+        yield 'client name' => [ClientGrid::class, new Client()->setName(self::PAYLOAD), 'name'];
+        yield 'invoice number' => [InvoiceGrid::class, new Invoice()->setInvoiceId(self::PAYLOAD), 'invoiceId'];
+        yield 'quote number' => [QuoteGrid::class, $quote, 'quoteId'];
+        yield 'product name' => [ProductGrid::class, new Product()->setName(self::PAYLOAD), 'name'];
+        yield 'product description' => [ProductGrid::class, new Product()->setDescription(self::PAYLOAD), 'description'];
+        yield 'tax name' => [TaxGrid::class, new Tax()->setName(self::PAYLOAD), 'name'];
+        yield 'token name' => [ApiTokenGrid::class, new ApiToken()->setName(self::PAYLOAD), 'name'];
+        yield 'token description' => [ApiTokenGrid::class, new ApiToken()->setDescription(self::PAYLOAD), 'description'];
+        yield 'user agent' => [ApiTokenHistoryGrid::class, new ApiTokenHistory()->setUserAgent(self::PAYLOAD), 'userAgent'];
+        yield 'payment message' => [PaymentsGrid::class, new Payment()->setMessage(self::PAYLOAD), 'message'];
+        yield 'payment reference' => [ReceiptsGrid::class, new Payment()->setReference(self::PAYLOAD), 'reference'];
+    }
+
+    /**
+     * @param class-string<GridInterface> $grid
+     */
+    #[DataProvider('userValues')]
+    public function testTheGridsShowUserValuesAsText(string $grid, object $entity, string $field): void
+    {
+        $columns = array_filter(self::getContainer()->get($grid)->columns(), static fn (Column $column): bool => $column->getField() === $field);
+        self::assertCount(1, $columns);
+
+        $html = (string) self::getContainer()->get(GridFieldRenderer::class)->render(reset($columns), $entity);
+
+        self::assertStringContainsString('&lt;img', $html);
         self::assertStringNotContainsStringIgnoringCase('<img', $html);
     }
 
