@@ -49,7 +49,7 @@
 
     {{ email.spacer('md') }}
 
-    {{ email.alert_box('invoice.test_copy.only_you'|trans({'%client%': invoice.client.name}, 'email'), 'info') }}
+    {{ email.alert_box('invoice.test_copy.only_you'|trans({'%client%': invoice.client.name|e}, 'email'), 'info') }}
 
     {{ email.spacer('sm') }}
 {%- endblock -%}

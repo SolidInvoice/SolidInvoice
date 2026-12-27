@@ -67,6 +67,16 @@ final class SendTestCopyTest extends WebTestCase
         self::assertSame(InvoiceStatus::Draft, $invoice?->getStatus(), 'A test copy must not publish the invoice.');
     }
 
+    public function testTheTestCopyShowsTheClientNameAsText(): void
+    {
+        $this->sendTestCopy('<b id="client-name">Smith</b>');
+
+        $html = (string) $this->mailer()->sentEmails()->first()->inner()->getHtmlBody();
+
+        self::assertStringContainsString('&lt;b id=', $html);
+        self::assertStringNotContainsString('<b id=', $html);
+    }
+
     public function testTheFourthTestCopyIsRefused(): void
     {
         $this->sendTestCopy();
@@ -97,7 +107,7 @@ final class SendTestCopyTest extends WebTestCase
         self::assertCount(1, $crawler->filter('form[action="/invoices/action/send/' . $this->invoice->getId() . '"] button.btn-hero:not([disabled])'));
     }
 
-    private function sendTestCopy(): void
+    private function sendTestCopy(string $clientName = 'Client'): void
     {
         self::ensureKernelShutdown();
         $this->browser = self::createClient();
@@ -109,7 +119,7 @@ final class SendTestCopyTest extends WebTestCase
         $this->browser->loginUser($this->user);
         self::getContainer()->get(CompanySelector::class)->switchCompany($this->company->getId());
 
-        $client = ClientFactory::createOne(['company' => $this->company, 'currencyCode' => 'USD']);
+        $client = ClientFactory::createOne(['company' => $this->company, 'currencyCode' => 'USD', 'name' => $clientName]);
         $this->invoice = InvoiceFactory::createOne([
             'company' => $this->company,
             'client' => $client,
