@@ -13,6 +13,8 @@ declare(strict_types=1);
 
 namespace SolidInvoice\McpBundle\Action;
 
+use Defuse\Crypto\Crypto;
+use Defuse\Crypto\Exception\CryptoException;
 use InvalidArgumentException;
 use Lcobucci\JWT\Configuration;
 use Lcobucci\JWT\Signer\Key\InMemory;
@@ -22,6 +24,7 @@ use Lcobucci\JWT\Validation\Constraint\SignedWith;
 use Lcobucci\JWT\Validation\RequiredConstraintsViolated;
 use RuntimeException;
 use SensitiveParameter;
+use SolidInvoice\McpBundle\Entity\McpRefreshToken;
 use SolidInvoice\McpBundle\OAuth\KeyManager;
 use SolidInvoice\McpBundle\Repository\McpAccessTokenRepository;
 use SolidInvoice\McpBundle\Repository\McpRefreshTokenRepository;
@@ -29,6 +32,7 @@ use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
+use function json_decode;
 
 #[Route(path: '/oauth/revoke', name: 'mcp_oauth_revoke', methods: ['POST'])]
 final readonly class Revoke
@@ -43,17 +47,15 @@ final readonly class Revoke
     public function __invoke(Request $request): Response
     {
         $token = (string) $request->request->get('token', '');
-        $tokenTypeHint = (string) $request->request->get('token_type_hint', '');
 
         if ($token === '') {
             return new JsonResponse(['error' => 'invalid_request'], Response::HTTP_BAD_REQUEST);
         }
 
-        if ($tokenTypeHint !== 'refresh_token' && $this->tryRevokeAccessToken($token)) {
-            return new Response('', Response::HTTP_OK);
+        // The two kinds of token look nothing alike, so token_type_hint is not needed to tell them apart.
+        if (! $this->tryRevokeAccessToken($token)) {
+            $this->revokeRefreshToken($token);
         }
-
-        $this->refreshTokenRepository->revokeRefreshToken($token);
 
         // RFC 7009 prescribes 200 OK for unknown tokens.
         return new Response('', Response::HTTP_OK);
@@ -94,6 +96,26 @@ final readonly class Revoke
             return true;
         } catch (RequiredConstraintsViolated | InvalidArgumentException | RuntimeException) {
             return false;
+        }
+    }
+
+    /**
+     * Also revokes the access token that was issued with it, as RFC 7009 recommends.
+     */
+    private function revokeRefreshToken(#[SensitiveParameter] string $token): void
+    {
+        try {
+            // What the app holds is not the stored identifier, but the encrypted payload that contains it.
+            $payload = json_decode(Crypto::decryptWithPassword($token, $this->keyManager->getEncryptionKey()), true);
+        } catch (CryptoException) {
+            return;
+        }
+
+        $refreshToken = $this->refreshTokenRepository->findOneBy(['identifier' => $payload['refresh_token_id'] ?? '']);
+
+        if ($refreshToken instanceof McpRefreshToken) {
+            $refreshToken->getMcpAccessToken()->revoke();
+            $this->refreshTokenRepository->revokeRefreshToken($refreshToken->getIdentifier());
         }
     }
 }

@@ -56,6 +56,7 @@ Changelog
 * Changing the status of an invoice, recurring invoice or quote, cloning one, and sending a quote are now done with form buttons instead of links. Opening those addresses directly no longer does anything
 * MCP connections stay on the company they were authorized for, also after the access token is refreshed. If a connected app shows the wrong company, revoke it and connect it again
 * The MCP consent page can authorize a company other than the active one
+* An app connected over MCP that revokes its refresh token at `/oauth/revoke` is now disconnected. Before, the token kept working
 * Resetting the password of an account whose email address was never verified now also removes its API tokens, connected apps, notification channels, mobile number and Google link. Two-factor authentication stays on
 * Changing your email address now cancels password reset links that were sent to the old address
 * Signing in with Google to an account whose email address was never verified now verifies the address and resets the account's password, mobile number, API tokens, connected apps and notification channels. Two-factor authentication stays on. Use "Forgot password" to set a password again

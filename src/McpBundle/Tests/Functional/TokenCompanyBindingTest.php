@@ -106,6 +106,40 @@ final class TokenCompanyBindingTest extends WebTestCase
         }
     }
 
+    public function testRevokingARefreshTokenDisconnectsTheApp(): void
+    {
+        $tokens = $this->exchange($this->authorize($this->company));
+        $otherTokens = $this->exchange($this->authorize($this->otherCompany));
+
+        $this->revoke(['token' => $tokens['refresh_token'], 'token_type_hint' => 'refresh_token']);
+
+        self::assertTrue($this->accessToken($tokens)->isRevoked());
+        self::assertSame('invalid_grant', $this->requestToken($this->refreshParameters($tokens))['error']);
+
+        self::assertFalse($this->accessToken($otherTokens)->isRevoked());
+        $this->refresh($otherTokens);
+    }
+
+    public function testTheTokenTypeHintIsOnlyAHint(): void
+    {
+        $tokens = $this->exchange($this->authorize($this->company));
+
+        $this->revoke(['token' => $tokens['access_token'], 'token_type_hint' => 'refresh_token']);
+        self::assertTrue($this->accessToken($tokens)->isRevoked());
+
+        $this->revoke(['token' => $tokens['refresh_token'], 'token_type_hint' => 'access_token']);
+        self::assertSame('invalid_grant', $this->requestToken($this->refreshParameters($tokens))['error']);
+    }
+
+    public function testRevokingAnUnknownTokenSucceeds(): void
+    {
+        // Ends the login of setUp(), which the first request would still use.
+        $this->authorize($this->company);
+
+        $this->revoke(['token' => 'unknown']);
+        $this->revoke(['token' => 'def50200' . str_repeat('ab', 100)]);
+    }
+
     public function testNoTokenIsIssuedOnceTheConsentForItsCompanyIsGone(): void
     {
         $code = $this->authorize($this->company);
@@ -183,14 +217,33 @@ final class TokenCompanyBindingTest extends WebTestCase
      */
     private function refresh(array $tokens): array
     {
-        $tokens = $this->requestToken([
-            'grant_type' => 'refresh_token',
-            'client_id' => $this->oauthClient->getIdentifier(),
-            'refresh_token' => $tokens['refresh_token'],
-        ]);
+        $tokens = $this->requestToken($this->refreshParameters($tokens));
         self::assertResponseIsSuccessful();
 
         return $tokens;
+    }
+
+    /**
+     * @param array<string, mixed> $tokens
+     *
+     * @return array<string, string>
+     */
+    private function refreshParameters(array $tokens): array
+    {
+        return [
+            'grant_type' => 'refresh_token',
+            'client_id' => $this->oauthClient->getIdentifier(),
+            'refresh_token' => $tokens['refresh_token'],
+        ];
+    }
+
+    /**
+     * @param array<string, string> $parameters
+     */
+    private function revoke(array $parameters): void
+    {
+        $this->post('/oauth/revoke', $parameters);
+        self::assertResponseIsSuccessful();
     }
 
     /**
@@ -214,18 +267,27 @@ final class TokenCompanyBindingTest extends WebTestCase
      */
     private function requestToken(array $parameters): array
     {
-        // The connected app calls this endpoint itself, without the user's browser session.
+        $this->post('/oauth/token', $parameters);
+
+        return json_decode((string) $this->browser->getResponse()->getContent(), true, 512, JSON_THROW_ON_ERROR);
+    }
+
+    /**
+     * The connected app calls these endpoints itself, without the user's browser session.
+     *
+     * @param array<string, string> $parameters
+     */
+    private function post(string $path, array $parameters): void
+    {
         $cookieJar = $this->browser->getCookieJar();
         $cookies = $cookieJar->all();
         $cookieJar->clear();
 
-        $this->browser->request(Request::METHOD_POST, '/oauth/token', $parameters);
+        $this->browser->request(Request::METHOD_POST, $path, $parameters);
 
         foreach ($cookies as $cookie) {
             $cookieJar->set($cookie);
         }
-
-        return json_decode((string) $this->browser->getResponse()->getContent(), true, 512, JSON_THROW_ON_ERROR);
     }
 
     /**
@@ -233,11 +295,19 @@ final class TokenCompanyBindingTest extends WebTestCase
      */
     private function assertBoundTo(Company $company, array $tokens): void
     {
+        self::assertSame((string) $company->getId(), (string) $this->accessToken($tokens)->getCompany()->getId());
+    }
+
+    /**
+     * @param array<string, mixed> $tokens
+     */
+    private function accessToken(array $tokens): McpAccessToken
+    {
         $claims = json_decode((string) base64_decode(strtr(explode('.', $tokens['access_token'])[1], '-_', '+/'), true), true, 512, JSON_THROW_ON_ERROR);
 
         $token = self::getContainer()->get(McpAccessTokenRepository::class)->findByJti($claims['jti']);
-
         self::assertInstanceOf(McpAccessToken::class, $token);
-        self::assertSame((string) $company->getId(), (string) $token->getCompany()->getId());
+
+        return $token;
     }
 }
