@@ -46,6 +46,16 @@ Changelog
 
 ### Fixes
 
+* Payment gateway credentials saved in the settings are now encrypted in the database, and the upgrade encrypts the ones already saved. They can only be read with your current `SOLIDINVOICE_APP_SECRET`: if you change it, enter them again. The Klarna secret and the PayPal Express signature are no longer shown in the settings, so enter them again whenever you save that gateway
+* Public links to draft invoices and quotes no longer open until the document is issued. Signed-in members of the company can still open them
+* Custom domains no longer return an error page
+* Lists and exports can only be sorted by the columns they offer for sorting; any other sort value keeps the default order
+* The invoice test copy email shows client names exactly as they were typed
+* Notification preferences only list and use your own integrations. If you relied on an integration that a colleague set up, add it under your own profile
+* A notification integration can only be opened by the user who created it
+* Changing the status of an invoice, recurring invoice or quote, cloning one, and sending a quote are now done with form buttons instead of links. Opening those addresses directly no longer does anything
+* MCP connections stay on the company they were authorized for, also after the access token is refreshed. If a connected app shows the wrong company, revoke it and connect it again
+* The MCP consent page can authorize a company other than the active one
 * Resetting the password of an account whose email address was never verified now also removes its API tokens, connected apps, notification channels, mobile number and Google link. Two-factor authentication stays on
 * Changing your email address now cancels password reset links that were sent to the old address
 * Signing in with Google to an account whose email address was never verified now verifies the address and resets the account's password, two-factor authentication, mobile number, API tokens, connected apps and notification channels. Use "Forgot password" to set a password again

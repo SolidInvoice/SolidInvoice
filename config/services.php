@@ -12,6 +12,7 @@ declare(strict_types=1);
  */
 
 use DoctrineMigrations\Version30200_19;
+use DoctrineMigrations\Version30200_26;
 use Monolog\Handler\HandlerInterface;
 use Monolog\Level;
 use Monolog\Processor\PsrLogMessageProcessor;
@@ -120,6 +121,11 @@ return static function (ContainerConfigurator $containerConfigurator): void {
 
     // A service so it receives the KMS column encrypter (doctrine_migrations.enable_service_migrations).
     $services->set(Version30200_19::class)
+        ->autowire()
+        ->autoconfigure();
+
+    // Likewise, for the cypher of the payment gateway settings.
+    $services->set(Version30200_26::class)
         ->autowire()
         ->autoconfigure();
 
