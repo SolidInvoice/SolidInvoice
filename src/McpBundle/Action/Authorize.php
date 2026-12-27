@@ -34,6 +34,7 @@ use SolidInvoice\McpBundle\OAuth\ServerFactoryInterface;
 use SolidInvoice\McpBundle\Security\McpScope;
 use SolidInvoice\UserBundle\Entity\User;
 use SolidWorx\Platform\PlatformBundle\Feature\FeatureGate;
+use SolidWorx\Platform\PlatformBundle\Tenant\TenantManager;
 use Symfony\Bridge\PsrHttpMessage\Factory\HttpFoundationFactory;
 use Symfony\Bridge\PsrHttpMessage\Factory\PsrHttpFactory;
 use Symfony\Bundle\SecurityBundle\Security;
@@ -68,6 +69,7 @@ final readonly class Authorize
         private FeatureGate $featureGate,
         private UpgradePromptProvider $upgradePromptProvider,
         private PaidSubscriptionGateInterface $paidSubscriptionGate,
+        private TenantManager $tenantManager,
         private Psr17Factory $psr17Factory = new Psr17Factory(),
     ) {
         $this->psrHttpFactory = new PsrHttpFactory($psr17Factory, $psr17Factory, $psr17Factory, $psr17Factory);
@@ -304,9 +306,13 @@ final readonly class Authorize
         // for the token's company. The "remember" checkbox only controls whether
         // subsequent authorise requests skip the consent UI for this grant.
         $remember = $request->request->get('remember') === '1';
-        $this->consentService->remember($client, $user, $company, $grantedScopeValues, $remember);
 
-        return $this->approveAndComplete($server, $authRequest, $user, $client, $company, $grantedScopeValues);
+        // The picked company does not have to be the active one.
+        return $this->tenantManager->runAs($company, function () use ($server, $authRequest, $user, $client, $company, $grantedScopeValues, $remember): Response {
+            $this->consentService->remember($client, $user, $company, $grantedScopeValues, $remember);
+
+            return $this->approveAndComplete($server, $authRequest, $user, $client, $company, $grantedScopeValues);
+        });
     }
 
     /**

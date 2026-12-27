@@ -85,6 +85,13 @@ final class TokenCompanyBindingTest extends WebTestCase
         $this->assertBoundTo($this->otherCompany, $otherTokens);
     }
 
+    public function testAnotherCompanyThanTheActiveOneCanBeAuthorized(): void
+    {
+        $this->switchTo($this->company);
+
+        $this->assertBoundTo($this->otherCompany, $this->exchange($this->approve($this->otherCompany)));
+    }
+
     public function testRefreshedTokensKeepTheirCompany(): void
     {
         $tokens = $this->exchange($this->authorize($this->company));
@@ -132,6 +139,11 @@ final class TokenCompanyBindingTest extends WebTestCase
     {
         $this->switchTo($company);
 
+        return $this->approve($company);
+    }
+
+    private function approve(Company $company): string
+    {
         $crawler = $this->browser->request(Request::METHOD_GET, '/oauth/authorize', [
             'response_type' => 'code',
             'client_id' => $this->oauthClient->getIdentifier(),
