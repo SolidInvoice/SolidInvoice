@@ -236,7 +236,7 @@ final class ArchivedClientDocumentRenderTest extends KernelTestCase
         $quote = QuoteFactory::createOne([
             'company' => $this->company,
             'client' => $client,
-            'status' => QuoteStatus::Draft,
+            'status' => QuoteStatus::Pending,
         ]);
 
         $quoteId = $quote->getId();
