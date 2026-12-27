@@ -51,11 +51,12 @@ class PaypalExpressCheckout extends AbstractType
 
         $builder->add(
             'signature',
-            TextType::class,
+            PasswordType::class,
             [
                 'label' => 'payment.gateway.field.paypal.signature.label',
                 'help' => 'payment.gateway.field.paypal.signature.help',
                 'constraints' => new NotBlank(),
+                'always_empty' => false,
             ]
         );
 

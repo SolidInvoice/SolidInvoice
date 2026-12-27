@@ -13,8 +13,8 @@ declare(strict_types=1);
 
 namespace SolidInvoice\PaymentBundle\Twig\Components;
 
-use Doctrine\ORM\EntityManagerInterface;
 use Exception;
+use Payum\Core\Storage\StorageInterface;
 use SolidInvoice\CoreBundle\Response\FlashResponse;
 use SolidInvoice\PaymentBundle\Entity\PaymentMethod;
 use SolidInvoice\PaymentBundle\Exception\InvalidGatewayException;
@@ -24,6 +24,7 @@ use SolidInvoice\PaymentBundle\Gateway\GatewayInfo;
 use SolidInvoice\PaymentBundle\Gateway\GatewayMetadataProvider;
 use SolidInvoice\PaymentBundle\Repository\PaymentMethodRepository;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\Form\FormInterface;
 use Symfony\Component\HttpFoundation\RequestStack;
 use Symfony\Component\HttpFoundation\Response;
@@ -50,7 +51,9 @@ final class PaymentSettings extends AbstractController
     public function __construct(
         private readonly PaymentFactories $factories,
         private readonly PaymentMethodRepository $repository,
-        private readonly EntityManagerInterface $entityManager,
+        // Reads and writes the credentials encrypted; the repository would store them as plain text.
+        #[Autowire(service: 'payum.dynamic_gateways.encrypted_config_storage')]
+        private readonly StorageInterface $storage,
         private readonly RequestStack $requestStack,
         private readonly GatewayMetadataProvider $metadata
     ) {
@@ -65,7 +68,7 @@ final class PaymentSettings extends AbstractController
     #[ExposeInTemplate]
     public function paymentMethod(): PaymentMethod
     {
-        $paymentMethod = $this->repository->findOneBy(['gatewayName' => $this->method]);
+        $paymentMethod = $this->storage->findBy(['gatewayName' => $this->method])[0] ?? null;
 
         if (! $paymentMethod instanceof PaymentMethod) {
             try {
@@ -159,8 +162,7 @@ final class PaymentSettings extends AbstractController
             $paymentMethod->setGatewayName($gatewayName);
         }
 
-        $this->entityManager->persist($paymentMethod);
-        $this->entityManager->flush();
+        $this->storage->update($paymentMethod);
 
         $session = $this->requestStack->getSession();
         assert($session instanceof Session);

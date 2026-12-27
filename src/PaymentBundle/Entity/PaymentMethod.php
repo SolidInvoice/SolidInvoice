@@ -293,6 +293,9 @@ class PaymentMethod implements GatewayConfigInterface, Stringable, CryptedInterf
     public function decrypt(CypherInterface $cypher): void
     {
         if (($this->config['encrypted'] ?? false) !== true) {
+            // Saved before the config was encrypted: without this, encrypt() would store an empty config.
+            $this->decryptedConfig = $this->config;
+
             return;
         }
 

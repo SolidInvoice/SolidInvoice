@@ -14,8 +14,6 @@ declare(strict_types=1);
 namespace SolidInvoice\PaymentBundle\Tests\Payum\Storage;
 
 use Carbon\Carbon;
-use Defuse\Crypto\Key;
-use Payum\Core\Bridge\Defuse\Security\DefuseCypher;
 use Payum\Core\Reply\HttpResponse;
 use Payum\Stripe\Request\Api\ObtainToken;
 use PHPUnit\Framework\Attributes\DataProvider;
@@ -46,9 +44,6 @@ final class LiteralConfigStorageTest extends KernelTestCase
     #[DataProvider('settings')]
     public function testASettingReachesTheGatewayAsTyped(string $setting): void
     {
-        // The secret in the test environment is not an encryption key.
-        self::getContainer()->set('payum.dynamic_gateways.cypher', new DefuseCypher(Key::createNewRandomKey()->saveToAsciiSafeString()));
-
         PaymentMethodFactory::createOne([
             'company' => $this->company,
             'gatewayName' => 'stripe',
