@@ -111,6 +111,45 @@ final class ClientCreditCurrencyTest extends WebTestCase
     }
 
     /**
+     * @return iterable<string, array{string, int, ?string}>
+     */
+    public static function overpaidInvoiceProvider(): iterable
+    {
+        yield 'same currency' => ['USD', 120000, null];
+        yield 'another currency' => ['EUR', 100000, '€200.00 was paid on top of the invoice total. Client credit is in USD, so the extra amount was not added to it.'];
+    }
+
+    #[DataProvider('overpaidInvoiceProvider')]
+    public function testAnOverpaymentIsCreditedOrTheUserIsToldThatItWasNot(string $currency, int $credit, ?string $message): void
+    {
+        $invoice = $this->createInvoice($currency);
+        $cash = $this->entityManager()->getRepository(PaymentMethod::class)->findOneBy(['gatewayName' => 'cash']);
+        self::assertInstanceOf(PaymentMethod::class, $cash);
+
+        $crawler = $this->browser->request(Request::METHOD_GET, '/payments/create/' . $invoice->getUuid());
+        $values = $crawler->filter('form[name="payment"]')->form()->getPhpValues();
+        $values['payment']['payment_method'] = (string) $cash->getId();
+        $values['payment']['amount'] = '1200.00';
+        unset($values['payment']['capture_online']);
+
+        $this->browser->followRedirects();
+        $this->browser->request(Request::METHOD_POST, '/payments/create/' . $invoice->getUuid(), $values);
+
+        self::assertResponseIsSuccessful();
+        self::assertSelectorTextContains('body', 'Payment has been completed');
+
+        if ($message === null) {
+            self::assertSelectorTextNotContains('body', 'was paid on top of the invoice total');
+        } else {
+            self::assertSelectorTextContains('body', $message);
+        }
+
+        $invoice = $this->reload($invoice);
+        self::assertSame(InvoiceStatus::Paid, $invoice->getStatus());
+        self::assertTrue(BigInteger::of($credit)->isEqualTo($this->client($invoice)->getCredit()->getValue()));
+    }
+
+    /**
      * @return iterable<string, array{string, int, PaymentStatus}>
      */
     public static function cancelledInvoiceProvider(): iterable

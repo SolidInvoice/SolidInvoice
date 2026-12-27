@@ -1435,6 +1435,7 @@ payment:
         title: 'Pay Invoice #%id%'
     details: 'Payment Details'
     flash:
+        overpayment_not_credited: '%amount% was paid on top of the invoice total. Client credit is in %credit_currency%, so the extra amount was not added to it. It has to be refunded, or converted and added by hand.'
         status:
             authorized: 'Payment has been authorized'
             cancelled: 'Payment has been cancelled'
