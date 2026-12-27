@@ -668,6 +668,7 @@ feature:
     view_all_plans: 'View all plans'
 flash:
     company_deleted: 'Company deleted successfully.'
+    invalid_csrf: 'Invalid CSRF token'
     template_already_unlocked: 'This template is already unlocked.'
 forgot_password:
     check_email:

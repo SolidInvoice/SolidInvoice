@@ -668,6 +668,7 @@ feature:
     view_all_plans: '查看所有方案'
 flash:
     company_deleted: '公司已刪除。'
+    invalid_csrf: 'CSRF 權杖無效'
     template_already_unlocked: '此範本已解鎖。'
 forgot_password:
     check_email:

@@ -668,6 +668,7 @@ feature:
     view_all_plans: 'Посмотреть все тарифы'
 flash:
     company_deleted: 'Компания удалена.'
+    invalid_csrf: 'Недействительный CSRF-токен'
     template_already_unlocked: 'Этот шаблон уже разблокирован.'
 forgot_password:
     check_email:

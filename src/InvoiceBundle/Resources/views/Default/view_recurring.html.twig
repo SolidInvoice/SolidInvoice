@@ -16,6 +16,11 @@
 {% import '@SolidInvoiceInvoice/Templates/_macros.html.twig' as inv %}
 {% set currency = invoice.currency %}
 <div class="doc-view-page">
+    {# The buttons in the header submit this form, each to its own action. #}
+    <form method="post" id="invoice-action" class="d-none">
+        <input type="hidden" name="_token" value="{{ csrf_token('invoice_action') }}">
+    </form>
+
     {# ═══════════════════════════════════════════════════════════════════════
        HEADER - Title, Status, Actions
     ═══════════════════════════════════════════════════════════════════════ #}
@@ -56,10 +61,10 @@
                     </button>
                     <ul class="dropdown-menu dropdown-menu-end">
                         <li>
-                            <a class="dropdown-item" href="{{ path('_invoices_clone_recurring', {'id' : invoice.id}) }}">
+                            <button type="submit" form="invoice-action" formaction="{{ path('_invoices_clone_recurring', {'id' : invoice.id}) }}" class="dropdown-item">
                                 {{ ux_icon('tabler:copy', {width: 16, height: 16}) }}
                                 {{ "invoice.view.toolbar.clone"|trans }}
-                            </a>
+                            </button>
                         </li>
 
                         {% if workflow_can(invoice, 'edit') %}
@@ -74,40 +79,40 @@
                         {% if invoice.status == enum('SolidInvoice\\InvoiceBundle\\Enum\\RecurringInvoiceStatus').Active %}
                             <li><hr class="dropdown-divider"></li>
                             <li>
-                                <a class="dropdown-item" href="{{ path('_action_recurring_invoice', {'action' : 'pause', 'id' : invoice.id}) }}">
+                                <button type="submit" form="invoice-action" formaction="{{ path('_action_recurring_invoice', {'action' : 'pause', 'id' : invoice.id}) }}" class="dropdown-item">
                                     {{ ux_icon('tabler:player-pause', {width: 16, height: 16}) }}
                                     {{ "invoice.recurring.pause"|trans }}
-                                </a>
+                                </button>
                             </li>
                         {% endif %}
 
                         {% if invoice.status == enum('SolidInvoice\\InvoiceBundle\\Enum\\RecurringInvoiceStatus').Paused %}
                             <li><hr class="dropdown-divider"></li>
                             <li>
-                                <a class="dropdown-item" href="{{ path('_action_recurring_invoice', {'action' : 'resume', 'id' : invoice.id}) }}">
+                                <button type="submit" form="invoice-action" formaction="{{ path('_action_recurring_invoice', {'action' : 'resume', 'id' : invoice.id}) }}" class="dropdown-item">
                                     {{ ux_icon('tabler:player-play', {width: 16, height: 16}) }}
                                     {{ "invoice.recurring.resume"|trans }}
-                                </a>
+                                </button>
                             </li>
                         {% endif %}
 
                         {% if workflow_can(invoice, 'archive') %}
                             <li><hr class="dropdown-divider"></li>
                             <li>
-                                <a class="dropdown-item" href="{{ path('_action_recurring_invoice', {'action' : 'archive', 'id' : invoice.id}) }}">
+                                <button type="submit" form="invoice-action" formaction="{{ path('_action_recurring_invoice', {'action' : 'archive', 'id' : invoice.id}) }}" class="dropdown-item">
                                     {{ ux_icon('tabler:archive', {width: 16, height: 16}) }}
                                     {{ "action.archive"|trans }}
-                                </a>
+                                </button>
                             </li>
                         {% endif %}
 
                         {% if workflow_can(invoice, 'cancel') %}
                             <li><hr class="dropdown-divider"></li>
                             <li>
-                                <a class="dropdown-item text-danger" href="{{ path('_action_recurring_invoice', {'action' : 'cancel', 'id' : invoice.id}) }}">
+                                <button type="submit" form="invoice-action" formaction="{{ path('_action_recurring_invoice', {'action' : 'cancel', 'id' : invoice.id}) }}" class="dropdown-item text-danger">
                                     {{ ux_icon('tabler:x', {width: 16, height: 16}) }}
                                     {{ "invoice.view.toolbar.cancel"|trans }}
-                                </a>
+                                </button>
                             </li>
                         {% endif %}
                     </ul>
@@ -116,15 +121,15 @@
 
             {# Hero Action - Changes based on recurring invoice state #}
             {% if workflow_can(invoice, 'activate') %}
-                <a href="{{ path('_action_recurring_invoice', {'action' : 'activate', 'id' : invoice.id}) }}" class="btn btn-success btn-hero">
+                <button type="submit" form="invoice-action" formaction="{{ path('_action_recurring_invoice', {'action' : 'activate', 'id' : invoice.id}) }}" class="btn btn-success btn-hero">
                     {{ ux_icon('tabler:check', {width: 18, height: 18}) }}
                     {{ "action.activate"|trans }}
-                </a>
+                </button>
             {% elseif invoice.status == enum('SolidInvoice\\InvoiceBundle\\Enum\\RecurringInvoiceStatus').Paused %}
-                <a href="{{ path('_action_recurring_invoice', {'action' : 'resume', 'id' : invoice.id}) }}" class="btn btn-success btn-hero">
+                <button type="submit" form="invoice-action" formaction="{{ path('_action_recurring_invoice', {'action' : 'resume', 'id' : invoice.id}) }}" class="btn btn-success btn-hero">
                     {{ ux_icon('tabler:player-play', {width: 18, height: 18}) }}
                     {{ "invoice.recurring.resume"|trans }}
-                </a>
+                </button>
             {% endif %}
         </div>
     </div>

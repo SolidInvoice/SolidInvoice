@@ -668,6 +668,7 @@ feature:
     view_all_plans: 'Voir toutes les offres'
 flash:
     company_deleted: 'L’entreprise a été supprimée.'
+    invalid_csrf: 'Jeton CSRF non valide'
     template_already_unlocked: 'Ce modèle est déjà débloqué.'
 forgot_password:
     check_email:

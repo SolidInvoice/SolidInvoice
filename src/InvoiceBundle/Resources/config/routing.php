@@ -77,10 +77,12 @@ return static function (RoutingConfigurator $routingConfigurator): void {
 
     $routingConfigurator
         ->add('_invoices_clone', '/clone/{id}')
+        ->methods(['POST'])
         ->controller(CloneInvoice::class);
 
     $routingConfigurator
         ->add('_invoices_clone_recurring', '/clone-recurring/{id}')
+        ->methods(['POST'])
         ->controller(CloneRecurringInvoice::class);
 
     $routingConfigurator
@@ -123,13 +125,11 @@ return static function (RoutingConfigurator $routingConfigurator): void {
 
     $routingConfigurator
         ->add('_action_invoice', '/action/{action}/{id}')
-        ->controller(Transition::class)
-        // Exclude 'send' and 'send-reminder'. Those actions have their own POST-only
-        // route above. Without this, a GET request falls through to this route instead
-        // of getting a 405 from the route above.
-        ->requirements(['action' => '(?!send/|send-reminder/)[^/]+']);
+        ->methods(['POST'])
+        ->controller(Transition::class);
 
     $routingConfigurator
         ->add('_action_recurring_invoice', '/recurring-action/{action}/{id}')
+        ->methods(['POST'])
         ->controller(RecurringTransition::class);
 };

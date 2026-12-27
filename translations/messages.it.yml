@@ -668,6 +668,7 @@ feature:
     view_all_plans: 'Mostra tutti i piani'
 flash:
     company_deleted: "L'azienda è stata eliminata."
+    invalid_csrf: 'Token CSRF non valido'
     template_already_unlocked: 'Questo modello è già sbloccato.'
 forgot_password:
     check_email:

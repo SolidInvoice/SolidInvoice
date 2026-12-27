@@ -668,6 +668,7 @@ feature:
     view_all_plans: 'すべてのプランを表示'
 flash:
     company_deleted: '会社を削除しました。'
+    invalid_csrf: 'CSRF トークンが無効です'
     template_already_unlocked: 'このテンプレートはすでに購入済みです。'
 forgot_password:
     check_email:

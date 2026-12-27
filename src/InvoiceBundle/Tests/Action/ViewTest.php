@@ -145,6 +145,8 @@ final class ViewTest extends KernelTestCase
         $requestStack = self::getContainer()->get('request_stack');
         $requestStack->push($request);
 
+        $this->mockCsrfTokenManager();
+
         self::getContainer()->get('security.token_storage');
 
         $twig = self::getContainer()->get('twig');

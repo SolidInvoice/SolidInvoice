@@ -668,6 +668,7 @@ feature:
     view_all_plans: 'Xem tất cả các gói'
 flash:
     company_deleted: 'Đã xóa công ty.'
+    invalid_csrf: 'Mã CSRF không hợp lệ'
     template_already_unlocked: 'Mẫu này đã được mở khóa.'
 forgot_password:
     check_email:

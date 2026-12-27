@@ -668,6 +668,7 @@ feature:
     view_all_plans: 查看所有套餐
 flash:
     company_deleted: 公司已删除。
+    invalid_csrf: 'CSRF 令牌无效'
     template_already_unlocked: 此模板已解锁。
 forgot_password:
     check_email:

@@ -668,6 +668,7 @@ feature:
     view_all_plans: '모든 요금제 보기'
 flash:
     company_deleted: '회사가 삭제되었습니다.'
+    invalid_csrf: 'CSRF 토큰이 올바르지 않습니다'
     template_already_unlocked: '이미 잠금 해제된 템플릿입니다.'
 forgot_password:
     check_email:

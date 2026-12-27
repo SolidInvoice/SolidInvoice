@@ -668,6 +668,7 @@ feature:
     view_all_plans: 'Alle abonnementen bekijken'
 flash:
     company_deleted: 'Het bedrijf is verwijderd.'
+    invalid_csrf: 'Ongeldig CSRF-token'
     template_already_unlocked: 'Dit sjabloon is al ontgrendeld.'
 forgot_password:
     check_email:

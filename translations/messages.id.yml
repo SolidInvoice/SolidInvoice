@@ -668,6 +668,7 @@ feature:
     view_all_plans: 'Lihat semua paket'
 flash:
     company_deleted: 'Perusahaan berhasil dihapus.'
+    invalid_csrf: 'Token CSRF tidak valid'
     template_already_unlocked: 'Templat ini sudah terbuka.'
 forgot_password:
     check_email:

@@ -668,6 +668,7 @@ feature:
     view_all_plans: 'সব প্ল্যান দেখুন'
 flash:
     company_deleted: 'কোম্পানি মুছে ফেলা হয়েছে।'
+    invalid_csrf: 'CSRF টোকেনটি সঠিক নয়'
     template_already_unlocked: 'এই টেমপ্লেটটি আগেই আনলক করা হয়েছে।'
 forgot_password:
     check_email:

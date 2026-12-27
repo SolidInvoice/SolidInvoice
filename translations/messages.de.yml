@@ -668,6 +668,7 @@ feature:
     view_all_plans: 'Alle Tarife anzeigen'
 flash:
     company_deleted: 'Das Unternehmen wurde gelöscht.'
+    invalid_csrf: 'Ungültiges CSRF-Token'
     template_already_unlocked: 'Diese Vorlage ist bereits freigeschaltet.'
 forgot_password:
     check_email:

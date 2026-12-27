@@ -22,6 +22,7 @@ use SolidInvoice\InvoiceBundle\Entity\RecurringInvoice;
 use SolidInvoice\InvoiceBundle\Model\Graph;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\Routing\RouterInterface;
+use Symfony\Component\Security\Csrf\CsrfTokenManagerInterface;
 use Symfony\Component\Workflow\WorkflowInterface;
 
 final class RecurringTransitionTest extends TestCase
@@ -37,7 +38,7 @@ final class RecurringTransitionTest extends TestCase
         $router = $this->createStub(RouterInterface::class);
         $router->method('generate')->willReturn('/invoices/view-recurring/123');
 
-        $action = new RecurringTransition($router, $workflow);
+        $action = new RecurringTransition($router, $workflow, $this->acceptAnyCsrfToken());
         $action->setDoctrine($this->createDoctrineStub());
 
         $response = $action(new Request(), Graph::TRANSITION_CANCEL, $invoice);
@@ -58,7 +59,7 @@ final class RecurringTransitionTest extends TestCase
         $router = $this->createStub(RouterInterface::class);
         $router->method('generate')->willReturn('/invoices/view-recurring/123');
 
-        $action = new RecurringTransition($router, $workflow);
+        $action = new RecurringTransition($router, $workflow, $this->acceptAnyCsrfToken());
         $action->setDoctrine($this->createDoctrineStub());
 
         $response = $action(new Request(), Graph::TRANSITION_ACTIVATE, $invoice);
@@ -80,5 +81,13 @@ final class RecurringTransitionTest extends TestCase
         $doctrine->method('getManager')->willReturn($em);
 
         return $doctrine;
+    }
+
+    private function acceptAnyCsrfToken(): CsrfTokenManagerInterface
+    {
+        $csrfTokenManager = $this->createStub(CsrfTokenManagerInterface::class);
+        $csrfTokenManager->method('isTokenValid')->willReturn(true);
+
+        return $csrfTokenManager;
     }
 }

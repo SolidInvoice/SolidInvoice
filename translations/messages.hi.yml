@@ -668,6 +668,7 @@ feature:
     view_all_plans: 'सभी प्लान देखें'
 flash:
     company_deleted: 'कंपनी मिटा दी गई।'
+    invalid_csrf: 'CSRF टोकन अमान्य है'
     template_already_unlocked: 'यह टेंप्लेट पहले से अनलॉक है।'
 forgot_password:
     check_email:

@@ -668,6 +668,7 @@ feature:
     view_all_plans: 'Tüm planları göster'
 flash:
     company_deleted: 'Şirket silindi.'
+    invalid_csrf: 'Geçersiz CSRF belirteci'
     template_already_unlocked: 'Bu şablonun kilidi zaten açık.'
 forgot_password:
     check_email:

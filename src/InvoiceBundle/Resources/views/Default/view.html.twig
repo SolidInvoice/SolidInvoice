@@ -18,6 +18,11 @@
 {% set gated = is_email_verification_gated() %}
 {% set currency = invoice.currency %}
 <div class="doc-view-page">
+    {# The buttons in the header submit this form, each to its own action. #}
+    <form method="post" id="invoice-action" class="d-none">
+        <input type="hidden" name="_token" value="{{ csrf_token('invoice_action') }}">
+    </form>
+
     <div class="doc-view-header no-print">
         <div class="doc-view-header-left">
             <div class="doc-view-icon">
@@ -76,10 +81,10 @@
                         {% endif %}
 
                         <li>
-                            <a class="dropdown-item" href="{{ path('_invoices_clone', {'id' : invoice.id}) }}">
+                            <button type="submit" form="invoice-action" formaction="{{ path('_invoices_clone', {'id' : invoice.id}) }}" class="dropdown-item">
                                 {{ ux_icon('tabler:copy', {width: 16, height: 16}) }}
                                 {{ "invoice.view.toolbar.clone"|trans }}
-                            </a>
+                            </button>
                         </li>
 
                         {% if invoice.status in [enum('SolidInvoice\\InvoiceBundle\\Enum\\InvoiceStatus').Pending, enum('SolidInvoice\\InvoiceBundle\\Enum\\InvoiceStatus').Overdue] and invoice.users|length > 0 %}
@@ -124,30 +129,30 @@
 
                         {% if workflow_can(invoice, 'reopen') %}
                             <li>
-                                <a class="dropdown-item" href="{{ path('_action_invoice', {'action' : 'reopen', 'id' : invoice.id}) }}">
+                                <button type="submit" form="invoice-action" formaction="{{ path('_action_invoice', {'action' : 'reopen', 'id' : invoice.id}) }}" class="dropdown-item">
                                     {{ ux_icon('tabler:refresh', {width: 16, height: 16}) }}
                                     {{ "invoice.view.toolbar.reopen"|trans }}
-                                </a>
+                                </button>
                             </li>
                         {% endif %}
 
                         {% if workflow_can(invoice, 'archive') %}
                             <li><hr class="dropdown-divider"></li>
                             <li>
-                                <a class="dropdown-item" href="{{ path('_action_invoice', {'action' : 'archive', 'id' : invoice.id}) }}">
+                                <button type="submit" form="invoice-action" formaction="{{ path('_action_invoice', {'action' : 'archive', 'id' : invoice.id}) }}" class="dropdown-item">
                                     {{ ux_icon('tabler:archive', {width: 16, height: 16}) }}
                                     {{ "action.archive"|trans }}
-                                </a>
+                                </button>
                             </li>
                         {% endif %}
 
                         {% if workflow_can(invoice, 'cancel') %}
                             <li><hr class="dropdown-divider"></li>
                             <li>
-                                <a class="dropdown-item text-danger" href="{{ path('_action_invoice', {'action' : 'cancel', 'id' : invoice.id}) }}">
+                                <button type="submit" form="invoice-action" formaction="{{ path('_action_invoice', {'action' : 'cancel', 'id' : invoice.id}) }}" class="dropdown-item text-danger">
                                     {{ ux_icon('tabler:x', {width: 16, height: 16}) }}
                                     {{ "invoice.view.toolbar.cancel"|trans }}
-                                </a>
+                                </button>
                             </li>
                         {% endif %}
                     </ul>
@@ -201,10 +206,10 @@
                     </button>
                     <ul class="dropdown-menu dropdown-menu-end">
                         <li>
-                            <a class="dropdown-item" href="{{ path('_action_invoice', {'action' : 'accept', 'id' : invoice.id}) }}">
+                            <button type="submit" form="invoice-action" formaction="{{ path('_action_invoice', {'action' : 'accept', 'id' : invoice.id}) }}" class="dropdown-item">
                                 {{ ux_icon('tabler:check', {width: 16, height: 16}) }}
                                 {{ 'invoice.save.publish_only'|trans }}
-                            </a>
+                            </button>
                         </li>
                     </ul>
                 </div>

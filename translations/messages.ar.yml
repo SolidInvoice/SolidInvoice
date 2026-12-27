@@ -668,6 +668,7 @@ feature:
     view_all_plans: 'عرض كل الخطط'
 flash:
     company_deleted: 'تم حذف الشركة.'
+    invalid_csrf: 'رمز CSRF غير صالح'
     template_already_unlocked: 'سبق شراء هذا القالب، وهو متاح للاستخدام.'
 forgot_password:
     check_email:
