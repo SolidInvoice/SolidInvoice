@@ -86,16 +86,16 @@ final class NotificationTransportConfiguration extends AbstractController
                 throw $this->createNotFoundException(sprintf('Integration with ID "%s" not found', $this->setting));
             }
 
-            // Verify ownership
-            if ($loadedSetting->getUser() !== $this->getUser()) {
-                throw $this->createAccessDeniedException('You do not have permission to access this integration');
-            }
-
             $this->setting = $loadedSetting;
         }
 
-        // If setting is already a TransportSetting object, use it
         if ($this->setting instanceof TransportSetting) {
+            // Live requests turn the submitted ID into an entity before this runs, so check ownership here
+            // rather than only when loading it above.
+            if ($this->setting->getId() instanceof Ulid && $this->setting->getUser() !== $this->getUser()) {
+                throw $this->createAccessDeniedException('You do not have permission to access this integration');
+            }
+
             return $this->setting;
         }
 

@@ -19,6 +19,8 @@ use SolidInvoice\CoreBundle\Test\LiveComponentTest;
 use SolidInvoice\NotificationBundle\Entity\TransportSetting;
 use SolidInvoice\NotificationBundle\Repository\TransportSettingRepository;
 use SolidInvoice\NotificationBundle\Twig\Components\NotificationTransportConfiguration;
+use SolidInvoice\UserBundle\Test\Factory\UserFactory;
+use Symfony\Component\Security\Core\Exception\AccessDeniedException;
 use Symfony\Component\Uid\Ulid;
 
 final class NotificationTransportConfigurationTest extends LiveComponentTest
@@ -180,6 +182,45 @@ final class NotificationTransportConfigurationTest extends LiveComponentTest
         // Verify the integration was deleted
         $deletedSetting = $this->repository->find($settingId);
         self::assertNull($deletedSetting);
+    }
+
+    public function testTheIntegrationOfAnotherUserCannotBeOpened(): void
+    {
+        $user = $this->getUser();
+        $company = $user->getCompanies()->first();
+        $colleague = UserFactory::createOne(['companies' => [$company]]);
+        $em = self::getContainer()->get('doctrine')->getManager();
+
+        $own = new TransportSetting()->setName('Mine')->setTransport('Slack')->setUser($user);
+        $foreign = new TransportSetting()
+            ->setName('Colleague channel')
+            ->setTransport('Slack')
+            ->setSettings(['token' => 'colleague-token'])
+            ->setUser($colleague);
+
+        foreach ([$own, $foreign] as $setting) {
+            $setting->setCompany($company);
+            $em->persist($setting);
+        }
+
+        $em->flush();
+
+        $component = $this->createLiveComponent(
+            name: NotificationTransportConfiguration::class,
+            data: ['setting' => (string) $own->getId()],
+            client: $this->client,
+        )->actingAs($user);
+
+        $this->selectCompany($company->getId());
+
+        $this->expectException(AccessDeniedException::class);
+
+        $component->set('formData', (string) $foreign->getId());
+
+        // Settings that are not an array leave the stored ones in the form, instead of replacing them.
+        $component->set('notification_transport_setting', ['transport' => 'Slack', 'settings' => 'invalid']);
+
+        self::assertStringNotContainsString('colleague-token', $component->render()->toString());
     }
 
     public function testNotificationTypeMappingsSMS(): void
