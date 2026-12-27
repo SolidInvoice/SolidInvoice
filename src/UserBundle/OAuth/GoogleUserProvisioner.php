@@ -95,14 +95,12 @@ final readonly class GoogleUserProvisioner implements GoogleUserProvisionerInter
      *
      * Nobody had proven that they own the address, so someone else may have registered it. Everything that
      * could sign them in or send them the account's notifications stops working. The new password also ends open sessions and remember-me cookies.
+     * Two-factor authentication stays on, as it does after a password reset.
      */
     private function claim(User $user, GoogleIdentity $identity): ProvisionedUser
     {
         return $this->entityManager->wrapInTransaction(function () use ($user, $identity): ProvisionedUser {
             $user->setPassword($this->unusablePassword());
-            $user->setTotpSecret('');
-            $user->enableEmailAuth(false);
-            $user->setBackUpCodes([]);
             $user->setVerified(true);
 
             // Saved before linking: UnprovenCredentialRemover reacts to this and also drops an earlier Google link.

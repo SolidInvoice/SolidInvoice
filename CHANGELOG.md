@@ -58,7 +58,7 @@ Changelog
 * The MCP consent page can authorize a company other than the active one
 * Resetting the password of an account whose email address was never verified now also removes its API tokens, connected apps, notification channels, mobile number and Google link. Two-factor authentication stays on
 * Changing your email address now cancels password reset links that were sent to the old address
-* Signing in with Google to an account whose email address was never verified now verifies the address and resets the account's password, two-factor authentication, mobile number, API tokens, connected apps and notification channels. Use "Forgot password" to set a password again
+* Signing in with Google to an account whose email address was never verified now verifies the address and resets the account's password, mobile number, API tokens, connected apps and notification channels. Two-factor authentication stays on. Use "Forgot password" to set a password again
 * Payment gateway settings now reach the gateway exactly as you entered them
 * Changing your email address on the profile page now asks for your current password
 * Lists such as Clients, Users, Invoices and Products now show names, numbers and descriptions exactly as they were typed, including characters such as `<` and `>`

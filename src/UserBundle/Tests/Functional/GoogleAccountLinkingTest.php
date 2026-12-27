@@ -129,7 +129,7 @@ final class GoogleAccountLinkingTest extends WebTestCase
         self::assertResponseRedirects('/login');
     }
 
-    public function testTokensAndTwoFactorOfAnUnprovenAccountAreRemovedInEveryCompany(): void
+    public function testTokensOfAnUnprovenAccountAreRemovedInEveryCompanyButTwoFactorStaysOn(): void
     {
         $user = $this->register(verified: false);
         $user->setMobile('+27820000000');
@@ -152,8 +152,9 @@ final class GoogleAccountLinkingTest extends WebTestCase
             }
         });
         self::assertNull($user->getMobile());
-        self::assertFalse($user->is2FaEnabled());
-        self::assertSame([], $user->getBackupCodes());
+        self::assertTrue($user->isTotpAuthenticationEnabled());
+        self::assertTrue($user->isEmailAuthEnabled());
+        self::assertSame(['123456'], $user->getBackupCodes());
     }
 
     private function register(bool $verified): User
