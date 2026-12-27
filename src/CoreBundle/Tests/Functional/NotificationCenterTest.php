@@ -21,6 +21,7 @@ use SolidInvoice\CoreBundle\Entity\Company;
 use SolidInvoice\CoreBundle\Test\Factory\CompanyFactory;
 use SolidInvoice\InstallBundle\Test\EnsureApplicationInstalled;
 use SolidInvoice\InvoiceBundle\Entity\Invoice;
+use SolidInvoice\InvoiceBundle\Enum\InvoiceStatus;
 use SolidInvoice\InvoiceBundle\Test\Factory\InvoiceFactory;
 use SolidInvoice\UserBundle\Entity\User;
 use SolidInvoice\UserBundle\Test\Factory\UserFactory;
@@ -191,6 +192,7 @@ final class NotificationCenterTest extends WebTestCase
         $invoice = $this->inCompany($this->company, fn (): Invoice => InvoiceFactory::createOne([
             'company' => $this->company,
             'client' => ClientFactory::createOne(['company' => $this->company]),
+            'status' => InvoiceStatus::Pending,
         ]));
 
         $this->client->request(Request::METHOD_GET, '/view/invoice/' . $invoice->getUuid() . '.html');
