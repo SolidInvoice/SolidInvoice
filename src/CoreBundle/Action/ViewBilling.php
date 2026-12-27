@@ -24,7 +24,9 @@ use SolidInvoice\CoreBundle\Response\PdfResponse;
 use SolidInvoice\CoreBundle\Templates\BillingTemplateChannel;
 use SolidInvoice\CoreBundle\Templates\BillingTemplateResolver;
 use SolidInvoice\InvoiceBundle\Entity\Invoice;
+use SolidInvoice\InvoiceBundle\Enum\InvoiceStatus;
 use SolidInvoice\QuoteBundle\Entity\Quote;
+use SolidInvoice\QuoteBundle\Enum\QuoteStatus;
 use SolidWorx\Platform\PlatformBundle\Security\EmailVerification\EmailVerificationGateInterface;
 use Symfony\Bridge\Twig\Attribute\Template;
 use Symfony\Component\HttpFoundation\RedirectResponse;
@@ -41,6 +43,7 @@ use Twig\Environment;
 use Twig\Error\LoaderError;
 use Twig\Error\RuntimeError;
 use Twig\Error\SyntaxError;
+use function in_array;
 
 class ViewBilling
 {
@@ -125,6 +128,11 @@ class ViewBilling
                 return new RedirectResponse($this->router->generate($options['route'], ['id' => $entity->getId()]));
             }
         } catch (AuthenticationCredentialsNotFoundException) {
+        }
+
+        // Not issued yet, or taken back to draft to be changed: only the company itself may see it.
+        if (in_array($entity->getStatus(), [InvoiceStatus::New, InvoiceStatus::Draft, QuoteStatus::New, QuoteStatus::Draft], true)) {
+            throw new NotFoundHttpException(sprintf('"%s" with id %s does not exist', ucfirst((string) $options['entity']), $options['uuid']));
         }
 
         $entityId = $entity instanceof Invoice ? $entity->getInvoiceId() : $entity->getQuoteId();
