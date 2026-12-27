@@ -28,6 +28,8 @@ use Symfony\Component\OptionsResolver\OptionsResolver;
 use Symfony\Component\Validator\Constraints as Assert;
 use Symfony\Component\Validator\Context\ExecutionContextInterface;
 use Symfony\UX\StimulusBundle\Helper\StimulusHelper;
+use function array_filter;
+use function array_values;
 
 /**
  * @see \SolidInvoice\PaymentBundle\Tests\Form\Type\PaymentTypeTest
@@ -45,7 +47,15 @@ class PaymentType extends AbstractType
 
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
-        $paymentMethodRepository = $this->registry->getRepository(PaymentMethod::class);
+        $paymentMethods = $this->registry->getRepository(PaymentMethod::class)
+            ->getAvailablePaymentMethods($options['user'] !== null);
+
+        if (! $options['client_credit']) {
+            $paymentMethods = array_values(array_filter(
+                $paymentMethods,
+                static fn (PaymentMethod $paymentMethod): bool => $paymentMethod->getGatewayName() !== 'credit',
+            ));
+        }
 
         $attributes = $this->stimulusHelper->createStimulusAttributes();
         $attributes->addTarget(self::STIMULUS_CONTROLLER, 'paymentMethod');
@@ -55,7 +65,7 @@ class PaymentType extends AbstractType
             EntityType::class,
             [
                 'class' => PaymentMethod::class,
-                'choices' => $paymentMethodRepository->getAvailablePaymentMethods($options['user'] !== null),
+                'choices' => $paymentMethods,
                 'required' => true,
                 'preferred_choices' => $options['preferred_choices'],
                 'constraints' => new Assert\NotBlank(),
@@ -102,8 +112,10 @@ class PaymentType extends AbstractType
 
         $resolver->setRequired(['user', 'preferred_choices']);
         $resolver->setDefault('currency', null);
+        $resolver->setDefault('client_credit', true);
         $resolver->setDefault('attr', $attributes->toArray());
         $resolver->setAllowedTypes('currency', ['null', Currency::class]);
+        $resolver->setAllowedTypes('client_credit', 'bool');
     }
 
     #[Override]

@@ -126,6 +126,37 @@ final class VoidPaymentTest extends ApiTestCase
         self::assertTrue(BigInteger::of(30000)->isEqualTo($this->client($invoice)->getCredit()->getValue()));
     }
 
+    public function testVoidingAnOverpaymentThatWasNotCreditedLeavesTheCreditAlone(): void
+    {
+        $invoice = $this->createInvoice(CarbonImmutable::now()->addDays(10), currencyCode: 'EUR');
+        $this->client($invoice)->getCredit()->setValue(5000);
+        self::getContainer()->get(EntityManagerInterface::class)->flush();
+        $paymentId = $this->recordPayment($invoice, '1200.00');
+
+        $this->void($paymentId);
+
+        self::assertResponseStatusCodeSame(Response::HTTP_OK);
+        self::assertTrue(BigInteger::of(5000)->isEqualTo($this->client($invoice)->getCredit()->getValue()));
+        self::assertSame(InvoiceStatus::Pending, $this->reload($invoice)->getStatus());
+    }
+
+    public function testACreditPaymentCannotBeVoidedOnceTheClientHasMovedToAnotherCurrency(): void
+    {
+        $invoice = $this->createInvoice(CarbonImmutable::now()->addDays(10), currencyCode: 'USD');
+        $this->client($invoice)->getCredit()->setValue(30000);
+        self::getContainer()->get(EntityManagerInterface::class)->flush();
+        $paymentId = $this->recordPayment($invoice, '100.00', 'credit');
+
+        $this->client($invoice)->setCurrencyCode('EUR');
+        self::getContainer()->get(EntityManagerInterface::class)->flush();
+
+        $result = $this->void($paymentId)->toArray(false);
+
+        self::assertResponseStatusCodeSame(Response::HTTP_CONFLICT);
+        self::assertStringEndsWith('#payment_not_voidable', $result['type']);
+        self::assertTrue(BigInteger::of(20000)->isEqualTo($this->client($invoice)->getCredit()->getValue()));
+    }
+
     public function testAPaymentOlderThanThirtyDaysCannotBeVoided(): void
     {
         $invoice = $this->createInvoice(CarbonImmutable::now()->addDays(10));
@@ -199,7 +230,7 @@ final class VoidPaymentTest extends ApiTestCase
         self::assertSame(InvoiceStatus::Paid, $this->reload($invoice)->getStatus());
     }
 
-    private function createInvoice(CarbonImmutable $due, InvoiceStatus $status = InvoiceStatus::Pending): Invoice
+    private function createInvoice(CarbonImmutable $due, InvoiceStatus $status = InvoiceStatus::Pending, ?string $currencyCode = null): Invoice
     {
         return InvoiceFactory::new([
             'status' => $status,
@@ -207,6 +238,7 @@ final class VoidPaymentTest extends ApiTestCase
             'paidDate' => null,
             'due' => $due,
             'discount' => new Discount(),
+            'currencyCode' => $currencyCode,
         ])
             ->afterInstantiate(static function (Invoice $invoice): void {
                 $invoice->addLine(new Line()->setQty(1)->setPrice(100000));

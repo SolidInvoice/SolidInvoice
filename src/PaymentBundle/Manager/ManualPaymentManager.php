@@ -137,6 +137,10 @@ final class ManualPaymentManager
     ): Payment {
         // The same checks, and messages, as the web form.
         if ($paymentMethod->getGatewayName() === self::CREDIT_METHOD) {
+            if (! $invoice->canUseClientCredit()) {
+                throw $this->invalid('method', 'payment.create.exception.credit_currency_mismatch', $this->creditCurrencies($invoice, $client));
+            }
+
             // Locked, so two credit payments cannot both spend the same credit.
             $this->lock($client->getCredit());
 
@@ -227,6 +231,9 @@ final class ManualPaymentManager
         $wasPaid = false;
         $paidAfter = BigDecimal::zero();
 
+        // Credit is never converted, so in another currency than the invoice it is left alone.
+        $creditUsable = ! $invoice instanceof Invoice || $invoice->canUseClientCredit();
+
         if ($invoice instanceof Invoice) {
             $total = $invoice->getTotal();
             $paidBefore = $this->paymentRepository()->getTotalPaidForInvoice($invoice);
@@ -234,12 +241,16 @@ final class ManualPaymentManager
             $wasPaid = $invoice->getStatus() === InvoiceStatus::Paid;
 
             // InvoicePaidListener credited the excess when the invoice was marked paid.
-            if ($wasPaid) {
+            if ($wasPaid && $creditUsable) {
                 $creditChange = $creditChange->minus($this->excess($paidBefore, $total))->plus($this->excess($paidAfter, $total));
             }
         }
 
         if ($method->getGatewayName() === self::CREDIT_METHOD) {
+            if (! $creditUsable && $client instanceof Client) {
+                throw $this->conflict(PaymentConflict::PaymentNotVoidable, 'payment.create.exception.credit_currency_mismatch', $this->creditCurrencies($invoice, $client));
+            }
+
             $creditChange = $creditChange->plus($amount);
         }
 
@@ -421,6 +432,17 @@ final class ManualPaymentManager
         $excess = $paid->toBigDecimal()->minus($total)->toBigInteger();
 
         return $excess->isPositive() ? $excess : BigInteger::zero();
+    }
+
+    /**
+     * @return array<string, string>
+     */
+    private function creditCurrencies(Invoice $invoice, Client $client): array
+    {
+        return [
+            '%credit_currency%' => $client->getCurrency()->getCode(),
+            '%invoice_currency%' => $invoice->getCurrency()->getCode(),
+        ];
     }
 
     private function paymentRepository(): PaymentRepository

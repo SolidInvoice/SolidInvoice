@@ -54,7 +54,8 @@ class InvoicePaidListener
         $totalPaid = $paymentRepository->getTotalPaidForInvoice($invoice)
             ->toBigDecimal();
 
-        if ($totalPaid->isGreaterThan($invoice->getTotal())) {
+        // Without a currency conversion, an excess in another currency than the credit's cannot be credited.
+        if ($totalPaid->isGreaterThan($invoice->getTotal()) && $invoice->canUseClientCredit()) {
             /** @var Client $client */
             $client = $invoice->getClient();
 

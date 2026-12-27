@@ -152,6 +152,7 @@ final class Prepare
                 'user' => $this->getUser(),
                 'currency' => $invoice->getCurrency(),
                 'preferred_choices' => $preferredChoices,
+                'client_credit' => $invoice->canUseClientCredit(),
             ]
         );
 

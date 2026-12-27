@@ -53,7 +53,8 @@ class InvoiceCancelListener
 
         $totalPaid = $paymentRepository->getTotalPaidForInvoice($invoice);
 
-        if ($totalPaid->isPositive()) {
+        // Payments in another currency than the client's credit stay captured, so they remain on record.
+        if ($totalPaid->isPositive() && $invoice->canUseClientCredit()) {
             $paymentRepository->updatePaymentStatus($invoice->getPayments(), PaymentStatus::Credit);
 
             /** @var CreditRepository $creditRepository */

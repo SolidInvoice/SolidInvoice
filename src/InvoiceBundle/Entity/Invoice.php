@@ -537,6 +537,20 @@ class Invoice extends BaseInvoice implements Stringable
         return ! $this->payments->isEmpty();
     }
 
+    /**
+     * Client credit has no currency of its own: it is held in the client's current currency.
+     * An issued invoice keeps the currency it was issued in, so once the client moves to another
+     * one, amounts can no longer be moved between this invoice and the client's credit.
+     */
+    public function canUseClientCredit(): bool
+    {
+        if (! $this->client instanceof Client) {
+            return false;
+        }
+
+        return $this->currencyCode === null || $this->getCurrency()->equals($this->client->getCurrency());
+    }
+
     public function getQuote(): ?Quote
     {
         return $this->quote;

@@ -133,6 +133,41 @@ final class RecordPaymentTest extends ApiTestCase
         self::assertSame($message, $result['violations'][0]['message']);
     }
 
+    /**
+     * The invoice was issued in EUR and the client has since moved to USD, so 1000.00 of credit is
+     * USD and must not settle a EUR invoice one for one.
+     */
+    public function testACreditPaymentIsRejectedWhenTheInvoiceIsInAnotherCurrencyThanTheCredit(): void
+    {
+        $invoice = $this->createInvoice('USD', ['currencyCode' => 'EUR']);
+        $this->giveCredit($invoice, 100000);
+
+        $result = $this->postPayment($invoice, ['amount' => '1000.00', 'method' => 'credit'])->toArray(false);
+
+        self::assertResponseStatusCodeSame(Response::HTTP_UNPROCESSABLE_ENTITY);
+        self::assertSame('method', $result['violations'][0]['propertyPath']);
+        self::assertSame('Client credit is in USD and this invoice is in EUR, so credit cannot be used for this invoice.', $result['violations'][0]['message']);
+
+        $invoice = $this->reload($invoice);
+        self::assertSame(InvoiceStatus::Pending, $invoice->getStatus());
+        self::assertTrue(BigInteger::of(100000)->isEqualTo($invoice->getClient()?->getCredit()->getValue() ?? 0));
+    }
+
+    public function testAnOverpaymentInAnotherCurrencyThanTheCreditIsNotCredited(): void
+    {
+        $invoice = $this->createInvoice('USD', ['currencyCode' => 'EUR']);
+
+        $result = $this->postPayment($invoice, ['amount' => '1200.00'])->toArray(false);
+
+        self::assertResponseStatusCodeSame(Response::HTTP_CREATED);
+        self::assertEquals(0, $result['creditAdded']);
+
+        $invoice = $this->reload($invoice);
+        self::assertSame(InvoiceStatus::Paid, $invoice->getStatus());
+        self::assertTrue($invoice->getClient()?->getCredit()->getValue()->isZero());
+        self::assertSame(120000, $this->onlyPayment($invoice)->getTotalAmount());
+    }
+
     public function testACreditPaymentSpendsTheClientsCredit(): void
     {
         $invoice = $this->createInvoice();
