@@ -100,7 +100,7 @@ class CompanyRepository extends EntityRepository
         }
 
         return $this->createQueryBuilder('c')
-            ->where('c.customDomain = :host')
+            ->where('c.domain = :host')
             ->setParameter('host', $host)
             ->setMaxResults(1)
             ->getQuery()
