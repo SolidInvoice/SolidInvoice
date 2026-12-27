@@ -17,12 +17,11 @@ use SolidInvoice\CoreBundle\Entity\Company;
 use SolidInvoice\UserBundle\Entity\User;
 
 /**
- * Holds the user/company choice from the consent step so the auth-code and
- * access-token repositories can bind the resulting tokens to the correct tenant.
+ * Holds the user and company an auth code or access token is being issued for, so the
+ * repositories can bind it to the correct tenant.
  *
- * Scoped per request — set by the Authorize action immediately before calling
- * AuthorizationServer::completeAuthorizationRequest(), read by repositories
- * when persisting the auth code and access token.
+ * Set by the Authorize action from the consent step, and by the token grants from the auth
+ * code or refresh token being exchanged. Whoever sets it clears it again.
  */
 final class PendingAuthorization
 {

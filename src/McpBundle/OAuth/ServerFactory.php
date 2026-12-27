@@ -15,7 +15,6 @@ namespace SolidInvoice\McpBundle\OAuth;
 
 use DateInterval;
 use League\OAuth2\Server\AuthorizationServer;
-use League\OAuth2\Server\Grant\RefreshTokenGrant;
 use League\OAuth2\Server\ResourceServer;
 use SolidInvoice\McpBundle\Repository\McpAccessTokenRepository;
 use SolidInvoice\McpBundle\Repository\McpRefreshTokenRepository;
@@ -32,6 +31,7 @@ final readonly class ServerFactory implements ServerFactoryInterface
         private McpRefreshTokenRepository $refreshTokenRepository,
         private OAuthAuthCodeRepository $authCodeRepository,
         private McpScopeRepository $scopeRepository,
+        private PendingAuthorization $pendingAuthorization,
         private string $accessTokenTtl = 'PT1H',
         private string $refreshTokenTtl = 'P30D',
         private string $authCodeTtl = 'PT10M',
@@ -52,12 +52,13 @@ final readonly class ServerFactory implements ServerFactoryInterface
             $this->authCodeRepository,
             $this->refreshTokenRepository,
             new DateInterval($this->authCodeTtl),
+            $this->pendingAuthorization,
         );
         $authCodeGrant->setRefreshTokenTTL(new DateInterval($this->refreshTokenTtl));
 
         $server->enableGrantType($authCodeGrant, new DateInterval($this->accessTokenTtl));
 
-        $refreshTokenGrant = new RefreshTokenGrant($this->refreshTokenRepository);
+        $refreshTokenGrant = new CompanyRefreshTokenGrant($this->refreshTokenRepository, $this->pendingAuthorization);
         $refreshTokenGrant->setRefreshTokenTTL(new DateInterval($this->refreshTokenTtl));
 
         $server->enableGrantType($refreshTokenGrant, new DateInterval($this->accessTokenTtl));

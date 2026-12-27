@@ -19,13 +19,16 @@ use InvalidArgumentException;
 use League\OAuth2\Server\Entities\AccessTokenEntityInterface;
 use League\OAuth2\Server\Entities\ClientEntityInterface;
 use League\OAuth2\Server\Entities\ScopeEntityInterface;
+use League\OAuth2\Server\Exception\OAuthServerException;
 use League\OAuth2\Server\Exception\UniqueTokenIdentifierConstraintViolationException;
 use League\OAuth2\Server\Repositories\AccessTokenRepositoryInterface;
 use LogicException;
 use SensitiveParameter;
+use SolidInvoice\CoreBundle\Entity\Company;
 use SolidInvoice\McpBundle\Entity\ConsentGrant;
 use SolidInvoice\McpBundle\Entity\McpAccessToken;
 use SolidInvoice\McpBundle\Entity\OAuthClient;
+use SolidInvoice\McpBundle\OAuth\PendingAuthorization;
 use SolidInvoice\UserBundle\Entity\User;
 use SolidWorx\Platform\PlatformBundle\Repository\EntityRepository;
 use Symfony\Component\Uid\Ulid;
@@ -38,6 +41,7 @@ final class McpAccessTokenRepository extends EntityRepository implements AccessT
     public function __construct(
         ManagerRegistry $registry,
         private readonly ConsentGrantRepository $consentGrantRepository,
+        private readonly PendingAuthorization $pendingAuthorization,
     ) {
         parent::__construct($registry, McpAccessToken::class);
     }
@@ -88,8 +92,6 @@ final class McpAccessTokenRepository extends EntityRepository implements AccessT
             throw new InvalidArgumentException('Expected McpAccessToken instance.');
         }
 
-        // Access tokens are minted either from an auth code (first issuance) or a refresh token.
-        // Company binding is sourced from the previous auth code linked to this client+user.
         $this->bindCompanyIfMissing($accessTokenEntity);
 
         if ($this->findOneBy(['jti' => $accessTokenEntity->getIdentifier()]) !== null) {
@@ -147,18 +149,16 @@ final class McpAccessTokenRepository extends EntityRepository implements AccessT
             return;
         }
 
-        $user = $accessToken->getUser();
-        $client = $accessToken->getOAuthClient();
+        $company = $this->pendingAuthorization->getCompany();
 
-        // The consent grant is the stable record of this user's authorisation for
-        // this client. Unlike the auth code it doesn't get revoked after the first
-        // token exchange, so it also works for refresh-token flows later.
-        $grant = $this->consentGrantRepository->findGrantForClientUser($client, $user);
-
-        if (! $grant instanceof ConsentGrant) {
-            throw new LogicException('Cannot bind access token: no consent grant found for this client and user.');
+        if (! $company instanceof Company) {
+            throw new LogicException('Cannot persist access token without a pending company binding.');
         }
 
-        $accessToken->setCompany($grant->getCompany());
+        if (! $this->consentGrantRepository->findGrant($accessToken->getOAuthClient(), $accessToken->getUser(), $company) instanceof ConsentGrant) {
+            throw OAuthServerException::invalidGrant('Access for this company is no longer authorized.');
+        }
+
+        $accessToken->setCompany($company);
     }
 }

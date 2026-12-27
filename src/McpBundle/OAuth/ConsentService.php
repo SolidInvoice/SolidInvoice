@@ -46,10 +46,10 @@ final readonly class ConsentService
     }
 
     /**
-     * Persist (or update) the consent grant. The grant is load-bearing for
-     * token/refresh company binding, so it is always saved. The $remember
-     * flag only controls whether {@see hasPriorConsent} returns true for
-     * future authorise requests.
+     * Persist (or update) the consent grant. The token and refresh flows
+     * require it for the token's company, so it is always saved. The
+     * $remember flag only controls whether {@see hasPriorConsent} returns
+     * true for future authorise requests.
      *
      * @param list<string> $scopes
      */

@@ -300,8 +300,8 @@ final readonly class Authorize
             $grantedScopeValues[] = McpScope::Write->value;
         }
 
-        // The grant is always persisted so the token/refresh flow can resolve
-        // the bound company. The "remember" checkbox only controls whether
+        // The grant is always persisted because the token/refresh flow requires it
+        // for the token's company. The "remember" checkbox only controls whether
         // subsequent authorise requests skip the consent UI for this grant.
         $remember = $request->request->get('remember') === '1';
         $this->consentService->remember($client, $user, $company, $grantedScopeValues, $remember);

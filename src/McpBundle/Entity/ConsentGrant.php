@@ -57,8 +57,8 @@ class ConsentGrant implements TenantAwareInterface
     /**
      * When true, subsequent /oauth/authorize requests from this client for the
      * same user+company+scopes skip the consent UI (driven by the "remember"
-     * checkbox on the consent page). When false, the grant still exists so the
-     * token/refresh flow can resolve the bound company, but the consent page
+     * checkbox on the consent page). When false, the grant still exists because the
+     * token/refresh flow requires it for the token's company, but the consent page
      * is shown again on each authorise request.
      */
     #[ORM\Column(name: 'remember_consent', type: Types::BOOLEAN, options: ['default' => false])]
