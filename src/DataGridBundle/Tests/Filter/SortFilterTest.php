@@ -65,4 +65,23 @@ final class SortFilterTest extends TestCase
 
         $sortFilter->filter($this->queryBuilder, null);
     }
+
+    public function testDirectionIsNeverAnythingButAscendingOrDescending(): void
+    {
+        $directions = [];
+        $this->queryBuilder
+            ->expects($this->exactly(3))
+            ->method('orderBy')
+            ->willReturnCallback(function (string $sort, SortDirection $direction) use (&$directions): QueryBuilder {
+                $directions[] = $direction;
+
+                return $this->queryBuilder;
+            });
+
+        new SortFilter('field', 'desc')->filter($this->queryBuilder, null);
+        new SortFilter('field', 'asc')->filter($this->queryBuilder, null);
+        new SortFilter('field', 'DESC, d.other')->filter($this->queryBuilder, null);
+
+        self::assertSame([SortDirection::Descending, SortDirection::Ascending, SortDirection::Ascending], $directions);
+    }
 }

@@ -17,6 +17,7 @@ use Doctrine\ORM\QueryBuilder;
 use SolidInvoice\DataGridBundle\Source\ORMSource;
 use SortDirection;
 use function str_contains;
+use function strtolower;
 
 /**
  * @see \SolidInvoice\DataGridBundle\Tests\Filter\SortFilterTest
@@ -31,11 +32,7 @@ final readonly class SortFilter implements FilterInterface
 
     public function filter(QueryBuilder $queryBuilder, mixed $value): void
     {
-        $sortDirection = match ($this->direction) {
-            'ASC' => SortDirection::Ascending,
-            'DESC' => SortDirection::Descending,
-            default => $this->direction,
-        };
+        $sortDirection = strtolower($this->direction) === 'desc' ? SortDirection::Descending : SortDirection::Ascending;
 
         if ($this->field !== '' && $this->field !== '0') {
             if (str_contains($this->field, '.')) {

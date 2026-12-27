@@ -27,6 +27,7 @@ use function explode;
  *
  * Extracted from the DataGrid LiveComponent so the same filter pipeline can be
  * shared by the paginator path (for rendering a grid) and the export path.
+ * @see \SolidInvoice\DataGridBundle\Tests\Export\GridQueryServiceTest
  */
 final class GridQueryService
 {
@@ -40,12 +41,17 @@ final class GridQueryService
         string $search,
         array $gridFilters,
     ): void {
-        // SortFilter's constructor expects (field, direction = ASC); explode on an
-        // empty string yields a single empty element which SortFilter::filter()
-        // already treats as a no-op. The early return keeps intent obvious and
-        // avoids constructing a throw-away filter when sort is unset.
-        if ($sort !== '') {
-            new SortFilter(...explode(',', $sort, 2))->filter($builder, null);
+        // The browser sends this value, and it ends up as a name in the query, which cannot be
+        // bound as a parameter. Only columns the grid lets users sort by are accepted; anything
+        // else keeps the grid's own order.
+        [$sortField, $sortDirection] = explode(',', $sort, 2) + [1 => 'asc'];
+
+        foreach ($grid->columns() as $column) {
+            if ($column->isSortable() && $column->getSortableField() === $sortField) {
+                new SortFilter($sortField, $sortDirection)->filter($builder, null);
+
+                break;
+            }
         }
 
         $searchFields = array_filter($grid->columns(), static fn (Column $column): bool => $column->isSearchable());
