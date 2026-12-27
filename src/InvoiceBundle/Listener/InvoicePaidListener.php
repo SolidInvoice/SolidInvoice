@@ -13,6 +13,7 @@ declare(strict_types=1);
 
 namespace SolidInvoice\InvoiceBundle\Listener;
 
+use Brick\Math\BigDecimal;
 use Brick\Math\Exception\MathException;
 use Doctrine\Persistence\ManagerRegistry;
 use SolidInvoice\ClientBundle\Entity\Client;
@@ -54,6 +55,8 @@ class InvoicePaidListener
         $totalPaid = $paymentRepository->getTotalPaidForInvoice($invoice)
             ->toBigDecimal();
 
+        $credited = BigDecimal::zero();
+
         // Without a currency conversion, an excess in another currency than the credit's cannot be credited.
         if ($totalPaid->isGreaterThan($invoice->getTotal()) && $invoice->canUseClientCredit()) {
             /** @var Client $client */
@@ -61,8 +64,12 @@ class InvoicePaidListener
 
             /** @var CreditRepository $creditRepository */
             $creditRepository = $em->getRepository(Credit::class);
-            $creditRepository->addCredit($client, $totalPaid->minus($invoice->getTotal()));
+            $credited = $totalPaid->minus($invoice->getTotal());
+            $creditRepository->addCredit($client, $credited);
         }
+
+        // Voiding a payment takes back this amount, also when the client's currency has changed by then.
+        $invoice->setCreditedOverpayment($credited);
 
         $em->flush();
     }

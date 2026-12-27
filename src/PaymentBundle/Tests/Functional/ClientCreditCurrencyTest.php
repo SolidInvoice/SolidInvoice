@@ -149,6 +149,29 @@ final class ClientCreditCurrencyTest extends WebTestCase
         self::assertTrue(BigInteger::of($credit)->isEqualTo($this->client($invoice)->getCredit()->getValue()));
     }
 
+    public function testAClientWhoOverpaysOnlineIsToldToContactTheSender(): void
+    {
+        $invoice = $this->createInvoice('EUR');
+        $cash = $this->entityManager()->getRepository(PaymentMethod::class)->findOneBy(['gatewayName' => 'cash']);
+        self::assertInstanceOf(PaymentMethod::class, $cash);
+        $cash->setInternal(false);
+        $this->entityManager()->flush();
+
+        $this->browser->getCookieJar()->clear();
+        $crawler = $this->browser->request(Request::METHOD_GET, '/payments/create/' . $invoice->getUuid());
+        $values = $crawler->filter('form[name="payment"]')->form()->getPhpValues();
+        $values['payment']['payment_method'] = (string) $cash->getId();
+        $values['payment']['amount'] = '1200.00';
+        unset($values['payment']['capture_online']);
+
+        $this->browser->followRedirects();
+        $this->browser->request(Request::METHOD_POST, '/payments/create/' . $invoice->getUuid(), $values);
+
+        self::assertResponseIsSuccessful();
+        self::assertSelectorTextContains('body', '€200.00 was paid on top of the invoice total. Please contact the sender of the invoice about it.');
+        self::assertSelectorTextNotContains('body', 'Client credit is in');
+    }
+
     /**
      * @return iterable<string, array{string, int, PaymentStatus}>
      */

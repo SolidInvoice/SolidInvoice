@@ -267,6 +267,13 @@ class Invoice extends BaseInvoice implements Stringable
     )]
     private BigNumber $balance;
 
+    /**
+     * What was added to the client's credit when this invoice was overpaid. Null on invoices that were
+     * last paid before this was recorded: their whole overpayment was credited.
+     */
+    #[ORM\Column(name: 'credited_overpayment', type: BigIntegerType::NAME, nullable: true)]
+    private ?BigNumber $creditedOverpayment = null;
+
     #[ORM\Column(name: 'due', type: Types::DATE_IMMUTABLE, nullable: true)]
     #[Assert\Type(type: DateTimeInterface::class)]
     #[Groups(['invoice_api:read', 'invoice_api:write'])]
@@ -436,6 +443,18 @@ class Invoice extends BaseInvoice implements Stringable
     public function setBalance(BigNumber | float | int | string $balance): self
     {
         $this->balance = BigNumber::of($balance);
+
+        return $this;
+    }
+
+    public function getCreditedOverpayment(): ?BigNumber
+    {
+        return $this->creditedOverpayment;
+    }
+
+    public function setCreditedOverpayment(?BigNumber $creditedOverpayment): self
+    {
+        $this->creditedOverpayment = $creditedOverpayment;
 
         return $this;
     }

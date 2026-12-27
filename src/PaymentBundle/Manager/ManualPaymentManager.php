@@ -230,9 +230,7 @@ final class ManualPaymentManager
         $creditChange = BigInteger::zero();
         $wasPaid = false;
         $paidAfter = BigDecimal::zero();
-
-        // Credit is never converted, so in another currency than the invoice it is left alone.
-        $creditUsable = ! $invoice instanceof Invoice || $invoice->canUseClientCredit();
+        $credited = null;
 
         if ($invoice instanceof Invoice) {
             $total = $invoice->getTotal();
@@ -240,14 +238,18 @@ final class ManualPaymentManager
             $paidAfter = $paidBefore->toBigDecimal()->minus($amount);
             $wasPaid = $invoice->getStatus() === InvoiceStatus::Paid;
 
-            // InvoicePaidListener credited the excess when the invoice was marked paid.
-            if ($wasPaid && $creditUsable) {
-                $creditChange = $creditChange->minus($this->excess($paidBefore, $total))->plus($this->excess($paidAfter, $total));
+            // InvoicePaidListener credited the excess when the invoice was marked paid, unless it was in
+            // another currency than the credit.
+            if ($wasPaid) {
+                $creditedBefore = BigInteger::of($invoice->getCreditedOverpayment() ?? $this->excess($paidBefore, $total));
+                $credited = BigInteger::min($creditedBefore, $this->excess($paidAfter, $total));
+                $creditChange = $creditChange->minus($creditedBefore)->plus($credited);
             }
         }
 
         if ($method->getGatewayName() === self::CREDIT_METHOD) {
-            if (! $creditUsable && $client instanceof Client) {
+            // The payment would be refunded in another currency than it was made in.
+            if ($invoice instanceof Invoice && $client instanceof Client && ! $invoice->canUseClientCredit()) {
                 throw $this->conflict(PaymentConflict::PaymentNotVoidable, 'payment.create.exception.credit_currency_mismatch', $this->creditCurrencies($invoice, $client));
             }
 
@@ -265,6 +267,10 @@ final class ManualPaymentManager
 
             $credit = $client->getCredit();
             $credit->setValue($credit->getValue()->toBigDecimal()->plus($creditChange));
+        }
+
+        if ($credited instanceof BigInteger) {
+            $invoice->setCreditedOverpayment($credited);
         }
 
         $payment->setStatus(PaymentStatus::Cancelled);

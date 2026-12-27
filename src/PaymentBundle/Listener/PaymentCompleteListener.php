@@ -27,9 +27,11 @@ use SolidInvoice\PaymentBundle\Entity\Payment;
 use SolidInvoice\PaymentBundle\Enum\PaymentStatus;
 use SolidInvoice\PaymentBundle\Event\PaymentCompleteEvent;
 use SolidInvoice\PaymentBundle\Event\PaymentEvents;
+use Symfony\Bundle\SecurityBundle\Security;
 use Symfony\Component\EventDispatcher\Attribute\AsEventListener;
 use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\Routing\RouterInterface;
+use Symfony\Component\Security\Core\User\UserInterface;
 use Symfony\Component\Workflow\WorkflowInterface;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
@@ -44,6 +46,7 @@ class PaymentCompleteListener
         private readonly RouterInterface $router,
         private readonly TranslatorInterface $translator,
         private readonly MoneyFormatterInterface $moneyFormatter,
+        private readonly Security $security,
     ) {
     }
 
@@ -131,8 +134,15 @@ class PaymentCompleteListener
             return null;
         }
 
+        $amount = $this->moneyFormatter->format(new Money((string) $excess, $invoice->getCurrency()));
+
+        // Whoever pays through the public link cannot refund it, or see the client's credit.
+        if (! $this->security->getUser() instanceof UserInterface) {
+            return $this->translator->trans('payment.flash.overpayment_contact_sender', ['%amount%' => $amount]);
+        }
+
         return $this->translator->trans('payment.flash.overpayment_not_credited', [
-            '%amount%' => $this->moneyFormatter->format(new Money((string) $excess, $invoice->getCurrency())),
+            '%amount%' => $amount,
             '%credit_currency%' => $client->getCurrency()->getCode(),
         ]);
     }
