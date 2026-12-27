@@ -57,6 +57,7 @@ Changelog
 * When a recurring invoice ends, the next recurring invoice of another company is no longer left in the status "New" without being sent
 * A weekly recurring invoice now runs on the days ticked in the form, and its schedule names those days. Before, everything was one day early: an invoice set to Monday was created, and described, as Sunday. Existing schedules move to the ticked day on upgrade
 * API and MCP: the `days` of a weekly recurring invoice are now 0 (Monday) to 6 (Sunday), the numbers the form saves. Before, 0 was Sunday, so check weekly schedules that were created through the API or MCP
+* Browser agents using Chrome's WebMCP preview now see SolidInvoice's navigation tools. They were only offered through `navigator.modelContext.provideContext`, which Chrome does not have; they are now registered with `document.modelContext.registerTool`
 
 
 3.1.3 / Unreleased
