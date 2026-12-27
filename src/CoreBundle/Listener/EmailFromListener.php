@@ -15,6 +15,7 @@ namespace SolidInvoice\CoreBundle\Listener;
 
 use SolidInvoice\CoreBundle\Company\CompanySelectorInterface;
 use SolidInvoice\CoreBundle\Contracts\ClientEmailInterface;
+use SolidInvoice\MailerBundle\Email\AccountEmailInterface;
 use SolidInvoice\SettingsBundle\SystemConfig;
 use SolidInvoice\UserBundle\Entity\User;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
@@ -48,9 +49,10 @@ final readonly class EmailFromListener
             return;
         }
 
+        // Account emails never use the settings of the company, which every member can change.
         // Without a company (e.g. the 2FA code mail sent mid-login) the company
         // settings can't be resolved, so send from the system sender instead.
-        if (! $this->companySelector->getCompany() instanceof Ulid) {
+        if ($message instanceof AccountEmailInterface || ! $this->companySelector->getCompany() instanceof Ulid) {
             $from = Address::create($this->defaultSender);
             $message->from($from);
             $event->getEnvelope()->setSender($from);

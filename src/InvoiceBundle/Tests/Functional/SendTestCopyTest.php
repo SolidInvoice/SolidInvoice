@@ -22,12 +22,15 @@ use SolidInvoice\InstallBundle\Test\EnsureApplicationInstalled;
 use SolidInvoice\InvoiceBundle\Entity\Invoice;
 use SolidInvoice\InvoiceBundle\Enum\InvoiceStatus;
 use SolidInvoice\InvoiceBundle\Test\Factory\InvoiceFactory;
+use SolidInvoice\MailerBundle\Factory\MailerConfigFactory;
+use SolidInvoice\SettingsBundle\SystemConfig;
 use SolidInvoice\Test\EmailVerificationKernel;
 use SolidInvoice\UserBundle\Entity\User;
 use SolidInvoice\UserBundle\Test\Factory\UserFactory;
 use Symfony\Bundle\FrameworkBundle\KernelBrowser;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 use Symfony\Component\HttpFoundation\Request;
+use Symfony\Component\Mailer\Event\MessageEvent;
 use Zenstruck\Mailer\Test\InteractsWithMailer;
 
 /**
@@ -65,6 +68,25 @@ final class SendTestCopyTest extends WebTestCase
 
         $invoice = self::getContainer()->get('doctrine')->getRepository(Invoice::class)->find($this->invoice->getId());
         self::assertSame(InvoiceStatus::Draft, $invoice?->getStatus(), 'A test copy must not publish the invoice.');
+    }
+
+    /**
+     * Its link proves the address, and the user can change the mail server of their company.
+     */
+    public function testTheTestCopyNeverUsesTheMailServerOfTheCompany(): void
+    {
+        $this->sendTestCopy();
+        $settings = self::getContainer()->get(SystemConfig::class);
+        $settings->set('email/from_address', 'accounts@acmeplumbing.co.za');
+        // Nothing listens here, so a message that is sent to it fails.
+        $settings->set(MailerConfigFactory::CONFIG_KEY, '{"provider":"SMTP","config":{"host":"127.0.0.1","port":1}}');
+
+        $this->submitTestCopy();
+
+        $sent = array_filter(self::getMailerEvents(), static fn (MessageEvent $event): bool => ! $event->isQueued());
+        $last = array_last($sent);
+        self::assertSame('null://', $last?->getTransport());
+        self::assertEmailHeaderSame($last->getMessage(), 'From', 'SolidInvoice <no-reply@solidinvoice.co>');
     }
 
     public function testTheTestCopyShowsTheClientNameAsText(): void

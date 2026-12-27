@@ -18,6 +18,7 @@ use Doctrine\Persistence\ManagerRegistry;
 use Psr\Clock\ClockInterface;
 use Psr\Log\LoggerInterface;
 use SolidInvoice\CoreBundle\Company\CompanySelector;
+use SolidInvoice\MailerBundle\Mailer\AccountMailer;
 use SolidInvoice\SaasBundle\Message\SendOnboardingEmailMessage;
 use SolidInvoice\SaasBundle\Onboarding\OnboardingContext;
 use SolidInvoice\SaasBundle\Onboarding\OnboardingEmailStepInterface;
@@ -48,6 +49,7 @@ final readonly class SendOnboardingEmailHandler
         private OnboardingStepRegistry $stepRegistry,
         private CompanySelector $companySelector,
         private MailerInterface $mailer,
+        private AccountMailer $accountMailer,
         private SystemConfig $systemConfig,
         private LoggerInterface $logger,
         private ClockInterface $clock,
@@ -136,10 +138,13 @@ final readonly class SendOnboardingEmailHandler
 
             $email = $step->createEmail($context);
 
+            $mailer = $this->mailer;
+
             // Only the verify reminders get past the check above for an unverified
             // user; they carry the link that fixes it. The helper only exists when
             // verification is enabled.
             if ($this->verifyEmailHelper instanceof VerifyEmailHelperInterface && $this->emailVerificationGate->isGated($user)) {
+                $mailer = $this->accountMailer;
                 $email->context($email->getContext() + [
                     'verify_url' => $this->verifyEmailHelper->generateSignature(
                         VerifyEmail::ROUTE_NAME,
@@ -160,7 +165,7 @@ final readonly class SendOnboardingEmailHandler
             }
 
             try {
-                $this->mailer->send($email);
+                $mailer->send($email);
 
                 $this->logger->info('Sent onboarding email', [
                     'user_id' => $message->userId->toString(),

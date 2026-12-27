@@ -19,6 +19,7 @@ use PHPUnit\Framework\Attributes\CoversClass;
 use Psr\Log\NullLogger;
 use SolidInvoice\CoreBundle\Company\CompanySelector;
 use SolidInvoice\InstallBundle\Test\EnsureApplicationInstalled;
+use SolidInvoice\MailerBundle\Mailer\AccountMailer;
 use SolidInvoice\SaasBundle\Message\SendOnboardingEmailMessage;
 use SolidInvoice\SaasBundle\MessageHandler\SendOnboardingEmailHandler;
 use SolidInvoice\SaasBundle\Onboarding\OnboardingStepRegistry;
@@ -31,6 +32,7 @@ use SolidInvoice\UserBundle\Entity\User;
 use SolidInvoice\UserBundle\Test\Factory\UserFactory;
 use SolidWorx\Platform\PlatformBundle\Model\UserInterface;
 use SolidWorx\Platform\PlatformBundle\Security\EmailVerification\EmailVerificationGateInterface;
+use SolidWorx\Platform\PlatformBundle\Tenant\TenantContext;
 use SolidWorx\Platform\SaasBundle\Entity\Plan;
 use SolidWorx\Platform\SaasBundle\Entity\Subscription;
 use SolidWorx\Platform\SaasBundle\Entity\Trial;
@@ -40,6 +42,7 @@ use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 use Symfony\Component\Clock\MockClock;
 use Symfony\Component\Mailer\MailerInterface;
 use Symfony\Component\Mime\RawMessage;
+use Symfony\Component\Uid\Ulid;
 use Symfony\Contracts\Translation\TranslatorInterface;
 use SymfonyCasts\Bundle\VerifyEmail\Model\VerifyEmailSignatureComponents;
 use SymfonyCasts\Bundle\VerifyEmail\VerifyEmailHelperInterface;
@@ -58,6 +61,11 @@ final class SendOnboardingEmailHandlerTest extends KernelTestCase
      * @var list<RawMessage>
      */
     private array $sent = [];
+
+    /**
+     * @var list<Ulid|null> the company in scope for each sent message
+     */
+    private array $companies = [];
 
     #[Override]
     protected static function getKernelClass(): string
@@ -90,6 +98,17 @@ final class SendOnboardingEmailHandlerTest extends KernelTestCase
         $this->handle(verified: false, stepKey: VerifyEmailReminderStep::key());
 
         self::assertSame(self::SIGNED_URL, $this->sentEmail()->getContext()['verify_url'] ?? null);
+    }
+
+    /**
+     * Without a company in scope the mail server of the instance is used, which the user can't change.
+     */
+    public function testOnlyTheVerifyReminderIsSentOutsideTheCompany(): void
+    {
+        $this->handle(verified: false, stepKey: VerifyEmailReminderStep::key());
+        $this->handle(verified: true, stepKey: 'welcome', free: true, trialRow: false);
+
+        self::assertEquals([null, $this->company->getId()], $this->companies);
     }
 
     public function testAnAccountAMonthOnFreeGetsTheFeedbackEmail(): void
@@ -161,6 +180,7 @@ final class SendOnboardingEmailHandlerTest extends KernelTestCase
             new OnboardingStepRegistry([new WelcomeStep(), new VerifyEmailReminderStep($this->gate()), new FreeFeedbackStep()]),
             self::getContainer()->get(CompanySelector::class),
             $this->mailer(),
+            new AccountMailer($this->mailer(), self::getContainer()->get(TenantContext::class)),
             self::getContainer()->get(SystemConfig::class),
             new NullLogger(),
             // Two days in: past both the welcome and the first verify reminder. On Free: a month after moving there.
@@ -223,6 +243,7 @@ final class SendOnboardingEmailHandlerTest extends KernelTestCase
         $mailer = $this->createStub(MailerInterface::class);
         $mailer->method('send')->willReturnCallback(function (RawMessage $message): void {
             $this->sent[] = $message;
+            $this->companies[] = self::getContainer()->get(CompanySelector::class)->getCompany();
         });
 
         return $mailer;

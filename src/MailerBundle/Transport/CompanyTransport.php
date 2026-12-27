@@ -14,6 +14,7 @@ declare(strict_types=1);
 namespace SolidInvoice\MailerBundle\Transport;
 
 use Closure;
+use SolidInvoice\MailerBundle\Email\AccountEmailInterface;
 use Symfony\Component\Mailer\Envelope;
 use Symfony\Component\Mailer\SentMessage;
 use Symfony\Component\Mailer\Transport\TransportInterface;
@@ -26,8 +27,8 @@ use Symfony\Component\Mime\RawMessage;
 final readonly class CompanyTransport implements TransportInterface
 {
     /**
-     * @param Closure(): TransportInterface $resolve
-     * @param Closure(): void               $close
+     * @param Closure(bool): TransportInterface $resolve given whether to use the mail server of the instance
+     * @param Closure(): void                   $close
      */
     public function __construct(
         private Closure $resolve,
@@ -37,7 +38,7 @@ final readonly class CompanyTransport implements TransportInterface
 
     public function send(RawMessage $message, ?Envelope $envelope = null): ?SentMessage
     {
-        return ($this->resolve)()->send($message, $envelope);
+        return ($this->resolve)($message instanceof AccountEmailInterface)->send($message, $envelope);
     }
 
     /**

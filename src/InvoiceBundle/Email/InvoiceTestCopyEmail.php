@@ -14,6 +14,7 @@ declare(strict_types=1);
 namespace SolidInvoice\InvoiceBundle\Email;
 
 use SolidInvoice\InvoiceBundle\Entity\Invoice;
+use SolidInvoice\MailerBundle\Email\AccountEmailInterface;
 use SolidInvoice\MailerBundle\Email\MessageSubjectParametersInterface;
 use Symfony\Bridge\Twig\Mime\TemplatedEmail;
 
@@ -21,7 +22,7 @@ use Symfony\Bridge\Twig\Mime\TemplatedEmail;
  * An invoice sent to the signed-in user's own inbox, carrying the link that confirms their address.
  * Never addressed to the client: it is the one send allowed before the email is verified.
  */
-final class InvoiceTestCopyEmail extends TemplatedEmail implements MessageSubjectParametersInterface
+final class InvoiceTestCopyEmail extends TemplatedEmail implements AccountEmailInterface, MessageSubjectParametersInterface
 {
     public function __construct(
         private readonly Invoice $invoice,

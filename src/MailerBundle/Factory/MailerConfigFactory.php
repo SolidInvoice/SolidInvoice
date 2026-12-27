@@ -54,17 +54,17 @@ final class MailerConfigFactory
      */
     public function fromStrings(array $dsns = []): CompanyTransport
     {
-        return new CompanyTransport(fn (): TransportInterface => $this->resolve($dsns), $this->close(...));
+        return new CompanyTransport(fn (bool $forInstance): TransportInterface => $this->resolve($dsns, $forInstance), $this->close(...));
     }
 
     /**
      * @param list<string> $dsns
      */
-    public function resolve(array $dsns = []): TransportInterface
+    public function resolve(array $dsns = [], bool $forInstance = false): TransportInterface
     {
         // Mail settings belong to a company. Without one selected the settings
         // query is unscoped and would return whichever company's row comes first.
-        $mailerConfig = $this->companySelector->getCompany() instanceof Ulid ? $this->config->get(self::CONFIG_KEY) : null;
+        $mailerConfig = ! $forInstance && $this->companySelector->getCompany() instanceof Ulid ? $this->config->get(self::CONFIG_KEY) : null;
 
         return $this->resolved[$mailerConfig . "\0" . implode(',', $dsns)] ??= $this->create($mailerConfig, $dsns);
     }
