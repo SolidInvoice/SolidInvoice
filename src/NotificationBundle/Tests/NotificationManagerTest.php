@@ -307,6 +307,55 @@ final class NotificationManagerTest extends KernelTestCase
         self::assertSame(['chat/' . $transportSetting->getId()->toString()], $class->getChannels(new Recipient($email, '')));
     }
 
+    public function testTheTransportOfAnotherUserIsNotUsed(): void
+    {
+        $class = new #[AsNotification(name: 'test_event')] class extends NotificationMessage {
+            public function getTextContent(Environment $twig): string
+            {
+                return '';
+            }
+        };
+
+        $user = UserFactory::createOne(['companies' => [$this->company], 'enabled' => true, 'verified' => true]);
+        $colleague = UserFactory::createOne(['companies' => [$this->company], 'enabled' => false]);
+
+        $foreignTransport = new TransportSetting()
+            ->setName('Colleague channel')
+            ->setTransport('FooBar')
+            ->setUser($colleague);
+
+        $userNotification = new UserNotification()
+            ->setEvent('test_event')
+            ->setEmail(true)
+            ->setUser($user)
+            ->addTransport($foreignTransport);
+
+        $em = self::getContainer()->get('doctrine.orm.entity_manager');
+        $em->persist($foreignTransport);
+        $em->persist($userNotification);
+        $em->flush();
+
+        $this->notifier->expects('send')->once();
+
+        $configurator = $this->createStub(ConfiguratorInterface::class);
+
+        $notificationManager = new NotificationManager(
+            $this->notifier,
+            self::getContainer()->get('doctrine')->getRepository(UserNotification::class),
+            new ServiceLocator(['FooBar' => static fn () => $configurator]),
+            new NullLogger(),
+            new RequestStack(),
+            self::getContainer()->get('translator'),
+            self::getContainer()->get(CompanySelector::class),
+            self::getContainer()->get(CompanyRepository::class),
+            true,
+        );
+
+        $notificationManager->sendNotification($class);
+
+        self::assertSame(['email'], $class->getChannels(new Recipient($user->getEmail(), '')));
+    }
+
     public function testSendTransportNotificationWithMultipleUsers(): void
     {
         $class = new #[AsNotification(name: 'test_event')] class extends NotificationMessage {

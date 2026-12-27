@@ -14,6 +14,7 @@ declare(strict_types=1);
 namespace SolidInvoice\UserBundle\Form\Type;
 
 use SolidInvoice\NotificationBundle\Repository\TransportSettingRepository;
+use Symfony\Bundle\SecurityBundle\Security;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
 use Symfony\Component\Form\Extension\Core\Type\HiddenType;
@@ -29,6 +30,7 @@ final class NotificationSettingType extends AbstractType
 
     public function __construct(
         private readonly TransportSettingRepository $transportSettingRepository,
+        private readonly Security $security,
     ) {
     }
 
@@ -36,7 +38,7 @@ final class NotificationSettingType extends AbstractType
     {
         $integrations = ['Email' => self::EMAIL_NOTIFICATION];
 
-        foreach ($this->transportSettingRepository->findAll() as $setting) {
+        foreach ($this->transportSettingRepository->findBy(['user' => $this->security->getUser()]) as $setting) {
             $integrations[$setting->getName()] = $setting->getId()->toString();
         }
 

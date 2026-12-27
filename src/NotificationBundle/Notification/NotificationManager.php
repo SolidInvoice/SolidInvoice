@@ -102,6 +102,11 @@ class NotificationManager
             }
 
             foreach ($userNotification->getTransports() as $transport) {
+                // Preferences saved before transports were limited to their owner can still link someone else's.
+                if ($transport->getUser() !== $user) {
+                    continue;
+                }
+
                 $transportConfiguration = $this->transportConfigurations->get($transport->getTransport());
                 assert($transportConfiguration instanceof ConfiguratorInterface);
 

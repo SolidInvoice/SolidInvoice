@@ -111,7 +111,7 @@ final class UserNotification extends AbstractController
     #[ExposeInTemplate]
     public function allTransports(): array
     {
-        return $this->transportSettingRepository->findAll();
+        return $this->transportSettingRepository->findBy(['user' => $this->getUser()]);
     }
 
     /**
@@ -245,7 +245,7 @@ final class UserNotification extends AbstractController
                     continue;
                 }
 
-                $transport = $this->transportSettingRepository->find($transportId);
+                $transport = $this->transportSettingRepository->findOneBy(['id' => $transportId, 'user' => $user]);
 
                 if (! $transport instanceof TransportSetting) {
                     continue;
