@@ -1,362 +1,472 @@
 client:
     create:
+        subject: 'A new client has been created'
+        heading: 'A new client has been created.'
         contacts:
-            heading: 연락처
-            name: 이름
+            heading: Contacts
+            name: Name
         details:
-            email: 이메일
-            name: '고객 이름'
-            website: 웹사이트
-        heading: '새 고객이 추가되었습니다.'
-        message: '새 고객이 추가되었습니다.'
-        subject: '새 고객이 추가되었습니다'
-        view_client: '고객 보기'
-email:
-    confirmation:
-        alternative: '위 버튼이 작동하지 않으면 이 링크를 복사하여 브라우저에 붙여넣으세요:'
-        button: '이메일 주소 인증'
-        message: '아래 버튼을 클릭하여 이메일 주소를 인증하세요. 계정을 안전하게 보호하기 위한 절차입니다.'
-        security: '계정을 만든 적이 없다면 이 이메일을 무시해도 됩니다.'
-        title: '이메일 주소를 인증하세요'
-export:
-    ready:
-        subject: '데이터 내보내기가 완료되었습니다'
-invitation:
-    accept: '초대 수락'
-    alternative: '위 버튼이 작동하지 않으면 이 링크를 복사하여 브라우저에 붙여넣으세요:'
-    company: 회사
-    email: '이메일'
-    info: '이 초대를 예상하지 못하셨다면 이 이메일을 무시하셔도 됩니다.'
-    instructions: '아래 버튼을 클릭하여 비밀번호를 설정하고 팀에 참여하세요.'
-    message: 'SolidInvoice에서 %company% 팀에 초대되었습니다.'
-    reminder:
-        expires: 만료일
-        info: '참여를 원하지 않으시면 이 이메일을 무시하셔도 됩니다. 초대는 자동으로 만료됩니다.'
-        instructions: '초대가 만료되기 전에 아래 버튼을 클릭하여 수락하세요.'
-        message: 'SolidInvoice에서 받은 %company% 팀 초대가 곧 만료됩니다.'
-        title: '%company% 팀 초대가 곧 만료됩니다'
-    title: '%company% 팀에 초대되었습니다'
+            id: ID
+            name: 'Client Name'
+            website: Website
+            email: Email
+            vat_number: 'VAT Number'
+        message: 'A new client has been added.'
+        view_client: 'View Client'
 invoice:
-    amount_payable: '결제할 금액'
-    balance: '미결제 잔액'
-    created: 작성일
-    discount: 할인
-    due: '결제 기한'
-    info: '%company%에서 보낸 청구서입니다. 작성일: %created%'
-    line_tax: '항목별 세금'
-    manual_reminder:
-        closing: '거래해 주셔서 감사합니다. 빠른 확인을 부탁드립니다.'
-        heading: '청구서 결제 안내'
-        message: '청구서 %invoice%의 결제를 안내해 드립니다. 아래 청구서 내용을 확인하시고 가능한 한 빨리 결제해 주시기 바랍니다.'
-        subject: '결제 안내: 청구서 %id%'
-        title: '결제 안내'
+    pay_now: 'Pay Now'
+    status:
+        subject: 'Invoice Status Change'
+    status_change:
+        heading: 'An Invoice status has changed'
+        id: Invoice
+        old_status: 'Original Status'
+        new_status: 'New Status'
+        status: Status
+        view_invoice: 'View Invoice'
+        client: Client
+        message: 'An invoice status has been updated.'
+    info: 'You have received an invoice from %company% generated on %created%'
+    amount_payable: 'Amount payable'
+    balance: 'Balance Due'
+    created: Created
+    discount: Discount
+    due: 'Due Date'
+    line_tax: 'Line taxes'
     notification_overdue:
-        alert: '연체로 표시된 청구서'
-        client: 고객
-        due_date: '결제 기한'
-        heading: '청구서 연체 알림'
-        invoice_number: '청구서 번호'
-        message: '결제 기한이 지날 때까지 전액이 결제되지 않아 청구서가 자동으로 연체로 표시되었습니다.'
-        outstanding_balance: '미결제 잔액'
-        status: 상태
-        view_invoice: '청구서 상세 보기'
-    number: '청구서 번호'
+        alert: 'Invoice Marked as Overdue'
+        client: Client
+        due_date: 'Due Date'
+        heading: 'Invoice Overdue Alert'
+        invoice_number: 'Invoice Number'
+        message: 'An invoice has been automatically marked as overdue because the due date has passed without full payment.'
+        outstanding_balance: 'Outstanding Balance'
+        status: Status
+        view_invoice: 'View Invoice Details'
+    number: 'Invoice #'
     overdue:
-        invoice_number: '청구서 번호'
-    pay_now: '지금 결제'
-    payment_method: '결제(%method%)'
-    recurring_created:
-        heading: '정기 청구서에서 새 청구서가 생성되었습니다'
-        message: '정기 청구서에서 새 청구서가 자동으로 생성되었습니다.'
-        subject: '정기 청구서에서 청구서 %id% 생성됨'
-        view_invoice: '청구서 보기'
+        action_required: 'Please take action to settle this invoice at your earliest convenience.'
+        alert: 'Invoice Payment Overdue'
+        amount_due: 'Total Amount'
+        contact_info: 'If you have any questions or believe this notice was sent in error, please contact us immediately.'
+        due_date: 'Original Due Date'
+        heading: 'Payment Overdue Notice'
+        invoice_number: 'Invoice Number'
+        message: 'This invoice is now overdue. Please arrange payment as soon as possible to avoid any late fees or service interruptions.'
+        outstanding_balance: 'Outstanding Balance'
+        view_and_pay: 'View Invoice & Make Payment'
+    payment_method: 'Payment (%method%)'
+    subtotal: Subtotal
+    tax: Tax
+    terms: 'Terms & Conditions'
+    title: 'Invoice %id%'
+    total: Total
+    view:
+        online: 'View this online at %url%'
+    withholding: Withholding
+    test_copy:
+        button: 'Confirm my email'
+        message: "Here's invoice %id% as %client% will get it, with the PDF attached. Confirm your email address and you can send it to them."
+        only_you: 'Only you received this test copy. %client% has not been sent anything.'
+        subject: 'Test copy: invoice %id%'
+        title: 'Test copy of invoice %id%'
+    manual_reminder:
+        closing: 'Thank you for your business. We appreciate your prompt attention to this invoice.'
+        heading: 'Invoice Payment Reminder'
+        message: 'This is a friendly reminder about invoice %invoice%. We kindly ask you to review the invoice details below and arrange payment at your earliest convenience.'
+        subject: 'Payment Reminder: Invoice %id%'
+        title: 'Payment Reminder'
     reminder:
-        amount_due: '결제할 금액'
+        amount_due: 'Amount Due'
         closing:
-            overdue: '빠른 조치를 부탁드립니다.'
-            pre_due: '거래해 주셔서 감사합니다. 기한 내에 결제해 주시면 감사하겠습니다.'
-        contact: '이 청구서에 대해 궁금한 점이나 문의 사항이 있으시면 언제든지 연락해 주세요.'
-        details: '청구서 정보'
+            overdue: 'We appreciate your immediate attention to this matter.'
+            pre_due: 'Thank you for your business. We appreciate prompt payment.'
+        contact: "If you have any questions or concerns about this invoice, please don't hesitate to contact us."
+        details: 'Invoice Details'
         heading:
-            overdue_1: '결제 안내'
-            overdue_14: '긴급: 즉시 조치 필요'
-            overdue_7: '결제 연체'
-            pre_due: '결제 예정 안내'
-        invoice_date: '청구일'
+            overdue_1: 'Payment Reminder'
+            overdue_14: 'Urgent: Immediate Action Required'
+            overdue_7: 'Payment Overdue'
+            pre_due: 'Friendly Reminder'
+        invoice_date: 'Invoice Date'
         message:
-            default: '청구서 %invoice% 관련 안내입니다.'
-            overdue_1: '청구서 %invoice%의 결제 기한은 어제까지였습니다. 이미 결제하셨다면 이 안내를 무시하셔도 됩니다. 아직 결제하지 않으셨다면 빠른 결제를 부탁드립니다.'
+            default: 'This is a reminder about invoice %invoice%.'
+            overdue_1: "Invoice %invoice% became overdue yesterday. If you've already sent payment, please disregard this reminder. Otherwise, we'd appreciate your prompt attention to settle this invoice."
         subject:
-            default: '청구서 결제 안내: %id%'
-            overdue_1: '결제 안내: 청구서 %id%'
-            overdue_14: '긴급: 청구서 %id% - 즉시 조치 필요'
-            overdue_7: '결제 연체: 청구서 %id%'
-            pre_due: '결제 예정 안내: 청구서 %id%'
+            default: 'Invoice Payment Reminder: %id%'
+            overdue_1: 'Payment Reminder: Invoice %id%'
+            overdue_14: 'URGENT: Invoice %id% - Immediate Action Required'
+            overdue_7: 'Payment Overdue: Invoice %id%'
+            pre_due: 'Upcoming Payment Due: Invoice %id%'
         title:
-            default: '청구서 안내'
-            overdue_1: '결제 안내'
-            overdue_14: '긴급: 결제 필요'
-            overdue_7: '결제 연체'
-            pre_due: '결제 예정 안내'
-        view_and_pay: '청구서 확인 및 결제'
+            default: 'Invoice Reminder'
+            overdue_1: 'Payment Reminder'
+            overdue_14: 'Urgent: Payment Required'
+            overdue_7: 'Payment Overdue'
+            pre_due: 'Upcoming Payment Due'
+        view_and_pay: 'View Invoice & Pay'
     reminder_stopped:
         actions:
-            contact: '고객에게 전화나 이메일로 직접 연락하기'
-            heading: '권장 조치'
-            history: '고객의 결제 내역과 계정 상태 확인하기'
-            payment_plan: '필요한 경우 분할 결제 고려하기'
-            services: '서비스를 계속 제공할지 검토하기'
-        days_overdue: '연체 일수'
-        footer: '자동으로 발송된 알림입니다. 직접 보내지 않는 한 이 청구서에 대한 알림 이메일은 더 이상 고객에게 발송되지 않습니다.'
-        heading: '마지막 알림 발송됨 - 직접 확인 필요'
-        message: '청구서 %invoice%에 대한 마지막 자동 결제 알림이 발송되었습니다. 예약된 알림이 모두 발송되었습니다. 미결제 금액을 해결하려면 고객에게 직접 연락하는 것이 좋습니다.'
-        outstanding_amount: '미결제 금액'
-        subject: '청구서 %id% 마지막 알림 발송됨 - 직접 확인 필요'
-        title: '직접 확인 필요'
+            contact: 'Contact the client directly via phone or email'
+            heading: 'Recommended Actions'
+            history: "Review the client's payment history and account status"
+            payment_plan: 'Consider setting up a payment plan if needed'
+            services: 'Evaluate whether further services should be provided'
+        days_overdue: 'Days Overdue'
+        footer: 'This is an automated notification. No further reminder emails will be sent to the client for this invoice unless manually triggered.'
+        heading: 'Final Reminder Sent - Manual Follow-up Required'
+        message: 'The final automated payment reminder has been sent for invoice %invoice%. All scheduled reminders are complete. Manual follow-up is recommended to resolve this outstanding payment.'
+        outstanding_amount: 'Outstanding Amount'
+        subject: 'Final Reminder Sent for Invoice %id% - Manual Follow-up Required'
+        title: 'Manual Follow-up Required'
     schema:
-        view: '청구서 보기'
+        view: 'View invoice'
+    recurring_created:
+        heading: 'A new recurring invoice has been created'
+        message: 'An invoice has been automatically created from a recurring invoice.'
+        subject: 'Invoice %id% was created from a recurring invoice'
+        view_invoice: 'View Invoice'
+payment:
+    description: 'A new payment has been made'
+    capture:
+        subject: 'A Payment has been made'
+    details:
+        amount: Amount
+        currency: Currency
+        invoice: Invoice
+        client: Client
+        status: Status
+        method: 'Payment Method'
+        date: Date
+    notification:
+        message: 'A payment has been received.'
+        subject: 'A Payment has been received'
+    view_invoice: 'View Invoice'
+    receipt:
+        amount_paid: 'Amount paid'
+        balance: 'Balance remaining'
+        info: 'Thank you for your payment. %company% has received %amount% towards invoice #%invoice%.'
+        number: 'Receipt #'
+        reference: Reference
+        subject: 'Payment receipt %number%'
+        title: 'Receipt %number%'
+quote:
     status:
-        subject: '청구서 상태 변경'
+        subject: 'Quote Status Change'
     status_change:
-        client: 고객
-        heading: '청구서 상태가 변경되었습니다'
-        id: 청구서
-        message: '청구서 상태가 변경되었습니다.'
-        new_status: '새 상태'
-        view_invoice: '청구서 보기'
-    subtotal: 소계
-    tax: 세금
-    terms: '거래 조건'
-    test_copy:
-        button: '내 이메일 인증'
-        message: '%client% 고객이 받게 될 청구서 %id%입니다. PDF도 첨부되어 있습니다. 이메일 주소를 인증하면 고객에게 청구서를 보낼 수 있습니다.'
-        only_you: '이 테스트 사본은 본인에게만 발송되었습니다. %client% 고객에게는 아무것도 발송되지 않았습니다.'
-        subject: '테스트 사본: 청구서 %id%'
-        title: '청구서 %id% 테스트 사본'
-    title: '청구서 %id%'
-    total: 합계
-    view:
-        online: '온라인에서 보기: %url%'
-    withholding: 원천징수
-layout:
-    powered_by: 'Powered by'
-    powered_by_cta: '무료로 내 청구서 보내기'
+        heading: 'A Quote status has changed'
+        id: Quote
+        old_status: 'Original Status'
+        new_status: 'New Status'
+        status: Status
+        view_quote: 'View Quote'
+        client: Client
+        message: 'A quote status has been updated.'
+    info: 'You have received a quote from %company% generated on %created%'
+    amount_payable: 'Amount payable'
+    created: Created
+    discount: Discount
+    expires: Expires
+    number: 'Quote #'
+    subtotal: Subtotal
+    tax: Tax
+    terms: 'Terms & Conditions'
+    title: 'Quote %id%'
+    total: Total
+    view: 'View Quote'
+    withholding: Withholding
+    schema:
+        view: 'View quote'
+reset_password:
+    subject: 'Reset your password for %username%'
+    message_text: "A password reset was requested for user %username%.\n\nIf you did not request your password to be reset, you can safely ignore this message.\n\nTo reset your password, please copy and paste the below link in your browser\n\n%confirmationUrl%\n"
+    message_html: "A password reset was requested for user <strong>%username%</strong>.\n\nIf you did not request your password to be reset, you can safely ignore this message.\n\nTo reset your password, please follow the link below\n"
+    button_text: 'Reset Password'
+    alternative: "If the button above doesn't work, copy and paste this link into your browser:"
+    expires: 'This link will expire in %resetTimestamp%.'
+    security: "If you didn't request a password reset, you can safely ignore this email. Your password won't be changed."
+invitation:
+    accept: 'Accept Invitation'
+    alternative: "If the button above doesn't work, copy and paste this link into your browser:"
+    company: Company
+    email: 'Your Email'
+    info: "If you weren't expecting this invitation, you can safely ignore this email."
+    instructions: 'Click the button below to set your password and join the team.'
+    message: 'You have been invited to join %company% on SolidInvoice.'
+    reminder:
+        expires: Expires
+        info: 'If you no longer wish to join, you can safely ignore this email and the invitation will expire automatically.'
+        instructions: 'Click the button below to accept your invitation before it expires.'
+        message: 'Your invitation to join %company% on SolidInvoice expires soon.'
+        title: 'Your invitation to join %company% is about to expire'
+    title: 'Invitation to join %company%'
+Confirm: __Confirm
+email:
+    confirmation:
+        alternative: "If the button above doesn't work, copy and paste this link into your browser:"
+        button: 'Confirm Email Address'
+        message: 'Please confirm your email address by clicking the button below. This helps us ensure the security of your account.'
+        security: "If you didn't create an account, you can safely ignore this email."
+        title: 'Please confirm your email address'
 notification:
-    preferences: '알림 환경설정'
-    sent_for: '%company% 관련 알림입니다.'
+    preferences: 'Notification Preferences'
+    settings:
+        info: 'You can update your notification settings'
+        link: here
+    sent_for: 'You are receiving this notification for %company%.'
 onboarding:
-    coupon:
-        desc: '첫 3개월 동안 %percent%% 할인됩니다. 체험 종료일인 %date% 전에 결제할 때 이 코드를 입력하세요.'
-        heading: '할인 코드'
-    feedback:
-        cta: '의견 보내기'
-        eyebrow: '간단한 질문'
-        heading: 'SolidInvoice를 사용해 보니 어떠신가요?'
-        lede: 'SolidInvoice를 사용하신 지 어느 정도 되었습니다. 좋았던 점, 불편한 점, 필요한 기능에 대해 들려주세요.'
-        note: '5분 정도 걸립니다. 모든 질문은 선택사항이며 익명으로 진행됩니다.'
-        ps: '의견을 보내고 싶을 때는 언제든지 사용자 메뉴에서 "의견 보내기"를 클릭하세요.'
-        subject: 'SolidInvoice를 사용해 보니 어떠신가요?'
-    footer:
-        reason: 'SolidInvoice에 가입하셔서 이 이메일을 보내드립니다.'
-        tagline: '프리랜서와 소규모 사업자를 위한 청구 서비스'
-    send_first_invoice:
-        cta: '첫 청구서 만들기'
-        eyebrow: '첫 청구서'
-        heading: '첫 청구서를 만드는 데 2분이면 됩니다.'
-        included_body: '항목, 세금, 할인, 반복 일정, 결제 기한이 모두 기본으로 제공됩니다. 결제 수단을 추가하면 고객에게 ''지금 결제'' 버튼도 표시됩니다.'
-        included_heading: '별도 설정 없이 모든 청구서에 포함됩니다'
-        lede: '고객을 선택하고 항목을 추가한 다음 보내기를 클릭하세요. 아직 고객이 없다면 청구서 작성 화면에서 바로 추가할 수 있습니다. 서식, 발송, 추적은 SolidInvoice가 처리합니다.'
+    add_first_client:
+        cta: 'Add your first client'
+        eyebrow: 'Step 1 · Your first client'
+        heading: "No client, no invoice. Let's fix that."
+        lede: 'Your client list is where everything starts. Add one client and you can immediately create quotes, invoices, and track every payment they owe — all in one place.'
         mock:
-            billed_to: '공급받는 자'
+            client1:
+                name: 'Northbeam Design Studio'
+                sub: 'hello@northbeam.co · 3 invoices'
+            client2:
+                name: 'Maple & Knox LLC'
+                sub: 'billing@mapleknox.com · 1 invoice'
+            empty:
+                name: 'Your next client appears here'
+                sub: 'name, email, and billing address'
+            header: 'Your clients'
+            url: solidinvoice.app/clients
+        needs:
+            1: 'Client name or company name'
+            2: 'An email address for invoices'
+            3: 'Billing currency'
+        needs_heading: "What you'll need"
+        needs_intro: 'Three fields to get started. You can fill in the rest later.'
+        subject: 'Add your first client — 60 seconds to get started'
+    customize_logo:
+        after_brand: 'Your Studio'
+        after_label: After
+        before_label: Before
+        cta: 'Brand your invoices'
+        eyebrow: 'Step 5 · Make it yours'
+        heading: 'Your logo. Your brand. Your invoices.'
+        lede: 'Clients judge professionalism before they read a single line item. A branded invoice — your logo, your name — signals that you run a real business.'
+        ps: 'on the paid plan, you can disable SolidInvoice branding in Settings — your clients will see only your name.'
+        step:
+            1:
+                desc: 'PNG, SVG, or JPG. Appears on every invoice and quote you send.'
+                title: 'Upload your logo'
+            2:
+                desc: 'Customize the name clients see when your invoices land in their inbox.'
+                title: 'Set your sender name'
+        steps_heading: 'Two things to customize'
+        subject: 'Put your brand on your invoices'
+    footer:
+        reason: "You're receiving this because you signed up for SolidInvoice."
+        tagline: 'Invoicing for freelancers and small businesses.'
+    recurring_billing:
+        after:
+            1: 'Automatic invoices sent on your schedule'
+            2: 'Dashboard shows every outstanding amount'
+            3: 'Reminders sent automatically on your behalf'
+        after_heading: 'With SolidInvoice'
+        before:
+            1: 'Manual invoicing every billing cycle'
+            2: 'Tracking who owes what in a spreadsheet'
+            3: 'Chasing late payments yourself'
+        before_heading: 'Without recurring billing'
+        compare_heading: 'Stop doing this manually'
+        cta: 'Set up recurring billing'
+        eyebrow: 'Step 4 · Recurring billing'
+        heading: 'Your best clients pay you every month. Automate it.'
+        how:
+            1: 'Create an invoice and mark it as recurring — set the frequency and start date.'
+            2: 'SolidInvoice sends it automatically on schedule. Your client receives it and pays it.'
+            3: 'Enable reminders and overdue invoices get followed up automatically — no chasing required.'
+        how_heading: 'How it works'
+        lede: 'Create an invoice once and SolidInvoice sends it automatically on your schedule. Set up payment reminders and overdue invoices get followed up — without you lifting a finger.'
+        ps: "even one recurring client makes this worth doing — you'll save hours every month."
+        subject: 'Set up once, get paid every month'
+    send_first_invoice:
+        cta: 'Create your first invoice'
+        eyebrow: 'Your first invoice'
+        heading: 'Your first invoice takes about two minutes.'
+        included_body: "Line items, taxes, discounts, recurring schedules, and due dates — built in. Add a payment method and your client gets a 'Pay now' button too."
+        included_heading: 'Included on every invoice, nothing extra to configure'
+        lede: 'Pick your client, add a line item, hit Send. No client yet? Add one right on the invoice form. SolidInvoice handles the formatting, delivery, and tracking.'
+        mock:
+            billed_to: 'Billed to'
             client_email: hello@northbeam.co
             client_name: 'Northbeam Design Studio'
-            col_amount: 금액
-            col_desc: 설명
-            col_qty: 수량
-            col_rate: 단가
-            due: 결제 기한
-            due_date: '2026년 5월 8일'
-            due_terms: '14일 이내'
-            item1: '브랜드 아이덴티티 · 사전 조사'
-            item2: '로고 디자인 및 수정'
-            label: 청구서
-            status_sent: 발송됨
-            total_due: '총 결제 금액'
-        ps: '보내기를 클릭하기 전까지 청구서는 초안으로 유지됩니다. 고객은 발송된 청구서만 볼 수 있습니다.'
-        subject: '첫 청구서, 2분이면 됩니다'
+            col_amount: Amount
+            col_desc: Description
+            col_qty: Qty
+            col_rate: Rate
+            due: Due
+            due_date: 'May 8, 2026'
+            due_terms: 'Net 14 days'
+            item1: 'Brand identity · discovery'
+            item2: 'Logo design & revisions'
+            label: Invoice
+            status_sent: Sent
+            total_due: 'Total due'
+        ps: "a draft stays a draft until you press Send. Your client only sees the invoice once it's sent."
+        subject: 'Your first invoice takes 2 minutes'
     signature:
-        greeting: 'SolidInvoice에서 만나요!'
-        team: '— SolidInvoice 팀'
+        greeting: 'See you inside,'
+        team: '— The SolidInvoice team'
     trial_about_to_end:
-        charged:
-            body: '워크스페이스는 중단 없이 계속 사용할 수 있습니다. %date% 전에 요금제를 변경하거나 해지하면 요금이 청구되지 않습니다.'
-            cta: '요금제 확인'
-            eyebrow: '알림 · 결제 예정'
-            heading: '등록된 카드로 %date%에 요금이 결제됩니다.'
-            lede: '{1}%plan% 요금제 체험이 내일 종료되며, 등록하신 카드로 %date%에 요금이 결제됩니다.|]1,Inf[%plan% 요금제 체험이 %days%일 후에 종료되며, 등록하신 카드로 %date%에 요금이 결제됩니다.'
-            subject: '등록된 카드로 %date%에 요금이 결제됩니다'
+        body_intro: 'Subscribing takes about 30 seconds. Your workspace picks up exactly where it left off — nothing is archived, nothing is hidden.'
         cta:
-            upgrade: '%plan% 요금제 유지'
-        days_label: '남은 일수'
-        eyebrow: '알림 · 체험 종료 예정'
-        fine_print: '결제나 이후 절차에 대해 궁금한 점이 있으신가요? 이 이메일에 회신해 주세요. 모든 이메일을 직접 읽습니다.'
-        heading: '{1}체험이 내일 종료됩니다.|]1,Inf[체험이 %days%일 후에 종료됩니다.'
-        keep:
-            1: '고객, 청구서, 결제 내역은 그대로 유지'
-            2: '활성 고객 최대 3명, 청구서 무제한'
-            3: '고객이 카드로 결제할 수 있는 온라인 결제'
-        keep_heading: 'Free 요금제에서 계속 사용할 수 있는 기능'
-        lede: '%date%에 계정이 Free 요금제로 전환됩니다. 삭제되는 데이터는 없으며 청구서도 계속 보낼 수 있습니다.'
-        paid:
-            1: '활성 고객 4명 이상'
-            2: '원하는 일정으로 발행되는 정기 청구서'
-            3: '연체된 청구서 자동 알림'
-            4: '한 계정에서 팀원과 함께 작업'
-            5: 'SolidInvoice 바닥글 없이 내 브랜드 사용'
-        paid_heading: '%plan% 요금제에서 추가되는 기능'
-        subject: '{1}체험이 내일 종료됩니다. 계속 사용할 수 있는 기능을 확인하세요|]1,Inf[체험이 %days%일 후에 종료됩니다. 계속 사용할 수 있는 기능을 확인하세요'
-        trial_ends: '체험 종료일 <b style="color: #475569;">%date%</b>'
+            upgrade: 'Stay on %plan%'
+        days_label: 'Days remaining'
+        eyebrow: 'Heads up · Trial ending'
+        fine_print: 'Questions about billing or what to expect? Reply to this email — we read every one.'
+        heading: 'Your trial ends tomorrow.|Your trial ends in %days% days.'
+        if_not:
+            1: "Your account locks — you won't be able to log in or access any data."
+            2: "Pending invoices won't be delivered. Recurring billing pauses."
+            3: 'Clients can still pay existing invoices via their direct payment links.'
+            4: 'Reactivate any time — everything restores immediately on subscription.'
+        if_not_heading: 'What happens when your trial ends'
+        lede: 'On %date% your account moves to the Free plan. Nothing is deleted, and you can keep invoicing.'
+        ps: 'use code <b>%coupon_code%</b> at checkout for %percent%% off your first three months. Offer expires when your trial does.'
+        subject: "Your trial ends tomorrow. Here's what you keep|Your trial ends in %days% days. Here's what you keep"
+        trial_ends: 'Trial ends <b style="color: #475569;">%date%</b>'
         usage:
-            clients: '추가한 고객'
-            collected: '결제된 청구서'
-            invoices: '보낸 청구서'
-        usage_heading: '지금까지의 이용 현황'
+            clients: 'Clients added'
+            collected: 'Invoices paid'
+            invoices: 'Invoices sent'
+        usage_heading: 'Your workspace so far'
+        charged:
+            body: 'Your workspace carries on without a break. To change plan or cancel, do it before %date% and nothing is charged.'
+            cta: 'Review your plan'
+            eyebrow: 'Heads up · Upcoming charge'
+            heading: 'Your card will be charged on %date%.'
+            lede: 'Your %plan% trial ends tomorrow, and the card you added is charged on %date%.|Your %plan% trial ends in %days% days, and the card you added is charged on %date%.'
+            subject: 'Your card will be charged on %date%'
+        keep:
+            1: 'Your clients, invoices and payment history, exactly as they are'
+            2: 'Unlimited invoices for up to 3 active clients'
+            3: 'Online payments, so your clients can still pay by card'
+        keep_heading: 'What you keep on Free'
+        paid:
+            1: 'More than 3 active clients'
+            2: 'Recurring invoices on any schedule'
+            3: 'Automatic reminders for overdue invoices'
+            4: 'Team members on one account'
+            5: 'Your own branding, without the SolidInvoice footer'
+        paid_heading: 'What %plan% adds'
     turn_invoices_into_payments:
         callout:
-            sub: '결제가 쉬우면 고객도 빨리 결제합니다.'
-            title: '온라인 결제를 제공하는 청구서는 계좌 이체만 가능한 청구서보다 훨씬 빨리 결제됩니다'
-        cta: '결제 수단 연결'
-        eyebrow: '청구서 발송됨'
-        heading: '첫 청구서를 보냈습니다. 이제 카드 결제도 받아 보세요.'
+            sub: 'When paying is easy, clients pay. Make it easy.'
+            title: 'Invoices with an online payment option get paid significantly faster than bank-transfer-only invoices'
+        cta: 'Connect a payment method'
+        eyebrow: 'Invoice sent'
+        heading: 'Your first invoice is out. Now let them pay by card.'
         how:
-            1: '설정 → 결제 수단으로 이동하여 Stripe 또는 PayPal을 연결하세요(30초).'
-            2: '보내는 모든 청구서에 ''지금 결제'' 버튼이 자동으로 포함됩니다.'
-            3: '고객이 결제하면 바로 알림을 받습니다. 청구서 상태는 <b style="color: #2e963a;">결제 완료</b>로 바뀝니다.'
-        how_heading: '작동 방식'
-        lede: 'Stripe나 PayPal을 한 번만 연결하면 보내는 모든 청구서에 ''지금 결제'' 버튼이 추가됩니다. 고객은 어떤 기기에서든 몇 초 만에 결제할 수 있으며, 결제가 완료되는 즉시 알림을 받습니다.'
+            1: 'Go to Settings → Payment methods and connect Stripe or PayPal (30 seconds).'
+            2: "Every invoice you send automatically includes a 'Pay now' button."
+            3: 'Your client pays. You''re notified immediately. Invoice status flips to <b style="color: #2e963a;">Paid</b>.'
+        how_heading: 'How it works'
+        lede: "Connect Stripe or PayPal once and every invoice you send gets a 'Pay now' button. Your client pays from any device in seconds — you're notified the moment it goes through."
         method:
-            bank: 은행
-            cards: 카드
-            eu_bank: 'EU 은행'
-            wallet: 전자지갑
-        ps: 'SolidInvoice는 별도의 수수료를 받지 않습니다. Stripe나 PayPal에서 부과하는 수수료만 내면 됩니다.'
-        subject: '청구서를 보냈습니다. 이제 카드 결제도 받아 보세요'
+            bank: Bank
+            cards: Cards
+            eu_bank: 'EU bank'
+            wallet: Wallet
+        ps: 'SolidInvoice adds zero fees on top of your payment provider. You pay only what Stripe or PayPal charge.'
+        subject: 'Invoice sent. Now let them pay by card'
     upgrade_offer:
-        cta: '%percent%% 할인받기'
-        eyebrow: '특별 혜택'
-        fine_print: '언제든지 해지할 수 있습니다. 예상치 못한 추가 요금은 없습니다.'
-        heading: '체험이 끝나기 전에 %plan% 요금제 %percent%% 할인을 받으세요.'
-        lede: '체험이 %date%에 종료되면 계정이 Free 요금제로 전환됩니다. 모든 기능을 계속 사용하고 싶다면 이 코드로 할인을 받으세요.'
-        per: '/월'
-        ps: 'Free 요금제로 충분하다면 아무것도 하지 않아도 됩니다. 고객과 청구서는 그대로 유지됩니다.'
-        subject: '체험 종료 전 특별 혜택: %plan% 요금제 %percent%% 할인'
-    verify:
-        body: '%email% 주소로 인증 링크를 보냈습니다. 링크를 클릭하기 전까지는 청구서 초안만 작성할 수 있고 보낼 수는 없습니다.'
-        cta: '내 이메일 인증'
-        eyebrow: '한 단계 남음'
-        title: '청구서를 보내려면 이메일을 인증하세요'
-        why: '고객에게 청구서를 보내기 전에 모든 신규 계정의 이메일 주소를 인증합니다. SolidInvoice가 가짜 청구서 발송에 악용되는 것을 막기 위한 절차이며, 클릭 한 번이면 됩니다.'
-        wrong_address: '주소가 잘못되었나요? 프로필에서 주소를 변경한 다음 SolidInvoice 배너에 있는 링크를 클릭하여 인증 이메일을 다시 받으세요.'
-    verify_email_final_reminder:
-        heading: '클릭 한 번이면 청구서를 보낼 수 있습니다.'
-        lede: '며칠이 지났지만 아직 %email% 주소가 인증되지 않아 고객에게 청구서나 견적서를 보낼 수 없습니다.'
-        subject: '이메일을 인증해야 청구서를 보낼 수 있습니다'
-    verify_email_reminder:
-        heading: '이메일을 인증하고 첫 청구서를 보내세요.'
-        lede: '계정이 준비되었습니다. %email% 주소만 인증하면 고객에게 첫 청구서를 보낼 수 있습니다.'
-        subject: '청구서를 보내려면 이메일을 인증하세요'
-    welcome:
-        closing: '첫 청구서부터 만들어 보세요. 몇 분이면 됩니다.'
-        cta: '첫 청구서 만들기'
-        eyebrow: '계정이 준비되었습니다'
+        coupon_desc: '%percent%% off your first three months. Enter this code at checkout.'
+        coupon_heading: 'Your discount code'
+        cta: 'Claim my %percent%% off'
+        eyebrow: 'A gift for you'
         feature:
+            1: 'Unlimited clients and invoices'
+            2: 'Recurring billing on any schedule'
+            3: 'Automatic payment reminders'
+            4: 'Online payments via your own Stripe or PayPal account'
+            5: 'Multiple team members on one account'
+            6: 'Backups, updates, and SolidInvoice branding removed from your invoices'
+        fine_print: 'Cancel anytime. No surprise fees.'
+        heading: "Here's %percent%% off %plan%, before your trial ends."
+        lede: "Your trial ends on %date%, and your account then moves to the Free plan. If you'd like to keep everything, here's a code that makes it cheaper."
+        per: '/ month'
+        ps: "if Free is enough for you, there's nothing to do. Your clients and invoices stay where they are."
+        subject: 'A gift before your trial ends: %percent%% off %plan%'
+    welcome:
+        closing: 'Your first invoice is the best place to start. It takes a few minutes.'
+        cta: 'Create your first invoice'
+        eyebrow: 'Your account is ready'
+        feature:
+            clients:
+                desc: 'The foundation. Name, email, currency — takes sixty seconds.'
+                title: 'Add your first client'
             dashboard:
-                desc: '대시보드에서 미결제, 연체, 결제 완료된 금액을 확인할 수 있습니다.'
-                title: '받을 금액을 한눈에 확인'
+                desc: 'Your dashboard shows what is outstanding, what is overdue and what has been paid.'
+                title: 'See who owes you'
             invoices:
-                desc: '청구서를 작성하면서 고객을 바로 추가할 수 있습니다. 항목, 세금, 결제 기한도 기본으로 제공됩니다.'
-                title: '첫 청구서 보내기'
+                desc: 'Add your client as you go. Line items, tax and a due date are all built in.'
+                title: 'Send your first invoice'
             payments:
-                desc: 'Stripe나 PayPal을 연결하면 고객이 청구서에서 바로 카드로 결제할 수 있습니다.'
-                title: '온라인으로 결제받기'
+                desc: 'Connect Stripe or PayPal and your clients can pay by card straight from the invoice.'
+                title: 'Get paid online'
             quotes:
-                desc: '견적서를 먼저 보내세요. 고객이 수락하면 청구서로 전환됩니다.'
-                title: '청구 전에 견적 보내기'
-        heading: '%name%님, 반갑습니다.'
-        intro: '많은 분들이 여기서부터 시작합니다:'
-        lede: '계정 설정이 완료되어 바로 사용할 수 있습니다.'
-        ps: '궁금한 점이 있으면 이 이메일에 회신해 주세요. 담당자가 직접 답변해 드립니다.'
-        subject: 'SolidInvoice 계정이 준비되었습니다'
-payment:
-    description: '새 결제가 이루어졌습니다'
-    details:
-        amount: 금액
-        client: 고객
-        date: 날짜
-        invoice: 청구서
-        method: '결제 수단'
-        status: 상태
-    notification:
-        message: '결제를 받았습니다.'
-        subject: '결제를 받았습니다'
-    receipt:
-        amount_paid: '결제한 금액'
-        balance: '남은 금액'
-        info: '결제해 주셔서 감사합니다. %company%에서 청구서 #%invoice% 결제 금액 %amount%의 수령을 확인했습니다.'
-        number: '영수증 번호'
-        reference: 참조 번호
-        subject: '결제 영수증 %number%'
-        title: '영수증 %number%'
-    view_invoice: '청구서 보기'
-quote:
-    amount_payable: '결제할 금액'
-    created: 작성일
-    discount: 할인
-    expires: 만료일
-    info: '%company%에서 보낸 견적서입니다. 작성일: %created%'
-    number: '견적서 번호'
-    schema:
-        view: '견적서 보기'
-    status:
-        subject: '견적서 상태 변경'
-    status_change:
-        client: 고객
-        heading: '견적서 상태가 변경되었습니다'
-        id: 견적서
-        message: '견적서 상태가 변경되었습니다.'
-        new_status: '새 상태'
-        view_quote: '견적서 보기'
-    subtotal: 소계
-    tax: 세금
-    terms: '거래 조건'
-    title: '견적서 %id%'
-    total: 합계
-    view: '견적서 보기'
-    withholding: 원천징수
-reset_password:
-    alternative: '위 버튼이 작동하지 않으면 이 링크를 복사하여 브라우저에 붙여넣으세요:'
-    button_text: '비밀번호 재설정'
-    expires: '이 링크는 %resetTimestamp% 후에 만료됩니다.'
-    message_html: "<strong>%username%</strong> 계정의 비밀번호 재설정 요청을 받았습니다.\n\n비밀번호 재설정을 요청하지 않았다면 이 메시지를 무시해도 됩니다.\n\n비밀번호를 재설정하려면 아래 링크를 클릭하세요\n"
-    security: '비밀번호 재설정을 요청하지 않았다면 이 이메일을 무시해도 됩니다. 비밀번호는 변경되지 않습니다.'
-    subject: '%username% 계정의 비밀번호를 재설정하세요'
+                desc: 'Send a quote first. When your client accepts it, it becomes an invoice.'
+                title: 'Quote before you bill'
+        heading: 'Good to have you, %name%.'
+        intro: "Here's where most people start:"
+        lede: 'Your account is set up and ready to use.'
+        ps: 'questions? Just reply to this email. A real person answers.'
+        subject: 'Your SolidInvoice account is ready'
+    feedback:
+        cta: 'Share your feedback'
+        eyebrow: 'Quick question'
+        heading: 'How is SolidInvoice working for you?'
+        lede: "You've had some time with SolidInvoice now. We'd love to hear what works, what gets in your way, and what's missing."
+        note: 'It takes about 5 minutes. Every question is optional and the form is anonymous.'
+        ps: 'the form is always one click away under "Share feedback" in your user menu.'
+        subject: 'How is SolidInvoice working for you?'
+    coupon:
+        desc: '%percent%% off your first three months. Enter this code at checkout before %date%, when your trial ends.'
+        heading: 'Your discount code'
+    verify:
+        body: 'We sent a confirmation link to %email%. Until you click it, invoices can be drafted but not sent.'
+        cta: 'Confirm my email'
+        eyebrow: 'One step left'
+        title: 'Confirm your email to start sending invoices'
+        why: 'We ask every new account to confirm its address before invoices go out to clients. It keeps SolidInvoice from being used to send fake invoices, and it takes one click.'
+        wrong_address: 'Wrong address? Change it under your profile, then use the resend link on the banner inside SolidInvoice.'
+    verify_email_final_reminder:
+        heading: 'Your invoices are waiting on one click.'
+        lede: "It's been a few days and %email% still isn't confirmed, so nothing you create can be sent to a client yet."
+        subject: "Your invoices can't go out until you confirm your email"
+    verify_email_reminder:
+        heading: 'Confirm your email to send your first invoice.'
+        lede: 'Your account is ready. The last step before your first invoice can reach a client is confirming %email%.'
+        subject: 'Confirm your email to send invoices'
+powered_by: 'Powered by'
 trial_downgraded:
-    closing: 'Free 요금제에 포함된 기능이 궁금하신가요? 이 이메일에 회신하시면 도와드리겠습니다.'
-    cta: '유료 요금제 비교'
-    greeting: '안녕하세요.'
-    heading: '이제 Free 요금제를 사용합니다'
-    intro: 'SolidInvoice 체험 기간이 끝나 계정이 Free 요금제로 전환되었습니다. 고객, 청구서, 결제 내역은 모두 그대로 있으며 지금도 청구서를 계속 보낼 수 있습니다.'
+    closing: "Questions about what Free includes? Reply to this email and we'll help."
+    cta: 'Compare paid plans'
+    greeting: 'Hi there,'
+    heading: "You're on the Free plan now"
+    intro: 'Your SolidInvoice trial has ended, so we moved your account to the Free plan. Your clients, invoices and payment history are all still here, and you can keep sending invoices today.'
     keep:
-        clients: '활성 고객 최대 3명'
-        heading: 'Free 요금제에 포함된 기능'
-        invoices: '무제한 청구서'
-        payments: '고객이 청구서에서 바로 결제할 수 있는 온라인 결제'
+        clients: 'Up to 3 active clients'
+        heading: 'Included on Free'
+        invoices: 'Unlimited invoices'
+        payments: 'Online payments, so clients can pay straight from the invoice'
     lost:
-        branding: '청구서에서 "Powered by SolidInvoice" 바닥글 제거'
-        clients: '활성 고객 4명 이상'
-        heading: '유료 요금제가 필요한 기능'
-        recurring: '정기 청구서'
-        reminders: '자동 결제 알림'
-        seats: '팀원 초대'
-    subject: '체험이 종료되어 Free 요금제로 전환되었습니다'
-    upsell: '업그레이드는 1분이면 끝나며, 지금까지 만든 데이터는 모두 그대로 유지됩니다.'
+        branding: 'Removing the "Powered by SolidInvoice" footer from your invoices'
+        clients: 'More than 3 active clients'
+        heading: 'Needs a paid plan'
+        recurring: 'Recurring invoices'
+        reminders: 'Automatic payment reminders'
+        seats: 'Inviting team members'
+    subject: "Your trial has ended, and you're on the Free plan"
+    upsell: 'Upgrading takes about a minute, and everything you have already created comes with you.'
+powered_by_cta: 'Send your own invoices free'
+export:
+    ready:
+        subject: 'Your data export is ready'
+layout:
+    powered_by: 'Powered by'
+    powered_by_cta: 'Send your own invoices free'

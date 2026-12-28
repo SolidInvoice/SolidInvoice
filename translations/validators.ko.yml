@@ -1,123 +1,185 @@
+'This is not a valid IP address.': 'This value is not a valid IP address.'
+'No temporary folder was configured in php':
+    ini.: 'No temporary folder was configured in php.ini, or the configured folder does not exist.'
+'This is not a valid International Bank Account Number (IBAN).': 'This value is not a valid International Bank Account Number (IBAN).'
+'This is not a valid Business Identifier Code (BIC).': 'This value is not a valid Business Identifier Code (BIC).'
+'This is not a valid UUID.': 'This value is not a valid UUID.'
+'Please enter a valid birthdate.': 'This value is not a valid birthdate.'
+'Please select a valid color.': 'This value is not a valid color.'
+'Please select a valid country.': 'This value is not a valid country.'
+'Please select a valid currency.': 'This value is not a valid currency.'
+'Please choose a valid date interval.': 'This value is not a valid date interval.'
+'Please enter a valid date and time.': 'This value is not a valid date and time.'
+'Please enter a valid date.': 'This value is not a valid date.'
+'Please select a valid file.': 'This value is not a valid file.'
+'Please enter an integer.': 'This value is not a valid integer.'
+'Please select a valid language.': 'This value is not a valid language.'
+'Please select a valid locale.': 'This value is not a valid locale.'
+'Please enter a valid money amount.': 'This value is not a valid money amount.'
+'Please enter a number.': 'This value is not a valid number.'
+'Please enter a percentage value.': 'This value is not a valid percentage.'
+'Please enter a valid time.': 'This value is not a valid time.'
+'Please select a valid timezone.': 'This value is not a valid timezone.'
+'Please enter a valid URL.': 'This value is not a valid URL.'
+'Please enter a valid search term.': 'This value is not a valid search term.'
+'Please provide a valid phone number.': 'This value is not a valid phone number.'
+'Please enter a valid email address.': 'This value is not a valid email address.'
+'Please select a valid option.': 'This value is not a valid option.'
+'Please select a valid range.': 'This value is not a valid range.'
+'Please enter a valid week.': 'This value is not a valid week.'
+'Please enter a valid UUID.': 'This value is not a valid UUID.'
+validator:
+    credit_card:
+        invalidDate: 'This value should be a valid date.'
 client:
     constraint:
         contacts:
-            min: '이 고객에게 연락처를 하나 이상 추가해야 합니다'
-        plan_limit: '현재 요금제에서 허용되는 최대 고객 수에 도달했습니다.'
-        unique_name: '이름이 "{{ value }}"인 고객이 이미 있습니다.'
+            min: 'You need to add at least one contact to this client'
+        currency_code:
+            exact_length: 'Currency code must be exactly {{ limit }} characters long.'
+        unique_name: 'A client with the name "{{ value }}" already exists.'
+        plan_limit: 'You have reached the maximum number of clients allowed on your current plan.'
 core:
+    constraint:
+        application_url_host: 'This domain is reserved for the default application URL.'
+    custom_field:
+        field_key: 'Field key must start with a lowercase letter and contain only lowercase letters, digits, and underscores.'
+        similar_label: 'A custom field with a similar label already exists for the selected target.'
+        unique_label: 'A custom field with this label already exists for the selected target.'
+        options_required: 'At least one option is required for select fields.'
+        visibility_not_supported: 'Visibility only applies to invoice and quote custom fields.'
+        visibility_required: 'Visibility is required for invoice and quote custom fields.'
     company:
         name:
-            max_length: '회사 이름은 {{ limit }}자를 넘을 수 없습니다.'
-            min_length: '회사 이름은 {{ limit }}자 이상이어야 합니다.'
-            no_url: '회사 이름에는 웹사이트 주소를 포함할 수 없습니다.'
-            not_blank: '회사 이름을 입력하세요.'
-            too_many_digits: '회사 이름에는 숫자를 5개까지만 사용할 수 있습니다.'
-    constraint:
-        application_url_host: '기본 애플리케이션 URL에 예약된 도메인입니다.'
-    custom_field:
-        field_key: '필드 키는 영문 소문자로 시작해야 하며 영문 소문자, 숫자, 밑줄만 포함할 수 있습니다.'
-        options_required: '선택 필드에는 옵션이 하나 이상 필요합니다.'
-        similar_label: '선택한 대상에 이름이 비슷한 사용자 지정 필드가 이미 있습니다.'
-        unique_label: '선택한 대상에 이름이 같은 사용자 지정 필드가 이미 있습니다.'
-        visibility_not_supported: '표시 범위는 청구서와 견적서의 사용자 지정 필드에만 적용됩니다.'
-        visibility_required: '청구서와 견적서의 사용자 지정 필드에는 표시 범위를 지정해야 합니다.'
+            max_length: 'The company name cannot be longer than {{ limit }} characters.'
+            min_length: 'The company name must be at least {{ limit }} characters.'
+            not_blank: 'Please enter a company name.'
+            no_url: 'The company name cannot contain a website address.'
+            too_many_digits: 'The company name cannot contain more than 5 digits.'
     image_upload:
-        invalid_image: '업로드한 파일이 올바른 이미지가 아닙니다.'
-        invalid_mime_type: 'JPEG, PNG, GIF 또는 WebP 이미지만 업로드할 수 있습니다.'
-document:
-    mark_sent:
-        channel_email: '문서를 이메일로 보내려면 send 엔드포인트를 사용하세요.'
-    send:
-        no_recipients: '받을 사람이 없습니다. 이메일 주소가 있는 연락처를 추가하세요.'
-        unknown_contact: '이 문서의 고객에게 등록된 연락처가 아닙니다.'
+        invalid_image: 'The uploaded file is not a valid image.'
+        invalid_mime_type: 'The uploaded file must be a JPEG, PNG, GIF or WebP image.'
 install:
     database:
         driver:
-            not_blank: '데이터베이스 드라이버를 선택하세요.'
+            not_blank: 'Please select a database driver.'
     requirements:
-        not_met: '시스템이 SolidInvoice 실행을 위한 최소 요구사항을 충족하지 않습니다. 아래 문제를 해결하세요.'
+        not_met: 'Your system does not meet the minimum requirements to run SolidInvoice. Please fix the issues listed below.'
     user_account:
         email:
-            not_blank: '이메일을 입력하세요'
+            not_blank: 'Please enter an email'
         first_name:
-            not_blank: '이름을 입력하세요'
+            not_blank: 'Please enter a first name'
         last_name:
-            not_blank: '성을 입력하세요'
+            not_blank: 'Please enter a last name'
         locale:
-            not_blank: '언어를 선택하세요'
+            not_blank: 'Please select a locale'
         password:
-            not_blank: '안전한 비밀번호를 입력하세요'
+            not_blank: 'You must enter a secure password'
 invoice:
-    invoice_id:
-        unique: '이미 사용 중인 청구서 번호입니다.'
     lines:
-        min: '청구서에 항목을 하나 이상 추가해야 합니다'
-    plan_limit: '현재 요금제에서 이번 달에 만들 수 있는 최대 청구서 수에 도달했습니다.'
+        min: 'You need to add at least 1 line to the Invoice'
     users:
-        min: '이 청구서를 받을 사람을 선택하세요. 고객에게 연락처가 없다면 이메일 주소가 있는 연락처를 추가하세요.'
+        min: 'Choose who gets this invoice. If the client has no contacts yet, add one with an email address.'
+    plan_limit: 'You have reached the maximum number of invoices allowed on your current plan this month.'
+    invoice_id:
+        unique: 'This invoice number is already in use.'
 notification:
     constraint:
         transport_setting:
-            unique_name: '이미 사용 중인 이름입니다'
-payment:
-    amount:
-        greater_than_zero: '{{ compared_value }}보다 큰 값을 입력하세요.'
-product:
-    price:
-        negative: '가격은 0보다 작을 수 없습니다.'
-        too_large: '가격이 너무 큽니다. 소수점 앞은 최대 13자리까지 입력할 수 있습니다.'
-        too_many_decimals: '가격은 소수점 이하 6자리까지 입력할 수 있습니다.'
-    quantity:
-        not_positive: '수량은 0보다 커야 합니다.'
-        too_large: '수량이 너무 큽니다. 소수점 앞은 최대 14자리까지 입력할 수 있습니다.'
+            unique_name: 'The name is already in use'
 quote:
     lines:
-        min: '견적서에 항목을 하나 이상 추가해야 합니다'
-    quote_id:
-        unique: '이미 사용 중인 견적서 번호입니다.'
+        min: 'You need to add at least 1 line to the Quote'
     users:
-        min: '이 견적서를 받을 사람을 선택하세요. 고객에게 연락처가 없다면 이메일 주소가 있는 연락처를 추가하세요.'
+        min: 'Choose who gets this quote. If the client has no contacts yet, add one with an email address.'
+    quote_id:
+        unique: 'This quote number is already in use.'
     validity:
-        date_required: '이 견적서의 유효 기한을 선택하세요.'
+        date_required: 'Choose the date this quote is valid until.'
 recurring_invoice:
     end_date:
-        future: '종료일은 미래 날짜여야 합니다'
+        future: 'End date must be in the future'
     lines:
-        min: '청구서에 항목을 하나 이상 추가해야 합니다'
+        min: 'You need to add at least 1 line to the Invoice'
     schedule:
         days:
-            monthly_required: '매월 반복하려면 날짜를 하나 이상 선택해야 합니다'
-            weekly_required: '매주 반복하려면 요일을 하나 이상 선택해야 합니다'
-            yearly_required: '매년 반복하려면 달을 하나 이상 선택해야 합니다'
+            monthly_required: 'You must select at least one day for monthly recurrence'
+            weekly_required: 'You must select at least one day for weekly recurrence'
+            yearly_required: 'You must select at least one month for yearly recurrence'
         end_date:
-            required: '종료일을 지정해야 합니다'
+            required: 'You must specify an end date'
         end_occurrence:
-            required: '반복 횟수를 지정해야 합니다'
+            required: 'You must specify the number of occurrences'
         end_type:
-            required: '반복 종료 방식을 선택해야 합니다'
+            required: 'You must select an end type'
         type:
-            required: '반복 유형을 선택해야 합니다'
+            required: 'You must select a recurrence type'
     users:
-        min: '청구서를 받을 사람을 한 명 이상 선택해야 합니다'
+        min: 'You need to select at least 1 user to attach to the Invoice'
 tax:
     constraint:
-        exactly_one_document: 'InvoiceTax에는 청구서, 견적서, 정기 청구서 중 정확히 하나만 설정해야 합니다.'
-        exactly_one_line: 'LineTax에는 invoiceLine과 quoteLine 중 정확히 하나만 설정해야 합니다.'
         incompatible:
-            flat_rate_compound: '정액 세금은 복합세로 설정할 수 없습니다.'
-            inclusive_compound: '세금 포함과 복합세를 함께 설정할 수 없습니다.'
-        same_company_as_client: '납세자 번호의 고객은 같은 회사에 속해 있어야 합니다.'
+            flat_rate_compound: 'A flat-rate tax cannot be compound.'
+            inclusive_compound: 'A tax cannot be both inclusive and compound.'
+        exactly_one_document: 'Exactly one of invoice, quote, or recurring invoice must be set on an InvoiceTax.'
+        exactly_one_line: 'Exactly one of invoiceLine or quoteLine must be set on a LineTax.'
+        same_company_as_client: 'The tax identifier client must belong to the same company.'
 user:
     email:
-        throwaway: '일회용 또는 임시 이메일 주소는 사용할 수 없습니다. 평소 사용하는 이메일 주소를 입력하세요.'
+        invalid: 'The email {{ value }} is not a valid email.'
+        not_blank: 'Please enter your email'
+        throwaway: 'Disposable or temporary email addresses are not allowed. Please use a permanent email address.'
     password:
-        compromised: '데이터 유출로 노출된 비밀번호입니다. 다른 비밀번호를 사용하세요.'
-        min_length: '비밀번호는 {{ limit }}자 이상이어야 합니다'
-        min_length_long: '비밀번호는 {{ limit }}자 이상이어야 합니다'
-        mismatch: '비밀번호가 일치하지 않습니다.'
-        not_blank: '비밀번호를 입력하세요'
-        weak: '비밀번호가 너무 약합니다. 문자, 숫자, 기호를 조합하여 더 강력한 비밀번호를 사용하세요.'
+        compromised: 'This password has been leaked in a data breach, please use a different password.'
+        fields_match: 'The password fields must match.'
+        min_length: 'Your password should be at least {{ limit }} characters'
+        min_length_long: 'Your password must be at least {{ limit }} characters long'
+        mismatch: 'Passwords do not match.'
+        not_blank: 'Please enter a password'
+        weak: 'Your password is too weak. Please use a stronger password with a mix of letters, numbers, and symbols.'
     register:
-        accept_terms: '가입하려면 이용약관에 동의해야 합니다'
+        accept_terms: 'You must accept the terms and conditions to register'
     turnstile:
-        failed: '보안 문자를 확인하지 못했습니다. 다시 시도하세요.'
+        failed: 'Captcha verification failed. Please try again.'
+    invitation:
+        exists: 'There is already an existing invitation for this email address'
+'This is not a valid ULID.': 'This value is not a valid ULID.'
+payment:
+    amount:
+        greater_than_zero: 'This value should be greater than {{ compared_value }}.'
+document:
+    mark_sent:
+        channel_email: 'Use the send endpoint to email a document.'
+    send:
+        no_recipients: 'There is no one to send this to. Add a contact with an email address.'
+        unknown_contact: 'This is not a contact of the client this document is for.'
+product:
+    price:
+        negative: 'The price cannot be negative.'
+        too_large: 'The price is too large. It can have at most 13 digits before the decimal point.'
+        too_many_decimals: 'The price can have at most 6 decimal places.'
+    quantity:
+        not_positive: 'The quantity should be greater than zero.'
+        too_large: 'The quantity is too large. It can have at most 14 digits before the decimal point.'
+solidworx_platform:
+    email:
+        disposable: 'Disposable or temporary email addresses are not allowed. Please use a permanent email address.'
+        invalid: 'The email {{ value }} is not a valid email address.'
+        required: 'Please enter your email address.'
+        taken: 'An account with this email address already exists.'
+    money:
+        currency_required: 'Please choose a currency.'
+        invalid: 'Please enter a valid amount.'
+        too_many_decimals: 'This amount has too many decimal places for the currency.'
+    password:
+        current_invalid: 'The current password you entered is not correct.'
+        mismatch: 'The two passwords do not match.'
+        too_long: 'Your password cannot be longer than {{ limit }} characters.'
+        too_short: 'Your password must be at least {{ limit }} characters long.'
+    two_factor:
+        code_invalid: 'The code is invalid'
+    date_picker:
+        invalid_date: 'Please enter a valid date.'
+        invalid_range: 'Please enter a start and an end date, with the end on or after the start.'
+        invalid_time: 'Please enter a valid time.'
