@@ -288,7 +288,7 @@ Both endpoints accept an `Idempotency-Key` header (see [Retrying requests safely
 | `currency` | Optional. When sent, it must be the invoice currency. |
 | `reference`, `notes` | Optional free text. `reference` holds up to 255 characters. |
 
-A payment that does not cover the balance only reduces it, and the invoice stays open. The payment that settles it marks the invoice paid. Paying more than the balance marks the invoice paid too, and the difference is added to the client's credit: the response's `creditAdded` holds that amount, and is `0` otherwise. A `credit` payment cannot be more than the client's available credit or the invoice balance.
+A payment that does not cover the balance only reduces it, and the invoice stays open. The payment that settles it marks the invoice paid. Paying more than the balance marks the invoice paid too, and the difference is added to the client's credit: the response's `creditAdded` holds that amount, and is `0` otherwise. A `credit` payment cannot be more than the client's available credit or the invoice balance. Credit is held in the client's current currency: when the invoice is in another currency, a `credit` payment and a payment of more than the balance both return `422`.
 
 Only `pending` and `overdue` invoices take payments. Any other invoice returns `409`, with a problem `type` ending in:
 
@@ -318,8 +318,9 @@ The payment cannot be voided because:
 
 - it was taken by an online gateway (refund it with the gateway instead),
 - it is not a completed (`captured`) payment, for example it was already voided,
-- it was paid more than 30 days ago, or
-- the client has already spent the credit it added.
+- it was paid more than 30 days ago,
+- the client has already spent the credit it added, or
+- it was paid from client credit, and the client's currency is no longer the invoice currency.
 
 ## Payment methods
 

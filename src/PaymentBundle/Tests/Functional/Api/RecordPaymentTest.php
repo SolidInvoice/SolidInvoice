@@ -30,7 +30,9 @@ use SolidInvoice\InvoiceBundle\Entity\Line;
 use SolidInvoice\InvoiceBundle\Enum\InvoiceStatus;
 use SolidInvoice\InvoiceBundle\Test\Factory\InvoiceFactory;
 use SolidInvoice\PaymentBundle\Entity\Payment;
+use SolidInvoice\PaymentBundle\Manager\ManualPaymentManager;
 use SolidInvoice\PaymentBundle\Test\Factory\PaymentMethodFactory;
+use Symfony\Bridge\Doctrine\Types\UlidType;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Contracts\HttpClient\ResponseInterface;
 
@@ -133,6 +135,52 @@ final class RecordPaymentTest extends ApiTestCase
         self::assertSame($message, $result['violations'][0]['message']);
     }
 
+    /**
+     * The invoice was issued in EUR and the client has since moved to USD, so 1000.00 of credit is
+     * USD and must not settle a EUR invoice one for one.
+     */
+    public function testACreditPaymentIsRejectedWhenTheInvoiceIsInAnotherCurrencyThanTheCredit(): void
+    {
+        $invoice = $this->createInvoice('USD', ['currencyCode' => 'EUR']);
+        $this->giveCredit($invoice, 100000);
+
+        $result = $this->postPayment($invoice, ['amount' => '1000.00', 'method' => 'credit'])->toArray(false);
+
+        self::assertResponseStatusCodeSame(Response::HTTP_UNPROCESSABLE_ENTITY);
+        self::assertSame('method', $result['violations'][0]['propertyPath']);
+        self::assertSame('Client credit is in USD and this invoice is in EUR, so credit cannot be used for this invoice.', $result['violations'][0]['message']);
+
+        $invoice = $this->reload($invoice);
+        self::assertSame(InvoiceStatus::Pending, $invoice->getStatus());
+        self::assertTrue(BigInteger::of(100000)->isEqualTo($invoice->getClient()?->getCredit()->getValue() ?? 0));
+    }
+
+    public function testAnOverpaymentInAnotherCurrencyThanTheCreditIsRejected(): void
+    {
+        $invoice = $this->createInvoice('USD', ['currencyCode' => 'EUR']);
+
+        $result = $this->postPayment($invoice, ['amount' => '1000.01'])->toArray(false);
+
+        self::assertResponseStatusCodeSame(Response::HTTP_UNPROCESSABLE_ENTITY);
+        self::assertSame('amount', $result['violations'][0]['propertyPath']);
+        self::assertSame('Amount captured exceeds outstanding balance', $result['violations'][0]['message']);
+
+        $invoice = $this->reload($invoice);
+        self::assertSame(InvoiceStatus::Pending, $invoice->getStatus());
+        self::assertCount(0, $invoice->getPayments());
+    }
+
+    public function testAnInvoiceInAnotherCurrencyThanTheCreditCanBePaidInFull(): void
+    {
+        $invoice = $this->createInvoice('USD', ['currencyCode' => 'EUR']);
+
+        $result = $this->postPayment($invoice, ['amount' => '1000.00'])->toArray(false);
+
+        self::assertResponseStatusCodeSame(Response::HTTP_CREATED);
+        self::assertEquals(0, $result['creditAdded']);
+        self::assertSame(InvoiceStatus::Paid, $this->reload($invoice)->getStatus());
+    }
+
     public function testACreditPaymentSpendsTheClientsCredit(): void
     {
         $invoice = $this->createInvoice();
@@ -144,6 +192,26 @@ final class RecordPaymentTest extends ApiTestCase
         $client = $this->reload($invoice)->getClient();
         self::assertInstanceOf(Client::class, $client);
         self::assertTrue(BigInteger::of(20000)->isEqualTo($client->getCredit()->getValue()));
+    }
+
+    /**
+     * Somebody else changes the credit after it was loaded here.
+     */
+    public function testAnOverpaymentIsAddedToTheLatestCredit(): void
+    {
+        $invoice = $this->createInvoice();
+        $this->giveCredit($invoice, 10000);
+
+        $invoice = $this->reload($invoice);
+        $credit = $invoice->getClient()?->getCredit();
+        self::assertTrue(BigInteger::of(10000)->isEqualTo($credit?->getValue() ?? 0));
+
+        $connection = self::getContainer()->get(EntityManagerInterface::class)->getConnection();
+        $connection->update('client_credit', ['value_amount' => 50000], ['id' => $credit?->getId()], ['id' => UlidType::NAME]);
+
+        self::getContainer()->get(ManualPaymentManager::class)->record($invoice, BigInteger::of(120000));
+
+        self::assertTrue(BigInteger::of(70000)->isEqualTo($this->reload($invoice)->getClient()?->getCredit()->getValue() ?? 0));
     }
 
     /**

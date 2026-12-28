@@ -1425,6 +1425,7 @@ payment:
         credit: 'Credito:'
         exception:
             amount_exceeds_balance: "L'importo da incassare supera il saldo residuo"
+            credit_currency_mismatch: 'Il credito del cliente è in %credit_currency% e questa fattura è in %invoice_currency%, quindi non è possibile usare il credito per questa fattura.'
             invoice_cannot_be_paid: 'Questa fattura non può essere pagata'
             no_payment_methods: 'Al momento non è disponibile nessun metodo di pagamento'
             not_enough_credit: 'Credito disponibile insufficiente'

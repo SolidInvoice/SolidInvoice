@@ -1425,6 +1425,7 @@ payment:
         credit: 'Dostępne środki:'
         exception:
             amount_exceeds_balance: 'Pobrana kwota jest wyższa niż kwota pozostała do zapłaty'
+            credit_currency_mismatch: 'Środki na koncie klienta są w walucie %credit_currency%, a ta faktura jest w walucie %invoice_currency%, więc nie można ich użyć do opłacenia tej faktury.'
             invoice_cannot_be_paid: 'Tej faktury nie można opłacić'
             no_payment_methods: 'Obecnie nie ma dostępnych metod płatności'
             not_enough_credit: 'Za mało środków na koncie'

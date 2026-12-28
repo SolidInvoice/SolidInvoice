@@ -62,6 +62,9 @@
                                         {{ 'payment.create.credit'|trans }}
                                         <strong>{{ invoice.client.credit.value|formatCurrency(invoice.client.currency) }}</strong>
                                     </div>
+                                    {% if not invoice.canUseClientCredit %}
+                                        <small class="form-text text-muted">{{ 'payment.create.exception.credit_currency_mismatch'|trans({'%credit_currency%': invoice.client.currency.code, '%invoice_currency%': invoice.currency.code}) }}</small>
+                                    {% endif %}
                                 {% endif %}
                             </div>
 

@@ -1425,6 +1425,7 @@ payment:
         credit: '折抵金：'
         exception:
             amount_exceeds_balance: '付款金額超過未付餘額'
+            credit_currency_mismatch: '客戶的折抵金為 %credit_currency%，而此請款單為 %invoice_currency%，因此無法使用折抵金支付此請款單。'
             invoice_cannot_be_paid: '無法支付此請款單'
             no_payment_methods: '目前沒有可用的付款方式'
             not_enough_credit: '可用的折抵金不足'

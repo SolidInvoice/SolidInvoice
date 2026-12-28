@@ -1425,6 +1425,7 @@ payment:
         credit: 'Аванс:'
         exception:
             amount_exceeds_balance: 'Сумма платежа больше остатка к оплате'
+            credit_currency_mismatch: 'Аванс клиента хранится в валюте %credit_currency%, а этот счёт выставлен в валюте %invoice_currency%, поэтому оплатить его авансом нельзя.'
             invoice_cannot_be_paid: 'Этот счёт нельзя оплатить'
             no_payment_methods: 'Сейчас нет доступных способов оплаты'
             not_enough_credit: 'Остатка аванса недостаточно'

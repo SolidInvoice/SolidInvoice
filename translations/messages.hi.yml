@@ -1425,6 +1425,7 @@ payment:
         credit: 'क्रेडिट:'
         exception:
             amount_exceeds_balance: 'पेमेंट की राशि बकाया राशि से ज़्यादा है'
+            credit_currency_mismatch: 'क्लाइंट का क्रेडिट %credit_currency% में है और यह इनवॉइस %invoice_currency% में है, इसलिए इस इनवॉइस के लिए क्रेडिट इस्तेमाल नहीं किया जा सकता।'
             invoice_cannot_be_paid: 'इस इनवॉइस का पेमेंट नहीं किया जा सकता'
             no_payment_methods: 'फ़िलहाल पेमेंट का कोई तरीका उपलब्ध नहीं है'
             not_enough_credit: 'क्रेडिट काफ़ी नहीं है'

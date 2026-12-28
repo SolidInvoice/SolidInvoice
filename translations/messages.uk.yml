@@ -1425,6 +1425,7 @@ payment:
         credit: 'Баланс клієнта:'
         exception:
             amount_exceeds_balance: 'Сума платежу перевищує залишок до оплати'
+            credit_currency_mismatch: 'Баланс клієнта ведеться у валюті %credit_currency%, а цей рахунок виставлено у валюті %invoice_currency%, тому оплатити його коштами з балансу не можна.'
             invoice_cannot_be_paid: 'Цей рахунок не можна оплатити'
             no_payment_methods: 'Зараз немає доступних способів оплати'
             not_enough_credit: 'Недостатньо коштів на балансі клієнта'

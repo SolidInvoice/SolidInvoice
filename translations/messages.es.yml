@@ -1425,6 +1425,7 @@ payment:
         credit: 'Saldo a favor:'
         exception:
             amount_exceeds_balance: 'El importe supera el saldo pendiente'
+            credit_currency_mismatch: 'El saldo a favor del cliente está en %credit_currency% y esta factura está en %invoice_currency%, por lo que no se puede usar el saldo a favor para esta factura.'
             invoice_cannot_be_paid: 'Esta factura no se puede pagar'
             no_payment_methods: 'No hay métodos de pago disponibles en este momento'
             not_enough_credit: 'El saldo a favor disponible no es suficiente'

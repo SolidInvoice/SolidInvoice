@@ -1425,6 +1425,7 @@ payment:
         credit: 'Avoir :'
         exception:
             amount_exceeds_balance: 'Le montant du paiement dépasse le solde dû'
+            credit_currency_mismatch: 'L’avoir du client est en %credit_currency% et cette facture est en %invoice_currency%. L’avoir ne peut donc pas être utilisé pour cette facture.'
             invoice_cannot_be_paid: 'Cette facture ne peut pas être payée'
             no_payment_methods: 'Aucun moyen de paiement n’est disponible actuellement'
             not_enough_credit: 'L’avoir disponible est insuffisant'

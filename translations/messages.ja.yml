@@ -1425,6 +1425,7 @@ payment:
         credit: '預り金:'
         exception:
             amount_exceeds_balance: '金額が請求残高を超えています'
+            credit_currency_mismatch: '顧客の預り金は%credit_currency%、この請求書は%invoice_currency%のため、この請求書に預り金は使用できません。'
             invoice_cannot_be_paid: 'この請求書はお支払いいただけません'
             no_payment_methods: '現在利用できる支払い方法がありません'
             not_enough_credit: '預り金の残高が不足しています'

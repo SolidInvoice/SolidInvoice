@@ -17,6 +17,7 @@ use Brick\Math\BigDecimal;
 use Brick\Math\Exception\MathException;
 use Doctrine\ORM\Exception\NotSupported;
 use Mockery\Adapter\Phpunit\MockeryPHPUnitIntegration;
+use PHPUnit\Framework\Attributes\TestWith;
 use SolidInvoice\ClientBundle\Test\Factory\ClientFactory;
 use SolidInvoice\CoreBundle\Billing\TotalCalculator;
 use SolidInvoice\CoreBundle\Entity\Discount;
@@ -103,6 +104,28 @@ final class TotalCalculatorTest extends KernelTestCase
         self::assertEquals(BigDecimal::of(25500), $invoice->getTotal());
         self::assertEquals(BigDecimal::of(25500), $invoice->getBalance());
         self::assertEquals(BigDecimal::of(30000), $invoice->getBaseTotal());
+    }
+
+    /**
+     * The total has to be the amount that is stored, or comparing it with what was paid is off by a fraction.
+     */
+    #[TestWith([1004, 904])]
+    #[TestWith([1005, 904])]
+    #[TestWith([1006, 905])]
+    public function testAPercentageDiscountLeavesNoFractionInTheTotal(int $price, int $expected): void
+    {
+        $updater = new TotalCalculator($this->em->getRepository(Payment::class), new Calculator(), new TaxCalculator(new LineTaxCalculator(), new InvoiceTaxCalculator()));
+
+        $invoice = new Invoice();
+        $invoice->setClient(ClientFactory::createOne(['currencyCode' => 'USD']));
+        $invoice->addLine(new Line()->setQty(1)->setPrice($price));
+        $invoice->setDiscount(new Discount()->setType(Discount::TYPE_PERCENTAGE)->setValue(10));
+
+        $updater->calculateTotals($invoice);
+
+        self::assertEquals(BigDecimal::of($expected), $invoice->getTotal());
+        self::assertEquals(BigDecimal::of($expected), $invoice->getBalance());
+        self::assertEquals(BigDecimal::of($expected), $invoice->getPayableAmount());
     }
 
     public function testUpdateWithMonetaryDiscount(): void

@@ -123,6 +123,7 @@ final class ManualPaymentManager
 
     /**
      * @throws InvalidPaymentException
+     * @throws PaymentConflictException
      * @throws MathException
      */
     private function persistPayment(
@@ -135,18 +136,26 @@ final class ManualPaymentManager
         ?string $reference,
         ?string $notes,
     ): Payment {
+        // Locked and re-read, so a payment recorded or voided meanwhile is seen. The invoice always goes
+        // before the credit, as in void(): the other way round, the two could deadlock.
+        $this->lock($invoice);
+        $this->assertPayable($invoice);
+        $this->lock($client->getCredit());
+
         // The same checks, and messages, as the web form.
         if ($paymentMethod->getGatewayName() === self::CREDIT_METHOD) {
-            // Locked, so two credit payments cannot both spend the same credit.
-            $this->lock($client->getCredit());
+            if (! $invoice->canUseClientCredit()) {
+                throw $this->invalid('method', 'payment.create.exception.credit_currency_mismatch', $this->creditCurrencies($invoice, $client));
+            }
 
             if ($amount->isGreaterThan($client->getCredit()->getValue())) {
                 throw $this->invalid('amount', 'payment.create.exception.not_enough_credit');
             }
+        }
 
-            if ($amount->isGreaterThan($invoice->getBalance())) {
-                throw $this->invalid('amount', 'payment.create.exception.amount_exceeds_balance');
-            }
+        // An overpayment becomes client credit, which is only possible in the credit's currency.
+        if ($amount->isGreaterThan($invoice->getBalance()) && ($paymentMethod->getGatewayName() === self::CREDIT_METHOD || ! $invoice->canUseClientCredit())) {
+            throw $this->invalid('amount', 'payment.create.exception.amount_exceeds_balance');
         }
 
         $contact = $client->getContacts()->first();
@@ -190,7 +199,13 @@ final class ManualPaymentManager
     public function void(Payment $payment): Payment
     {
         return $this->transactional(function () use ($payment): Payment {
-            // Locked and re-read, so a concurrent void sees this one's cancellation.
+            // Locked and re-read, so a concurrent void sees this one's cancellation. The invoice goes first:
+            // its status and payments change when another of its payments is voided,
+            // and on MySQL any earlier plain read would keep showing the payments as they were before the wait.
+            if ($payment->getInvoice() instanceof Invoice) {
+                $this->lock($payment->getInvoice());
+            }
+
             $this->lock($payment);
 
             return $this->cancel($payment);
@@ -240,6 +255,12 @@ final class ManualPaymentManager
         }
 
         if ($method->getGatewayName() === self::CREDIT_METHOD) {
+            // The payment would be refunded in another currency than it was made in. Not canUseClientCredit():
+            // the refund goes to the client that paid, and the invoice may have moved to another one since.
+            if ($invoice instanceof Invoice && $client instanceof Client && ! $invoice->getCurrency()->equals($client->getCurrency())) {
+                throw $this->conflict(PaymentConflict::PaymentNotVoidable, 'payment.create.exception.credit_currency_mismatch', $this->creditCurrencies($invoice, $client));
+            }
+
             $creditChange = $creditChange->plus($amount);
         }
 
@@ -421,6 +442,17 @@ final class ManualPaymentManager
         $excess = $paid->toBigDecimal()->minus($total)->toBigInteger();
 
         return $excess->isPositive() ? $excess : BigInteger::zero();
+    }
+
+    /**
+     * @return array<string, string>
+     */
+    private function creditCurrencies(Invoice $invoice, Client $client): array
+    {
+        return [
+            '%credit_currency%' => $client->getCurrency()->getCode(),
+            '%invoice_currency%' => $invoice->getCurrency()->getCode(),
+        ];
     }
 
     private function paymentRepository(): PaymentRepository

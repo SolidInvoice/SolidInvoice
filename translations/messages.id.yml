@@ -1425,6 +1425,7 @@ payment:
         credit: 'Saldo kredit:'
         exception:
             amount_exceeds_balance: 'Jumlah pembayaran melebihi sisa tagihan'
+            credit_currency_mismatch: 'Saldo kredit klien dalam %credit_currency%, sedangkan invoice ini dalam %invoice_currency%, jadi saldo kredit tidak dapat digunakan untuk invoice ini.'
             invoice_cannot_be_paid: 'Invoice ini tidak dapat dibayar'
             no_payment_methods: 'Saat ini tidak ada metode pembayaran yang tersedia'
             not_enough_credit: 'Saldo kredit tidak mencukupi'

@@ -57,6 +57,8 @@ If the amount entered exceeds either limit:
 - More than the **available credit** → SolidInvoice rejects the payment with `Not enough credit available on this client's account`.
 - More than the **invoice balance** → SolidInvoice rejects the payment with `Amount exceeds invoice balance`.
 
+Credit can only pay invoices in the client's current currency. An invoice issued before you [changed the client's currency](./client-currency.md#changing-a-clients-currency), or the company default the client follows, keeps its original currency, so `Credit` is not offered for it. Such an invoice cannot be overpaid either, because SolidInvoice does not convert between currencies: a payment of more than the balance is rejected with `Amount captured exceeds outstanding balance`. If you received more, record a payment for the balance and add the rest, converted, with `+ Add Credit`.
+
 ## Tracking credit history
 
 The credit balance is a single rolling number. SolidInvoice does not currently store a history of every adjustment — you can see *what the balance is now*, but not *every time it changed*.

@@ -1425,6 +1425,7 @@ payment:
         credit: 'Kredi:'
         exception:
             amount_exceeds_balance: 'Alınan tutar kalan bakiyeden fazla'
+            credit_currency_mismatch: 'Müşteri kredisinin para birimi %credit_currency%, bu faturanın para birimi ise %invoice_currency%. Bu nedenle kredi bu fatura için kullanılamaz.'
             invoice_cannot_be_paid: 'Bu fatura ödenemiyor'
             no_payment_methods: 'Şu anda kullanılabilir bir ödeme yöntemi yok'
             not_enough_credit: 'Yeterli kredi yok'

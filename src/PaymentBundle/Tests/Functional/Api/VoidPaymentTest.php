@@ -17,6 +17,7 @@ use Brick\Math\BigInteger;
 use Carbon\CarbonImmutable;
 use Doctrine\ORM\EntityManagerInterface;
 use PHPUnit\Framework\Attributes\Group;
+use PHPUnit\Framework\Attributes\TestWith;
 use SolidInvoice\ApiBundle\Test\ApiTestCase;
 use SolidInvoice\ClientBundle\Entity\Client;
 use SolidInvoice\ClientBundle\Test\Factory\ClientFactory;
@@ -30,8 +31,10 @@ use SolidInvoice\InvoiceBundle\Model\Graph;
 use SolidInvoice\InvoiceBundle\Test\Factory\InvoiceFactory;
 use SolidInvoice\PaymentBundle\Entity\Payment;
 use SolidInvoice\PaymentBundle\Enum\PaymentStatus;
+use SolidInvoice\PaymentBundle\Manager\ManualPaymentManager;
 use SolidInvoice\PaymentBundle\Test\Factory\PaymentFactory;
 use SolidInvoice\PaymentBundle\Test\Factory\PaymentMethodFactory;
+use Symfony\Bridge\Doctrine\Types\UlidType;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Uid\Ulid;
 use Symfony\Component\Workflow\WorkflowInterface;
@@ -126,6 +129,115 @@ final class VoidPaymentTest extends ApiTestCase
         self::assertTrue(BigInteger::of(30000)->isEqualTo($this->client($invoice)->getCredit()->getValue()));
     }
 
+    public function testVoidingAnOverpaymentTakesBackWhatItAddedWhenTheClientsCurrencyHasChanged(): void
+    {
+        $invoice = $this->createInvoice(CarbonImmutable::now()->addDays(10), currencyCode: 'USD');
+        $this->client($invoice)->getCredit()->setValue(5000);
+        self::getContainer()->get(EntityManagerInterface::class)->flush();
+        $paymentId = $this->recordPayment($invoice, '1200.00');
+
+        $this->client($invoice)->setCurrencyCode('EUR');
+        self::getContainer()->get(EntityManagerInterface::class)->flush();
+
+        $this->void($paymentId);
+
+        self::assertResponseStatusCodeSame(Response::HTTP_OK);
+        self::assertTrue(BigInteger::of(5000)->isEqualTo($this->client($invoice)->getCredit()->getValue()));
+    }
+
+    public function testVoidingOneOfTwoPaymentsTakesBackOnlyTheExcessThatIsGone(): void
+    {
+        $invoice = $this->createInvoice(CarbonImmutable::now()->addDays(10));
+        $first = $this->recordPayment($invoice, '100.00');
+        $second = $this->recordPayment($invoice, '1200.00');
+        self::assertTrue(BigInteger::of(30000)->isEqualTo($this->client($invoice)->getCredit()->getValue()));
+
+        $this->void($first);
+
+        self::assertResponseStatusCodeSame(Response::HTTP_OK);
+        self::assertSame(InvoiceStatus::Paid, $this->reload($invoice)->getStatus());
+        self::assertTrue(BigInteger::of(20000)->isEqualTo($this->client($invoice)->getCredit()->getValue()));
+
+        $this->void($second);
+
+        self::assertResponseStatusCodeSame(Response::HTTP_OK);
+        self::assertTrue($this->client($invoice)->getCredit()->getValue()->isZero());
+    }
+
+    /**
+     * The first payment is voided by somebody else after the second one was loaded here.
+     */
+    public function testVoidingSeesAnotherPaymentOfTheInvoiceThatWasVoidedMeanwhile(): void
+    {
+        $invoice = $this->createInvoice(CarbonImmutable::now()->addDays(10));
+        $first = $this->recordPayment($invoice, '100.00');
+        $second = $this->recordPayment($invoice, '1200.00');
+
+        $entityManager = self::getContainer()->get(EntityManagerInterface::class);
+        $entityManager->clear();
+
+        $payment = $entityManager->find(Payment::class, Ulid::fromString($second));
+        self::assertInstanceOf(Payment::class, $payment);
+        // Loaded here, so what the void sees has to be read again.
+        self::assertTrue(BigInteger::of(-30000)->isEqualTo($payment->getInvoice()?->getBalance() ?? 0));
+        $creditId = $payment->getClient()?->getCredit()->getId();
+
+        $connection = $entityManager->getConnection();
+        $connection->update('payments', ['status' => PaymentStatus::Cancelled->value], ['id' => Ulid::fromString($first)], ['id' => UlidType::NAME]);
+        $connection->update('client_credit', ['value_amount' => 20000], ['id' => $creditId], ['id' => UlidType::NAME]);
+
+        self::getContainer()->get(ManualPaymentManager::class)->void($payment);
+
+        self::assertTrue($this->client($invoice)->getCredit()->getValue()->isZero());
+        $invoice = $this->reload($invoice);
+        self::assertSame(InvoiceStatus::Pending, $invoice->getStatus());
+        self::assertTrue(BigInteger::of(100000)->isEqualTo($invoice->getBalance()));
+    }
+
+    public function testACreditPaymentCannotBeVoidedOnceTheClientHasMovedToAnotherCurrency(): void
+    {
+        $invoice = $this->createInvoice(CarbonImmutable::now()->addDays(10), currencyCode: 'USD');
+        $this->client($invoice)->getCredit()->setValue(30000);
+        self::getContainer()->get(EntityManagerInterface::class)->flush();
+        $paymentId = $this->recordPayment($invoice, '100.00', 'credit');
+
+        $this->client($invoice)->setCurrencyCode('EUR');
+        self::getContainer()->get(EntityManagerInterface::class)->flush();
+
+        $result = $this->void($paymentId)->toArray(false);
+
+        self::assertResponseStatusCodeSame(Response::HTTP_CONFLICT);
+        self::assertStringEndsWith('#payment_not_voidable', $result['type']);
+        self::assertTrue(BigInteger::of(20000)->isEqualTo($this->client($invoice)->getCredit()->getValue()));
+    }
+
+    /**
+     * The refund goes to the client that paid, so the currency of the invoice's new client does not matter.
+     */
+    #[TestWith(['USD', 'EUR', Response::HTTP_OK, 30000])]
+    #[TestWith(['EUR', 'USD', Response::HTTP_CONFLICT, 20000])]
+    public function testACreditPaymentIsRefundedToTheClientThatPaidWhenTheInvoiceMovedToAnotherClient(string $payerCurrency, string $newClientCurrency, int $status, int $credit): void
+    {
+        $invoice = $this->createInvoice(CarbonImmutable::now()->addDays(10), currencyCode: 'USD');
+        $this->client($invoice)->getCredit()->setValue(30000);
+        self::getContainer()->get(EntityManagerInterface::class)->flush();
+        $paymentId = $this->recordPayment($invoice, '100.00', 'credit');
+
+        $invoice = $this->reload($invoice);
+        $payer = $invoice->getClient();
+        self::assertInstanceOf(Client::class, $payer);
+        $payer->setCurrencyCode($payerCurrency);
+        $invoice->setClient(ClientFactory::createOne(['company' => $this->company, 'currencyCode' => $newClientCurrency]));
+        self::getContainer()->get(EntityManagerInterface::class)->flush();
+
+        $this->void($paymentId);
+
+        self::assertResponseStatusCodeSame($status);
+        $entityManager = self::getContainer()->get(EntityManagerInterface::class);
+        $entityManager->clear();
+        self::assertTrue(BigInteger::of($credit)->isEqualTo($entityManager->find(Client::class, $payer->getId())?->getCredit()->getValue() ?? 0));
+    }
+
     public function testAPaymentOlderThanThirtyDaysCannotBeVoided(): void
     {
         $invoice = $this->createInvoice(CarbonImmutable::now()->addDays(10));
@@ -199,7 +311,7 @@ final class VoidPaymentTest extends ApiTestCase
         self::assertSame(InvoiceStatus::Paid, $this->reload($invoice)->getStatus());
     }
 
-    private function createInvoice(CarbonImmutable $due, InvoiceStatus $status = InvoiceStatus::Pending): Invoice
+    private function createInvoice(CarbonImmutable $due, InvoiceStatus $status = InvoiceStatus::Pending, ?string $currencyCode = null): Invoice
     {
         return InvoiceFactory::new([
             'status' => $status,
@@ -207,6 +319,7 @@ final class VoidPaymentTest extends ApiTestCase
             'paidDate' => null,
             'due' => $due,
             'discount' => new Discount(),
+            'currencyCode' => $currencyCode,
         ])
             ->afterInstantiate(static function (Invoice $invoice): void {
                 $invoice->addLine(new Line()->setQty(1)->setPrice(100000));

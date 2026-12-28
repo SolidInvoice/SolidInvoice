@@ -1425,6 +1425,7 @@ payment:
         credit: 'Số dư có:'
         exception:
             amount_exceeds_balance: 'Số tiền thu vượt quá số tiền chưa thanh toán'
+            credit_currency_mismatch: 'Số dư có của khách hàng tính bằng %credit_currency%, còn hóa đơn này tính bằng %invoice_currency%, nên không thể dùng số dư có cho hóa đơn này.'
             invoice_cannot_be_paid: 'Không thể thanh toán hóa đơn này'
             no_payment_methods: 'Hiện không có phương thức thanh toán nào'
             not_enough_credit: 'Số dư có không đủ'

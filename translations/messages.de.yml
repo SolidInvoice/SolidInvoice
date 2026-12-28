@@ -1425,6 +1425,7 @@ payment:
         credit: 'Guthaben:'
         exception:
             amount_exceeds_balance: 'Der Zahlungsbetrag ist höher als der offene Betrag'
+            credit_currency_mismatch: 'Das Guthaben des Kunden wird in %credit_currency% geführt, diese Rechnung lautet auf %invoice_currency%. Das Guthaben kann daher nicht für diese Rechnung verwendet werden.'
             invoice_cannot_be_paid: 'Diese Rechnung kann nicht bezahlt werden'
             no_payment_methods: 'Derzeit sind keine Zahlungsmethoden verfügbar'
             not_enough_credit: 'Es ist nicht genügend Guthaben vorhanden'

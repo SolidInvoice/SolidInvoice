@@ -1425,6 +1425,7 @@ payment:
         credit: 'Credit:'
         exception:
             amount_exceeds_balance: 'Amount captured exceeds outstanding balance'
+            credit_currency_mismatch: 'Client credit is in %credit_currency% and this invoice is in %invoice_currency%, so credit cannot be used for this invoice.'
             invoice_cannot_be_paid: 'This invoice cannot be paid'
             no_payment_methods: 'No payment methods are currently available'
             not_enough_credit: 'Not have enough credit available'
