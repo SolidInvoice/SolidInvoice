@@ -65,6 +65,7 @@ Changelog
 * Signing in with Google to an account whose email address was never verified now verifies the address and resets the account's password, mobile number, API tokens, connected apps and notification channels. Two-factor authentication stays on. Use "Forgot password" to set a password again
 * Payment gateway settings now reach the gateway exactly as you entered them
 * Changing your email address on the profile page now asks for your current password
+* The buttons on the two-factor authentication page now need a full sign-in, like the page itself
 * Lists such as Clients, Users, Invoices and Products now show names, numbers and descriptions exactly as they were typed, including characters such as `<` and `>`
 * Offline payment methods set up in 2.2.0 or 2.2.1 are now marked as internal, like every other offline method, so clients are no longer offered them on the payment page
 * The invoice payment page shows the fields for recording a payment by hand only once sign-in is complete, including two-factor authentication

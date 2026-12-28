@@ -17,7 +17,6 @@ use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
-use Override;
 use SolidInvoice\CoreBundle\Entity\Company;
 use SolidInvoice\CoreBundle\Entity\CompanyUser;
 use SolidInvoice\CoreBundle\Export\Attribute\ExportIgnore;
@@ -25,7 +24,6 @@ use SolidInvoice\CoreBundle\Traits\Entity\TimeStampable;
 use SolidInvoice\UserBundle\Enum\SignupMethod;
 use SolidInvoice\UserBundle\Repository\UserRepository;
 use SolidWorx\Platform\SaasBundle\Trial\TrialUserInterface;
-use function strcasecmp;
 
 #[ORM\Table(name: User::TABLE_NAME)]
 #[ORM\Entity(repositoryClass: UserRepository::class)]
@@ -74,19 +72,6 @@ class User extends \SolidWorx\Platform\PlatformBundle\Model\User implements Tria
         unset($data['plainPassword']);
 
         return $data;
-    }
-
-    /**
-     * A new address has not been proven to belong to the user, also when email verification is turned off.
-     */
-    #[Override]
-    public function setEmail(string $email): static
-    {
-        if ($this->email !== '' && strcasecmp($this->email, $email) !== 0) {
-            $this->setVerified(false);
-        }
-
-        return parent::setEmail($email);
     }
 
     /**
