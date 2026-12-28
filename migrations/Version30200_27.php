@@ -20,7 +20,7 @@ use Doctrine\Migrations\AbstractMigration;
 use SolidInvoice\CoreBundle\Doctrine\Type\BigIntegerType;
 use SolidInvoice\InvoiceBundle\Entity\Invoice;
 
-final class Version30200_25 extends AbstractMigration
+final class Version30200_27 extends AbstractMigration
 {
     private const string COLUMN = 'credited_overpayment';
 

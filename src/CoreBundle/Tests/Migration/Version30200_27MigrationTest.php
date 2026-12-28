@@ -14,13 +14,13 @@ declare(strict_types=1);
 namespace SolidInvoice\CoreBundle\Tests\Migration;
 
 use DoctrineMigrations\Version30200_24;
-use DoctrineMigrations\Version30200_25;
+use DoctrineMigrations\Version30200_27;
 
-final class Version30200_25MigrationTest extends MigrationIsIdempotentAcrossLineagesTestCase
+final class Version30200_27MigrationTest extends MigrationIsIdempotentAcrossLineagesTestCase
 {
     protected static function migrationClass(): string
     {
-        return Version30200_25::class;
+        return Version30200_27::class;
     }
 
     protected static function predecessorVersion(): string
