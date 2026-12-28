@@ -7,7 +7,10 @@
  # with this source code in the file LICENSE.
  #}
 
-{% extends '@SolidInvoiceCore/Layout/' ~ (app.user is not empty ? 'default' : 'default_no_nav') ~ '.html.twig' %}
+{# A login waiting for its second factor has a user too, but sees what a client sees. #}
+{% set signed_in = is_granted('IS_AUTHENTICATED_REMEMBERED') %}
+
+{% extends '@SolidInvoiceCore/Layout/' ~ (signed_in ? 'default' : 'default_no_nav') ~ '.html.twig' %}
 
 {% block content %}
     <div class="payment-page">
@@ -46,7 +49,7 @@
                                     {{ 'label.client'|trans }}
                                 </div>
                                 <div class="summary-client-info">
-                                    {% if app.user is not empty %}
+                                    {% if signed_in %}
                                         <a href="{{ path('_clients_view', {id: invoice.client.id}) }}" class="client-name-link">
                                             {{ invoice.client.name }}
                                             {{ ux_icon('tabler:external-link', {width: 14, height: 14}) }}
@@ -56,7 +59,7 @@
                                         <span class="client-name">{{ invoice.client.name }}</span>
                                     {% endif %}
                                 </div>
-                                {% if app.user is not empty and invoice.client.credit.value is not empty %}
+                                {% if signed_in and invoice.client.credit.value is not empty %}
                                     <div class="client-credit-badge">
                                         {{ ux_icon('tabler:wallet', {width: 14, height: 14}) }}
                                         {{ 'payment.create.credit'|trans }}
@@ -78,7 +81,7 @@
                                     <div class="detail-item">
                                         <span class="detail-label">{{ 'invoice.label'|trans }}</span>
                                         <span class="detail-value">
-                                            {% if app.user is not empty %}
+                                            {% if signed_in %}
                                                 <a href="{{ path('_invoices_view', {id: invoice.id}) }}" class="invoice-id-link">
                                                     {{ invoice.invoiceId }}
                                                     {{ ux_icon('tabler:external-link', {width: 12, height: 12}) }}

@@ -134,6 +134,19 @@ final class PayInvoiceAccessTest extends WebTestCase
         $this->pay($browser, $this->online);
 
         self::assertSame(0, $this->capturedCount());
+
+        $crawler = $browser->request(Request::METHOD_GET, '/payments/create/' . $this->invoice->getUuid());
+
+        if (! $member) {
+            self::assertResponseRedirects();
+
+            return;
+        }
+
+        // The page is the one a client sees, without the links and client details for members.
+        self::assertResponseIsSuccessful();
+        self::assertCount(1, $crawler->filter('span.client-name'));
+        self::assertCount(0, $crawler->filter('.client-name-link, .client-credit-badge, .invoice-id-link'));
     }
 
     /**
