@@ -47,7 +47,7 @@ final readonly class PaymentWriteTools
     /**
      * Record a payment received outside SolidInvoice against an invoice, as the web payment form
      * does: the invoice is marked paid once its balance is settled, and an overpayment is added to
-     * the client's credit, unless the client now uses another currency than the invoice.
+     * the client's credit. It cannot be overpaid if the client now uses another currency.
      *
      * @param string      $invoice_id Invoice ULID
      * @param string      $amount     Amount as a decimal string in the invoice's currency (e.g. "12.50"; "1500" for JPY)
@@ -57,7 +57,7 @@ final readonly class PaymentWriteTools
      * @param string|null $method     Gateway name of an enabled offline payment method (e.g. cash, bank_transfer, credit); cash when omitted
      * @param string|null $paid_at    Date the payment was received (YYYY-MM-DD); today when omitted
      */
-    #[McpTool(name: 'record_payment', title: 'Record payment', description: 'Record an offline payment against an invoice; the invoice transitions to paid once its balance is settled, and any overpayment becomes client credit, unless the client now uses another currency than the invoice.', annotations: new ToolAnnotations(readOnlyHint: false, destructiveHint: false, idempotentHint: false, openWorldHint: true))]
+    #[McpTool(name: 'record_payment', title: 'Record payment', description: 'Record an offline payment against an invoice; the invoice transitions to paid once its balance is settled, and any overpayment becomes client credit. If the client now uses another currency than the invoice, the amount cannot exceed the invoice balance.', annotations: new ToolAnnotations(readOnlyHint: false, destructiveHint: false, idempotentHint: false, openWorldHint: true))]
     #[McpScopeRequired(McpScope::Write)]
     #[McpOutput(RecordedPaymentOutput::class)]
     public function recordPayment(

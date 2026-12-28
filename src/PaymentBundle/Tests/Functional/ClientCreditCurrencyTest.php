@@ -17,6 +17,7 @@ use Brick\Math\BigInteger;
 use Doctrine\ORM\EntityManagerInterface;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Group;
+use PHPUnit\Framework\Attributes\TestWith;
 use SolidInvoice\ClientBundle\Entity\Client;
 use SolidInvoice\ClientBundle\Test\Factory\ClientFactory;
 use SolidInvoice\ClientBundle\Test\Factory\ContactFactory;
@@ -32,10 +33,13 @@ use SolidInvoice\InvoiceBundle\Test\Factory\InvoiceFactory;
 use SolidInvoice\PaymentBundle\Entity\Payment;
 use SolidInvoice\PaymentBundle\Entity\PaymentMethod;
 use SolidInvoice\PaymentBundle\Enum\PaymentStatus;
+use SolidInvoice\PaymentBundle\Event\PaymentCompleteEvent;
+use SolidInvoice\PaymentBundle\Event\PaymentEvents;
 use SolidInvoice\UserBundle\Test\Factory\UserFactory;
 use Symfony\Bundle\FrameworkBundle\KernelBrowser;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 use Symfony\Component\HttpFoundation\Request;
+use Symfony\Contracts\EventDispatcher\EventDispatcherInterface;
 
 /**
  * Client credit is held in the client's current currency, while an issued invoice keeps the currency
@@ -110,110 +114,73 @@ final class ClientCreditCurrencyTest extends WebTestCase
         self::assertTrue(BigInteger::of(100000)->isEqualTo($this->client($invoice)->getCredit()->getValue()));
     }
 
-    /**
-     * @return iterable<string, array{string, int, ?string}>
-     */
-    public static function overpaidInvoiceProvider(): iterable
+    public function testAnOverpaymentInTheCreditsCurrencyIsCredited(): void
     {
-        yield 'same currency' => ['USD', 120000, null];
-        yield 'another currency' => ['EUR', 100000, '€200.00 was paid on top of the invoice total. Client credit is in USD, so the extra amount was not added to it.'];
-    }
+        $invoice = $this->createInvoice('USD');
 
-    #[DataProvider('overpaidInvoiceProvider')]
-    public function testAnOverpaymentIsCreditedOrTheUserIsToldThatItWasNot(string $currency, int $credit, ?string $message): void
-    {
-        $invoice = $this->createInvoice($currency);
-        $cash = $this->entityManager()->getRepository(PaymentMethod::class)->findOneBy(['gatewayName' => 'cash']);
-        self::assertInstanceOf(PaymentMethod::class, $cash);
+        $this->payCash($invoice, '1200.00');
 
-        $crawler = $this->browser->request(Request::METHOD_GET, '/payments/create/' . $invoice->getUuid());
-        $values = $crawler->filter('form[name="payment"]')->form()->getPhpValues();
-        $values['payment']['payment_method'] = (string) $cash->getId();
-        $values['payment']['amount'] = '1200.00';
-        unset($values['payment']['capture_online']);
-
-        $this->browser->followRedirects();
-        $this->browser->request(Request::METHOD_POST, '/payments/create/' . $invoice->getUuid(), $values);
-
-        self::assertResponseIsSuccessful();
         self::assertSelectorTextContains('body', 'Payment has been completed');
+        $this->assertInvoice($invoice, InvoiceStatus::Paid, 1, 120000);
+    }
 
-        if ($message === null) {
-            self::assertSelectorTextNotContains('body', 'was paid on top of the invoice total');
-        } else {
-            self::assertSelectorTextContains('body', $message);
-        }
+    public function testAnOverpaymentInAnotherCurrencyIsRejected(): void
+    {
+        $invoice = $this->createInvoice('EUR');
 
-        $invoice = $this->reload($invoice);
-        self::assertSame(InvoiceStatus::Paid, $invoice->getStatus());
-        self::assertTrue(BigInteger::of($credit)->isEqualTo($this->client($invoice)->getCredit()->getValue()));
+        $this->payCash($invoice, '1000.01');
+
+        self::assertSelectorTextContains('body', 'Amount captured exceeds outstanding balance');
+        $this->assertInvoice($invoice, InvoiceStatus::Pending, 0, 100000);
+    }
+
+    #[TestWith(['400.00', InvoiceStatus::Pending])]
+    #[TestWith(['1000.00', InvoiceStatus::Paid])]
+    public function testAnInvoiceInAnotherCurrencyCanBePaidUpToItsBalance(string $amount, InvoiceStatus $status): void
+    {
+        $invoice = $this->createInvoice('EUR');
+
+        $this->payCash($invoice, $amount);
+
+        self::assertSelectorTextContains('body', 'Payment has been completed');
+        $this->assertInvoice($invoice, $status, 1, 100000);
     }
 
     /**
-     * @return iterable<string, array{string, string, int, ?string}>
+     * The client's currency changed while the client was paying at the gateway.
      */
-    public static function fractionalTotalProvider(): iterable
+    public function testAnOverpaymentThatWasAlreadyTakenIsKeptButNotCredited(): void
     {
-        yield 'paid exactly, same currency' => ['USD', '9.04', 100000, null];
-        yield 'paid exactly, another currency' => ['EUR', '9.04', 100000, null];
-        yield 'overpaid, same currency' => ['USD', '10.04', 100100, null];
-        yield 'overpaid, another currency' => ['EUR', '10.04', 100000, '€1.00 was paid on top of the invoice total.'];
+        $invoice = $this->createInvoice('EUR');
+        $payment = new Payment();
+        $payment->setStatus(PaymentStatus::Captured);
+        $payment->setTotalAmount(120000);
+        $payment->setCurrencyCode('EUR');
+        $payment->setClient($this->client($invoice));
+
+        $invoice->addPayment($payment);
+        $this->entityManager()->persist($payment);
+        $this->entityManager()->flush();
+
+        self::getContainer()->get(EventDispatcherInterface::class)->dispatch(new PaymentCompleteEvent($payment), PaymentEvents::PAYMENT_COMPLETE);
+
+        $this->assertInvoice($invoice, InvoiceStatus::Paid, 1, 100000);
     }
 
     /**
      * 10% off 10.05 is 9.045, which is stored as 9.04.
      */
-    #[DataProvider('fractionalTotalProvider')]
-    public function testAnInvoiceWhoseDiscountLeavesAFractionOfACentCanBePaid(string $currency, string $amount, int $credit, ?string $message): void
+    #[TestWith(['USD', '9.04', 100000])]
+    #[TestWith(['EUR', '9.04', 100000])]
+    #[TestWith(['USD', '10.04', 100100])]
+    public function testAnInvoiceWhoseDiscountLeavesAFractionOfACentCanBePaid(string $currency, string $amount, int $credit): void
     {
         $invoice = $this->createInvoice($currency, 1005, new Discount()->setType(Discount::TYPE_PERCENTAGE)->setValue(10));
-        $cash = $this->entityManager()->getRepository(PaymentMethod::class)->findOneBy(['gatewayName' => 'cash']);
-        self::assertInstanceOf(PaymentMethod::class, $cash);
 
-        $crawler = $this->browser->request(Request::METHOD_GET, '/payments/create/' . $invoice->getUuid());
-        $values = $crawler->filter('form[name="payment"]')->form()->getPhpValues();
-        $values['payment']['payment_method'] = (string) $cash->getId();
-        $values['payment']['amount'] = $amount;
-        unset($values['payment']['capture_online']);
+        $this->payCash($invoice, $amount);
 
-        $this->browser->followRedirects();
-        $this->browser->request(Request::METHOD_POST, '/payments/create/' . $invoice->getUuid(), $values);
-
-        self::assertResponseIsSuccessful();
         self::assertSelectorTextContains('body', 'Payment has been completed');
-
-        if ($message === null) {
-            self::assertSelectorTextNotContains('body', 'was paid on top of the invoice total');
-        } else {
-            self::assertSelectorTextContains('body', $message);
-        }
-
-        $invoice = $this->reload($invoice);
-        self::assertSame(InvoiceStatus::Paid, $invoice->getStatus());
-        self::assertTrue(BigInteger::of($credit)->isEqualTo($this->client($invoice)->getCredit()->getValue()));
-    }
-
-    public function testAClientWhoOverpaysOnlineIsToldToContactTheSender(): void
-    {
-        $invoice = $this->createInvoice('EUR');
-        $cash = $this->entityManager()->getRepository(PaymentMethod::class)->findOneBy(['gatewayName' => 'cash']);
-        self::assertInstanceOf(PaymentMethod::class, $cash);
-        $cash->setInternal(false);
-        $this->entityManager()->flush();
-
-        $this->browser->getCookieJar()->clear();
-        $crawler = $this->browser->request(Request::METHOD_GET, '/payments/create/' . $invoice->getUuid());
-        $values = $crawler->filter('form[name="payment"]')->form()->getPhpValues();
-        $values['payment']['payment_method'] = (string) $cash->getId();
-        $values['payment']['amount'] = '1200.00';
-        unset($values['payment']['capture_online']);
-
-        $this->browser->followRedirects();
-        $this->browser->request(Request::METHOD_POST, '/payments/create/' . $invoice->getUuid(), $values);
-
-        self::assertResponseIsSuccessful();
-        self::assertSelectorTextContains('body', '€200.00 was paid on top of the invoice total. Please contact the sender of the invoice about it.');
-        self::assertSelectorTextNotContains('body', 'Client credit is in');
+        $this->assertInvoice($invoice, InvoiceStatus::Paid, 1, $credit);
     }
 
     /**
@@ -264,12 +231,38 @@ final class ClientCreditCurrencyTest extends WebTestCase
             'currencyCode' => $currency,
             'paidDate' => null,
             'discount' => $discount,
+            'tax' => BigInteger::zero(),
             'users' => [$contact],
             'lines' => [new Line()->setDescription('Consulting')->setPrice($price)->setQty(1)->updateTotal()],
         ]);
         $this->entityManager()->flush();
 
         return $invoice;
+    }
+
+    private function payCash(Invoice $invoice, string $amount): void
+    {
+        $cash = $this->entityManager()->getRepository(PaymentMethod::class)->findOneBy(['gatewayName' => 'cash']);
+        self::assertInstanceOf(PaymentMethod::class, $cash);
+
+        $crawler = $this->browser->request(Request::METHOD_GET, '/payments/create/' . $invoice->getUuid());
+        $values = $crawler->filter('form[name="payment"]')->form()->getPhpValues();
+        $values['payment']['payment_method'] = (string) $cash->getId();
+        $values['payment']['amount'] = $amount;
+        unset($values['payment']['capture_online']);
+
+        $this->browser->followRedirects();
+        $this->browser->request(Request::METHOD_POST, '/payments/create/' . $invoice->getUuid(), $values);
+
+        self::assertResponseIsSuccessful();
+    }
+
+    private function assertInvoice(Invoice $invoice, InvoiceStatus $status, int $payments, int $credit): void
+    {
+        $invoice = $this->reload($invoice);
+        self::assertSame($status, $invoice->getStatus());
+        self::assertCount($payments, $invoice->getPayments());
+        self::assertTrue(BigInteger::of($credit)->isEqualTo($this->client($invoice)->getCredit()->getValue()));
     }
 
     private function reload(Invoice $invoice): Invoice

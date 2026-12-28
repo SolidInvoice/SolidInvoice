@@ -1435,8 +1435,6 @@ payment:
         title: '청구서 #%id% 결제'
     details: '결제 정보'
     flash:
-        overpayment_contact_sender: '청구서 합계보다 %amount% 더 많이 결제되었습니다. 이와 관련해 청구서를 보낸 곳에 문의하세요.'
-        overpayment_not_credited: '청구서 합계보다 %amount% 더 많이 결제되었습니다. 고객 크레딧의 통화는 %credit_currency%이므로 초과 금액이 크레딧에 추가되지 않았습니다. 초과 금액을 환불하거나, 환산하여 직접 추가해야 합니다.'
         status:
             authorized: '결제가 승인되었습니다'
             cancelled: '결제가 취소되었습니다'

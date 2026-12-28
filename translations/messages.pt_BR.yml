@@ -1435,8 +1435,6 @@ payment:
         title: 'Pagar fatura nº %id%'
     details: 'Detalhes do pagamento'
     flash:
-        overpayment_contact_sender: 'O pagamento excede o total da fatura em %amount%. Entre em contato com o remetente da fatura para tratar do assunto.'
-        overpayment_not_credited: 'O pagamento excede o total da fatura em %amount%. O crédito do cliente está em %credit_currency%, por isso o valor excedente não foi adicionado a ele. É preciso reembolsar esse valor, ou convertê-lo e adicioná-lo manualmente.'
         status:
             authorized: 'O pagamento foi autorizado'
             cancelled: 'O pagamento foi cancelado'

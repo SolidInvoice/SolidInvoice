@@ -151,10 +151,11 @@ final class ManualPaymentManager
             if ($amount->isGreaterThan($client->getCredit()->getValue())) {
                 throw $this->invalid('amount', 'payment.create.exception.not_enough_credit');
             }
+        }
 
-            if ($amount->isGreaterThan($invoice->getBalance())) {
-                throw $this->invalid('amount', 'payment.create.exception.amount_exceeds_balance');
-            }
+        // An overpayment becomes client credit, which is only possible in the credit's currency.
+        if ($amount->isGreaterThan($invoice->getBalance()) && ($paymentMethod->getGatewayName() === self::CREDIT_METHOD || ! $invoice->canUseClientCredit())) {
+            throw $this->invalid('amount', 'payment.create.exception.amount_exceeds_balance');
         }
 
         $contact = $client->getContacts()->first();
@@ -199,7 +200,7 @@ final class ManualPaymentManager
     {
         return $this->transactional(function () use ($payment): Payment {
             // Locked and re-read, so a concurrent void sees this one's cancellation. The invoice goes first:
-            // its status, credited overpayment and payments change when another of its payments is voided,
+            // its status and payments change when another of its payments is voided,
             // and on MySQL any earlier plain read would keep showing the payments as they were before the wait.
             if ($payment->getInvoice() instanceof Invoice) {
                 $this->lock($payment->getInvoice());
@@ -240,7 +241,6 @@ final class ManualPaymentManager
         $creditChange = BigInteger::zero();
         $wasPaid = false;
         $paidAfter = BigDecimal::zero();
-        $credited = null;
 
         if ($invoice instanceof Invoice) {
             $total = $invoice->getTotal();
@@ -248,12 +248,9 @@ final class ManualPaymentManager
             $paidAfter = $paidBefore->toBigDecimal()->minus($amount);
             $wasPaid = $invoice->getStatus() === InvoiceStatus::Paid;
 
-            // InvoicePaidListener credited the excess when the invoice was marked paid, unless it was in
-            // another currency than the credit.
+            // InvoicePaidListener credited the excess when the invoice was marked paid.
             if ($wasPaid) {
-                $creditedBefore = BigInteger::of($invoice->getCreditedOverpayment() ?? $this->excess($paidBefore, $total));
-                $credited = BigInteger::min($creditedBefore, $this->excess($paidAfter, $total));
-                $creditChange = $creditChange->minus($creditedBefore)->plus($credited);
+                $creditChange = $creditChange->minus($this->excess($paidBefore, $total))->plus($this->excess($paidAfter, $total));
             }
         }
 
@@ -277,10 +274,6 @@ final class ManualPaymentManager
 
             $credit = $client->getCredit();
             $credit->setValue($credit->getValue()->toBigDecimal()->plus($creditChange));
-        }
-
-        if ($credited instanceof BigInteger) {
-            $invoice->setCreditedOverpayment($credited);
         }
 
         $payment->setStatus(PaymentStatus::Cancelled);

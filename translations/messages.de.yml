@@ -1435,8 +1435,6 @@ payment:
         title: 'Rechnung %id% bezahlen'
     details: Zahlungsdetails
     flash:
-        overpayment_contact_sender: 'Der Rechnungsbetrag wurde um %amount% überzahlt. Bitte wenden Sie sich deswegen an den Absender der Rechnung.'
-        overpayment_not_credited: 'Der Rechnungsbetrag wurde um %amount% überzahlt. Das Guthaben des Kunden wird in %credit_currency% geführt, der Mehrbetrag wurde ihm daher nicht gutgeschrieben. Er muss erstattet oder umgerechnet und manuell hinzugefügt werden.'
         status:
             authorized: 'Die Zahlung wurde autorisiert'
             cancelled: 'Die Zahlung wurde abgebrochen'

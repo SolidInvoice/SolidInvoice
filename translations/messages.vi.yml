@@ -1435,8 +1435,6 @@ payment:
         title: 'Thanh toán hóa đơn #%id%'
     details: 'Chi tiết thanh toán'
     flash:
-        overpayment_contact_sender: 'Đã thanh toán dư %amount% so với tổng tiền hóa đơn. Vui lòng liên hệ với người gửi hóa đơn về việc này.'
-        overpayment_not_credited: 'Đã thanh toán dư %amount% so với tổng tiền hóa đơn. Số dư có của khách hàng tính bằng %credit_currency% nên khoản tiền thừa chưa được cộng vào đó. Cần hoàn lại khoản này, hoặc quy đổi rồi thêm thủ công.'
         status:
             authorized: 'Khoản thanh toán đã được cấp phép'
             cancelled: 'Khoản thanh toán đã bị hủy'

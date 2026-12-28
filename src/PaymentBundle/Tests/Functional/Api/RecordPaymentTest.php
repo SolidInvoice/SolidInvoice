@@ -155,19 +155,30 @@ final class RecordPaymentTest extends ApiTestCase
         self::assertTrue(BigInteger::of(100000)->isEqualTo($invoice->getClient()?->getCredit()->getValue() ?? 0));
     }
 
-    public function testAnOverpaymentInAnotherCurrencyThanTheCreditIsNotCredited(): void
+    public function testAnOverpaymentInAnotherCurrencyThanTheCreditIsRejected(): void
     {
         $invoice = $this->createInvoice('USD', ['currencyCode' => 'EUR']);
 
-        $result = $this->postPayment($invoice, ['amount' => '1200.00'])->toArray(false);
+        $result = $this->postPayment($invoice, ['amount' => '1000.01'])->toArray(false);
+
+        self::assertResponseStatusCodeSame(Response::HTTP_UNPROCESSABLE_ENTITY);
+        self::assertSame('amount', $result['violations'][0]['propertyPath']);
+        self::assertSame('Amount captured exceeds outstanding balance', $result['violations'][0]['message']);
+
+        $invoice = $this->reload($invoice);
+        self::assertSame(InvoiceStatus::Pending, $invoice->getStatus());
+        self::assertCount(0, $invoice->getPayments());
+    }
+
+    public function testAnInvoiceInAnotherCurrencyThanTheCreditCanBePaidInFull(): void
+    {
+        $invoice = $this->createInvoice('USD', ['currencyCode' => 'EUR']);
+
+        $result = $this->postPayment($invoice, ['amount' => '1000.00'])->toArray(false);
 
         self::assertResponseStatusCodeSame(Response::HTTP_CREATED);
         self::assertEquals(0, $result['creditAdded']);
-
-        $invoice = $this->reload($invoice);
-        self::assertSame(InvoiceStatus::Paid, $invoice->getStatus());
-        self::assertTrue($invoice->getClient()?->getCredit()->getValue()->isZero());
-        self::assertSame(120000, $this->onlyPayment($invoice)->getTotalAmount());
+        self::assertSame(InvoiceStatus::Paid, $this->reload($invoice)->getStatus());
     }
 
     public function testACreditPaymentSpendsTheClientsCredit(): void

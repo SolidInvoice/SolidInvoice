@@ -1435,8 +1435,6 @@ payment:
         title: '支付账单 #%id%'
     details: 付款详情
     flash:
-        overpayment_contact_sender: '付款金额比账单总额多出 %amount%。请就此联系账单的发送方。'
-        overpayment_not_credited: '付款金额比账单总额多出 %amount%。客户的账户余额为 %credit_currency%，因此多付的金额未转入余额。请将其退款，或换算后手动添加。'
         status:
             authorized: 付款已授权
             cancelled: 付款已取消

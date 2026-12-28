@@ -13,7 +13,6 @@ declare(strict_types=1);
 
 namespace SolidInvoice\InvoiceBundle\Listener;
 
-use Brick\Math\BigDecimal;
 use Brick\Math\Exception\MathException;
 use Doctrine\Persistence\ManagerRegistry;
 use SolidInvoice\ClientBundle\Entity\Client;
@@ -55,21 +54,16 @@ class InvoicePaidListener
         $totalPaid = $paymentRepository->getTotalPaidForInvoice($invoice)
             ->toBigDecimal();
 
-        $credited = BigDecimal::zero();
-
-        // Without a currency conversion, an excess in another currency than the credit's cannot be credited.
+        // An excess in another currency than the client's credit is refused before it is paid. This is for a
+        // payment that a gateway had already taken when the client's currency changed.
         if ($totalPaid->isGreaterThan($invoice->getTotal()) && $invoice->canUseClientCredit()) {
             /** @var Client $client */
             $client = $invoice->getClient();
 
             /** @var CreditRepository $creditRepository */
             $creditRepository = $em->getRepository(Credit::class);
-            $credited = $totalPaid->minus($invoice->getTotal());
-            $creditRepository->addCredit($client, $credited);
+            $creditRepository->addCredit($client, $totalPaid->minus($invoice->getTotal()));
         }
-
-        // Voiding a payment takes back this amount, also when the client's currency has changed by then.
-        $invoice->setCreditedOverpayment($credited);
 
         $em->flush();
     }

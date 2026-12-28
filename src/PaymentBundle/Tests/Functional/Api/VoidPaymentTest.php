@@ -16,7 +16,6 @@ namespace SolidInvoice\PaymentBundle\Tests\Functional\Api;
 use Brick\Math\BigInteger;
 use Carbon\CarbonImmutable;
 use Doctrine\ORM\EntityManagerInterface;
-use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Group;
 use SolidInvoice\ApiBundle\Test\ApiTestCase;
 use SolidInvoice\ClientBundle\Entity\Client;
@@ -129,57 +128,20 @@ final class VoidPaymentTest extends ApiTestCase
         self::assertTrue(BigInteger::of(30000)->isEqualTo($this->client($invoice)->getCredit()->getValue()));
     }
 
-    public function testVoidingAnOverpaymentThatWasNotCreditedLeavesTheCreditAlone(): void
+    public function testVoidingAnOverpaymentTakesBackWhatItAddedWhenTheClientsCurrencyHasChanged(): void
     {
-        $invoice = $this->createInvoice(CarbonImmutable::now()->addDays(10), currencyCode: 'EUR');
+        $invoice = $this->createInvoice(CarbonImmutable::now()->addDays(10), currencyCode: 'USD');
         $this->client($invoice)->getCredit()->setValue(5000);
         self::getContainer()->get(EntityManagerInterface::class)->flush();
         $paymentId = $this->recordPayment($invoice, '1200.00');
 
-        $this->void($paymentId);
-
-        self::assertResponseStatusCodeSame(Response::HTTP_OK);
-        self::assertTrue(BigInteger::of(5000)->isEqualTo($this->client($invoice)->getCredit()->getValue()));
-        self::assertSame(InvoiceStatus::Pending, $this->reload($invoice)->getStatus());
-    }
-
-    /**
-     * @return iterable<string, array{string, string}>
-     */
-    public static function currencyChangeProvider(): iterable
-    {
-        yield 'credited, then moved to another currency' => ['USD', 'EUR'];
-        yield 'not credited, then moved to the invoice currency' => ['EUR', 'EUR'];
-    }
-
-    #[DataProvider('currencyChangeProvider')]
-    public function testVoidingAnOverpaymentTakesBackWhatItAddedWhenTheClientsCurrencyHasChanged(string $invoiceCurrency, string $newClientCurrency): void
-    {
-        $invoice = $this->createInvoice(CarbonImmutable::now()->addDays(10), currencyCode: $invoiceCurrency);
-        $this->client($invoice)->getCredit()->setValue(5000);
-        self::getContainer()->get(EntityManagerInterface::class)->flush();
-        $paymentId = $this->recordPayment($invoice, '1200.00');
-
-        $this->client($invoice)->setCurrencyCode($newClientCurrency);
+        $this->client($invoice)->setCurrencyCode('EUR');
         self::getContainer()->get(EntityManagerInterface::class)->flush();
 
         $this->void($paymentId);
 
         self::assertResponseStatusCodeSame(Response::HTTP_OK);
         self::assertTrue(BigInteger::of(5000)->isEqualTo($this->client($invoice)->getCredit()->getValue()));
-    }
-
-    public function testVoidingAnOverpaymentFromBeforeTheCreditedAmountWasRecordedTakesBackTheWholeExcess(): void
-    {
-        $invoice = $this->createInvoice(CarbonImmutable::now()->addDays(10));
-        $paymentId = $this->recordPayment($invoice, '1200.00');
-        $this->reload($invoice)->setCreditedOverpayment(null);
-        self::getContainer()->get(EntityManagerInterface::class)->flush();
-
-        $this->void($paymentId);
-
-        self::assertResponseStatusCodeSame(Response::HTTP_OK);
-        self::assertTrue($this->client($invoice)->getCredit()->getValue()->isZero());
     }
 
     public function testVoidingOneOfTwoPaymentsTakesBackOnlyTheExcessThatIsGone(): void
@@ -215,12 +177,12 @@ final class VoidPaymentTest extends ApiTestCase
 
         $payment = $entityManager->find(Payment::class, Ulid::fromString($second));
         self::assertInstanceOf(Payment::class, $payment);
-        self::assertTrue(BigInteger::of(30000)->isEqualTo($payment->getInvoice()?->getCreditedOverpayment() ?? 0));
+        // Loaded here, so what the void sees has to be read again.
+        self::assertTrue(BigInteger::of(-30000)->isEqualTo($payment->getInvoice()?->getBalance() ?? 0));
         $creditId = $payment->getClient()?->getCredit()->getId();
 
         $connection = $entityManager->getConnection();
         $connection->update('payments', ['status' => PaymentStatus::Cancelled->value], ['id' => Ulid::fromString($first)], ['id' => UlidType::NAME]);
-        $connection->update('invoices', ['credited_overpayment' => 20000], ['id' => $invoice->getId()], ['id' => UlidType::NAME]);
         $connection->update('client_credit', ['value_amount' => 20000], ['id' => $creditId], ['id' => UlidType::NAME]);
 
         self::getContainer()->get(ManualPaymentManager::class)->void($payment);

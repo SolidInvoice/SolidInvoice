@@ -1435,8 +1435,6 @@ payment:
         title: 'Fatura #%id% için ödeme'
     details: 'Ödeme bilgileri'
     flash:
-        overpayment_contact_sender: 'Fatura toplamından %amount% daha fazla ödendi. Lütfen bu konuda faturayı gönderenle iletişime geçin.'
-        overpayment_not_credited: 'Fatura toplamından %amount% daha fazla ödendi. Müşteri kredisinin para birimi %credit_currency% olduğu için fazla tutar krediye eklenmedi. Bu tutarın iade edilmesi ya da dönüştürülüp elle eklenmesi gerekir.'
         status:
             authorized: 'Ödeme için provizyon alındı'
             cancelled: 'Ödeme iptal edildi'

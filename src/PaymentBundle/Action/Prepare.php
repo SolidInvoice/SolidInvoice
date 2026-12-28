@@ -172,29 +172,28 @@ final class Prepare
             $paymentName = $paymentMethod->getGatewayName();
 
             // @TODO: credit should be a gateway on it's own
-            if ('credit' === $paymentName) {
-                $clientCredit = $invoice->getClient()->getCredit()->getValue();
+            $isCredit = 'credit' === $paymentName;
+            $invalid = '';
 
-                $invalid = '';
-                if ($amount->isGreaterThan($clientCredit)) {
-                    $invalid = 'payment.create.exception.not_enough_credit';
-                } elseif ($amount->isGreaterThan($invoice->getBalance())) {
-                    $invalid = 'payment.create.exception.amount_exceeds_balance';
+            if ($isCredit && $amount->isGreaterThan($invoice->getClient()->getCredit()->getValue())) {
+                $invalid = 'payment.create.exception.not_enough_credit';
+            } elseif ($amount->isGreaterThan($invoice->getBalance()) && ($isCredit || ! $invoice->canUseClientCredit())) {
+                // An overpayment becomes client credit, which is only possible in the credit's currency.
+                $invalid = 'payment.create.exception.amount_exceeds_balance';
+            }
+
+            if ($invalid !== '') {
+                $session = $request->getSession();
+
+                if ($session instanceof Session) {
+                    $session->getFlashbag()->add(FlashResponse::FLASH_DANGER, $invalid);
                 }
 
-                if ($invalid !== '') {
-                    $session = $request->getSession();
-
-                    if ($session instanceof Session) {
-                        $session->getFlashbag()->add(FlashResponse::FLASH_DANGER, $invalid);
-                    }
-
-                    return [
-                        'form' => $form->createView(),
-                        'invoice' => $invoice,
-                        'internal' => $offlinePaymentGateways,
-                    ];
-                }
+                return [
+                    'form' => $form->createView(),
+                    'invoice' => $invoice,
+                    'internal' => $offlinePaymentGateways,
+                ];
             }
 
             $data['capture_online'] ??= ! in_array($paymentName, $offlinePaymentGateways, true);

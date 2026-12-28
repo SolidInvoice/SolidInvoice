@@ -1435,8 +1435,6 @@ payment:
         title: 'Factuur #%id% betalen'
     details: Betalingsgegevens
     flash:
-        overpayment_contact_sender: 'Er is %amount% meer betaald dan het factuurtotaal. Neem hierover contact op met de afzender van de factuur.'
-        overpayment_not_credited: 'Er is %amount% meer betaald dan het factuurtotaal. Het tegoed van de klant is in %credit_currency%, dus het extra bedrag is er niet aan toegevoegd. Het moet worden terugbetaald, of omgerekend en handmatig toegevoegd.'
         status:
             authorized: 'De betaling is geautoriseerd'
             cancelled: 'De betaling is geannuleerd'

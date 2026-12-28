@@ -1435,8 +1435,6 @@ payment:
         title: '請求書 #%id% のお支払い'
     details: 'お支払いの詳細'
     flash:
-        overpayment_contact_sender: '請求金額より%amount%多く支払われました。この件については、請求書の送付元にお問い合わせください。'
-        overpayment_not_credited: '請求金額より%amount%多く支払われました。顧客の預り金は%credit_currency%のため、超過分は預り金に追加されていません。返金するか、通貨を換算して手動で追加する必要があります。'
         status:
             authorized: 'お支払いが承認されました'
             cancelled: 'お支払いがキャンセルされました'

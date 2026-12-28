@@ -1435,8 +1435,6 @@ payment:
         title: 'Zapłać fakturę nr %id%'
     details: 'Szczegóły płatności'
     flash:
-        overpayment_contact_sender: 'Wpłata przekracza kwotę faktury o %amount%. Skontaktuj się w tej sprawie z nadawcą faktury.'
-        overpayment_not_credited: 'Wpłata przekracza kwotę faktury o %amount%. Środki na koncie klienta są w walucie %credit_currency%, więc nadpłata nie została do nich dodana. Trzeba ją zwrócić albo przeliczyć i dodać ręcznie.'
         status:
             authorized: 'Płatność została autoryzowana'
             cancelled: 'Płatność została anulowana'

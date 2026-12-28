@@ -1435,8 +1435,6 @@ payment:
         title: 'Bayar invoice #%id%'
     details: 'Detail pembayaran'
     flash:
-        overpayment_contact_sender: 'Pembayaran melebihi total invoice sebesar %amount%. Silakan hubungi pengirim invoice mengenai hal ini.'
-        overpayment_not_credited: 'Pembayaran melebihi total invoice sebesar %amount%. Saldo kredit klien dalam %credit_currency%, jadi kelebihannya tidak ditambahkan ke saldo tersebut. Kelebihan ini harus dikembalikan, atau dikonversi dan ditambahkan secara manual.'
         status:
             authorized: 'Pembayaran telah diotorisasi'
             cancelled: 'Pembayaran telah dibatalkan'
