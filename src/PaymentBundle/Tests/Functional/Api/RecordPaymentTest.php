@@ -30,7 +30,9 @@ use SolidInvoice\InvoiceBundle\Entity\Line;
 use SolidInvoice\InvoiceBundle\Enum\InvoiceStatus;
 use SolidInvoice\InvoiceBundle\Test\Factory\InvoiceFactory;
 use SolidInvoice\PaymentBundle\Entity\Payment;
+use SolidInvoice\PaymentBundle\Manager\ManualPaymentManager;
 use SolidInvoice\PaymentBundle\Test\Factory\PaymentMethodFactory;
+use Symfony\Bridge\Doctrine\Types\UlidType;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Contracts\HttpClient\ResponseInterface;
 
@@ -179,6 +181,26 @@ final class RecordPaymentTest extends ApiTestCase
         $client = $this->reload($invoice)->getClient();
         self::assertInstanceOf(Client::class, $client);
         self::assertTrue(BigInteger::of(20000)->isEqualTo($client->getCredit()->getValue()));
+    }
+
+    /**
+     * Somebody else changes the credit after it was loaded here.
+     */
+    public function testAnOverpaymentIsAddedToTheLatestCredit(): void
+    {
+        $invoice = $this->createInvoice();
+        $this->giveCredit($invoice, 10000);
+
+        $invoice = $this->reload($invoice);
+        $credit = $invoice->getClient()?->getCredit();
+        self::assertTrue(BigInteger::of(10000)->isEqualTo($credit?->getValue() ?? 0));
+
+        $connection = self::getContainer()->get(EntityManagerInterface::class)->getConnection();
+        $connection->update('client_credit', ['value_amount' => 50000], ['id' => $credit?->getId()], ['id' => UlidType::NAME]);
+
+        self::getContainer()->get(ManualPaymentManager::class)->record($invoice, BigInteger::of(120000));
+
+        self::assertTrue(BigInteger::of(70000)->isEqualTo($this->reload($invoice)->getClient()?->getCredit()->getValue() ?? 0));
     }
 
     /**

@@ -31,8 +31,10 @@ use SolidInvoice\InvoiceBundle\Model\Graph;
 use SolidInvoice\InvoiceBundle\Test\Factory\InvoiceFactory;
 use SolidInvoice\PaymentBundle\Entity\Payment;
 use SolidInvoice\PaymentBundle\Enum\PaymentStatus;
+use SolidInvoice\PaymentBundle\Manager\ManualPaymentManager;
 use SolidInvoice\PaymentBundle\Test\Factory\PaymentFactory;
 use SolidInvoice\PaymentBundle\Test\Factory\PaymentMethodFactory;
+use Symfony\Bridge\Doctrine\Types\UlidType;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Uid\Ulid;
 use Symfony\Component\Workflow\WorkflowInterface;
@@ -197,6 +199,36 @@ final class VoidPaymentTest extends ApiTestCase
 
         self::assertResponseStatusCodeSame(Response::HTTP_OK);
         self::assertTrue($this->client($invoice)->getCredit()->getValue()->isZero());
+    }
+
+    /**
+     * The first payment is voided by somebody else after the second one was loaded here.
+     */
+    public function testVoidingSeesAnotherPaymentOfTheInvoiceThatWasVoidedMeanwhile(): void
+    {
+        $invoice = $this->createInvoice(CarbonImmutable::now()->addDays(10));
+        $first = $this->recordPayment($invoice, '100.00');
+        $second = $this->recordPayment($invoice, '1200.00');
+
+        $entityManager = self::getContainer()->get(EntityManagerInterface::class);
+        $entityManager->clear();
+
+        $payment = $entityManager->find(Payment::class, Ulid::fromString($second));
+        self::assertInstanceOf(Payment::class, $payment);
+        self::assertTrue(BigInteger::of(30000)->isEqualTo($payment->getInvoice()?->getCreditedOverpayment() ?? 0));
+        $creditId = $payment->getClient()?->getCredit()->getId();
+
+        $connection = $entityManager->getConnection();
+        $connection->update('payments', ['status' => PaymentStatus::Cancelled->value], ['id' => Ulid::fromString($first)], ['id' => UlidType::NAME]);
+        $connection->update('invoices', ['credited_overpayment' => 20000], ['id' => $invoice->getId()], ['id' => UlidType::NAME]);
+        $connection->update('client_credit', ['value_amount' => 20000], ['id' => $creditId], ['id' => UlidType::NAME]);
+
+        self::getContainer()->get(ManualPaymentManager::class)->void($payment);
+
+        self::assertTrue($this->client($invoice)->getCredit()->getValue()->isZero());
+        $invoice = $this->reload($invoice);
+        self::assertSame(InvoiceStatus::Pending, $invoice->getStatus());
+        self::assertTrue(BigInteger::of(100000)->isEqualTo($invoice->getBalance()));
     }
 
     public function testACreditPaymentCannotBeVoidedOnceTheClientHasMovedToAnotherCurrency(): void

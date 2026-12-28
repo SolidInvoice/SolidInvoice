@@ -13,8 +13,10 @@ declare(strict_types=1);
 
 namespace SolidInvoice\PaymentBundle\Tests\Manager;
 
+use ArrayObject;
 use Brick\Math\BigInteger;
 use Carbon\CarbonImmutable;
+use Doctrine\DBAL\LockMode;
 use Doctrine\ORM\EntityManagerInterface;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\MockObject\Stub;
@@ -157,6 +159,32 @@ final class ManualPaymentManagerTest extends TestCase
         self::assertNull($invoice->getPaidDate());
     }
 
+    public function testVoidingLocksTheInvoiceBeforeThePayment(): void
+    {
+        $locked = $this->recordLocks();
+        $payments = $this->createStub(PaymentRepository::class);
+        $payments->method('getTotalPaidForInvoice')->willReturn(BigInteger::of(100));
+        $this->entityManager->method('getRepository')->willReturn($payments);
+
+        $payment = $this->payment($this->invoice(), 100);
+
+        $this->manager()->void($payment);
+
+        self::assertSame([$payment->getInvoice(), $payment], $locked->getArrayCopy());
+    }
+
+    public function testRecordingLocksTheInvoiceBeforeTheCredit(): void
+    {
+        $locked = $this->recordLocks();
+        $this->methods->method('findOneBy')->willReturn($this->method('cash', 'offline'));
+
+        $invoice = $this->invoice();
+
+        $this->manager()->record($invoice, BigInteger::of(100));
+
+        self::assertSame([$invoice, $invoice->getClient()?->getCredit()], $locked->getArrayCopy());
+    }
+
     public function testAPaymentPastTheVoidWindowIsKept(): void
     {
         $payment = $this->payment($this->invoice(), 100)->setCompleted(CarbonImmutable::now()->subDays(ManualPaymentManager::VOID_WINDOW_DAYS + 1));
@@ -164,6 +192,22 @@ final class ManualPaymentManagerTest extends TestCase
         $this->expectException(PaymentConflictException::class);
 
         $this->manager()->void($payment);
+    }
+
+    /**
+     * @return ArrayObject<int, object> filled with the entities that are locked, in that order
+     */
+    private function recordLocks(): ArrayObject
+    {
+        /** @var ArrayObject<int, object> $locked */
+        $locked = new ArrayObject();
+        $this->entityManager->method('contains')->willReturn(true);
+        $this->entityManager->method('refresh')->willReturnCallback(static function (object $entity, LockMode $lockMode) use ($locked): void {
+            self::assertSame(LockMode::PESSIMISTIC_WRITE, $lockMode);
+            $locked->append($entity);
+        });
+
+        return $locked;
     }
 
     private function manager(): ManualPaymentManager

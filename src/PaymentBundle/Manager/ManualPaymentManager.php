@@ -123,6 +123,7 @@ final class ManualPaymentManager
 
     /**
      * @throws InvalidPaymentException
+     * @throws PaymentConflictException
      * @throws MathException
      */
     private function persistPayment(
@@ -135,14 +136,17 @@ final class ManualPaymentManager
         ?string $reference,
         ?string $notes,
     ): Payment {
+        // Locked and re-read, so a payment recorded or voided meanwhile is seen. The invoice always goes
+        // before the credit, as in void(): the other way round, the two could deadlock.
+        $this->lock($invoice);
+        $this->assertPayable($invoice);
+        $this->lock($client->getCredit());
+
         // The same checks, and messages, as the web form.
         if ($paymentMethod->getGatewayName() === self::CREDIT_METHOD) {
             if (! $invoice->canUseClientCredit()) {
                 throw $this->invalid('method', 'payment.create.exception.credit_currency_mismatch', $this->creditCurrencies($invoice, $client));
             }
-
-            // Locked, so two credit payments cannot both spend the same credit.
-            $this->lock($client->getCredit());
 
             if ($amount->isGreaterThan($client->getCredit()->getValue())) {
                 throw $this->invalid('amount', 'payment.create.exception.not_enough_credit');
@@ -194,7 +198,13 @@ final class ManualPaymentManager
     public function void(Payment $payment): Payment
     {
         return $this->transactional(function () use ($payment): Payment {
-            // Locked and re-read, so a concurrent void sees this one's cancellation.
+            // Locked and re-read, so a concurrent void sees this one's cancellation. The invoice goes first:
+            // its status, credited overpayment and payments change when another of its payments is voided,
+            // and on MySQL any earlier plain read would keep showing the payments as they were before the wait.
+            if ($payment->getInvoice() instanceof Invoice) {
+                $this->lock($payment->getInvoice());
+            }
+
             $this->lock($payment);
 
             return $this->cancel($payment);
