@@ -15,6 +15,7 @@ namespace SolidInvoice\MailerBundle\Tests\Functional;
 
 use const JSON_THROW_ON_ERROR;
 use Doctrine\ORM\EntityManagerInterface;
+use PHPUnit\Framework\Attributes\After;
 use PHPUnit\Framework\Attributes\Group;
 use Scheb\TwoFactorBundle\Mailer\AuthCodeMailerInterface;
 use SolidInvoice\CoreBundle\Company\CompanySelector;
@@ -31,6 +32,7 @@ use Symfony\Component\Mailer\Event\MessageEvent;
 use Symfony\Component\Mailer\Exception\TransportExceptionInterface;
 use Symfony\Component\Mailer\MailerInterface;
 use Symfony\Component\Mime\Email;
+use Symfony\Component\Mime\RawMessage;
 use function array_filter;
 use function array_map;
 use function array_values;
@@ -47,7 +49,14 @@ final class AccountMailTest extends WebTestCase
     // Nothing listens here, so a message that is sent to it fails.
     private const string COMPANY_SERVER = 'smtp://127.0.0.1:1';
 
+    private const string INSTANCE_SERVER = 'smtp://127.0.0.1:2';
+
     private KernelBrowser $browser;
+
+    /**
+     * @var array{?string, ?string}|null
+     */
+    private ?array $instanceServer = null;
 
     protected function setUp(): void
     {
@@ -107,6 +116,63 @@ final class AccountMailTest extends WebTestCase
         }
 
         self::assertSame([self::COMPANY_SERVER], $this->servers());
+    }
+
+    public function testAnInvitationUsesTheInstanceServerAndKeepsTheLookOfTheCompany(): void
+    {
+        $this->invite(self::INSTANCE_SERVER);
+
+        self::assertSame([self::INSTANCE_SERVER], $this->servers());
+        $message = $this->lastMessage();
+        self::assertEmailHeaderSame($message, 'From', 'SolidInvoice <no-reply@solidinvoice.co>');
+        self::assertEmailHtmlBodyContains($message, 'Acme Plumbing Header');
+    }
+
+    public function testAnInvitationUsesTheCompanyServerWhenTheInstanceHasNone(): void
+    {
+        $this->invite('null://null');
+
+        self::assertSame([self::COMPANY_SERVER], $this->servers());
+    }
+
+    private function invite(string $instanceServer): void
+    {
+        $this->instanceServer = [$_ENV['SOLIDINVOICE_MAILER_DSN'] ?? null, $_SERVER['SOLIDINVOICE_MAILER_DSN'] ?? null];
+        $_ENV['SOLIDINVOICE_MAILER_DSN'] = $_SERVER['SOLIDINVOICE_MAILER_DSN'] = $instanceServer;
+
+        self::getContainer()->get(SystemConfig::class)->set('system/company/company_name', 'Acme Plumbing Header');
+        self::ensureKernelShutdown();
+        $browser = self::createClient();
+        $browser->disableReboot();
+
+        $company = self::getContainer()->get(EntityManagerInterface::class)->find(Company::class, $this->company->getId());
+        $browser->loginUser(UserFactory::createOne(['companies' => [$company]]));
+        $crawler = $browser->request(Request::METHOD_GET, '/users/invite');
+        $browser->submit($crawler->filter('form[action$="/tenant/invitations"]')->form(['email' => 'invited@acmeplumbing.co.za']));
+    }
+
+    #[After]
+    public function restoreInstanceServer(): void
+    {
+        if ($this->instanceServer === null) {
+            return;
+        }
+
+        [$env, $server] = $this->instanceServer;
+        unset($_ENV['SOLIDINVOICE_MAILER_DSN'], $_SERVER['SOLIDINVOICE_MAILER_DSN']);
+
+        if ($env !== null) {
+            $_ENV['SOLIDINVOICE_MAILER_DSN'] = $env;
+        }
+
+        if ($server !== null) {
+            $_SERVER['SOLIDINVOICE_MAILER_DSN'] = $server;
+        }
+    }
+
+    private function lastMessage(): RawMessage
+    {
+        return array_last(self::getMailerEvents())?->getMessage() ?? self::fail('No email was sent.');
     }
 
     private function assertSentThroughTheInstanceServer(): void

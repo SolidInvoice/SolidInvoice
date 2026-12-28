@@ -125,8 +125,8 @@ The first-run wizard configures everything you need to get started. The variable
 | `SOLIDINVOICE_APP_SECRET` | Long random string used to sign cookies and CSRF tokens. |
 | `SOLIDINVOICE_APPLICATION_URL` | Public URL of the installation, e.g. `https://invoice.example.com`. |
 | `SOLIDINVOICE_DATABASE_URL` | Database DSN. The first-run wizard can also write this for you. |
-| `SOLIDINVOICE_MAILER_DSN` | Outbound mail transport (SMTP, Mailgun, SendGrid, etc.). Overrides the transport configured in the UI. |
-| `SOLIDINVOICE_MAILER_SENDER` | The `From:` address SolidInvoice sends mail from. Overrides the address configured in the UI. |
+| `SOLIDINVOICE_MAILER_DSN` | Outbound mail transport (SMTP, Mailgun, SendGrid, etc.). Always used for password reset links, email verification links and two-factor codes, and for user invitations when it is set. Other emails use the mail server set up under Settings, if there is one. |
+| `SOLIDINVOICE_MAILER_SENDER` | The `From:` address of the emails that always go through `SOLIDINVOICE_MAILER_DSN`, and of other emails when Settings has no `From:` address and nobody is signed in. |
 | `SOLIDINVOICE_LOCALE` | Default locale (e.g. `en`). |
 | `SOLIDINVOICE_LOCK_DSN` | Where locks are stored (used to stop a retried API request being applied twice). Defaults to `flock`, which only works on one server. When several servers share the installation, point it at a shared store, e.g. `redis://redis:6379`. The stored responses and the API rate limits are kept in the application cache, which is per server, so a retry that reaches a different server is not recognised. |
 | `SOLIDINVOICE_AFFILIATE_PROGRAM_ENABLED` | Show the SolidInvoice Cloud affiliate program: a one-off prompt on the dashboard, a **Refer & earn** page in your profile and a link in the footer. Defaults to `1`; set to `0` to hide all of it. |

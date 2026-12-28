@@ -19,6 +19,7 @@ use SolidInvoice\MailerBundle\DependencyInjection\CompilerPass\AccountMailerComp
 use SolidInvoice\MailerBundle\Mailer\AccountMailer;
 use SolidWorx\Platform\PlatformBundle\Security\EmailVerification\EmailVerifier;
 use SolidWorx\Platform\PlatformBundle\Security\ResetPassword\ResetPasswordMailer;
+use SolidWorx\Platform\PlatformBundle\Tenant\Invitation\InvitationMailer;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
 use Symfony\Component\DependencyInjection\Reference;
 
@@ -31,6 +32,7 @@ final class AccountMailerCompilerPassTest extends TestCase
         $container->setParameter('solidworx_platform.security.email_verification.enabled', true);
         $container->register(ResetPasswordMailer::class);
         $container->register(EmailVerifier::class);
+        $container->register(InvitationMailer::class);
         $container->register('scheb_two_factor.security.email.symfony_auth_code_mailer')->setArguments([new Reference('mailer.mailer')]);
 
         new AccountMailerCompilerPass()->process($container);

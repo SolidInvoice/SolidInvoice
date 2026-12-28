@@ -14,8 +14,10 @@ declare(strict_types=1);
 namespace SolidInvoice\MailerBundle\DependencyInjection\CompilerPass;
 
 use SolidInvoice\MailerBundle\Mailer\AccountMailer;
+use SolidInvoice\MailerBundle\Mailer\InvitationMailer;
 use SolidWorx\Platform\PlatformBundle\Security\EmailVerification\EmailVerifier;
 use SolidWorx\Platform\PlatformBundle\Security\ResetPassword\ResetPasswordMailer;
+use SolidWorx\Platform\PlatformBundle\Tenant\Invitation\InvitationMailer as PlatformInvitationMailer;
 use Symfony\Component\DependencyInjection\Compiler\CompilerPassInterface;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
 use Symfony\Component\DependencyInjection\Reference;
@@ -32,6 +34,8 @@ final class AccountMailerCompilerPass implements CompilerPassInterface
         // Not checked for existence: if one is renamed, the build has to fail instead of using the company's server.
         $container->getDefinition(ResetPasswordMailer::class)->setArgument('$mailer', $mailer);
         $container->getDefinition('scheb_two_factor.security.email.symfony_auth_code_mailer')->replaceArgument(0, $mailer);
+
+        $container->getDefinition(PlatformInvitationMailer::class)->setArgument('$mailer', new Reference(InvitationMailer::class));
 
         // The platform removes it while email verification is off.
         if ($container->getParameter('solidworx_platform.security.email_verification.enabled') === true) {
