@@ -46,6 +46,7 @@ Changelog
 
 ### Fixes
 
+* Online payments always use the payment method of the company that sent the invoice, also when another company on the same install has one with the same name
 * Password reset links, email verification links and two-factor codes are always sent through the mail server in `SOLIDINVOICE_MAILER_DSN`, never through the mail server a company set up under Settings. Self-hosted installs that only set up email under Settings need to set `SOLIDINVOICE_MAILER_DSN` to receive them
 * User invitations are sent through the mail server in `SOLIDINVOICE_MAILER_DSN` when it is set, from `SOLIDINVOICE_MAILER_SENDER`. Installs without it keep sending them through the mail server of the company
 * Payment gateway credentials saved in the settings are now encrypted in the database, and the upgrade encrypts the ones already saved. They can only be read with your current `SOLIDINVOICE_APP_SECRET`: if you change it, enter them again. The Klarna secret and the PayPal Express signature are no longer shown in the settings, so enter them again whenever you save that gateway

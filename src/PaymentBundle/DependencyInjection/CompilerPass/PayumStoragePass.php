@@ -13,6 +13,7 @@ declare(strict_types=1);
 
 namespace SolidInvoice\PaymentBundle\DependencyInjection\CompilerPass;
 
+use SolidInvoice\PaymentBundle\Payum\PayumBuilder;
 use SolidInvoice\PaymentBundle\Payum\Storage\DoctrineStorage;
 use Symfony\Component\DependencyInjection\Compiler\CompilerPassInterface;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
@@ -28,5 +29,7 @@ final class PayumStoragePass implements CompilerPassInterface
         $definition = $container->getDefinition('payum.storage.doctrine.orm');
 
         $definition->setClass(DoctrineStorage::class);
+
+        $container->getDefinition('payum.builder')->setClass(PayumBuilder::class);
     }
 }
