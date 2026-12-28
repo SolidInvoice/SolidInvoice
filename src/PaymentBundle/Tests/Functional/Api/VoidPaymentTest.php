@@ -17,6 +17,7 @@ use Brick\Math\BigInteger;
 use Carbon\CarbonImmutable;
 use Doctrine\ORM\EntityManagerInterface;
 use PHPUnit\Framework\Attributes\Group;
+use PHPUnit\Framework\Attributes\TestWith;
 use SolidInvoice\ApiBundle\Test\ApiTestCase;
 use SolidInvoice\ClientBundle\Entity\Client;
 use SolidInvoice\ClientBundle\Test\Factory\ClientFactory;
@@ -208,6 +209,33 @@ final class VoidPaymentTest extends ApiTestCase
         self::assertResponseStatusCodeSame(Response::HTTP_CONFLICT);
         self::assertStringEndsWith('#payment_not_voidable', $result['type']);
         self::assertTrue(BigInteger::of(20000)->isEqualTo($this->client($invoice)->getCredit()->getValue()));
+    }
+
+    /**
+     * The refund goes to the client that paid, so the currency of the invoice's new client does not matter.
+     */
+    #[TestWith(['USD', 'EUR', Response::HTTP_OK, 30000])]
+    #[TestWith(['EUR', 'USD', Response::HTTP_CONFLICT, 20000])]
+    public function testACreditPaymentIsRefundedToTheClientThatPaidWhenTheInvoiceMovedToAnotherClient(string $payerCurrency, string $newClientCurrency, int $status, int $credit): void
+    {
+        $invoice = $this->createInvoice(CarbonImmutable::now()->addDays(10), currencyCode: 'USD');
+        $this->client($invoice)->getCredit()->setValue(30000);
+        self::getContainer()->get(EntityManagerInterface::class)->flush();
+        $paymentId = $this->recordPayment($invoice, '100.00', 'credit');
+
+        $invoice = $this->reload($invoice);
+        $payer = $invoice->getClient();
+        self::assertInstanceOf(Client::class, $payer);
+        $payer->setCurrencyCode($payerCurrency);
+        $invoice->setClient(ClientFactory::createOne(['company' => $this->company, 'currencyCode' => $newClientCurrency]));
+        self::getContainer()->get(EntityManagerInterface::class)->flush();
+
+        $this->void($paymentId);
+
+        self::assertResponseStatusCodeSame($status);
+        $entityManager = self::getContainer()->get(EntityManagerInterface::class);
+        $entityManager->clear();
+        self::assertTrue(BigInteger::of($credit)->isEqualTo($entityManager->find(Client::class, $payer->getId())?->getCredit()->getValue() ?? 0));
     }
 
     public function testAPaymentOlderThanThirtyDaysCannotBeVoided(): void

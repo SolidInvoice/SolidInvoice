@@ -255,8 +255,9 @@ final class ManualPaymentManager
         }
 
         if ($method->getGatewayName() === self::CREDIT_METHOD) {
-            // The payment would be refunded in another currency than it was made in.
-            if ($invoice instanceof Invoice && $client instanceof Client && ! $invoice->canUseClientCredit()) {
+            // The payment would be refunded in another currency than it was made in. Not canUseClientCredit():
+            // the refund goes to the client that paid, and the invoice may have moved to another one since.
+            if ($invoice instanceof Invoice && $client instanceof Client && ! $invoice->getCurrency()->equals($client->getCurrency())) {
                 throw $this->conflict(PaymentConflict::PaymentNotVoidable, 'payment.create.exception.credit_currency_mismatch', $this->creditCurrencies($invoice, $client));
             }
 
