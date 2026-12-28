@@ -88,7 +88,7 @@ final class PublicDocumentViewTest extends WebTestCase
         return $this->inCompany($this->company, function () use ($status): Invoice | Quote {
             $attributes = [
                 'company' => $this->company,
-                'client' => ClientFactory::createOne(['company' => $this->company]),
+                'client' => ClientFactory::createOne(['company' => $this->company, 'currencyCode' => 'USD']),
                 'status' => $status,
             ];
 
