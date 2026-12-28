@@ -17,6 +17,7 @@ use League\OAuth2\Server\Exception\OAuthServerException;
 use Nyholm\Psr7\Factory\Psr17Factory;
 use SensitiveParameter;
 use SolidInvoice\CoreBundle\Company\CompanySelector;
+use SolidInvoice\CoreBundle\Listener\TokenTenantListener;
 use SolidInvoice\McpBundle\Entity\McpAccessToken;
 use SolidInvoice\McpBundle\OAuth\ServerFactoryInterface;
 use SolidInvoice\McpBundle\Repository\McpAccessTokenRepository;
@@ -44,7 +45,7 @@ final class McpOAuthAuthenticator extends AbstractAuthenticator implements Authe
 
     public const string ATTR_SCOPES = 'mcp_oauth_scopes';
 
-    public const string ATTR_COMPANY_ID = 'mcp_oauth_company_id';
+    public const string ATTR_COMPANY_ID = TokenTenantListener::ATTR_COMPANY_ID;
 
     private readonly PsrHttpFactory $psrHttpFactory;
 

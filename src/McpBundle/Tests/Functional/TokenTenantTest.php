@@ -16,10 +16,10 @@ namespace SolidInvoice\McpBundle\Tests\Functional;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\Group;
 use SolidInvoice\CoreBundle\Company\CompanySelector;
+use SolidInvoice\CoreBundle\Listener\TokenTenantListener;
 use SolidInvoice\CoreBundle\Test\Factory\CompanyFactory;
 use SolidInvoice\InstallBundle\Test\EnsureApplicationInstalled;
 use SolidInvoice\McpBundle\Security\McpOAuthAuthenticator;
-use SolidInvoice\McpBundle\Security\McpTokenTenantListener;
 use SolidWorx\Platform\PlatformBundle\Tenant\TenantContext;
 use SolidWorx\Platform\PlatformBundle\Tenant\TenantLock;
 use SolidWorx\Platform\PlatformBundle\Tenant\TenantRequestListener;
@@ -37,7 +37,7 @@ use Symfony\Component\Uid\Ulid;
  * MCP request to its token's company. The token's company must win, or a user in two companies
  * could act on one with a token they consented for the other.
  */
-#[CoversClass(McpTokenTenantListener::class)]
+#[CoversClass(TokenTenantListener::class)]
 #[Group('functional')]
 final class TokenTenantTest extends KernelTestCase
 {
@@ -51,14 +51,14 @@ final class TokenTenantTest extends KernelTestCase
         $priorities = [];
         foreach ($dispatcher->getListeners(KernelEvents::REQUEST) as $listener) {
             $object = \is_array($listener) ? $listener[0] : $listener;
-            if ($object instanceof McpTokenTenantListener || $object instanceof TenantRequestListener) {
+            if ($object instanceof TokenTenantListener || $object instanceof TenantRequestListener) {
                 $priorities[$object::class] = $dispatcher->getListenerPriority(KernelEvents::REQUEST, $listener);
             }
         }
 
-        self::assertArrayHasKey(McpTokenTenantListener::class, $priorities);
+        self::assertArrayHasKey(TokenTenantListener::class, $priorities);
         self::assertArrayHasKey(TenantRequestListener::class, $priorities);
-        self::assertLessThan($priorities[TenantRequestListener::class], $priorities[McpTokenTenantListener::class]);
+        self::assertLessThan($priorities[TenantRequestListener::class], $priorities[TokenTenantListener::class]);
     }
 
     public function testRestoresTheTokenCompanyWhenTheSessionPickedAnother(): void
@@ -135,9 +135,9 @@ final class TokenTenantTest extends KernelTestCase
         return $id;
     }
 
-    private function listener(): McpTokenTenantListener
+    private function listener(): TokenTenantListener
     {
-        return new McpTokenTenantListener($this->tenantContext(), $this->lock(), $this->selector());
+        return new TokenTenantListener($this->tenantContext(), $this->lock(), $this->selector());
     }
 
     private function selector(): CompanySelector

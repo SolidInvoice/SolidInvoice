@@ -20,6 +20,7 @@ use SolidInvoice\CoreBundle\Company\CompanySelector;
 use SolidInvoice\CoreBundle\Company\ResolvedHost;
 use SolidInvoice\CoreBundle\Entity\Company;
 use SolidInvoice\CoreBundle\Listener\HostRoutingListener;
+use SolidInvoice\CoreBundle\Listener\TokenTenantListener;
 use SolidInvoice\UserBundle\Entity\ApiToken;
 use SolidInvoice\UserBundle\Entity\ApiTokenHistory;
 use SolidInvoice\UserBundle\Repository\ApiTokenHistoryRepository;
@@ -80,6 +81,7 @@ class ApiTokenAuthenticator extends AbstractAuthenticator
             }
 
             $this->companySelector->switchCompany($apiTokenEntity->getCompany()->getId());
+            $request->attributes->set(TokenTenantListener::ATTR_COMPANY_ID, $apiTokenEntity->getCompany()->getId()->toBase58());
 
             // After the switch: the history's IP is encrypted under the company in context.
             /** @var ApiTokenHistoryRepository $repository */

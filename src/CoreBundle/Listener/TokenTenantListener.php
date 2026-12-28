@@ -11,7 +11,7 @@ declare(strict_types=1);
  * with this source code in the file LICENSE.
  */
 
-namespace SolidInvoice\McpBundle\Security;
+namespace SolidInvoice\CoreBundle\Listener;
 
 use SolidInvoice\CoreBundle\Company\CompanySelector;
 use SolidWorx\Platform\PlatformBundle\Tenant\TenantContext;
@@ -24,17 +24,19 @@ use Symfony\Component\HttpKernel\KernelEvents;
 use Symfony\Component\Uid\Ulid;
 
 /**
- * Keeps an MCP request on the company its access token was issued for.
+ * Keeps an API or MCP request on the company its token was issued for.
  *
- * {@see McpOAuthAuthenticator} binds the request to the token's company inside the firewall, but the
- * platform's TenantRequestListener runs later and re-resolves the tenant from the custom domain or
- * the session. Left alone, a user in two companies could act on one with a token consented for the
- * other. A session choice is overridden; a custom domain (which locks the tenant) belonging to
- * another company is refused.
+ * The authenticator binds the request to the token's company inside the firewall, but the platform's
+ * TenantRequestListener runs later and re-resolves the tenant from the custom domain or the session.
+ * Left alone, a user in two companies could act on one with a token issued for the other. A session
+ * choice is overridden; a custom domain (which locks the tenant) belonging to another company is
+ * refused.
  */
 #[AsEventListener(event: KernelEvents::REQUEST, priority: -8)]
-final readonly class McpTokenTenantListener
+final readonly class TokenTenantListener
 {
+    public const string ATTR_COMPANY_ID = 'token_company_id';
+
     public function __construct(
         private TenantContext $tenantContext,
         private TenantLock $tenantLock,
@@ -48,7 +50,7 @@ final readonly class McpTokenTenantListener
             return;
         }
 
-        $tokenCompany = $event->getRequest()->attributes->get(McpOAuthAuthenticator::ATTR_COMPANY_ID);
+        $tokenCompany = $event->getRequest()->attributes->get(self::ATTR_COMPANY_ID);
 
         if (! \is_string($tokenCompany)) {
             return;
