@@ -1425,6 +1425,7 @@ payment:
         credit: 'Tegoed:'
         exception:
             amount_exceeds_balance: 'Het bedrag is hoger dan het openstaande saldo'
+            credit_currency_mismatch: 'Het tegoed van de klant is in %credit_currency% en deze factuur is in %invoice_currency%. Het tegoed kan daarom niet voor deze factuur worden gebruikt.'
             invoice_cannot_be_paid: 'Deze factuur kan niet worden betaald'
             no_payment_methods: 'Er zijn op dit moment geen betaalmethoden beschikbaar'
             not_enough_credit: 'Er is niet genoeg tegoed beschikbaar'
@@ -1434,6 +1435,8 @@ payment:
         title: 'Factuur #%id% betalen'
     details: Betalingsgegevens
     flash:
+        overpayment_contact_sender: 'Er is %amount% meer betaald dan het factuurtotaal. Neem hierover contact op met de afzender van de factuur.'
+        overpayment_not_credited: 'Er is %amount% meer betaald dan het factuurtotaal. Het tegoed van de klant is in %credit_currency%, dus het extra bedrag is er niet aan toegevoegd. Het moet worden terugbetaald, of omgerekend en handmatig toegevoegd.'
         status:
             authorized: 'De betaling is geautoriseerd'
             cancelled: 'De betaling is geannuleerd'

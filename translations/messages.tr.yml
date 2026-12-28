@@ -1425,6 +1425,7 @@ payment:
         credit: 'Kredi:'
         exception:
             amount_exceeds_balance: 'Alınan tutar kalan bakiyeden fazla'
+            credit_currency_mismatch: 'Müşteri kredisinin para birimi %credit_currency%, bu faturanın para birimi ise %invoice_currency%. Bu nedenle kredi bu fatura için kullanılamaz.'
             invoice_cannot_be_paid: 'Bu fatura ödenemiyor'
             no_payment_methods: 'Şu anda kullanılabilir bir ödeme yöntemi yok'
             not_enough_credit: 'Yeterli kredi yok'
@@ -1434,6 +1435,8 @@ payment:
         title: 'Fatura #%id% için ödeme'
     details: 'Ödeme bilgileri'
     flash:
+        overpayment_contact_sender: 'Fatura toplamından %amount% daha fazla ödendi. Lütfen bu konuda faturayı gönderenle iletişime geçin.'
+        overpayment_not_credited: 'Fatura toplamından %amount% daha fazla ödendi. Müşteri kredisinin para birimi %credit_currency% olduğu için fazla tutar krediye eklenmedi. Bu tutarın iade edilmesi ya da dönüştürülüp elle eklenmesi gerekir.'
         status:
             authorized: 'Ödeme için provizyon alındı'
             cancelled: 'Ödeme iptal edildi'

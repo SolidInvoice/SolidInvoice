@@ -1425,6 +1425,7 @@ payment:
         credit: 账户余额：
         exception:
             amount_exceeds_balance: 付款金额超过未付金额
+            credit_currency_mismatch: '客户的账户余额为 %credit_currency%，而此账单为 %invoice_currency%，因此无法使用账户余额支付此账单。'
             invoice_cannot_be_paid: 无法支付此账单
             no_payment_methods: 目前没有可用的付款方式
             not_enough_credit: 账户余额不足
@@ -1434,6 +1435,8 @@ payment:
         title: '支付账单 #%id%'
     details: 付款详情
     flash:
+        overpayment_contact_sender: '付款金额比账单总额多出 %amount%。请就此联系账单的发送方。'
+        overpayment_not_credited: '付款金额比账单总额多出 %amount%。客户的账户余额为 %credit_currency%，因此多付的金额未转入余额。请将其退款，或换算后手动添加。'
         status:
             authorized: 付款已授权
             cancelled: 付款已取消

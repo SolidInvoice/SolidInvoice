@@ -1425,6 +1425,7 @@ payment:
         credit: '折抵金：'
         exception:
             amount_exceeds_balance: '付款金額超過未付餘額'
+            credit_currency_mismatch: '客戶的折抵金為 %credit_currency%，而此請款單為 %invoice_currency%，因此無法使用折抵金支付此請款單。'
             invoice_cannot_be_paid: '無法支付此請款單'
             no_payment_methods: '目前沒有可用的付款方式'
             not_enough_credit: '可用的折抵金不足'
@@ -1434,6 +1435,8 @@ payment:
         title: '支付請款單 #%id%'
     details: '付款詳細資料'
     flash:
+        overpayment_contact_sender: '付款金額比請款單總額多出 %amount%。請就此事與請款單的寄件人聯絡。'
+        overpayment_not_credited: '付款金額比請款單總額多出 %amount%。客戶的折抵金為 %credit_currency%，因此多付的金額並未加入折抵金。請將其退款，或換算後手動加入。'
         status:
             authorized: '付款已授權'
             cancelled: '付款已取消'

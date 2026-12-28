@@ -1425,6 +1425,7 @@ payment:
         credit: 'Saldo a favor:'
         exception:
             amount_exceeds_balance: 'El importe supera el saldo pendiente'
+            credit_currency_mismatch: 'El saldo a favor del cliente está en %credit_currency% y esta factura está en %invoice_currency%, por lo que no se puede usar el saldo a favor para esta factura.'
             invoice_cannot_be_paid: 'Esta factura no se puede pagar'
             no_payment_methods: 'No hay métodos de pago disponibles en este momento'
             not_enough_credit: 'El saldo a favor disponible no es suficiente'
@@ -1434,6 +1435,8 @@ payment:
         title: 'Pagar factura n.º %id%'
     details: 'Detalles del pago'
     flash:
+        overpayment_contact_sender: 'El pago supera en %amount% el total de la factura. Póngase en contacto con el remitente de la factura para resolverlo.'
+        overpayment_not_credited: 'El pago supera en %amount% el total de la factura. El saldo a favor del cliente está en %credit_currency%, por lo que no se le ha añadido el importe sobrante. Hay que reembolsarlo, o convertirlo y añadirlo a mano.'
         status:
             authorized: 'El pago se ha autorizado'
             cancelled: 'El pago se ha anulado'

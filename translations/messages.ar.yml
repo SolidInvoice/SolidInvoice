@@ -1425,6 +1425,7 @@ payment:
         credit: 'الرصيد الدائن:'
         exception:
             amount_exceeds_balance: 'المبلغ المدخل يتجاوز الرصيد المستحق'
+            credit_currency_mismatch: 'الرصيد الدائن للعميل بعملة %credit_currency% وهذه الفاتورة بعملة %invoice_currency%، لذا لا يمكن استخدام الرصيد الدائن لهذه الفاتورة.'
             invoice_cannot_be_paid: 'لا يمكن دفع هذه الفاتورة'
             no_payment_methods: 'لا توجد طرق دفع متاحة حاليًا'
             not_enough_credit: 'الرصيد الدائن المتاح غير كافٍ'
@@ -1434,6 +1435,8 @@ payment:
         title: 'دفع الفاتورة رقم %id%'
     details: 'تفاصيل الدفع'
     flash:
+        overpayment_contact_sender: 'تم دفع مبلغ زائد قدره %amount% عن إجمالي الفاتورة. يُرجى التواصل مع مُرسِل الفاتورة بهذا الشأن.'
+        overpayment_not_credited: 'تم دفع مبلغ زائد قدره %amount% عن إجمالي الفاتورة. الرصيد الدائن للعميل بعملة %credit_currency%، لذا لم يُضَف المبلغ الزائد إليه. يجب ردّ هذا المبلغ، أو تحويله إلى تلك العملة وإضافته يدويًا.'
         status:
             authorized: 'تم التصريح بالدفعة'
             cancelled: 'تم إلغاء الدفعة'

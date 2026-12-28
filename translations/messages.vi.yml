@@ -1425,6 +1425,7 @@ payment:
         credit: 'Số dư có:'
         exception:
             amount_exceeds_balance: 'Số tiền thu vượt quá số tiền chưa thanh toán'
+            credit_currency_mismatch: 'Số dư có của khách hàng tính bằng %credit_currency%, còn hóa đơn này tính bằng %invoice_currency%, nên không thể dùng số dư có cho hóa đơn này.'
             invoice_cannot_be_paid: 'Không thể thanh toán hóa đơn này'
             no_payment_methods: 'Hiện không có phương thức thanh toán nào'
             not_enough_credit: 'Số dư có không đủ'
@@ -1434,6 +1435,8 @@ payment:
         title: 'Thanh toán hóa đơn #%id%'
     details: 'Chi tiết thanh toán'
     flash:
+        overpayment_contact_sender: 'Đã thanh toán dư %amount% so với tổng tiền hóa đơn. Vui lòng liên hệ với người gửi hóa đơn về việc này.'
+        overpayment_not_credited: 'Đã thanh toán dư %amount% so với tổng tiền hóa đơn. Số dư có của khách hàng tính bằng %credit_currency% nên khoản tiền thừa chưa được cộng vào đó. Cần hoàn lại khoản này, hoặc quy đổi rồi thêm thủ công.'
         status:
             authorized: 'Khoản thanh toán đã được cấp phép'
             cancelled: 'Khoản thanh toán đã bị hủy'

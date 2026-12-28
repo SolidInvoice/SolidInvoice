@@ -1425,6 +1425,7 @@ payment:
         credit: 'ক্রেডিট:'
         exception:
             amount_exceeds_balance: 'পেমেন্টের পরিমাণ বকেয়ার চেয়ে বেশি'
+            credit_currency_mismatch: 'ক্লায়েন্টের ক্রেডিট %credit_currency%-তে এবং এই ইনভয়েস %invoice_currency%-তে, তাই এই ইনভয়েসের জন্য ক্রেডিট ব্যবহার করা যাবে না।'
             invoice_cannot_be_paid: 'এই ইনভয়েসের পেমেন্ট করা যাবে না'
             no_payment_methods: 'এখন কোনো পেমেন্ট পদ্ধতি পাওয়া যাচ্ছে না'
             not_enough_credit: 'যথেষ্ট ক্রেডিট নেই'
@@ -1434,6 +1435,8 @@ payment:
         title: 'পেমেন্ট করুন: ইনভয়েস #%id%'
     details: 'পেমেন্টের বিবরণ'
     flash:
+        overpayment_contact_sender: 'ইনভয়েসের মোটের চেয়ে %amount% বেশি পেমেন্ট করা হয়েছে। এ বিষয়ে ইনভয়েসের প্রেরকের সঙ্গে যোগাযোগ করুন।'
+        overpayment_not_credited: 'ইনভয়েসের মোটের চেয়ে %amount% বেশি পেমেন্ট করা হয়েছে। ক্লায়েন্টের ক্রেডিট %credit_currency%-তে, তাই অতিরিক্ত অর্থ এতে যোগ করা হয়নি। এই অর্থ ফেরত দিতে হবে, অথবা মুদ্রা রূপান্তর করে হাতে যোগ করতে হবে।'
         status:
             authorized: 'পেমেন্ট অনুমোদিত হয়েছে'
             cancelled: 'পেমেন্ট বাতিল করা হয়েছে'
