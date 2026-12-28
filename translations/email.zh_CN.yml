@@ -1,362 +1,472 @@
 client:
     create:
+        subject: 新客户端已创建
+        heading: 新客户端已创建。
         contacts:
-            heading: 联系人
-            name: 姓名
+            heading: 联系我们
+            name: Name
         details:
-            email: 邮箱
-            name: 客户名称
-            website: 网站
-        heading: 已创建新客户。
-        message: 已添加一位新客户。
-        subject: 已创建新客户
-        view_client: 查看客户
-email:
-    confirmation:
-        alternative: 如果上方按钮无法使用，请将此链接复制并粘贴到浏览器中：
-        button: 确认邮箱地址
-        message: 请点击下方按钮，确认您的邮箱地址。这有助于保障您的账号安全。
-        security: 如果您没有注册过账号，请忽略此邮件。
-        title: 请确认您的邮箱地址
-export:
-    ready:
-        subject: 您的数据导出已完成
-invitation:
-    accept: 接受邀请
-    alternative: 如果上方按钮无法使用，请将此链接复制并粘贴到浏览器中：
-    company: 公司
-    email: 您的邮箱
-    info: 如果您没有预期收到此邀请，请忽略这封邮件。
-    instructions: 点击下方按钮，设置密码并加入团队。
-    message: '您被邀请加入 SolidInvoice 上的 %company%。'
-    reminder:
-        expires: 到期时间
-        info: 如果您不想加入，请忽略此邮件，邀请会自动过期。
-        instructions: 请在邀请过期前点击下方按钮接受。
-        message: '您加入 SolidInvoice 上 %company% 的邀请即将过期。'
-        title: '您加入 %company% 的邀请即将过期'
-    title: '邀请您加入 %company%'
+            id: ID
+            name: 'Client Name'
+            website: Website
+            email: Email
+            vat_number: 'VAT Number'
+        message: 'A new client has been added.'
+        view_client: 'View Client'
 invoice:
-    amount_payable: 应付金额
-    balance: 未付金额
-    created: 创建日期
-    discount: 折扣
-    due: 到期日
-    info: '您收到一份来自 %company% 的账单，创建日期为 %created%'
-    line_tax: 项目税费
-    manual_reminder:
-        closing: 感谢您的惠顾，烦请尽快处理此账单。
-        heading: 账单付款提醒
-        message: '温馨提醒：账单 %invoice% 尚待付款。请核对以下账单详情，并尽快安排付款。'
-        subject: '付款提醒：账单 %id%'
-        title: 付款提醒
+    pay_now: 'Pay Now'
+    status:
+        subject: 'Invoice Status Change'
+    status_change:
+        heading: 'An Invoice status has changed'
+        id: Invoice
+        old_status: 'Original Status'
+        new_status: 'New Status'
+        status: Status
+        view_invoice: 'View Invoice'
+        client: Client
+        message: 'An invoice status has been updated.'
+    info: 'You have received an invoice from %company% generated on %created%'
+    amount_payable: 'Amount payable'
+    balance: 'Balance Due'
+    created: Created
+    discount: Discount
+    due: 'Due Date'
+    line_tax: 'Line taxes'
     notification_overdue:
-        alert: 账单已标记为逾期
-        client: 客户
-        due_date: 到期日
-        heading: 账单逾期通知
-        invoice_number: 账单编号
-        message: 一份账单已过到期日但未付清，系统已自动将其标记为逾期。
-        outstanding_balance: 未付金额
-        status: 状态
-        view_invoice: 查看账单详情
-    number: 账单编号
+        alert: 'Invoice Marked as Overdue'
+        client: Client
+        due_date: 'Due Date'
+        heading: 'Invoice Overdue Alert'
+        invoice_number: 'Invoice Number'
+        message: 'An invoice has been automatically marked as overdue because the due date has passed without full payment.'
+        outstanding_balance: 'Outstanding Balance'
+        status: Status
+        view_invoice: 'View Invoice Details'
+    number: 'Invoice #'
     overdue:
-        invoice_number: 账单编号
-    pay_now: 立即付款
-    payment_method: '付款（%method%）'
-    recurring_created:
-        heading: 定期账单已生成
-        message: 系统已根据定期账单自动创建一份账单。
-        subject: '已根据定期账单创建账单 %id%'
-        view_invoice: 查看账单
+        action_required: 'Please take action to settle this invoice at your earliest convenience.'
+        alert: 'Invoice Payment Overdue'
+        amount_due: 'Total Amount'
+        contact_info: 'If you have any questions or believe this notice was sent in error, please contact us immediately.'
+        due_date: 'Original Due Date'
+        heading: 'Payment Overdue Notice'
+        invoice_number: 'Invoice Number'
+        message: 'This invoice is now overdue. Please arrange payment as soon as possible to avoid any late fees or service interruptions.'
+        outstanding_balance: 'Outstanding Balance'
+        view_and_pay: 'View Invoice & Make Payment'
+    payment_method: 'Payment (%method%)'
+    subtotal: Subtotal
+    tax: Tax
+    terms: 'Terms & Conditions'
+    title: 'Invoice %id%'
+    total: Total
+    view:
+        online: 'View this online at %url%'
+    withholding: Withholding
+    test_copy:
+        button: 'Confirm my email'
+        message: "Here's invoice %id% as %client% will get it, with the PDF attached. Confirm your email address and you can send it to them."
+        only_you: 'Only you received this test copy. %client% has not been sent anything.'
+        subject: 'Test copy: invoice %id%'
+        title: 'Test copy of invoice %id%'
+    manual_reminder:
+        closing: 'Thank you for your business. We appreciate your prompt attention to this invoice.'
+        heading: 'Invoice Payment Reminder'
+        message: 'This is a friendly reminder about invoice %invoice%. We kindly ask you to review the invoice details below and arrange payment at your earliest convenience.'
+        subject: 'Payment Reminder: Invoice %id%'
+        title: 'Payment Reminder'
     reminder:
-        amount_due: 应付金额
+        amount_due: 'Amount Due'
         closing:
-            overdue: 请您立即处理，谢谢。
-            pre_due: 感谢您的惠顾，敬请按时付款。
-        contact: 如果您对此账单有任何疑问，请随时与我们联系。
-        details: 账单详情
+            overdue: 'We appreciate your immediate attention to this matter.'
+            pre_due: 'Thank you for your business. We appreciate prompt payment.'
+        contact: "If you have any questions or concerns about this invoice, please don't hesitate to contact us."
+        details: 'Invoice Details'
         heading:
-            overdue_1: 付款提醒
-            overdue_14: 紧急：请立即处理
-            overdue_7: 付款已逾期
-            pre_due: 温馨提醒
-        invoice_date: 账单日期
+            overdue_1: 'Payment Reminder'
+            overdue_14: 'Urgent: Immediate Action Required'
+            overdue_7: 'Payment Overdue'
+            pre_due: 'Friendly Reminder'
+        invoice_date: 'Invoice Date'
         message:
-            default: '特此提醒您处理账单 %invoice%。'
-            overdue_1: '账单 %invoice% 已于昨天到期。如果您已付款，请忽略此提醒；如尚未付款，请尽快结清此账单，谢谢。'
+            default: 'This is a reminder about invoice %invoice%.'
+            overdue_1: "Invoice %invoice% became overdue yesterday. If you've already sent payment, please disregard this reminder. Otherwise, we'd appreciate your prompt attention to settle this invoice."
         subject:
-            default: '账单付款提醒：%id%'
-            overdue_1: '付款提醒：账单 %id%'
-            overdue_14: '紧急：账单 %id% - 请立即处理'
-            overdue_7: '付款已逾期：账单 %id%'
-            pre_due: '付款即将到期：账单 %id%'
+            default: 'Invoice Payment Reminder: %id%'
+            overdue_1: 'Payment Reminder: Invoice %id%'
+            overdue_14: 'URGENT: Invoice %id% - Immediate Action Required'
+            overdue_7: 'Payment Overdue: Invoice %id%'
+            pre_due: 'Upcoming Payment Due: Invoice %id%'
         title:
-            default: 账单提醒
-            overdue_1: 付款提醒
-            overdue_14: 紧急：请付款
-            overdue_7: 付款已逾期
-            pre_due: 付款即将到期
-        view_and_pay: 查看账单并付款
+            default: 'Invoice Reminder'
+            overdue_1: 'Payment Reminder'
+            overdue_14: 'Urgent: Payment Required'
+            overdue_7: 'Payment Overdue'
+            pre_due: 'Upcoming Payment Due'
+        view_and_pay: 'View Invoice & Pay'
     reminder_stopped:
         actions:
-            contact: 通过电话或邮件直接联系客户
-            heading: 建议采取的措施
-            history: 查看客户的付款记录和账户状态
-            payment_plan: 如有需要，考虑制定分期付款计划
-            services: 评估是否继续提供服务
-        days_overdue: 逾期天数
-        footer: 这是一封自动通知。除非手动发送，否则系统不会再就此账单向客户发送提醒邮件。
-        heading: '最后一次提醒已发送 - 需要人工跟进'
-        message: '账单 %invoice% 的最后一次自动付款提醒已发送。所有计划的提醒均已完成。建议人工跟进，以处理这笔未付款项。'
-        outstanding_amount: 未付金额
-        subject: '账单 %id% 的最后一次提醒已发送 - 需要人工跟进'
-        title: 需要人工跟进
+            contact: 'Contact the client directly via phone or email'
+            heading: 'Recommended Actions'
+            history: "Review the client's payment history and account status"
+            payment_plan: 'Consider setting up a payment plan if needed'
+            services: 'Evaluate whether further services should be provided'
+        days_overdue: 'Days Overdue'
+        footer: 'This is an automated notification. No further reminder emails will be sent to the client for this invoice unless manually triggered.'
+        heading: 'Final Reminder Sent - Manual Follow-up Required'
+        message: 'The final automated payment reminder has been sent for invoice %invoice%. All scheduled reminders are complete. Manual follow-up is recommended to resolve this outstanding payment.'
+        outstanding_amount: 'Outstanding Amount'
+        subject: 'Final Reminder Sent for Invoice %id% - Manual Follow-up Required'
+        title: 'Manual Follow-up Required'
     schema:
-        view: 查看账单
+        view: 'View invoice'
+    recurring_created:
+        heading: 'A new recurring invoice has been created'
+        message: 'An invoice has been automatically created from a recurring invoice.'
+        subject: 'Invoice %id% was created from a recurring invoice'
+        view_invoice: 'View Invoice'
+payment:
+    description: 'A new payment has been made'
+    capture:
+        subject: 'A Payment has been made'
+    details:
+        amount: Amount
+        currency: Currency
+        invoice: Invoice
+        client: Client
+        status: Status
+        method: 'Payment Method'
+        date: Date
+    notification:
+        message: 'A payment has been received.'
+        subject: 'A Payment has been received'
+    view_invoice: 'View Invoice'
+    receipt:
+        amount_paid: 'Amount paid'
+        balance: 'Balance remaining'
+        info: 'Thank you for your payment. %company% has received %amount% towards invoice #%invoice%.'
+        number: 'Receipt #'
+        reference: Reference
+        subject: 'Payment receipt %number%'
+        title: 'Receipt %number%'
+quote:
     status:
-        subject: 账单状态变更
+        subject: 'Quote Status Change'
     status_change:
-        client: 客户
-        heading: 账单状态已变更
-        id: 账单
-        message: 一份账单的状态已更新。
-        new_status: 新状态
-        view_invoice: 查看账单
-    subtotal: 小计
-    tax: 税费
-    terms: 条款和条件
-    test_copy:
-        button: 确认我的邮箱
-        message: '这是 %client% 将收到的账单 %id%，附有 PDF 文件。确认您的邮箱地址后，即可将其发送给客户。'
-        only_you: '此测试副本仅发送给您，%client% 没有收到任何内容。'
-        subject: '测试副本：账单 %id%'
-        title: '账单 %id% 的测试副本'
-    title: '账单 %id%'
-    total: 总计
-    view:
-        online: '在线查看：%url%'
-    withholding: 预扣税
-layout:
-    powered_by: 技术支持：
-    powered_by_cta: 免费发送您自己的账单
+        heading: 'A Quote status has changed'
+        id: Quote
+        old_status: 'Original Status'
+        new_status: 'New Status'
+        status: Status
+        view_quote: 'View Quote'
+        client: Client
+        message: 'A quote status has been updated.'
+    info: 'You have received a quote from %company% generated on %created%'
+    amount_payable: 'Amount payable'
+    created: Created
+    discount: Discount
+    expires: Expires
+    number: 'Quote #'
+    subtotal: Subtotal
+    tax: Tax
+    terms: 'Terms & Conditions'
+    title: 'Quote %id%'
+    total: Total
+    view: 'View Quote'
+    withholding: Withholding
+    schema:
+        view: 'View quote'
+reset_password:
+    subject: 'Reset your password for %username%'
+    message_text: "A password reset was requested for user %username%.\n\nIf you did not request your password to be reset, you can safely ignore this message.\n\nTo reset your password, please copy and paste the below link in your browser\n\n%confirmationUrl%\n"
+    message_html: "A password reset was requested for user <strong>%username%</strong>.\n\nIf you did not request your password to be reset, you can safely ignore this message.\n\nTo reset your password, please follow the link below\n"
+    button_text: 'Reset Password'
+    alternative: "If the button above doesn't work, copy and paste this link into your browser:"
+    expires: 'This link will expire in %resetTimestamp%.'
+    security: "If you didn't request a password reset, you can safely ignore this email. Your password won't be changed."
+invitation:
+    accept: 'Accept Invitation'
+    alternative: "If the button above doesn't work, copy and paste this link into your browser:"
+    company: Company
+    email: 'Your Email'
+    info: "If you weren't expecting this invitation, you can safely ignore this email."
+    instructions: 'Click the button below to set your password and join the team.'
+    message: 'You have been invited to join %company% on SolidInvoice.'
+    reminder:
+        expires: Expires
+        info: 'If you no longer wish to join, you can safely ignore this email and the invitation will expire automatically.'
+        instructions: 'Click the button below to accept your invitation before it expires.'
+        message: 'Your invitation to join %company% on SolidInvoice expires soon.'
+        title: 'Your invitation to join %company% is about to expire'
+    title: 'Invitation to join %company%'
+Confirm: __Confirm
+email:
+    confirmation:
+        alternative: "If the button above doesn't work, copy and paste this link into your browser:"
+        button: 'Confirm Email Address'
+        message: 'Please confirm your email address by clicking the button below. This helps us ensure the security of your account.'
+        security: "If you didn't create an account, you can safely ignore this email."
+        title: 'Please confirm your email address'
 notification:
-    preferences: 通知偏好设置
-    sent_for: '您收到的是 %company% 的通知。'
+    preferences: 'Notification Preferences'
+    settings:
+        info: 'You can update your notification settings'
+        link: here
+    sent_for: 'You are receiving this notification for %company%.'
 onboarding:
-    coupon:
-        desc: '前三个月立减 %percent%%。请在 %date%试用结束前结账，并输入此优惠码。'
-        heading: 您的优惠码
-    feedback:
-        cta: 提供反馈
-        eyebrow: 小调查
-        heading: 'SolidInvoice 用得怎么样？'
-        lede: '您已经使用 SolidInvoice 一段时间了。哪些地方好用，哪些地方不顺手，还缺少什么？我们很想听听您的想法。'
-        note: '大约需要 5 分钟。所有问题均可选答，且问卷为匿名填写。'
-        ps: 您随时可以点击用户菜单中的“提供反馈”打开问卷。
-        subject: 'SolidInvoice 用得怎么样？'
-    footer:
-        reason: '您收到此邮件，是因为您注册了 SolidInvoice。'
-        tagline: 面向自由职业者和小型企业的账单工具。
-    send_first_invoice:
-        cta: 创建第一份账单
-        eyebrow: 您的第一份账单
-        heading: 创建第一份账单，大约只需两分钟。
-        included_body: 账单明细、税费、折扣、定期生成和到期日，一应俱全。添加付款方式后，客户还会看到“立即付款”按钮。
-        included_heading: 每份账单均已包含，无需额外配置
-        lede: '选择客户，添加项目，点击“发送”。还没有客户？直接在账单表单中添加即可。排版、发送和跟踪都由 SolidInvoice 完成。'
+    add_first_client:
+        cta: 'Add your first client'
+        eyebrow: 'Step 1 · Your first client'
+        heading: "No client, no invoice. Let's fix that."
+        lede: 'Your client list is where everything starts. Add one client and you can immediately create quotes, invoices, and track every payment they owe — all in one place.'
         mock:
-            billed_to: 付款方
+            client1:
+                name: 'Northbeam Design Studio'
+                sub: 'hello@northbeam.co · 3 invoices'
+            client2:
+                name: 'Maple & Knox LLC'
+                sub: 'billing@mapleknox.com · 1 invoice'
+            empty:
+                name: 'Your next client appears here'
+                sub: 'name, email, and billing address'
+            header: 'Your clients'
+            url: solidinvoice.app/clients
+        needs:
+            1: 'Client name or company name'
+            2: 'An email address for invoices'
+            3: 'Billing currency'
+        needs_heading: "What you'll need"
+        needs_intro: 'Three fields to get started. You can fill in the rest later.'
+        subject: 'Add your first client — 60 seconds to get started'
+    customize_logo:
+        after_brand: 'Your Studio'
+        after_label: After
+        before_label: Before
+        cta: 'Brand your invoices'
+        eyebrow: 'Step 5 · Make it yours'
+        heading: 'Your logo. Your brand. Your invoices.'
+        lede: 'Clients judge professionalism before they read a single line item. A branded invoice — your logo, your name — signals that you run a real business.'
+        ps: 'on the paid plan, you can disable SolidInvoice branding in Settings — your clients will see only your name.'
+        step:
+            1:
+                desc: 'PNG, SVG, or JPG. Appears on every invoice and quote you send.'
+                title: 'Upload your logo'
+            2:
+                desc: 'Customize the name clients see when your invoices land in their inbox.'
+                title: 'Set your sender name'
+        steps_heading: 'Two things to customize'
+        subject: 'Put your brand on your invoices'
+    footer:
+        reason: "You're receiving this because you signed up for SolidInvoice."
+        tagline: 'Invoicing for freelancers and small businesses.'
+    recurring_billing:
+        after:
+            1: 'Automatic invoices sent on your schedule'
+            2: 'Dashboard shows every outstanding amount'
+            3: 'Reminders sent automatically on your behalf'
+        after_heading: 'With SolidInvoice'
+        before:
+            1: 'Manual invoicing every billing cycle'
+            2: 'Tracking who owes what in a spreadsheet'
+            3: 'Chasing late payments yourself'
+        before_heading: 'Without recurring billing'
+        compare_heading: 'Stop doing this manually'
+        cta: 'Set up recurring billing'
+        eyebrow: 'Step 4 · Recurring billing'
+        heading: 'Your best clients pay you every month. Automate it.'
+        how:
+            1: 'Create an invoice and mark it as recurring — set the frequency and start date.'
+            2: 'SolidInvoice sends it automatically on schedule. Your client receives it and pays it.'
+            3: 'Enable reminders and overdue invoices get followed up automatically — no chasing required.'
+        how_heading: 'How it works'
+        lede: 'Create an invoice once and SolidInvoice sends it automatically on your schedule. Set up payment reminders and overdue invoices get followed up — without you lifting a finger.'
+        ps: "even one recurring client makes this worth doing — you'll save hours every month."
+        subject: 'Set up once, get paid every month'
+    send_first_invoice:
+        cta: 'Create your first invoice'
+        eyebrow: 'Your first invoice'
+        heading: 'Your first invoice takes about two minutes.'
+        included_body: "Line items, taxes, discounts, recurring schedules, and due dates — built in. Add a payment method and your client gets a 'Pay now' button too."
+        included_heading: 'Included on every invoice, nothing extra to configure'
+        lede: 'Pick your client, add a line item, hit Send. No client yet? Add one right on the invoice form. SolidInvoice handles the formatting, delivery, and tracking.'
+        mock:
+            billed_to: 'Billed to'
             client_email: hello@northbeam.co
             client_name: 'Northbeam Design Studio'
-            col_amount: 金额
-            col_desc: 描述
-            col_qty: 数量
-            col_rate: 单价
-            due: 到期日
-            due_date: '2026年5月8日'
-            due_terms: '14 天内付款'
-            item1: '品牌形象 · 前期调研'
-            item2: '徽标设计与修改'
-            label: 账单
-            status_sent: 已发送
-            total_due: 应付总额
-        ps: 在您点击“发送”之前，草稿始终是草稿。只有发送后，客户才能看到账单。
-        subject: '创建第一份账单只需 2 分钟'
+            col_amount: Amount
+            col_desc: Description
+            col_qty: Qty
+            col_rate: Rate
+            due: Due
+            due_date: 'May 8, 2026'
+            due_terms: 'Net 14 days'
+            item1: 'Brand identity · discovery'
+            item2: 'Logo design & revisions'
+            label: Invoice
+            status_sent: Sent
+            total_due: 'Total due'
+        ps: "a draft stays a draft until you press Send. Your client only sees the invoice once it's sent."
+        subject: 'Your first invoice takes 2 minutes'
     signature:
-        greeting: 祝您使用愉快！
-        team: '— SolidInvoice 团队'
+        greeting: 'See you inside,'
+        team: '— The SolidInvoice team'
     trial_about_to_end:
-        charged:
-            body: '您的工作区将照常使用，不会中断。如需更改套餐或取消，请在 %date%之前操作，这样就不会扣款。'
-            cta: 查看您的套餐
-            eyebrow: '提醒 · 即将扣款'
-            heading: '我们将于 %date%从您的银行卡扣款。'
-            lede: '[0,1]您的 %plan% 试用将于明天结束，我们将于 %date%从您添加的银行卡扣款。|]1,Inf[您的 %plan% 试用将于 %days% 天后结束，我们将于 %date%从您添加的银行卡扣款。'
-            subject: '我们将于 %date%从您的银行卡扣款'
+        body_intro: 'Subscribing takes about 30 seconds. Your workspace picks up exactly where it left off — nothing is archived, nothing is hidden.'
         cta:
-            upgrade: '继续使用 %plan%'
-        days_label: 剩余天数
-        eyebrow: '提醒 · 试用即将结束'
-        fine_print: 对收费或后续安排有疑问？直接回复此邮件即可，每一封我们都会阅读。
-        heading: '[0,1]您的试用将于明天结束。|]1,Inf[您的试用将于 %days% 天后结束。'
-        keep:
-            1: 您的客户、账单和付款记录，全部原样保留
-            2: '最多 3 个活跃客户，账单数量不限'
-            3: 在线付款，客户仍可使用银行卡支付
-        keep_heading: '转为 Free 后仍可使用'
-        lede: '您的账号将于 %date%转为 Free 套餐。不会删除任何内容，您可以继续发送账单。'
-        paid:
-            1: '超过 3 个活跃客户'
-            2: 按任意周期生成定期账单
-            3: 逾期账单自动提醒
-            4: 邀请团队成员一起使用
-            5: '使用自己的品牌，不显示 SolidInvoice 页脚'
-        paid_heading: '%plan% 额外提供'
-        subject: '[0,1]您的试用将于明天结束，以下内容会为您保留|]1,Inf[您的试用将于 %days% 天后结束，以下内容会为您保留'
-        trial_ends: '试用结束日期：<b style="color: #475569;">%date%</b>'
+            upgrade: 'Stay on %plan%'
+        days_label: 'Days remaining'
+        eyebrow: 'Heads up · Trial ending'
+        fine_print: 'Questions about billing or what to expect? Reply to this email — we read every one.'
+        heading: 'Your trial ends tomorrow.|Your trial ends in %days% days.'
+        if_not:
+            1: "Your account locks — you won't be able to log in or access any data."
+            2: "Pending invoices won't be delivered. Recurring billing pauses."
+            3: 'Clients can still pay existing invoices via their direct payment links.'
+            4: 'Reactivate any time — everything restores immediately on subscription.'
+        if_not_heading: 'What happens when your trial ends'
+        lede: 'On %date% your account moves to the Free plan. Nothing is deleted, and you can keep invoicing.'
+        ps: 'use code <b>%coupon_code%</b> at checkout for %percent%% off your first three months. Offer expires when your trial does.'
+        subject: "Your trial ends tomorrow. Here's what you keep|Your trial ends in %days% days. Here's what you keep"
+        trial_ends: 'Trial ends <b style="color: #475569;">%date%</b>'
         usage:
-            clients: 已添加客户
-            collected: 已付款账单
-            invoices: 已发送账单
-        usage_heading: 您的工作区概况
+            clients: 'Clients added'
+            collected: 'Invoices paid'
+            invoices: 'Invoices sent'
+        usage_heading: 'Your workspace so far'
+        charged:
+            body: 'Your workspace carries on without a break. To change plan or cancel, do it before %date% and nothing is charged.'
+            cta: 'Review your plan'
+            eyebrow: 'Heads up · Upcoming charge'
+            heading: 'Your card will be charged on %date%.'
+            lede: 'Your %plan% trial ends tomorrow, and the card you added is charged on %date%.|Your %plan% trial ends in %days% days, and the card you added is charged on %date%.'
+            subject: 'Your card will be charged on %date%'
+        keep:
+            1: 'Your clients, invoices and payment history, exactly as they are'
+            2: 'Unlimited invoices for up to 3 active clients'
+            3: 'Online payments, so your clients can still pay by card'
+        keep_heading: 'What you keep on Free'
+        paid:
+            1: 'More than 3 active clients'
+            2: 'Recurring invoices on any schedule'
+            3: 'Automatic reminders for overdue invoices'
+            4: 'Team members on one account'
+            5: 'Your own branding, without the SolidInvoice footer'
+        paid_heading: 'What %plan% adds'
     turn_invoices_into_payments:
         callout:
-            sub: 付款越方便，客户付得越快。
-            title: 与仅支持银行转账的账单相比，支持在线付款的账单收款速度明显更快
-        cta: 连接付款方式
-        eyebrow: 账单已发送
-        heading: 第一份账单已发出，接下来让客户用银行卡在线付款吧。
+            sub: 'When paying is easy, clients pay. Make it easy.'
+            title: 'Invoices with an online payment option get paid significantly faster than bank-transfer-only invoices'
+        cta: 'Connect a payment method'
+        eyebrow: 'Invoice sent'
+        heading: 'Your first invoice is out. Now let them pay by card.'
         how:
-            1: '前往“设置”→“付款方式”，连接 Stripe 或 PayPal（只需 30 秒）。'
-            2: 您发送的每份账单都会自动带有“立即付款”按钮。
-            3: '客户付款后，您会立即收到通知，账单状态变为<b style="color: #2e963a;">已付款</b>。'
-        how_heading: 运作方式
-        lede: '只需连接一次 Stripe 或 PayPal，您发送的每份账单都会带有“立即付款”按钮。客户用任何设备几秒钟即可付款，付款成功后您会立即收到通知。'
+            1: 'Go to Settings → Payment methods and connect Stripe or PayPal (30 seconds).'
+            2: "Every invoice you send automatically includes a 'Pay now' button."
+            3: 'Your client pays. You''re notified immediately. Invoice status flips to <b style="color: #2e963a;">Paid</b>.'
+        how_heading: 'How it works'
+        lede: "Connect Stripe or PayPal once and every invoice you send gets a 'Pay now' button. Your client pays from any device in seconds — you're notified the moment it goes through."
         method:
-            bank: 银行转账
-            cards: 银行卡
-            eu_bank: 欧盟银行
-            wallet: 电子钱包
-        ps: 'SolidInvoice 不会在支付服务商的费用之外额外收费，您只需支付 Stripe 或 PayPal 收取的费用。'
-        subject: 账单已发送，接下来让客户用银行卡在线付款吧
+            bank: Bank
+            cards: Cards
+            eu_bank: 'EU bank'
+            wallet: Wallet
+        ps: 'SolidInvoice adds zero fees on top of your payment provider. You pay only what Stripe or PayPal charge.'
+        subject: 'Invoice sent. Now let them pay by card'
     upgrade_offer:
-        cta: '领取 %percent%% 优惠'
-        eyebrow: 送您一份礼物
-        fine_print: 随时可取消，无隐藏费用。
-        heading: '试用结束前，订阅 %plan% 立减 %percent%%。'
-        lede: '您的试用将于 %date%结束，之后账号将转为 Free 套餐。如果您想保留全部功能，可以使用这个优惠码，价格更实惠。'
-        per: /月
-        ps: '如果 Free 已能满足您的需要，则无需任何操作。您的客户和账单都会原样保留。'
-        subject: '试用结束前送您一份礼物：%plan% 立减 %percent%%'
-    verify:
-        body: '我们已向 %email% 发送确认链接。在您点击链接之前，可以创建账单草稿，但无法发送。'
-        cta: 确认我的邮箱
-        eyebrow: 只差一步
-        title: 确认您的邮箱，开始发送账单
-        why: '所有新账号都需要先确认邮箱地址，才能向客户发送账单。这可以防止有人利用 SolidInvoice 发送虚假账单，而您只需点击一下。'
-        wrong_address: '邮箱地址有误？请在个人资料中更改，然后点击 SolidInvoice 横幅中的重新发送链接。'
-    verify_email_final_reminder:
-        heading: 只需点击一下，您的账单就能发出。
-        lede: '已经过去几天了，%email% 仍未确认，因此您创建的内容还无法发送给客户。'
-        subject: 确认邮箱后才能发送账单
-    verify_email_reminder:
-        heading: 确认您的邮箱，发送第一份账单。
-        lede: '您的账号已准备就绪。向客户发送第一份账单前，只差最后一步：确认 %email%。'
-        subject: 确认您的邮箱，即可发送账单
-    welcome:
-        closing: 不妨从创建第一份账单开始，只需几分钟。
-        cta: 创建第一份账单
-        eyebrow: 您的账号已准备就绪
+        coupon_desc: '%percent%% off your first three months. Enter this code at checkout.'
+        coupon_heading: 'Your discount code'
+        cta: 'Claim my %percent%% off'
+        eyebrow: 'A gift for you'
         feature:
+            1: 'Unlimited clients and invoices'
+            2: 'Recurring billing on any schedule'
+            3: 'Automatic payment reminders'
+            4: 'Online payments via your own Stripe or PayPal account'
+            5: 'Multiple team members on one account'
+            6: 'Backups, updates, and SolidInvoice branding removed from your invoices'
+        fine_print: 'Cancel anytime. No surprise fees.'
+        heading: "Here's %percent%% off %plan%, before your trial ends."
+        lede: "Your trial ends on %date%, and your account then moves to the Free plan. If you'd like to keep everything, here's a code that makes it cheaper."
+        per: '/ month'
+        ps: "if Free is enough for you, there's nothing to do. Your clients and invoices stay where they are."
+        subject: 'A gift before your trial ends: %percent%% off %plan%'
+    welcome:
+        closing: 'Your first invoice is the best place to start. It takes a few minutes.'
+        cta: 'Create your first invoice'
+        eyebrow: 'Your account is ready'
+        feature:
+            clients:
+                desc: 'The foundation. Name, email, currency — takes sixty seconds.'
+                title: 'Add your first client'
             dashboard:
-                desc: 仪表盘会显示哪些款项未付、哪些已逾期、哪些已付清。
-                title: 查看谁还没付款
+                desc: 'Your dashboard shows what is outstanding, what is overdue and what has been paid.'
+                title: 'See who owes you'
             invoices:
-                desc: 创建账单时即可添加客户。明细、税费和到期日，一应俱全。
-                title: 发送第一份账单
+                desc: 'Add your client as you go. Line items, tax and a due date are all built in.'
+                title: 'Send your first invoice'
             payments:
-                desc: '连接 Stripe 或 PayPal 后，客户可以直接在账单中用银行卡付款。'
-                title: 在线收款
+                desc: 'Connect Stripe or PayPal and your clients can pay by card straight from the invoice.'
+                title: 'Get paid online'
             quotes:
-                desc: 先发送报价单，客户接受后即可转为账单。
-                title: 先报价，再收款
-        heading: '%name%，欢迎您的加入。'
-        intro: 大多数用户会从这里开始：
-        lede: 您的账号已设置完毕，可以使用了。
-        ps: 有疑问？直接回复此邮件即可，会有真人为您解答。
-        subject: '您的 SolidInvoice 账号已准备就绪'
-payment:
-    description: 收到一笔新付款
-    details:
-        amount: 金额
-        client: 客户
-        date: 日期
-        invoice: 账单
-        method: 付款方式
-        status: 状态
-    notification:
-        message: 已收到一笔付款。
-        subject: 已收到一笔付款
-    receipt:
-        amount_paid: 已付金额
-        balance: 剩余未付金额
-        info: '感谢您的付款。%company% 已收到您为账单 #%invoice% 支付的 %amount%。'
-        number: 收据编号
-        reference: 参考号
-        subject: '付款收据 %number%'
-        title: '收据 %number%'
-    view_invoice: 查看账单
-quote:
-    amount_payable: 应付金额
-    created: 创建日期
-    discount: 折扣
-    expires: 有效期至
-    info: '您收到一份来自 %company% 的报价单，创建日期为 %created%'
-    number: 报价单编号
-    schema:
-        view: 查看报价单
-    status:
-        subject: 报价单状态变更
-    status_change:
-        client: 客户
-        heading: 报价单状态已变更
-        id: 报价单
-        message: 一份报价单的状态已更新。
-        new_status: 新状态
-        view_quote: 查看报价单
-    subtotal: 小计
-    tax: 税费
-    terms: 条款和条件
-    title: '报价单 %id%'
-    total: 总计
-    view: 查看报价单
-    withholding: 预扣税
-reset_password:
-    alternative: 如果上方按钮无法使用，请将此链接复制并粘贴到浏览器中：
-    button_text: 重置密码
-    expires: '此链接的有效期为 %resetTimestamp%。'
-    message_html: "我们收到了重置用户 <strong>%username%</strong> 密码的请求。\n\n如果您没有申请重置密码，请忽略此邮件。\n\n如需重置密码，请点击下方链接\n"
-    security: 如果您没有申请重置密码，请忽略此邮件。您的密码不会更改。
-    subject: '重置 %username% 的密码'
+                desc: 'Send a quote first. When your client accepts it, it becomes an invoice.'
+                title: 'Quote before you bill'
+        heading: 'Good to have you, %name%.'
+        intro: "Here's where most people start:"
+        lede: 'Your account is set up and ready to use.'
+        ps: 'questions? Just reply to this email. A real person answers.'
+        subject: 'Your SolidInvoice account is ready'
+    feedback:
+        cta: 'Share your feedback'
+        eyebrow: 'Quick question'
+        heading: 'How is SolidInvoice working for you?'
+        lede: "You've had some time with SolidInvoice now. We'd love to hear what works, what gets in your way, and what's missing."
+        note: 'It takes about 5 minutes. Every question is optional and the form is anonymous.'
+        ps: 'the form is always one click away under "Share feedback" in your user menu.'
+        subject: 'How is SolidInvoice working for you?'
+    coupon:
+        desc: '%percent%% off your first three months. Enter this code at checkout before %date%, when your trial ends.'
+        heading: 'Your discount code'
+    verify:
+        body: 'We sent a confirmation link to %email%. Until you click it, invoices can be drafted but not sent.'
+        cta: 'Confirm my email'
+        eyebrow: 'One step left'
+        title: 'Confirm your email to start sending invoices'
+        why: 'We ask every new account to confirm its address before invoices go out to clients. It keeps SolidInvoice from being used to send fake invoices, and it takes one click.'
+        wrong_address: 'Wrong address? Change it under your profile, then use the resend link on the banner inside SolidInvoice.'
+    verify_email_final_reminder:
+        heading: 'Your invoices are waiting on one click.'
+        lede: "It's been a few days and %email% still isn't confirmed, so nothing you create can be sent to a client yet."
+        subject: "Your invoices can't go out until you confirm your email"
+    verify_email_reminder:
+        heading: 'Confirm your email to send your first invoice.'
+        lede: 'Your account is ready. The last step before your first invoice can reach a client is confirming %email%.'
+        subject: 'Confirm your email to send invoices'
+powered_by: 'Powered by'
 trial_downgraded:
-    closing: '对 Free 包含的功能有疑问？回复此邮件，我们会为您解答。'
-    cta: 比较付费套餐
-    greeting: 您好！
-    heading: '您现在使用的是 Free 套餐'
-    intro: '您的 SolidInvoice 试用已结束，账号已转为 Free 套餐。您的客户、账单和付款记录都还在，今天就可以继续发送账单。'
+    closing: "Questions about what Free includes? Reply to this email and we'll help."
+    cta: 'Compare paid plans'
+    greeting: 'Hi there,'
+    heading: "You're on the Free plan now"
+    intro: 'Your SolidInvoice trial has ended, so we moved your account to the Free plan. Your clients, invoices and payment history are all still here, and you can keep sending invoices today.'
     keep:
-        clients: '最多 3 个活跃客户'
-        heading: 'Free 包含'
-        invoices: 账单数量不限
-        payments: 在线付款，客户可直接通过账单付款
+        clients: 'Up to 3 active clients'
+        heading: 'Included on Free'
+        invoices: 'Unlimited invoices'
+        payments: 'Online payments, so clients can pay straight from the invoice'
     lost:
-        branding: '移除账单上的“技术支持：SolidInvoice”页脚'
-        clients: '超过 3 个活跃客户'
-        heading: 需要付费套餐
-        recurring: 定期账单
-        reminders: 自动付款提醒
-        seats: 邀请团队成员
-    subject: '您的试用已结束，现已转为 Free 套餐'
-    upsell: 升级大约只需一分钟，您已创建的所有内容都会保留。
+        branding: 'Removing the "Powered by SolidInvoice" footer from your invoices'
+        clients: 'More than 3 active clients'
+        heading: 'Needs a paid plan'
+        recurring: 'Recurring invoices'
+        reminders: 'Automatic payment reminders'
+        seats: 'Inviting team members'
+    subject: "Your trial has ended, and you're on the Free plan"
+    upsell: 'Upgrading takes about a minute, and everything you have already created comes with you.'
+powered_by_cta: 'Send your own invoices free'
+export:
+    ready:
+        subject: 'Your data export is ready'
+layout:
+    powered_by: 'Powered by'
+    powered_by_cta: 'Send your own invoices free'
