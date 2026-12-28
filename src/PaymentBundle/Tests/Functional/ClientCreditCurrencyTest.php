@@ -149,6 +149,50 @@ final class ClientCreditCurrencyTest extends WebTestCase
         self::assertTrue(BigInteger::of($credit)->isEqualTo($this->client($invoice)->getCredit()->getValue()));
     }
 
+    /**
+     * @return iterable<string, array{string, string, int, ?string}>
+     */
+    public static function fractionalTotalProvider(): iterable
+    {
+        yield 'paid exactly, same currency' => ['USD', '9.04', 100000, null];
+        yield 'paid exactly, another currency' => ['EUR', '9.04', 100000, null];
+        yield 'overpaid, same currency' => ['USD', '10.04', 100100, null];
+        yield 'overpaid, another currency' => ['EUR', '10.04', 100000, '€1.00 was paid on top of the invoice total.'];
+    }
+
+    /**
+     * 10% off 10.05 is 9.045, which is stored as 9.04.
+     */
+    #[DataProvider('fractionalTotalProvider')]
+    public function testAnInvoiceWhoseDiscountLeavesAFractionOfACentCanBePaid(string $currency, string $amount, int $credit, ?string $message): void
+    {
+        $invoice = $this->createInvoice($currency, 1005, new Discount()->setType(Discount::TYPE_PERCENTAGE)->setValue(10));
+        $cash = $this->entityManager()->getRepository(PaymentMethod::class)->findOneBy(['gatewayName' => 'cash']);
+        self::assertInstanceOf(PaymentMethod::class, $cash);
+
+        $crawler = $this->browser->request(Request::METHOD_GET, '/payments/create/' . $invoice->getUuid());
+        $values = $crawler->filter('form[name="payment"]')->form()->getPhpValues();
+        $values['payment']['payment_method'] = (string) $cash->getId();
+        $values['payment']['amount'] = $amount;
+        unset($values['payment']['capture_online']);
+
+        $this->browser->followRedirects();
+        $this->browser->request(Request::METHOD_POST, '/payments/create/' . $invoice->getUuid(), $values);
+
+        self::assertResponseIsSuccessful();
+        self::assertSelectorTextContains('body', 'Payment has been completed');
+
+        if ($message === null) {
+            self::assertSelectorTextNotContains('body', 'was paid on top of the invoice total');
+        } else {
+            self::assertSelectorTextContains('body', $message);
+        }
+
+        $invoice = $this->reload($invoice);
+        self::assertSame(InvoiceStatus::Paid, $invoice->getStatus());
+        self::assertTrue(BigInteger::of($credit)->isEqualTo($this->client($invoice)->getCredit()->getValue()));
+    }
+
     public function testAClientWhoOverpaysOnlineIsToldToContactTheSender(): void
     {
         $invoice = $this->createInvoice('EUR');
@@ -205,9 +249,9 @@ final class ClientCreditCurrencyTest extends WebTestCase
     }
 
     /**
-     * A pending invoice of 1000.00 for a client that now uses USD and has 1000.00 of credit.
+     * A pending invoice, of 1000.00 by default, for a client that now uses USD and has 1000.00 of credit.
      */
-    private function createInvoice(string $currency): Invoice
+    private function createInvoice(string $currency, int $price = 100000, Discount $discount = new Discount()): Invoice
     {
         $client = ClientFactory::createOne(['company' => $this->company, 'currencyCode' => 'USD']);
         $contact = ContactFactory::createOne(['client' => $client, 'company' => $this->company]);
@@ -219,9 +263,9 @@ final class ClientCreditCurrencyTest extends WebTestCase
             'status' => InvoiceStatus::Pending,
             'currencyCode' => $currency,
             'paidDate' => null,
-            'discount' => new Discount(),
+            'discount' => $discount,
             'users' => [$contact],
-            'lines' => [new Line()->setDescription('Consulting')->setPrice(100000)->setQty(1)->updateTotal()],
+            'lines' => [new Line()->setDescription('Consulting')->setPrice($price)->setQty(1)->updateTotal()],
         ]);
         $this->entityManager()->flush();
 

@@ -58,6 +58,7 @@ Changelog
 * A weekly recurring invoice now runs on the days ticked in the form, and its schedule names those days. Before, everything was one day early: an invoice set to Monday was created, and described, as Sunday. Existing schedules move to the ticked day on upgrade
 * API and MCP: the `days` of a weekly recurring invoice are now 0 (Monday) to 6 (Sunday), the numbers the form saves. Before, 0 was Sunday, so check weekly schedules that were created through the API or MCP
 * Client credit can no longer pay an invoice in another currency, which happens after a client's or company's currency changes. Before, 100.00 of USD credit paid off 100.00 EUR. An overpayment in another currency than the client's is no longer added to their credit as if it were the same amount; a message after the payment says how much was not added
+* Paying an invoice no longer fails with an error when its percentage discount leaves a fraction of a cent, for example 10% off 10.05
 * Browser agents using Chrome's WebMCP preview now see SolidInvoice's navigation tools. They were only offered through `navigator.modelContext.provideContext`, which Chrome does not have; they are now registered with `document.modelContext.registerTool`
 
 

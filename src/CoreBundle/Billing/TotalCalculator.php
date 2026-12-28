@@ -17,6 +17,7 @@ use Brick\Math\BigDecimal;
 use Brick\Math\BigInteger;
 use Brick\Math\BigNumber;
 use Brick\Math\Exception\MathException;
+use Brick\Math\RoundingMode;
 use SolidInvoice\InvoiceBundle\Entity\BaseInvoice;
 use SolidInvoice\InvoiceBundle\Entity\Invoice;
 use SolidInvoice\MoneyBundle\Calculator;
@@ -74,10 +75,14 @@ class TotalCalculator
             $total = $this->applyDiscount($entity, $total);
         }
 
+        // A percentage discount can leave a fraction of a minor unit. Rounded as BigIntegerType stores it,
+        // so the total in memory is the one that payments are compared with after a reload.
+        $total = BigDecimal::of($total)->toScale(0, RoundingMode::HalfEven);
+
         $entity->setTotal($total);
         $entity->setTax($tax);
         $entity->setWithholdingAmount($withholding);
-        $entity->setPayableAmount(BigDecimal::of($total)->minus($withholding));
+        $entity->setPayableAmount($total->minus($withholding));
     }
 
     /**
