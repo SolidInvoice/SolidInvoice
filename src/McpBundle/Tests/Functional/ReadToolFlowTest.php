@@ -55,6 +55,7 @@ use SolidInvoice\QuoteBundle\Enum\QuoteStatus;
 use SolidInvoice\QuoteBundle\Mcp\QuoteReadTools;
 use SolidInvoice\QuoteBundle\Test\Factory\QuoteFactory;
 use SolidInvoice\SettingsBundle\Mcp\SettingsReadTools;
+use SolidInvoice\SettingsBundle\SystemConfig;
 use SolidInvoice\TaxBundle\Mcp\TaxReadTools;
 use SolidInvoice\TaxBundle\Test\Factory\TaxFactory;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
@@ -82,6 +83,17 @@ final class ReadToolFlowTest extends KernelTestCase
 
         self::assertSame($this->company->getId()->toBase58(), $result->id);
         self::assertSame('SolidInvoice', $result->name);
+    }
+
+    public function testCompanyInfoToolReturnsCurrencyFromSettings(): void
+    {
+        $this->setActiveScopes([McpScope::Read->value]);
+        self::getContainer()->get(SystemConfig::class)->set(SystemConfig::CURRENCY_CONFIG_PATH, 'EUR');
+
+        // A company loaded from the database, as on a real request
+        self::getContainer()->get('doctrine')->getManager()->clear();
+
+        self::assertSame('EUR', $this->tool(SettingsReadTools::class)->getCompanyInfo()->currency);
     }
 
     public function testGetInvoiceAcceptsBase58AndRfc4122Ids(): void

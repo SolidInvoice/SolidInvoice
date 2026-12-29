@@ -24,6 +24,7 @@ use SolidInvoice\McpBundle\Mcp\McpScopeGuard;
 use SolidInvoice\McpBundle\Mcp\Output\CompanyInfoOutput;
 use SolidInvoice\McpBundle\Mcp\Output\McpOutput;
 use SolidInvoice\McpBundle\Security\McpScope;
+use SolidInvoice\SettingsBundle\SystemConfig;
 use Symfony\Component\Uid\Ulid;
 
 final readonly class SettingsReadTools
@@ -32,6 +33,7 @@ final readonly class SettingsReadTools
         private CompanyRepository $companyRepository,
         private CompanySelector $companySelector,
         private McpScopeGuard $scopeGuard,
+        private SystemConfig $systemConfig,
     ) {
     }
 
@@ -60,7 +62,7 @@ final readonly class SettingsReadTools
         return new CompanyInfoOutput(
             id: $company->getId()->toBase58(),
             name: $company->getName(),
-            currency: $company->currency,
+            currency: $this->systemConfig->get(SystemConfig::CURRENCY_CONFIG_PATH),
         );
     }
 }
