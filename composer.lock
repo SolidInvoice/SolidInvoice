@@ -9953,12 +9953,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/SolidWorx/platform.git",
-                "reference": "530da162e9d787a30067a8215c8686031e4eda95"
+                "reference": "1b6ef12d66455ba58c048c76f1278156a011e133"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/SolidWorx/platform/zipball/530da162e9d787a30067a8215c8686031e4eda95",
-                "reference": "530da162e9d787a30067a8215c8686031e4eda95",
+                "url": "https://api.github.com/repos/SolidWorx/platform/zipball/1b6ef12d66455ba58c048c76f1278156a011e133",
+                "reference": "1b6ef12d66455ba58c048c76f1278156a011e133",
                 "shasum": ""
             },
             "require": {
@@ -9985,6 +9985,7 @@
                 "symfony/console": "^8.1",
                 "symfony/dependency-injection": "^8.1",
                 "symfony/event-dispatcher": "^8.1",
+                "symfony/filesystem": "^8.1",
                 "symfony/form": "^8.1",
                 "symfony/framework-bundle": "^8.1",
                 "symfony/html-sanitizer": "^8.1",
@@ -9992,6 +9993,7 @@
                 "symfony/http-kernel": "^8.1",
                 "symfony/lock": "^8.1",
                 "symfony/mailer": "^8.1",
+                "symfony/process": "^8.1",
                 "symfony/property-access": "^8.1",
                 "symfony/rate-limiter": "^8.1",
                 "symfony/routing": "^8.1",
@@ -10070,8 +10072,8 @@
                 "issues": "https://github.com/SolidWorx/platform/issues",
                 "source": "https://github.com/SolidWorx/platform/tree/main"
             },
-            "time": "2026-12-26T09:45:06+00:00",
-            "published-time": "2026-12-26T09:45:11+00:00"
+            "time": "2026-12-29T13:05:19+00:00",
+            "published-time": "2026-12-29T13:05:24+00:00"
         },
         {
             "name": "solidworx/toggler",
