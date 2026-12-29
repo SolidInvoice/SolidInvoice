@@ -27,7 +27,7 @@ final class Version30200_22MigrationTest extends MigrationIsIdempotentAcrossLine
 
     protected static function predecessorVersion(): string
     {
-        // Not 20: 19 encrypts existing rows as their company, before that table has its timezone column.
+        // Not 20: 19 encrypts the seeded row as its company, which must work before companies.timezone exists.
         return Version30200_18::class;
     }
 
