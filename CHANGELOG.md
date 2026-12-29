@@ -62,6 +62,7 @@ Changelog
 * Browser agents using Chrome's WebMCP preview now see SolidInvoice's navigation tools. They were only offered through `navigator.modelContext.provideContext`, which Chrome does not have; they are now registered with `document.modelContext.registerTool`
 * MCP server: `get_company_info` now returns the company's default currency. Before, it was always empty
 * Choosing a client on a new invoice or quote now shows the client with its contacts ticked. Before, the choice was cleared straight away with "This value should not be blank", so the invoice or quote could not be saved
+* Choosing a client on a recurring invoice now ticks all of its contacts, as on invoices and quotes
 
 
 3.1.3 / Unreleased
