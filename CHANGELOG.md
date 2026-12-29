@@ -60,6 +60,10 @@ Changelog
 * Client credit can no longer pay an invoice in another currency, which happens after a client's or company's currency changes. Before, 100.00 of USD credit paid off 100.00 EUR. An invoice in another currency than the client's can no longer be overpaid either, because the extra amount would be added to their credit as if it were in the same currency
 * Paying an invoice no longer fails with an error when its percentage discount leaves a fraction of a cent, for example 10% off 10.05
 * Browser agents using Chrome's WebMCP preview now see SolidInvoice's navigation tools. They were only offered through `navigator.modelContext.provideContext`, which Chrome does not have; they are now registered with `document.modelContext.registerTool`
+* MCP server: `get_company_info` now returns the company's default currency. Before, it was always empty
+* Choosing a client on a new invoice or quote now shows the client with its contacts ticked. Before, the choice was cleared straight away with "This value should not be blank", so the invoice or quote could not be saved
+* Choosing a client on a recurring invoice now ticks all of its contacts, as on invoices and quotes
+* The Docker image can run as a non-root user with `--user 1000:1000` (`user: "1000:1000"` in Docker Compose). Before, it stopped at startup because it could not unpack itself or write to `/etc/solidinvoice`. Root is still the default. To switch an existing install, change the owner of its volume first; see the Docker installation guide
 * The browser tab on the clients, invoices, recurring invoices, quotes, products, tax rates, users and custom fields pages no longer includes the text of the button on that page. It now reads, for example, "Invoices · SolidInvoice" instead of "Invoices Create Invoice · SolidInvoice"
 
 

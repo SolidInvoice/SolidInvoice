@@ -80,7 +80,6 @@ class InvoiceType extends AbstractType
                 'class' => InvoiceClientMode::class,
                 'expanded' => true,
                 'label' => false,
-                'choice_attr' => fn () => ['data-action' => 'live#$render'],
             ]
         );
 

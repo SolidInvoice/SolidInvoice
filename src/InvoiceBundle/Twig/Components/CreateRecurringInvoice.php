@@ -14,6 +14,8 @@ declare(strict_types=1);
 namespace SolidInvoice\InvoiceBundle\Twig\Components;
 
 use Brick\Math\Exception\MathException;
+use SolidInvoice\ClientBundle\Entity\Client;
+use SolidInvoice\ClientBundle\Entity\Contact;
 use SolidInvoice\ClientBundle\Repository\ClientRepository;
 use SolidInvoice\CoreBundle\Billing\TotalCalculator;
 use SolidInvoice\CoreBundle\Twig\Components\ReordersLines;
@@ -73,20 +75,28 @@ final class CreateRecurringInvoice extends AbstractController
     }
 
     /**
-     * Choosing a different client on a new schedule switches to that client's payment terms.
-     * Priority 10 runs this before the form is submitted, so the new value is part of it.
+     * Choosing a different client selects all of its contacts and, on a new schedule, its payment terms.
+     * Priority 10 runs this before the form is submitted, so the new values are part of it.
      */
     #[PreReRender(priority: 10)]
-    public function applyClientPaymentTerms(): void
+    public function applyClientDefaults(): void
     {
         $clientId = $this->formValues['client'] ?? null;
 
-        if ($this->isEdit || $clientId === null || $clientId === '' || $clientId === $this->previousClientId) {
+        if ($clientId === null || $clientId === '' || $clientId === $this->previousClientId) {
             return;
         }
 
         $this->previousClientId = $clientId;
-        $this->formValues['paymentTerms'] = PaymentTerms::forClient($this->clientRepository->find($clientId), $this->systemConfig)->value;
+        $client = $this->clientRepository->find($clientId);
+
+        $this->formValues['users'] = $client instanceof Client
+            ? $client->getContacts()->map(static fn (Contact $contact): string => (string) $contact->getId())->getValues()
+            : [];
+
+        if (! $this->isEdit) {
+            $this->formValues['paymentTerms'] = PaymentTerms::forClient($client, $this->systemConfig)->value;
+        }
     }
 
     /**
@@ -117,6 +127,8 @@ final class CreateRecurringInvoice extends AbstractController
     public function clearClient(): void
     {
         $this->formValues['client'] = null;
+        $this->formValues['users'] = [];
+        $this->previousClientId = null;
     }
 
     #[ExposeInTemplate]
