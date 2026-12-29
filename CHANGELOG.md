@@ -60,7 +60,7 @@ Changelog
 * Client credit can no longer pay an invoice in another currency, which happens after a client's or company's currency changes. Before, 100.00 of USD credit paid off 100.00 EUR. An invoice in another currency than the client's can no longer be overpaid either, because the extra amount would be added to their credit as if it were in the same currency
 * Paying an invoice no longer fails with an error when its percentage discount leaves a fraction of a cent, for example 10% off 10.05
 * Browser agents using Chrome's WebMCP preview now see SolidInvoice's navigation tools. They were only offered through `navigator.modelContext.provideContext`, which Chrome does not have; they are now registered with `document.modelContext.registerTool`
-* The browser tab on the clients, invoices, recurring invoices, quotes, products, tax rates, users and custom fields pages shows only the name of the page. Before, it also had the text of the button on that page, for example "Invoices Create Invoice"
+* The browser tab on the clients, invoices, recurring invoices, quotes, products, tax rates, users and custom fields pages no longer includes the text of the button on that page. It now reads, for example, "Invoices · SolidInvoice" instead of "Invoices Create Invoice · SolidInvoice"
 
 
 3.1.3 / Unreleased
