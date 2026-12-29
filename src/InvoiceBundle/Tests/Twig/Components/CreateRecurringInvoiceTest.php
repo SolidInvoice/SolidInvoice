@@ -17,10 +17,13 @@ use PHPUnit\Framework\Attributes\TestWith;
 use SolidInvoice\ClientBundle\Entity\Contact;
 use SolidInvoice\ClientBundle\Test\Factory\ClientFactory;
 use SolidInvoice\ClientBundle\Test\Factory\ContactFactory;
+use SolidInvoice\CoreBundle\Company\CompanySelector;
 use SolidInvoice\CoreBundle\Test\LiveComponentTest;
 use SolidInvoice\InvoiceBundle\Entity\RecurringInvoice;
 use SolidInvoice\InvoiceBundle\Enum\PaymentTerms;
 use SolidInvoice\InvoiceBundle\Twig\Components\CreateRecurringInvoice;
+use SolidInvoice\SaasBundle\Feature\Feature;
+use SolidWorx\Platform\PlatformBundle\Feature\FeatureGate;
 
 final class CreateRecurringInvoiceTest extends LiveComponentTest
 {
@@ -77,5 +80,24 @@ final class CreateRecurringInvoiceTest extends LiveComponentTest
         $component->set('recurring_invoice.client', (string) $otherClient->getId());
 
         self::assertSame([(string) $otherContact->getId()], $component->component()->formValues['users']);
+    }
+
+    public function testRendersWithoutTheCustomFieldsFeature(): void
+    {
+        $featureGate = $this->createStub(FeatureGate::class);
+        $featureGate->method('isEnabled')->willReturnCallback(static fn (string $feature): bool => $feature !== Feature::CustomFields->value);
+
+        // The gate is already in use by now, and can only be replaced on a new kernel.
+        self::ensureKernelShutdown();
+        self::getContainer()->set(FeatureGate::class, $featureGate);
+        self::getContainer()->get(CompanySelector::class)->switchCompany($this->company->getId());
+        $this->ensureSessionIsSet();
+
+        $component = $this->createLiveComponent(
+            name: CreateRecurringInvoice::class,
+            data: ['invoice' => new RecurringInvoice()->setPaymentTerms(PaymentTerms::Net30)]
+        )->actingAs($this->getUser());
+
+        self::assertStringNotContainsString('customFields', $component->render()->toString());
     }
 }

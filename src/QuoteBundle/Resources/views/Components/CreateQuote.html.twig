@@ -379,7 +379,7 @@
         </div>
 
         {# Custom Fields - Collapsible Section #}
-        {% if form.customFields|length > 0 %}
+        {% if form.customFields is defined and form.customFields|length > 0 %}
             <details class="billing-terms-section" open>
                 <summary class="terms-summary" aria-label="{{ 'quote.custom_fields.title'|trans }}">
                     <span class="terms-summary-icon">

@@ -16,11 +16,14 @@ namespace SolidInvoice\QuoteBundle\Tests\Twig\Components;
 use Brick\Math\Exception\MathException;
 use SolidInvoice\ClientBundle\Test\Factory\ClientFactory;
 use SolidInvoice\ClientBundle\Test\Factory\ContactFactory;
+use SolidInvoice\CoreBundle\Company\CompanySelector;
 use SolidInvoice\CoreBundle\Test\LiveComponentTest;
 use SolidInvoice\QuoteBundle\DTO\QuoteFormDTO;
 use SolidInvoice\QuoteBundle\Entity\Line;
 use SolidInvoice\QuoteBundle\Twig\Components\CreateQuote;
+use SolidInvoice\SaasBundle\Feature\Feature;
 use SolidInvoice\TaxBundle\Entity\Tax;
+use SolidWorx\Platform\PlatformBundle\Feature\FeatureGate;
 
 final class CreateQuoteTest extends LiveComponentTest
 {
@@ -163,5 +166,24 @@ final class CreateQuoteTest extends LiveComponentTest
 
         self::assertInstanceOf(CreateQuote::class, $componentInstance);
         self::assertSame((string) $client->getId(), $componentInstance->previousClientId);
+    }
+
+    public function testRendersWithoutTheCustomFieldsFeature(): void
+    {
+        $featureGate = $this->createStub(FeatureGate::class);
+        $featureGate->method('isEnabled')->willReturnCallback(static fn (string $feature): bool => $feature !== Feature::CustomFields->value);
+
+        // The gate is already in use by now, and can only be replaced on a new kernel.
+        self::ensureKernelShutdown();
+        self::getContainer()->set(FeatureGate::class, $featureGate);
+        self::getContainer()->get(CompanySelector::class)->switchCompany($this->company->getId());
+        $this->ensureSessionIsSet();
+
+        $component = $this->createLiveComponent(
+            name: CreateQuote::class,
+            data: ['dto' => new QuoteFormDTO()]
+        )->actingAs($this->getUser());
+
+        self::assertStringNotContainsString('customFields', $component->render()->toString());
     }
 }
