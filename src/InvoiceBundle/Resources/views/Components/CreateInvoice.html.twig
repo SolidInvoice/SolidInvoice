@@ -50,7 +50,7 @@
                             {# Existing client selection (autocomplete or info card) #}
                             <div{{ form.client is defined and form.client.vars.data is not empty ? ' class="d-none"' }}>
                                 {% if form.client is defined %}
-                                    {{ form_row(form.client, {attr: {'data-action': 'live#$render'}}) }}
+                                    {{ form_row(form.client) }}
                                 {% endif %}
                             </div>
                             {% if form.client is defined and form.client.vars.data %}

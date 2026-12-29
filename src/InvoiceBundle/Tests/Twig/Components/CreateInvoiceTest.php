@@ -357,6 +357,44 @@ final class CreateInvoiceTest extends LiveComponentTest
     }
 
     /**
+     * @see https://github.com/SolidInvoice/SolidInvoice/issues/3198
+     */
+    public function testChoosingAClientOnABlankFormSelectsItsContacts(): void
+    {
+        ClientFactory::createOne(['name' => 'Other Corp', 'currencyCode' => 'USD']);
+        $client = ClientFactory::createOne(['name' => 'Test Client', 'currencyCode' => 'USD']);
+        $contact = ContactFactory::createOne(['email' => 'john@example.com', 'client' => $client]);
+
+        $dto = new InvoiceFormDTO();
+        $dto->invoiceDate = CarbonImmutable::parse('2021-01-01');
+        $dto->lines->add(new Line());
+
+        $component = $this->createLiveComponent(
+            name: CreateInvoice::class,
+            data: ['dto' => $dto],
+            client: $this->client,
+        )->actingAs($this->getUser());
+
+        // The form already renders on change. A second render from the field itself is sent before the
+        // new value is stored, and its response empties the select.
+        self::assertStringNotContainsString('live#$render', $component->render()->toString());
+
+        $component->set('invoice.client', (string) $client->getId());
+
+        self::assertSame([(string) $contact->getId()], $component->component()->formValues['users']);
+        self::assertCount(1, $component->render()->crawler()->filter('.contacts-list input[checked]'));
+
+        $component->set('invoice.lines.0.name', 'Consulting');
+        $component->set('invoice.lines.0.price', '100.00');
+        $component->set('invoice.lines.0.qty', '1');
+        $component->call('saveDraft');
+
+        $invoices = self::getContainer()->get('doctrine')->getRepository(Invoice::class)->findAll();
+        self::assertCount(1, $invoices);
+        self::assertSame(['john@example.com'], $invoices[0]->getUsers()->map(static fn ($c) => $c->getEmail())->getValues());
+    }
+
+    /**
      * Tests that the component correctly tracks previous client ID.
      * The PostMount hook should set previousClientId when auto-selecting contacts.
      */
