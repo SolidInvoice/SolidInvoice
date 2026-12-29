@@ -73,6 +73,38 @@ Mount a volume (or bind mount) at `/etc/solidinvoice` so application data surviv
 docker run -d -p 8765:8765 -v solidinvoice_data:/etc/solidinvoice solidinvoice/solidinvoice
 ```
 
+## Run as a non-root user
+
+The container runs as root by default. To run it as a non-root user instead, use user and group ID `1000` (available from SolidInvoice 3.2.0):
+
+```bash
+docker run -d -p 8765:8765 --user 1000:1000 -v solidinvoice_data:/etc/solidinvoice solidinvoice/solidinvoice
+```
+
+With Docker Compose, add `user` to the `app` service:
+
+```yaml title="docker-compose.yml"
+  app:
+    image: "solidinvoice/solidinvoice:latest"
+    user: "1000:1000"
+```
+
+A new volume works without further steps. If you use a bind mount, the folder on the host must belong to user ID `1000`.
+
+### Switch an existing install
+
+The files of an existing install belong to root, so change their owner before you add the `user` option:
+
+1. Back up the volume.
+2. Stop the container.
+3. Change the owner of the files. Replace `solidinvoice_data` with the name of your volume, which `docker volume ls` shows:
+
+   ```bash
+   docker run --rm -v solidinvoice_data:/data alpine chown -R 1000:1000 /data
+   ```
+
+4. Start the container again with the `user` option.
+
 ## Image source
 
 Pull from [Docker Hub](https://hub.docker.com/r/solidinvoice/solidinvoice).
