@@ -19,6 +19,12 @@ ENV SOLIDINVOICE_DOCKER=true
 
 EXPOSE 8765
 
+# Lets the container run with "--user 1000:1000": the user gives it a home directory to unpack the
+# app into, and new volumes copy the owner of /etc/solidinvoice. Root stays the default, because the
+# volumes of existing installs belong to it; group 0 keeps them writable without extra capabilities.
+RUN adduser -D -u 1000 solidinvoice \
+    && install -d -o solidinvoice -g root -m 0775 /etc/solidinvoice
+
 VOLUME ["/etc/solidinvoice"]
 
 COPY solidinvoice /usr/local/bin/solidinvoice
