@@ -18,12 +18,16 @@ use Doctrine\DBAL\Connection;
 use Doctrine\DBAL\DriverManager;
 use Doctrine\DBAL\Exception as DBALException;
 use Doctrine\DBAL\Tools\DsnParser;
+use Doctrine\DBAL\Types\Types;
 use PHPUnit\Framework\TestCase;
+use Symfony\Bridge\Doctrine\Types\UlidType;
 use Symfony\Component\Process\Process;
+use Symfony\Component\Uid\Ulid;
 use function array_merge;
 use function dirname;
 use function getenv;
 use function http_build_query;
+use function is_bool;
 use function preg_replace;
 use function rawurlencode;
 use function sprintf;
@@ -372,5 +376,21 @@ abstract class MigrationIsIdempotentAcrossLineagesTestCase extends TestCase
         );
 
         return $process->getOutput() . $process->getErrorOutput();
+    }
+
+    /**
+     * @param array<string, mixed> $row
+     */
+    protected function insertRow(Connection $connection, string $table, array $row): void
+    {
+        // The harness connection does not have the type registered.
+        $ulid = new UlidType();
+        $platform = $connection->getDatabasePlatform();
+
+        $connection->insert(
+            $table,
+            array_map(static fn (mixed $value): mixed => $value instanceof Ulid ? $ulid->convertToDatabaseValue($value, $platform) : $value, $row),
+            array_map(static fn (mixed $value): string => is_bool($value) ? Types::BOOLEAN : Types::STRING, $row),
+        );
     }
 }

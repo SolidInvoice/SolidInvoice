@@ -14,11 +14,9 @@ declare(strict_types=1);
 namespace SolidInvoice\CoreBundle\Tests\Migration;
 
 use Doctrine\DBAL\Connection;
-use Doctrine\DBAL\Types\Types;
 use DoctrineMigrations\Version30200_22;
 use DoctrineMigrations\Version30200_24;
 use PHPUnit\Framework\Attributes\CoversNothing;
-use Symfony\Bridge\Doctrine\Types\UlidType;
 use Symfony\Component\Uid\Ulid;
 
 #[CoversNothing]
@@ -54,21 +52,5 @@ final class Version30200_24MigrationTest extends MigrationIsIdempotentAcrossLine
     {
         self::assertSame(['owner'], $connection->fetchFirstColumn('SELECT role FROM user_company'));
         self::assertSame([['email' => 'open@example.com', 'role' => 'member']], $connection->fetchAllAssociative('SELECT email, role FROM platform_tenant_invitation'));
-    }
-
-    /**
-     * @param array<string, mixed> $row
-     */
-    private function insertRow(Connection $connection, string $table, array $row): void
-    {
-        // The harness connection does not have the type registered.
-        $ulid = new UlidType();
-        $platform = $connection->getDatabasePlatform();
-
-        $connection->insert(
-            $table,
-            array_map(static fn (mixed $value): mixed => $value instanceof Ulid ? $ulid->convertToDatabaseValue($value, $platform) : $value, $row),
-            array_map(static fn (mixed $value): string => is_bool($value) ? Types::BOOLEAN : Types::STRING, $row),
-        );
     }
 }

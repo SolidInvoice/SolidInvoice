@@ -13,8 +13,10 @@ declare(strict_types=1);
 
 namespace SolidInvoice\CoreBundle\Tests\Migration;
 
-use DoctrineMigrations\Version30200_20;
+use Doctrine\DBAL\Connection;
+use DoctrineMigrations\Version30200_18;
 use DoctrineMigrations\Version30200_22;
+use Symfony\Component\Uid\Ulid;
 
 final class Version30200_22MigrationTest extends MigrationIsIdempotentAcrossLineagesTestCase
 {
@@ -25,11 +27,32 @@ final class Version30200_22MigrationTest extends MigrationIsIdempotentAcrossLine
 
     protected static function predecessorVersion(): string
     {
-        return Version30200_20::class;
+        // Not 20: 19 encrypts existing rows as their company, before that table has its timezone column.
+        return Version30200_18::class;
     }
 
     protected static function resolvedDriftFragments(): array
     {
         return ['timezone', 'locale VARCHAR(16)', 'preferences JSON'];
+    }
+
+    protected function seedUpgradedLineage(Connection $connection): void
+    {
+        $company = new Ulid();
+        $now = '2026-01-01 00:00:00';
+
+        $this->insertRow($connection, 'companies', ['id' => $company, 'name' => 'Acme', 'enabled' => true, 'created' => $now, 'updated' => $now]);
+        $this->insertRow($connection, 'notification_transport_setting', ['id' => new Ulid(), 'company_id' => $company, 'name' => 'Slack', 'transport' => 'slack', 'settings' => '{"token":"plain-text-secret"}']);
+    }
+
+    protected function assertUpgradedLineageSurvived(Connection $connection): void
+    {
+        $settings = $connection->fetchOne('SELECT settings FROM notification_transport_setting');
+
+        // PostgreSQL returns a stream.
+        $settings = is_resource($settings) ? stream_get_contents($settings) : $settings;
+        self::assertIsString($settings);
+        self::assertNotSame('', $settings);
+        self::assertStringNotContainsString('plain-text-secret', $settings);
     }
 }
