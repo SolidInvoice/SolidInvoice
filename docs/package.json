@@ -5,7 +5,7 @@
 	"scripts": {
 		"docusaurus": "docusaurus",
 		"start": "docusaurus start",
-		"build": "bun scripts/llms.ts && docusaurus build --out-dir build/docs && cp build/docs/404.html build/404.html && cp _redirects build/_redirects",
+		"build": "bun scripts/llms.ts && docusaurus build --out-dir build/docs && cp build/docs/404.html build/404.html && bun scripts/redirects.ts",
 		"swizzle": "docusaurus swizzle",
 		"deploy": "bun run build && wrangler deploy",
 		"clear": "docusaurus clear",

@@ -1,4 +1,4 @@
-# Copied to build/_redirects by the build script (Workers static assets read it from the asset root).
+# Merged into build/_redirects by scripts/redirects.ts (Workers static assets read it from the asset root).
 # Old emoji category URLs, still indexed by Google.
 /docs/category/-ai /docs/ai/ 301
 /docs/category/-ai/ /docs/ai/ 301
@@ -27,3 +27,5 @@
 # Snap package was dropped; native packages replaced it.
 /docs/installation-guide/snap /docs/installation-guide/linux-packages/ 301
 /docs/installation-guide/snap/ /docs/installation-guide/linux-packages/ 301
+# Read the Docs era guide pages (all setup docs), still linked externally via docs.solidinvoice.co.
+/docs/guide/* /docs/installation-guide/ 301
