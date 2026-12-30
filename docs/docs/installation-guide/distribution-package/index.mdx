@@ -141,7 +141,7 @@ Other integrations (Sentry, Meilisearch, Google OAuth) have their own environmen
 ## Updating
 
 1. Stop the messenger worker: `sudo systemctl stop solidinvoice-worker.service` (or comment out the cron entry).
-2. Back up your database and the project directory.
-3. Download the new archive and replace the project files, **keeping** your `.env.local` and any custom changes.
-4. Run `bin/console cache:clear --env=prod` and `bin/console doctrine:migrations:migrate --env=prod --no-interaction`.
+2. Back up your database and the project directory. The `config/env` folder holds the key that encrypts saved passwords, and a database backup does not contain it.
+3. Download the new archive and replace the project files, **keeping** your `.env.local`, the `config/env` folder and any custom changes.
+4. Run `bin/console cache:clear --env=prod`, `bin/console platform:kms:generate-key --if-missing --env=prod` and `bin/console doctrine:migrations:migrate --env=prod --no-interaction`, in that order.
 5. Restart the worker.

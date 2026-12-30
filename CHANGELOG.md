@@ -4,99 +4,126 @@ Changelog
 3.2.0 / Unreleased
 -------------------
 
-### Changes
+**Self-hosted: read the [3.2.0 upgrade notes](UPGRADE.md) before you upgrade.** A new encryption key needs to be part of your backups, and the "Powered by SolidInvoice" line can come back.
 
-* Profile > Preferences: each user can set their timezone, language and 12 or 24-hour clock. Times such as when a client was created or an export finished are shown in that timezone; invoice, due and payment dates do not change
-* SolidInvoice is available in 19 more languages: Arabic, Bengali, Chinese (Simplified and Traditional), Dutch, French, German, Hindi, Indonesian, Italian, Japanese, Korean, Polish, Brazilian Portuguese, Russian, Spanish, Turkish, Ukrainian and Vietnamese. Each user picks theirs under Profile > Preferences. An install whose locale is already one of these switches to it on upgrade. Corrections from native speakers are welcome
-* Arabic pages, emails and PDFs are laid out from right to left, and PDFs can print Chinese, Japanese, Korean, Hindi and Bengali text
-* Notifications: signed-in users get a bell in the top bar, urgent banners, and a Notifications page with every notice they were shown. Each user can dismiss a notice for themselves. Every 4 hours, installs fetch notices from SolidWorx: security notices, releases (self-hosted only) and product news. The request carries only anonymous facts (version, PHP version, install date and each company's country).
-* User invitations now use SolidWorx Platform. Someone without an account signs up on the invitation page itself, and someone with an account signs in and confirms before joining, including people who already belong to another company. Invitation links from before the upgrade stop working: open invitations are kept, so use "Resend Invitation" on the Users page to email a new link. Upgrading adds the `platform_tenant_invitation` and `invitation_reminders` tables and removes `user_invitations`
-* Whoever sent an invitation gets an email when it expires without being accepted, with a link to invite the person again
-* Hosted plans: open invitations count towards the plan's user limit, and an invitation can no longer be accepted when the company has no seat left, for example after a downgrade
-* Separating each company's data now uses SolidWorx Platform's multi-tenancy. The upgrade adds an id and a creation time to every company membership, and rebuilds several indexes so they start with the company; on large installs those migrations take a little longer. Choosing and creating a company moved to `/tenant/select` and `/tenant/onboarding`; the old `/select-company`, `/create-company` and `/onboarding` addresses are gone
-* Self-hosted: a new System > Add-ons page sells add-ons for your install. The first, "Remove branding", is a yearly subscription that removes "Powered by SolidInvoice" from invoices, quotes, receipts, emails and the client portal. Buy it from the page, restore it on another install with your license key, and manage or cancel it through the customer portal. The "Hide powered by" setting is removed: branding now shows unless the install has this add-on (on SaaS, unless the plan includes it), so it comes back after upgrading until the add-on is bought
-* Self-hosted: the design templates under Settings > Design can be bought one at a time, for a one-time fee per company. Every template can be previewed for free; a template the current company does not own shows "Unlock" with its price, and once bought it is that company's for good, including future changes to it. A licence belongs to the company it was bought for and cannot unlock the template for another company. If a licence goes missing or the licensing service cannot be reached, invoices, quotes, emails and the client portal use the default template
-* Products: keep a list of the things you sell, each with a name, price, optional description, default quantity and optional tax rate, under Products in the menu. On an invoice, quote or recurring invoice, "+ Add Product" next to "+ Add Item" adds a product as a new line in the document's currency; the line is a copy, so editing the product later does not change it. Products can also be managed through the REST and GraphQL API (`/api/products`) and the MCP tools `list_products`, `get_product`, `create_product`, `update_product` and `delete_product`
-* Quotes can have an expiry date. When creating or editing a quote, choose "Valid for" 7, 14, 30, 60 or 90 days, or a custom date, or leave it with no expiry. A sent quote that is still pending expires automatically once its last valid day has passed, and gets the new Expired status (an expired quote can be re-opened or archived). The quote list shows a "Valid until" column that can be filtered by date range, and the Expired status can be filtered on; quote pages show the date; and the dashboard's Attention Required card lists quotes expiring in the next 7 days
-* Payment receipts: every received payment has a receipt that can be viewed, downloaded as a PDF or emailed (PDF attached) to the invoice's contacts. Payments have their own page, a Receipts list sits under Payments in the menu and on each client, and every received payment (online, recorded in the app, or through the API or MCP) emails a receipt automatically. This can be turned off under Settings > Payments, and someone recording a payment can choose otherwise with "Send a digital receipt"
-* API: clients, contacts, invoices, quotes, recurring invoices and payments include their `created` and `updated` times (UTC), and can be sorted by them (`order[updated]=desc`) and filtered to what changed since a time (`updated[after]=...`); invoices, quotes and recurring invoices include their `currencyCode`; invoices and quotes can be searched by number (`invoiceId`, `quoteId`) and client name (`client.name`); `itemsPerPage` sets the page size, up to 100
-* API: invoices and quotes created without a number are numbered the same way as in the app, numbers must be unique within a company, `GET /api/next-number` previews the next number, and `POST /api/invoices/{id}/clone` and `POST /api/quotes/{id}/clone` copy a document into a new draft
-* API: `POST /api/invoices/{id}/send` and `POST /api/quotes/{id}/send` email a document, with optional recipients, Cc, subject, personal note, PDF attachment and a copy to yourself, and re-send it while it is pending; `POST /api/invoices/{id}/reminder` sends a payment reminder (at most one an hour), and `POST /api/invoices/{id}/mark-sent` marks an invoice sent without emailing it
-* API: clients can be archived and restored with `POST /api/clients/{id}/archive` and `POST /api/clients/{id}/restore`
-* API: creating clients, invoices and quotes, and recording payments, accept an `Idempotency-Key` header so a retried request is not applied twice
-* API: requests that send `Api-Version: 2026-10` get every amount as a decimal string at the currency's own precision (`"1250.00"`, JPY `"1250"`, BHD `"12.500"`), and send amounts the same way. This fixes amounts for currencies without two decimals. The original format, which scales by a fixed 100, is deprecated: its responses carry `Deprecation`, `Sunset` and a `Link` to the docs, and from 1 May 2027 requests without the header get the new format automatically
-* Every piece of text in the app, emails, PDFs and installer now comes from the translation files, so all of it can be translated. This covers payment reminder emails, notification and email subjects, list columns and filters, statuses, the installer, plan upgrade prompts and form validation messages
-* Dates show month and day names in the user's language, and counts use the right singular or plural form (for example "1 day overdue" instead of "1 days overdue")
-* Dates on invoice and quote emails no longer include a meaningless time, and short dates no longer pad the day ("Sep 1, 2021" instead of "Sep 01, 2021")
-* The REST API can download invoices and quotes as PDFs (`/api/invoices/{id}/pdf`, `/api/quotes/{id}/pdf`), and invoice and quote responses now include their public page, public PDF and online payment links
-* API: recording a payment (`POST /api/invoices/{id}/payments`) now works like the web form. The amount is a decimal in the invoice currency (`"150.00"`), a payment method (`cash` by default) and payment date can be chosen, a part-payment only reduces the balance, an overpayment marks the invoice paid and adds the excess to the client's credit (returned as `creditAdded`), and an invoice that has not been issued is refused with a `409`. An integer amount is still read in minor units, but is deprecated
-* API: a manually recorded payment can be voided within 30 days with `POST /api/payments/{id}/void`, which reopens the invoice if it was paid
-* API: payment responses now contain only the payment's own fields, with its method as `{gatewayName, name}`, and `GET /api/payment-methods` lists the company's payment methods
-* New companies get Cheque and Card terminal payment methods, and existing companies get them on upgrade
-* Creating a company now asks for its country, with a searchable list that shows each country's flag. Companies in the EU, the UK, Switzerland, Monaco, the Isle of Man, South Africa and Australia start with their country's VAT or GST rates already set up
-* AI agents can discover SolidInvoice on their own: the app now serves `/auth.md` with sign-in steps for agents, an agent skill for connecting over MCP, and an `/.well-known/ai-catalog.json` listing the MCP server and REST API
-* You can now be notified when SolidInvoice creates an invoice from a recurring invoice. The email shows the invoice details and links to the invoice
-* Notifications are now sent by email by default, including to new users, new companies and for notifications added later. Turn one off under Profile → Notifications. Users who have never saved their notification preferences will start receiving these emails
-* Notification emails now show which company they were sent for and link to your notification preferences
-* Notifications are never sent to disabled users, to users who have not verified their email address, or to anyone in a disabled company
-* API: upgraded to API Platform 5. A request that breaks a database uniqueness rule now gets a `422` response instead of a `500`. JSON:API responses keep using IRIs as `id`
-* MCP server: every tool now has a title, read-only/destructive/idempotent/open-world hints and an output schema, so clients can tell which tools change data and ask before running them. Each resource has its own tools (52 in total, including the product tools) instead of five generic ones, and `list_invoices` and `list_quotes` filter by status and client
-* MCP server: anyone can list the available tools without signing in; calling a tool still needs OAuth. The server describes itself with its logo, website and usage instructions, and `/.well-known/mcp/server-card.json` lists every tool
-* MCP server: all IDs are now base58 and all amounts are decimal strings at the currency's own precision (`"1250.00"`, JPY `"1250"`); totals that span currencies are returned per currency. Existing MCP clients need to reconnect
+### New features
+
+* **19 more languages.** SolidInvoice is now available in Arabic, Bengali, Chinese (Simplified and Traditional), Dutch, French, German, Hindi, Indonesian, Italian, Japanese, Korean, Polish, Brazilian Portuguese, Russian, Spanish, Turkish, Ukrainian and Vietnamese. That covers the app, emails, PDFs and the installer, and Arabic is laid out from right to left. Corrections from native speakers are welcome
+* **Your own language, timezone and clock.** Each user can choose a language, a timezone and a 12 or 24-hour clock under Profile > Preferences
+* **Products.** Keep a list of the things you sell, with a price, description, default quantity and tax rate. Use "+ Add Product" on an invoice, quote or recurring invoice to add one as a line. Changing a product later does not change documents you already made
+* **Quote expiry dates.** Choose how long a quote is valid when you create it. A sent quote that nobody answers gets the new Expired status after its last valid day, and you can re-open it. The quote list can be filtered by "Valid until", and the dashboard shows quotes that expire in the next 7 days
+* **Payment receipts.** Every received payment has a receipt that you can view, download as a PDF or email. Receipts are emailed to the client automatically; turn that off under Settings > Payments, or for a single payment when you record it. Payments have their own page, and there is a list of all receipts under Payments
+* **Notification center.** A bell in the top bar shows security notices, new releases and product news from SolidWorx. Urgent notices appear as a banner, and each user can dismiss them
+* **Taxes set up for you.** Creating a company now asks for its country. Companies in the EU, the UK, Switzerland, Monaco, the Isle of Man, South Africa and Australia start with their VAT or GST rates in place
+* **Know when a recurring invoice goes out.** You can be notified each time SolidInvoice creates an invoice from a recurring invoice
+* **Self-hosted: remove the branding.** The yearly "Remove branding" add-on, under System > Add-ons, removes "Powered by SolidInvoice" from invoices, quotes, receipts, emails and the client portal
+* **Self-hosted: more design templates.** Preview every invoice and quote template for free under Settings > Design, and buy the ones you like for a one-time fee per company
+
+### Improvements
+
+* Getting started is a single step: enter your company's details and go straight to your first invoice
+* "Send to client" is now the main button on invoices. "Save as Draft" and "Publish without sending" are still one click away
+* When a client replies to an invoice, quote or reminder email, the reply goes to your company's email address instead of a no-reply address
+* A published invoice has a "Copy client link" button
+* Before you have confirmed your email address, you can send yourself a test copy of an invoice, and the Send button explains why it is disabled
+* Saving an invoice or quote without a contact now tells you to choose one or add one with an email address
+* Accepting an invitation is simpler. New users sign up on the invitation page itself, and people who already have an account can join another company with it. If an invitation expires, the person who sent it gets an email with a link to send a new one
+* Notifications are now sent by email unless you turn them off. **If you never saved your notification preferences, you will start receiving these emails.** Turn them off under Profile > Notifications
+* Notification emails say which company they are about and link to your preferences. Disabled users and users who have not confirmed their email address no longer receive them
+* Notification preferences only offer the integrations you created yourself. If you used one that a colleague set up, add it to your own profile
+* New Cheque and Card terminal payment methods, also added to existing companies
+* Status labels look the same throughout the app and in emails, and buttons and balances are easier to read
+* Dates are written in your own language, and emails no longer show a meaningless time next to them
+* Passwords and access keys for payment gateways, mail servers and notification services are now stored encrypted
+* Changing your email address asks for your current password, and cancels password reset links sent to the old address
+* When an account whose email address was never confirmed is reset with "Forgot password" or signs in with Google, the API keys, connected apps, notification channels and mobile number added to it before are removed. After signing in with Google, use "Forgot password" to set a new password
+* A public link to a draft invoice or quote does not open until the document is issued. Members of your company can still open it
+* A company name can no longer contain a website address or more than 5 digits
+* The Docker image can run as a non-root user. See the [Docker installation guide](https://solidinvoice.co/docs/installation-guide/docker)
 
 ### Fixes
 
-* Online payments always use the payment method of the company that sent the invoice, also when another company on the same install has one with the same name
-* Password reset links, email verification links and two-factor codes are always sent through the mail server in `SOLIDINVOICE_MAILER_DSN`, never through the mail server a company set up under Settings. Self-hosted installs that only set up email under Settings need to set `SOLIDINVOICE_MAILER_DSN` to receive them
-* User invitations are sent through the mail server in `SOLIDINVOICE_MAILER_DSN` when it is set, from `SOLIDINVOICE_MAILER_SENDER`. Installs without it keep sending them through the mail server of the company
-* Payment gateway credentials saved in the settings are now encrypted in the database, and the upgrade encrypts the ones already saved. They can only be read with your current `SOLIDINVOICE_APP_SECRET`: if you change it, enter them again. The Klarna secret and the PayPal Express signature are no longer shown in the settings, so enter them again whenever you save that gateway
-* Public links to draft invoices and quotes no longer open until the document is issued. Signed-in members of the company can still open them
-* Custom domains no longer return an error page
-* Lists and exports can only be sorted by the columns they offer for sorting; any other sort value keeps the default order
-* The invoice test copy email shows client names exactly as they were typed
-* Notification preferences only list and use your own integrations. If you relied on an integration that a colleague set up, add it under your own profile
-* A notification integration can only be opened by the user who created it
-* Changing the status of an invoice, recurring invoice or quote, cloning one, and sending a quote are now done with form buttons instead of links. Opening those addresses directly no longer does anything
-* MCP connections stay on the company they were authorized for, also after the access token is refreshed. If a connected app shows the wrong company, revoke it and connect it again
-* The MCP consent page can authorize a company other than the active one
-* An app connected over MCP that revokes its refresh token at `/oauth/revoke` is now disconnected. Before, the token kept working
-* Resetting the password of an account whose email address was never verified now also removes its API tokens, connected apps, notification channels, mobile number and Google link. Two-factor authentication stays on
-* Changing your email address now cancels password reset links that were sent to the old address
-* Signing in with Google to an account whose email address was never verified now verifies the address and resets the account's password, mobile number, API tokens, connected apps and notification channels. Two-factor authentication stays on. Use "Forgot password" to set a password again
-* Payment gateway settings now reach the gateway exactly as you entered them
-* Changing your email address on the profile page now asks for your current password
-* The buttons on the two-factor authentication page now need a full sign-in, like the page itself
-* Lists such as Clients, Users, Invoices and Products now show names, numbers and descriptions exactly as they were typed, including characters such as `<` and `>`
-* Offline payment methods set up in 2.2.0 or 2.2.1 are now marked as internal, like every other offline method, so clients are no longer offered them on the payment page
-* The invoice payment page shows the fields for recording a payment by hand only once sign-in is complete, including two-factor authentication
-* MCP clients that connect without a token now receive a `WWW-Authenticate` header pointing them to the OAuth metadata, so they can start sign-in automatically
-* The installer no longer stops with a JavaScript error when installation finishes
-* Deleting a custom field whose name contains an apostrophe now shows its confirmation prompt
+**Invoices, quotes and clients**
+
+* Choosing a client on a new invoice or quote works again. The choice was cleared straight away with "This value should not be blank", so the document could not be saved
+* Adding a client while creating an invoice or quote now respects your plan's client limit
+* Clients, users, invoices and other lists show names and descriptions exactly as you typed them, including characters such as `<` and `>`
+* The browser tab of the list pages no longer includes the text of a button. It says "Invoices" instead of "Invoices Create Invoice"
+* A custom field whose name contains an apostrophe can be deleted again
 * Apostrophes in plain-text emails no longer show up as `&#039;`
-* Adding a new client while creating an invoice or quote now respects the plan's client limit
-* A yearly recurring invoice is now created once in each chosen month, on the day of its start date. Before, a new invoice was created every day of that month
-* A yearly recurring invoice that ends after a number of occurrences now creates all of them. Before, one that started after its chosen month was marked complete without creating any
-* A recurring invoice that ends on a date no longer shows a next run date after that date
-* When a recurring invoice ends, the next recurring invoice of another company is no longer left in the status "New" without being sent
-* A weekly recurring invoice now runs on the days ticked in the form, and its schedule names those days. Before, everything was one day early: an invoice set to Monday was created, and described, as Sunday. Existing schedules move to the ticked day on upgrade
-* API and MCP: the `days` of a weekly recurring invoice are now 0 (Monday) to 6 (Sunday), the numbers the form saves. Before, 0 was Sunday, so check weekly schedules that were created through the API or MCP
-* Client credit can no longer pay an invoice in another currency, which happens after a client's or company's currency changes. Before, 100.00 of USD credit paid off 100.00 EUR. An invoice in another currency than the client's can no longer be overpaid either, because the extra amount would be added to their credit as if it were in the same currency
-* Paying an invoice no longer fails with an error when its percentage discount leaves a fraction of a cent, for example 10% off 10.05
-* Browser agents using Chrome's WebMCP preview now see SolidInvoice's navigation tools. They were only offered through `navigator.modelContext.provideContext`, which Chrome does not have; they are now registered with `document.modelContext.registerTool`
-* MCP server: `get_company_info` now returns the company's default currency. Before, it was always empty
-* MCP server: `create_recurring_invoice` now accepts its `schedule`. Every call was refused, because the server told clients to send a list instead of an object
-* Choosing a client on a new invoice or quote now shows the client with its contacts ticked. Before, the choice was cleared straight away with "This value should not be blank", so the invoice or quote could not be saved
+
+**Recurring invoices**
+
+* Invoices created from a recurring invoice are now emailed to the client. They were created, but never sent
+* Weekly recurring invoices run on the days you ticked. They ran one day early: Monday ran on Sunday. Existing schedules move to the ticked day when you upgrade
+* Yearly recurring invoices are created once in each chosen month. Before, a new invoice was created every day of that month
+* Yearly recurring invoices that end after a number of invoices now create all of them
+* A recurring invoice that ends on a date no longer shows a next run after that date
+* When a recurring invoice ends, it no longer stops another company's next invoice from being sent
 * Choosing a client on a recurring invoice now ticks all of its contacts, as on invoices and quotes
-* The Docker image can run as a non-root user with `--user 1000:1000` (`user: "1000:1000"` in Docker Compose). Before, it stopped at startup because it could not unpack itself or write to `/etc/solidinvoice`. Root is still the default. To switch an existing install, change the owner of its volume first; see the Docker installation guide
-* The browser tab on the clients, invoices, recurring invoices, quotes, products, tax rates, users and custom fields pages no longer includes the text of the button on that page. It now reads, for example, "Invoices · SolidInvoice" instead of "Invoices Create Invoice · SolidInvoice"
 
+**Payments**
 
-3.1.3 / Unreleased
+* Client credit can no longer pay an invoice in a different currency. Before, 100.00 USD of credit paid off 100.00 EUR
+* Paying an invoice no longer fails when its percentage discount leaves a fraction of a cent, for example 10% off 10.05
+* An online payment always uses the payment method of the company that sent the invoice, and its "payment received" notification reaches that company
+* Payment gateway settings are used exactly as you entered them
+* Offline payment methods set up in 2.2.0 or 2.2.1 are no longer offered to clients on the payment page
+
+**Accounts and email**
+
+* Password reset links, email confirmation links and two-factor codes always go through the mail server of the installation, never through one that a company set up. Self-hosted installs without `SOLIDINVOICE_MAILER_DSN` need to set it; see the [upgrade notes](UPGRADE.md)
+* The installer no longer stops with an error at the last step
+
+### API
+
+* Send the `Api-Version: 2026-10` header to get and send amounts as decimals in the currency's own precision (`"1250.00"`, JPY `"1250"`). This fixes amounts in currencies without two decimals. The old format still works, and requests without the header switch to the new format on 1 May 2027
+* Send invoices and quotes by email, send payment reminders, mark an invoice as sent, clone invoices and quotes, and download them as PDFs
+* Manage products, and archive and restore clients
+* Recording a payment works like it does in the app: choose a payment method and date, make a part-payment, or overpay to add client credit. A payment recorded by hand can be voided within 30 days
+* Sort and filter by when something was created or updated, and search invoices and quotes by number or client name
+* Invoices and quotes created without a number get the next one, as in the app. Numbers must be unique within a company
+* Responses for invoices and quotes include links to their public page, public PDF and online payment
+* Send an `Idempotency-Key` header when you create something or record a payment, and a repeated request is not applied twice
+* Payment responses contain only the payment's own fields, and there is a list of the company's payment methods
+* A request that repeats a value which must be unique gets a `422` response instead of a `500`
+
+### AI assistants (MCP)
+
+* Every type of record now has its own tools (52 in total) instead of a few generic ones, including tools for products. Assistants can see which tools change data, so they can ask before using them. **Reconnect the assistants you already use**
+* Amounts are decimals in the currency's own precision, and totals in several currencies are listed per currency
+* Creating a recurring invoice works. Every attempt was refused before
+* A connected app stays on the company you authorized it for, and you can choose which company that is when you connect it. If an app shows the wrong company, disconnect it and connect it again
+* An app that signs itself out is now really disconnected
+* The company details include its default currency. It was always empty
+* Assistants can find out by themselves how to connect to your SolidInvoice and how to sign in
+
+### SolidInvoice Cloud
+
+* New accounts start on the Free plan, without a credit card. You can start a trial of a paid plan when you first need one of its features
+* When a trial ends without a card, your company moves to the Free plan instead of being locked
+* There are fewer trial emails, and they follow what you have done so far. If you added a card, an email tells you on which date it will be charged
+* Sign in with one tap on solidinvoice.co if you use Google
+* Open invitations count towards the number of users in your plan
+
+3.1.4 / 2026-12-01
+------------------
+
+### Changes
+
+* The quick-install script and the Arch Linux (AUR) package download SolidInvoice from download.solidworx.co, which counts downloads. The script falls back to GitHub if that server is unreachable
+
+### Fixes
+
+* Paying an invoice through a payment gateway works again. Since 3.1.0, every gateway payment failed with a "No php-http message factories found" error, because a package the payment library needs was no longer installed
+* When anonymous usage statistics are enabled, the heartbeat is sent every hour instead of once a day at a fixed minute, so an installation that is not running at that minute is still counted. Invoices created in the web interface are now counted too
+* PostgreSQL installs upgraded from 3.0.x can load invoices, clients and users again. Since 3.1, every read failed with a "Could not convert database value" error, because 3.0.x had created the date columns without a time zone. A migration converts them and keeps every stored time
+
+3.1.3 / 2026-11-10
 ------------------
 
 ### Fixes
 
-* PostgreSQL installs upgraded from 3.0.x can load invoices, clients and users again. Since 3.1, every read failed with a "Could not convert database value" error, because 3.0.x had created the date columns without a time zone. A migration converts them and keeps every stored time
 * The MCP server no longer fails with a server error on every request when SolidInvoice runs on its built-in FrankenPHP server. Some log entries could not be written to the server log, which failed the request
 * Trimmed internal payment method fields from API payment responses
 * Recording a payment through the API or the MCP tools no longer marks the invoice as paid when the payment does not cover the full balance. The invoice stays pending with its balance reduced, and is marked paid once the payments settle it. Before, a second payment against the same invoice was rejected
@@ -152,46 +179,6 @@ Changelog
 * Invoice, recurring invoice and quote lines can now be named separately from their description, and keep an explicit order
 * Invoices, recurring invoices and clients can have payment terms (Net 15, Net 30, Net 60, due on receipt, or a custom date), with a configurable company-wide default
 * Issued invoices and quotes now freeze their currency going forward, so changing a client's or company's default currency no longer retroactively restates documents issued *after* upgrading. Documents issued before the upgrade are not covered yet — see "Known issues" below
-
-### Changes
-
-* Getting started is now a single step. New users enter their company name and currency, then go straight to the invoice editor to add their first client and send their first invoice. The separate client, invoice and "you're all set" screens are gone; the first invoice used to be saved without a recipient, so it could not be sent
-* The dashboard setup checklist now starts with "Create Your Company" already ticked off
-* "Send to client" is now the main button when creating or editing an invoice, and on a draft invoice's page. "Save as Draft" and "Publish without sending" are still one click away
-* Until you confirm your email address, the Send button stays visible but disabled, with the reason next to it and a link to get a new confirmation email
-* Invoice, quote and reminder emails now carry a Reply-To of your company's email address (or your own, if the company has none), so a client's reply reaches you instead of the no-reply sender
-* A published invoice now has a "Copy client link" button that copies the link to the invoice's public page
-* Saving an invoice or quote with no contact selected now says to choose a contact or add one with an email address
-* Before you confirm your email address, an invoice's page offers "Email me a test copy". It sends the invoice, with its PDF, to your own inbox only, along with a link that confirms your address and brings you back to the invoice, ready to send. Limited to 3 per account
-* SolidInvoice Cloud trial emails now follow what you do instead of arriving every day and a half. The welcome is sent at signup; a "your first invoice takes 2 minutes" nudge goes out after a day with nothing sent; sending your first invoice brings the "now let them pay by card" email; and four days before the trial ends you get a recap of your usage with what you keep on Free. The logo, recurring billing, feedback, add-a-client and last-chance offer emails have been dropped
-* Trial users who have not confirmed their email get a reminder after one day and again after three, and those reminders carry the confirmation link. Other trial emails are not sent to an unconfirmed address, so they cannot bounce
-* With a card on file, the trial-ending email now goes out too, and says on which date the card will be charged
-
-### Fixes
-
-* Invoices generated from a recurring invoice are now emailed to their recipients. They were created and published, but no email went out
-* A draft invoice, such as the one the onboarding wizard creates, no longer stops the "send your first invoice" email
-
-3.1.1 / 2026-10-15
--------------------
-
-### Changes
-
-* Application logs now show up in the server output. Production logs everything from `info` up (set `SOLIDINVOICE_LOG_LEVEL`, e.g. to `warning`, to change that), web requests log through the web server's own logger, and log lines from background workers and console commands keep their level instead of all showing as `info`
-
-### Fixes
-
-* A company's own mail delivery settings now apply only to that company's emails. Emails sent before a company was selected (such as the two-factor login code) could go out through another company's mail provider, and long-running workers kept using the first company's provider for every company
-* "Resend code" on the two-factor login page works again. Users with more than one company were redirected to company selection and back without a new code being sent
-* The two-factor login code email is now sent from `SOLIDINVOICE_MAILER_SENDER`. It used to pick up another company's sender address, or the user's own address, so mail providers often rejected it and the code never arrived
-* `SOLIDINVOICE_APP_SECRET` is used again. 3.1.0 ignored it and used a value that changed every time the cache was rebuilt, so API tokens, "remember me" logins and signed links stopped working after each deploy or restart. API tokens created while running 3.1.0 need to be regenerated
-* The built-in web server now caches only content-hashed static files for a year. Other static files are revalidated after an hour, so a release can no longer be hidden behind a long-cached copy of a file whose name did not change
-* Setting up an authenticator app no longer fails when the code it shows starts with 0
-* Authenticator app codes now use the standard 30-second period instead of 20 seconds, so Google Authenticator and Microsoft Authenticator codes are accepted reliably. If you set up 2FA with an app that honours the period from the QR code (such as 1Password, Authy or Bitwarden), remove the entry and scan the QR code again under **Profile → Two-Factor Authentication**
-* Release builds ship production assets again, with content-hashed file names. 3.1.0 shipped a development build whose file names never change between releases, so browsers and CDNs kept serving the old 3.0 CSS and JavaScript: buttons showed the default blue instead of the brand green and the user menu dropdown stopped opening. If you put a CDN in front of SolidInvoice, purge its cache once after upgrading
-
-3.1.0 / 2026-10-15
--------------------
 
 ### Changes
 

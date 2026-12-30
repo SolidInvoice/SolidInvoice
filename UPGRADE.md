@@ -1,11 +1,89 @@
-Unreleased
-==========
+3.2.0 / Unreleased
+==================
 
-* **"Powered by SolidInvoice" now follows the Remove-branding feature only.** The
-  per-company "Hide Powered by" setting was removed. Self-hosted: the branding
-  returns on invoices, quotes, PDFs and emails where the old setting had hidden it,
-  unless the Remove-branding add-on is bought. SaaS: plans that include custom branding now always hide it, and
-  plans without it always show it. A migration deletes the old setting; a downgrade re-creates it with value 0.
+### Before you upgrade
+
+1. **Back up your database and your configuration folder** (`SOLIDINVOICE_CONFIG_DIR`:
+   `/etc/solidinvoice` for Docker, Helm and the Linux packages, `config/env` for the
+   distribution archive). To go back to 3.1, restore the backup. Undoing the
+   migrations is not enough.
+2. **Keep your current `SOLIDINVOICE_APP_SECRET`.** Payment gateway settings are now
+   encrypted with it. If you change it later, you need to enter them again.
+3. **Check that `SOLIDINVOICE_MAILER_DSN` is set.** Password reset links, email
+   confirmation links and two-factor codes are now only sent through this mail server.
+   If you only set up email under Settings, those emails stop arriving until you set it.
+4. On a large installation, expect the migrations to take longer than usual.
+
+### Upgrading
+
+* **Docker, Helm, Linux packages, Homebrew and the standalone binary:** upgrade as usual.
+  The encryption key is created and the migrations run for you.
+* **Distribution archive on your own web server:** this release needs PHP 8.4.29 or
+  higher. Keep the `config/env` folder when you replace the files, then run these
+  commands in this order, before anybody uses the application:
+
+  ```bash
+  bin/console cache:clear --env=prod
+  bin/console platform:kms:generate-key --if-missing --env=prod
+  bin/console doctrine:migrations:migrate --env=prod --no-interaction
+  ```
+
+### After you upgrade
+
+* **Back up the new encryption key.** SolidInvoice now encrypts mail server passwords
+  and notification service credentials with a key in the `kms` folder inside
+  your configuration folder. Without that key they cannot be read, and a database backup
+  alone does not contain it. Several servers that share one database need the same key.
+* **"Powered by SolidInvoice" can come back.** The "Hide Powered by" setting is gone. The
+  line now shows on invoices, quotes, receipts, emails and the client portal unless you
+  buy the "Remove branding" add-on under System > Add-ons.
+* **Send open invitations again.** Links in invitation emails sent before the upgrade stop
+  working. The invitations are kept: use "Resend Invitation" on the Users page.
+* **Check your weekly recurring invoices.** They now run on the days ticked in the form,
+  where they used to run one day early. Schedules created through the API or MCP used
+  0 for Sunday; 0 is now Monday and 6 is Sunday, so check those by hand.
+* **Klarna and PayPal Express:** the Klarna secret and the PayPal Express signature are no
+  longer shown in the settings. Enter them again whenever you save that payment method.
+* **More notification emails.** Users who never saved their notification preferences now
+  receive notifications by email. Each user can change this under Profile > Notifications.
+* **Notification integrations are personal.** Users who relied on an integration that a
+  colleague set up need to add it to their own profile.
+* **Receipts are emailed to clients automatically** for every payment you receive. Turn this
+  off under Settings > Payments if you do not want it.
+* **SolidInvoice now contacts SolidWorx every 4 hours** to fetch security notices, release
+  announcements and product news. The request contains the SolidInvoice version, PHP
+  version, install date, type of installation and the country of each company. It
+  contains no names, email addresses or invoice data.
+
+### If you use the API
+
+* `POST /api/invoices/{id}/payments`: send the amount as a decimal string in the invoice's
+  currency (`"150.00"`). A whole number is still read as cents, but this is deprecated. The
+  invoice has to be issued first; otherwise the request is refused with a `409`.
+* Payment responses contain fewer fields: only the payment's own, with its method as
+  `{gatewayName, name}`.
+* Send `Api-Version: 2026-10` to get amounts as decimal strings. Requests without the header
+  switch to that format on 1 May 2027, so update your integration before then.
+* A request that repeats a value which must be unique gets a `422` instead of a `500`.
+
+### If you connected an AI assistant (MCP)
+
+* Disconnect and reconnect it. The tools have new names, IDs have a new format and amounts
+  are decimal strings.
+* These tools are gone: `list_resource`, `get_resource`, `create_resource`,
+  `update_resource`, `delete_resource`, `add_contact`, `list_invoices_by_status`,
+  `list_quotes_by_status` and `list_overdue_invoices`. Use the tools of each record type,
+  such as `list_clients`, `create_contact` and `list_invoices`.
+
+### Other changes
+
+* `/select-company`, `/create-company` and `/onboarding` have moved to `/tenant/select` and
+  `/tenant/onboarding`. Update your bookmarks.
+* Running SolidInvoice on several servers? Set `SOLIDINVOICE_LOCK_DSN` to a store they
+  share, for example `redis://redis:6379`. The default only works on one server.
+* Docker can run as a non-root user with `--user 1000:1000`. Change the owner of an existing
+  volume first; see the
+  [Docker installation guide](https://solidinvoice.co/docs/installation-guide/docker).
 
 3.1.2 / 2026-10-21
 ==================
