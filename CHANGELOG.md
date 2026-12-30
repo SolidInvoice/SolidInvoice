@@ -65,6 +65,7 @@ Changelog
 * Choosing a client on a new invoice or quote now shows the client with its contacts ticked. Before, the choice was cleared straight away with "This value should not be blank", so the invoice or quote could not be saved
 * Choosing a client on a recurring invoice now ticks all of its contacts, as on invoices and quotes
 * The Docker image can run as a non-root user with `--user 1000:1000` (`user: "1000:1000"` in Docker Compose). Before, it stopped at startup because it could not unpack itself or write to `/etc/solidinvoice`. Root is still the default. To switch an existing install, change the owner of its volume first; see the Docker installation guide
+* The browser tab on the clients, invoices, recurring invoices, quotes, products, tax rates, users and custom fields pages no longer includes the text of the button on that page. It now reads, for example, "Invoices · SolidInvoice" instead of "Invoices Create Invoice · SolidInvoice"
 
 
 3.1.3 / Unreleased
