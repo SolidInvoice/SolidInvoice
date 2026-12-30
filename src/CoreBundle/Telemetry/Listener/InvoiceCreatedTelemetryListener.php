@@ -13,16 +13,19 @@ declare(strict_types=1);
 
 namespace SolidInvoice\CoreBundle\Telemetry\Listener;
 
+use Doctrine\Bundle\DoctrineBundle\Attribute\AsEntityListener;
+use Doctrine\ORM\Events;
 use SolidInvoice\CoreBundle\Telemetry\Telemetry;
 use SolidInvoice\CoreBundle\Telemetry\TelemetryEvent;
-use SolidInvoice\InvoiceBundle\Event\InvoiceEvent;
-use SolidInvoice\InvoiceBundle\Event\InvoiceEvents;
-use Symfony\Component\EventDispatcher\Attribute\AsEventListener;
+use SolidInvoice\InvoiceBundle\Entity\Invoice;
 
 /**
+ * Listens on the entity rather than INVOICE_POST_CREATE: only InvoiceManager::create()
+ * dispatches that event, and invoices created in the web UI are persisted without it.
+ *
  * @see \SolidInvoice\CoreBundle\Tests\Telemetry\Listener\InvoiceCreatedTelemetryListenerTest
  */
-#[AsEventListener(event: InvoiceEvents::INVOICE_POST_CREATE)]
+#[AsEntityListener(event: Events::postPersist, entity: Invoice::class)]
 final readonly class InvoiceCreatedTelemetryListener
 {
     public function __construct(
@@ -30,7 +33,7 @@ final readonly class InvoiceCreatedTelemetryListener
     ) {
     }
 
-    public function __invoke(InvoiceEvent $event): void
+    public function postPersist(Invoice $invoice): void
     {
         $this->telemetry->event(TelemetryEvent::InvoiceCreated);
     }

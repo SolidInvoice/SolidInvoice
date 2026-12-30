@@ -20,15 +20,13 @@ use SolidInvoice\CoreBundle\ConfigWriter;
 use SolidInvoice\CoreBundle\Telemetry\Listener\InvoiceCreatedTelemetryListener;
 use SolidInvoice\CoreBundle\Telemetry\Telemetry;
 use SolidInvoice\CoreBundle\Tests\Telemetry\CollectingMessageBus;
-use SolidInvoice\InvoiceBundle\Event\InvoiceEvent;
-use SolidInvoice\InvoiceBundle\Event\InvoiceEvents;
+use SolidInvoice\InvoiceBundle\Entity\Invoice;
 use Symfony\Bundle\FrameworkBundle\Secrets\AbstractVault;
-use Symfony\Component\EventDispatcher\EventDispatcher;
 
 #[CoversClass(InvoiceCreatedTelemetryListener::class)]
 final class InvoiceCreatedTelemetryListenerTest extends TestCase
 {
-    public function testItDispatchesInvoiceCreatedEventOnPostCreate(): void
+    public function testItDispatchesInvoiceCreatedEventOnPostPersist(): void
     {
         $bus = new CollectingMessageBus();
 
@@ -44,13 +42,7 @@ final class InvoiceCreatedTelemetryListenerTest extends TestCase
             null,
         );
 
-        $eventDispatcher = new EventDispatcher();
-        $eventDispatcher->addListener(
-            InvoiceEvents::INVOICE_POST_CREATE,
-            new InvoiceCreatedTelemetryListener($telemetry),
-        );
-
-        $eventDispatcher->dispatch(new InvoiceEvent(), InvoiceEvents::INVOICE_POST_CREATE);
+        new InvoiceCreatedTelemetryListener($telemetry)->postPersist(new Invoice());
 
         self::assertCount(1, $bus->messages);
         self::assertSame('event', $bus->messages[0]->type);

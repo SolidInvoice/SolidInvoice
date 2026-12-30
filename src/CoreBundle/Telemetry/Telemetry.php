@@ -47,22 +47,24 @@ use function strtolower;
  *
  * @see \SolidInvoice\CoreBundle\Tests\Telemetry\TelemetryTest
  */
-final readonly class Telemetry
+final class Telemetry
 {
     public function __construct(
-        private MessageBusInterface $bus,
-        private ConfigWriter $configWriter,
-        private Connection $connection,
+        private readonly MessageBusInterface $bus,
+        private readonly ConfigWriter $configWriter,
+        private readonly Connection $connection,
         #[Autowire(env: 'default::SOLIDINVOICE_BUILD_ID')]
-        private ?string $buildId,
+        private readonly ?string $buildId,
         #[Autowire(env: 'bool:SOLIDINVOICE_ENABLE_TELEMETRY')]
-        private bool $enableTelemetry,
+        private readonly bool $enableTelemetry,
         #[Autowire(env: 'SOLIDINVOICE_INSTALL_TYPE')]
-        private string $installType,
+        private readonly string $installType,
         #[Autowire(env: 'bool:default::SOLIDINVOICE_DOCKER')]
-        private bool $docker,
+        private readonly bool $docker,
         #[Autowire(env: 'SOLIDINVOICE_LOCALE')]
-        private string $locale,
+        private readonly string $locale,
+        // Not readonly: a long-running worker pings many times with one instance, so it
+        // must remember the version it last reported or every ping repeats the update event.
         #[Autowire(env: 'default::SOLIDINVOICE_TELEMETRY_LAST_VERSION')]
         private ?string $lastVersion,
     ) {
@@ -102,8 +104,11 @@ final readonly class Telemetry
     }
 
     /**
-     * Emit the daily installation heartbeat, and an `update` event when the
-     * application version has changed since the last ping.
+     * Emit the installation heartbeat, and an `update` event when the application
+     * version has changed since the last ping.
+     *
+     * It runs hourly: Insights keeps one ping per installation per day, and a daily
+     * run missed every installation that was not up at that one minute of the day.
      */
     public function ping(): void
     {
@@ -121,7 +126,10 @@ final readonly class Telemetry
                 ]);
             }
 
-            $this->configWriter->save(['TELEMETRY_LAST_VERSION' => $version]);
+            if ($this->lastVersion !== $version) {
+                $this->configWriter->save(['TELEMETRY_LAST_VERSION' => $version]);
+                $this->lastVersion = $version;
+            }
 
             $this->bus->dispatch(new SendTelemetryMessage('ping', [
                 'build_id' => $this->buildId,

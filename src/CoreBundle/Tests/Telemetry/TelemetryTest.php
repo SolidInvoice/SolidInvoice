@@ -25,9 +25,11 @@ use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use SolidInvoice\CoreBundle\ConfigWriter;
 use SolidInvoice\CoreBundle\SolidInvoiceCoreBundle;
+use SolidInvoice\CoreBundle\Telemetry\Message\SendTelemetryMessage;
 use SolidInvoice\CoreBundle\Telemetry\Telemetry;
 use SolidInvoice\CoreBundle\Telemetry\TelemetryEvent;
 use Symfony\Bundle\FrameworkBundle\Secrets\AbstractVault;
+use function array_map;
 
 #[CoversClass(Telemetry::class)]
 final class TelemetryTest extends TestCase
@@ -174,6 +176,36 @@ final class TelemetryTest extends TestCase
 
         self::assertCount(1, $this->bus->messages);
         self::assertSame('ping', $this->bus->messages[0]->type);
+    }
+
+    public function testPingReportsAnUpdateOnlyOnceWhenTheSameInstancePingsAgain(): void
+    {
+        $telemetry = $this->createTelemetry(lastVersion: '2.9.0');
+
+        $telemetry->ping();
+        $telemetry->ping();
+
+        self::assertSame(['event', 'ping', 'ping'], array_map(static fn (SendTelemetryMessage $message): string => $message->type, $this->bus->messages));
+    }
+
+    public function testPingDoesNotRewriteTheStoredVersionWhenItIsUnchanged(): void
+    {
+        $vault = $this->createMock(AbstractVault::class);
+        $vault->expects(self::never())->method('seal');
+
+        new Telemetry(
+            $this->bus,
+            new ConfigWriter($vault, '/tmp/solidinvoice-test-config'),
+            DriverManager::getConnection(['driver' => 'pdo_sqlite', 'memory' => true]),
+            'build-123',
+            true,
+            '',
+            false,
+            'en',
+            SolidInvoiceCoreBundle::VERSION,
+        )->ping();
+
+        self::assertCount(1, $this->bus->messages);
     }
 
     private function createTelemetry(
