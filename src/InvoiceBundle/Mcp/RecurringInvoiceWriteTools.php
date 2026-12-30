@@ -17,6 +17,7 @@ use DateTimeImmutable;
 use Doctrine\ORM\EntityManagerInterface;
 use Exception;
 use Mcp\Capability\Attribute\McpTool;
+use Mcp\Capability\Attribute\Schema;
 use Mcp\Exception\ToolCallException;
 use Mcp\Schema\ToolAnnotations;
 use SolidInvoice\ClientBundle\Entity\Client;
@@ -89,6 +90,18 @@ final readonly class RecurringInvoiceWriteTools
         string $client_id,
         array $lines,
         string $date_start,
+        // Without this the SDK publishes a plain PHP array as a JSON list, and refuses the object.
+        #[Schema(
+            type: 'object',
+            properties: [
+                'type' => ['type' => 'string', 'enum' => ['daily', 'weekly', 'monthly', 'yearly']],
+                'end_type' => ['type' => 'string', 'enum' => ['never', 'on', 'after'], 'default' => 'never'],
+                'end_date' => ['type' => 'string', 'description' => 'ISO-8601 date, required if end_type is "on"'],
+                'end_occurrence' => ['type' => 'integer', 'minimum' => 1, 'description' => 'Required if end_type is "after"'],
+                'days' => ['type' => 'array', 'items' => ['type' => 'integer'], 'description' => 'Weekly: 0 = Monday to 6 = Sunday; monthly: 1-31; yearly: months 1-12'],
+            ],
+            required: ['type'],
+        )]
         array $schedule,
         ?string $date_end = null,
         ?string $discount_type = null,

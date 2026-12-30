@@ -13,8 +13,18 @@ declare(strict_types=1);
 
 namespace SolidInvoice\McpBundle\Tests\Functional;
 
+use Mcp\Capability\Registry;
+use Mcp\Capability\Registry\ReferenceHandler;
 use Mcp\Exception\ToolCallException;
+use Mcp\Schema\JsonRpc\Error;
+use Mcp\Schema\JsonRpc\Response;
+use Mcp\Schema\Request\CallToolRequest;
+use Mcp\Schema\Result\CallToolResult;
+use Mcp\Server\Handler\Request\CallToolHandler;
+use Mcp\Server\Session\InMemorySessionStore;
+use Mcp\Server\Session\Session;
 use PHPUnit\Framework\Attributes\Group;
+use PHPUnit\Framework\Attributes\TestWith;
 use SolidInvoice\ClientBundle\Test\Factory\ClientFactory;
 use SolidInvoice\CoreBundle\Company\CompanySelector;
 use SolidInvoice\CronBundle\Enum\ScheduleEndType;
@@ -173,6 +183,64 @@ final class RecurringInvoiceCreateTest extends KernelTestCase
             date_start: '2026-05-01',
             schedule: ['type' => 'monthly'],
         );
+    }
+
+    /**
+     * Goes through the SDK's handler, which checks the arguments against the published input schema.
+     *
+     * @see https://github.com/SolidInvoice/SolidInvoice/issues/3264
+     *
+     * @param array<string, mixed> $schedule
+     */
+    #[TestWith([['type' => 'daily']])]
+    #[TestWith([['type' => 'weekly', 'days' => [0, 4], 'end_type' => 'never']])]
+    #[TestWith([['type' => 'monthly', 'days' => [1, 15], 'end_type' => 'after', 'end_occurrence' => 12]])]
+    #[TestWith([['type' => 'yearly', 'days' => [6], 'end_type' => 'on', 'end_date' => '2099-06-30']])]
+    public function testToolCallAcceptsAScheduleObject(array $schedule): void
+    {
+        $this->activateScopes([McpScope::Write->value]);
+
+        $response = $this->callTool($schedule);
+
+        self::assertInstanceOf(Response::class, $response, $response instanceof Error ? $response->message : '');
+        self::assertInstanceOf(CallToolResult::class, $response->result);
+        self::assertFalse($response->result->isError, json_encode($response->result, JSON_THROW_ON_ERROR));
+        self::assertSame($schedule['type'], $response->result->structuredContent['schedule']['type'] ?? null);
+    }
+
+    public function testToolCallRejectsAScheduleList(): void
+    {
+        $this->activateScopes([McpScope::Write->value]);
+
+        $response = $this->callTool([['type' => 'monthly']]);
+
+        self::assertInstanceOf(Error::class, $response);
+        self::assertStringContainsString('/schedule', $response->message);
+    }
+
+    /**
+     * @param array<mixed> $schedule
+     *
+     * @return Response<mixed>|Error
+     */
+    private function callTool(array $schedule): Response | Error
+    {
+        self::getContainer()->get('mcp.server.solidinvoice');
+        $registry = self::getContainer()->get('mcp.server.solidinvoice.registry');
+        self::assertInstanceOf(Registry::class, $registry);
+
+        $request = CallToolRequest::fromArray(['jsonrpc' => '2.0', 'id' => 1, 'method' => 'tools/call', 'params' => [
+            'name' => 'create_recurring_invoice',
+            'arguments' => [
+                'client_id' => ClientFactory::createOne(['company' => $this->company])->getId()->toBase58(),
+                'lines' => [['description' => 'Retainer', 'price' => '50', 'qty' => 1]],
+                'date_start' => '2026-05-01',
+                'schedule' => $schedule,
+            ],
+        ]]);
+
+        return new CallToolHandler($registry, new ReferenceHandler(self::getContainer()))
+            ->handle($request, new Session(new InMemorySessionStore()));
     }
 
     /**
