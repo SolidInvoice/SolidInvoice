@@ -18,8 +18,8 @@ conflicts=('solidinvoice')
 backup=('etc/solidinvoice/solidinvoice.env')
 install=solidinvoice.install
 
-source_x86_64=("solidinvoice-${pkgver}-x86_64::https://github.com/SolidInvoice/SolidInvoice/releases/download/${pkgver}/solidinvoice-linux-amd64")
-source_aarch64=("solidinvoice-${pkgver}-aarch64::https://github.com/SolidInvoice/SolidInvoice/releases/download/${pkgver}/solidinvoice-linux-arm64")
+source_x86_64=("solidinvoice-${pkgver}-x86_64::https://download.solidworx.co/solidinvoice/${pkgver}/linux/amd64")
+source_aarch64=("solidinvoice-${pkgver}-aarch64::https://download.solidworx.co/solidinvoice/${pkgver}/linux/arm64")
 source=("solidinvoice.service::https://raw.githubusercontent.com/SolidInvoice/SolidInvoice/${pkgver}/packaging/systemd/solidinvoice.service"
         "solidinvoice.env::https://raw.githubusercontent.com/SolidInvoice/SolidInvoice/${pkgver}/packaging/systemd/solidinvoice.env")
 
