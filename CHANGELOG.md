@@ -61,6 +61,7 @@ Changelog
 * Paying an invoice no longer fails with an error when its percentage discount leaves a fraction of a cent, for example 10% off 10.05
 * Browser agents using Chrome's WebMCP preview now see SolidInvoice's navigation tools. They were only offered through `navigator.modelContext.provideContext`, which Chrome does not have; they are now registered with `document.modelContext.registerTool`
 * MCP server: `get_company_info` now returns the company's default currency. Before, it was always empty
+* MCP server: `create_recurring_invoice` now accepts its `schedule`. Every call was refused, because the server told clients to send a list instead of an object
 * Choosing a client on a new invoice or quote now shows the client with its contacts ticked. Before, the choice was cleared straight away with "This value should not be blank", so the invoice or quote could not be saved
 * Choosing a client on a recurring invoice now ticks all of its contacts, as on invoices and quotes
 * The Docker image can run as a non-root user with `--user 1000:1000` (`user: "1000:1000"` in Docker Compose). Before, it stopped at startup because it could not unpack itself or write to `/etc/solidinvoice`. Root is still the default. To switch an existing install, change the owner of its volume first; see the Docker installation guide
