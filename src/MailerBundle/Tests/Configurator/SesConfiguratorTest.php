@@ -39,4 +39,12 @@ final class SesConfiguratorTest extends TestCase
     {
         self::assertEquals(Dsn::fromString('ses+api://foo:bar@default?region=eu-west-1'), new SesConfigurator()->configure(['accessKey' => 'foo', 'accessSecret' => 'bar', 'region' => 'eu-west-1']));
     }
+
+    public function testConfigureKeepsSecretAsEntered(): void
+    {
+        $dsn = new SesConfigurator()->configure(['accessKey' => 'foo', 'accessSecret' => 'ab/cd+ef', 'region' => 'eu-west-1']);
+
+        self::assertSame('ab/cd+ef', $dsn->getPassword());
+        self::assertSame('eu-west-1', $dsn->getOption('region'));
+    }
 }

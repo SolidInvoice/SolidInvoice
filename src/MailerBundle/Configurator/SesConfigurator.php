@@ -36,11 +36,8 @@ final class SesConfigurator implements ConfiguratorInterface
      */
     public function configure(array $config): Dsn
     {
-        $dsn = \sprintf('ses+api://%s:%s@default', $config['accessKey'], $config['accessSecret']);
-        if (\array_key_exists('region', $config) && null !== $config['region']) {
-            $dsn .= '?region=' . $config['region'];
-        }
+        $options = isset($config['region']) ? ['region' => $config['region']] : [];
 
-        return Dsn::fromString($dsn);
+        return new Dsn('ses+api', 'default', $config['accessKey'], $config['accessSecret'], options: $options);
     }
 }
