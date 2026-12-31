@@ -15,10 +15,14 @@ namespace SolidInvoice\PaymentBundle\Tests\Functional;
 
 use Brick\Math\BigInteger;
 use Doctrine\ORM\EntityManagerInterface;
+use Doctrine\ORM\Event\PreUpdateEventArgs;
+use Doctrine\ORM\Events;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\TestWith;
+use RuntimeException;
 use SolidInvoice\ClientBundle\Entity\Client;
+use SolidInvoice\ClientBundle\Entity\Credit;
 use SolidInvoice\ClientBundle\Test\Factory\ClientFactory;
 use SolidInvoice\ClientBundle\Test\Factory\ContactFactory;
 use SolidInvoice\CoreBundle\Company\CompanySelector;
@@ -228,6 +232,32 @@ final class ClientCreditCurrencyTest extends WebTestCase
         $firstClient = $this->entityManager()->find(Client::class, $firstClient->getId());
         self::assertInstanceOf(Client::class, $firstClient);
         self::assertSame('125000', (string) $firstClient->getCredit()->getValue());
+    }
+
+    public function testCancellingKeepsThePaymentWhenTheCreditCannotBeSaved(): void
+    {
+        $invoice = $this->createInvoice('USD');
+        $this->addPayment($invoice, 25000);
+
+        $em = $this->entityManager();
+        $em->getEventManager()->addEventListener(Events::preUpdate, new class() {
+            public function preUpdate(PreUpdateEventArgs $event): void
+            {
+                if ($event->getObject() instanceof Credit) {
+                    throw new RuntimeException('The credit cannot be saved');
+                }
+            }
+        });
+
+        try {
+            $this->cancel($invoice);
+            self::fail('Cancelling should fail');
+        } catch (RuntimeException $exception) {
+            self::assertSame('The credit cannot be saved', $exception->getMessage());
+        }
+
+        $table = $em->getClassMetadata(Payment::class)->getTableName();
+        self::assertSame(['captured'], $em->getConnection()->fetchFirstColumn('SELECT status FROM ' . $table));
     }
 
     /**

@@ -14,6 +14,8 @@ declare(strict_types=1);
 namespace SolidInvoice\InvoiceBundle\Listener;
 
 use Brick\Math\Exception\MathException;
+use Doctrine\DBAL\LockMode;
+use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\Persistence\ManagerRegistry;
 use SolidInvoice\ClientBundle\Entity\Client;
 use SolidInvoice\ClientBundle\Entity\Credit;
@@ -24,6 +26,7 @@ use SolidInvoice\PaymentBundle\Enum\PaymentStatus;
 use SolidInvoice\PaymentBundle\Repository\PaymentRepository;
 use Symfony\Component\EventDispatcher\Attribute\AsEventListener;
 use Symfony\Component\Workflow\Event\Event;
+use Throwable;
 
 class InvoiceCancelListener
 {
@@ -45,15 +48,42 @@ class InvoiceCancelListener
         /** @var Invoice $invoice */
         $invoice = $event->getSubject();
 
+        /** @var EntityManagerInterface $em */
+        $em = $this->registry->getManager();
+
+        // One transaction, so a payment is never marked as credit without the credit being added.
+        $connection = $em->getConnection();
+        $connection->beginTransaction();
+
+        try {
+            $this->creditPayments($invoice, $em);
+            $connection->commit();
+        } catch (Throwable $exception) {
+            $connection->rollBack();
+
+            throw $exception;
+        }
+    }
+
+    /**
+     * @throws MathException
+     */
+    private function creditPayments(Invoice $invoice, EntityManagerInterface $em): void
+    {
         /** @var PaymentRepository $paymentRepository */
         $paymentRepository = $this->registry->getRepository(Payment::class);
-
-        $em = $this->registry->getManager();
 
         /** @var CreditRepository $creditRepository */
         $creditRepository = $this->registry->getRepository(Credit::class);
 
+        // The same order as in ManualPaymentManager: the invoice, the payment, the credit. The invoice is
+        // not re-read, because its new status is not saved yet.
+        $em->lock($invoice, LockMode::PESSIMISTIC_WRITE);
+
         foreach ($invoice->getPayments() as $payment) {
+            // Re-read, so a payment that was voided or credited meanwhile is not credited again.
+            $em->refresh($payment, LockMode::PESSIMISTIC_WRITE);
+
             // The client that paid: the invoice may have moved to another one since.
             $client = $payment->getClient();
 
@@ -65,6 +95,8 @@ class InvoiceCancelListener
             if (! $invoice->getCurrency()->equals($client->getCurrency())) {
                 continue;
             }
+
+            $em->refresh($client->getCredit(), LockMode::PESSIMISTIC_WRITE);
 
             $paymentRepository->updatePaymentStatus([$payment], PaymentStatus::Credit);
             $creditRepository->addCredit($client, $payment->getTotalAmount());

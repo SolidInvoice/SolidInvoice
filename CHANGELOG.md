@@ -6,7 +6,7 @@ Changelog
 
 ### Fixes
 
-* Cancelling a partly paid invoice adds the payments to the client's credit, as the documentation says. Before, they stayed on the cancelled invoice
+* Cancelling a partly paid invoice adds the payments to the client's credit, as the documentation says, if the invoice is in the currency of the credit. Before, they stayed on the cancelled invoice
 
 3.2.0 / Unreleased
 -------------------
