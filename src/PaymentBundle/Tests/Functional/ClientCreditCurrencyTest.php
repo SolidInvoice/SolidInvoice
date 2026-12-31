@@ -27,8 +27,7 @@ use SolidInvoice\InstallBundle\Test\EnsureApplicationInstalled;
 use SolidInvoice\InvoiceBundle\Entity\Invoice;
 use SolidInvoice\InvoiceBundle\Entity\Line;
 use SolidInvoice\InvoiceBundle\Enum\InvoiceStatus;
-use SolidInvoice\InvoiceBundle\Event\InvoiceEvent;
-use SolidInvoice\InvoiceBundle\Listener\InvoiceCancelListener;
+use SolidInvoice\InvoiceBundle\Model\Graph;
 use SolidInvoice\InvoiceBundle\Test\Factory\InvoiceFactory;
 use SolidInvoice\PaymentBundle\Entity\Payment;
 use SolidInvoice\PaymentBundle\Entity\PaymentMethod;
@@ -39,6 +38,7 @@ use SolidInvoice\UserBundle\Test\Factory\UserFactory;
 use Symfony\Bundle\FrameworkBundle\KernelBrowser;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 use Symfony\Component\HttpFoundation\Request;
+use Symfony\Component\Workflow\WorkflowInterface;
 use Symfony\Contracts\EventDispatcher\EventDispatcherInterface;
 
 /**
@@ -184,16 +184,16 @@ final class ClientCreditCurrencyTest extends WebTestCase
     }
 
     /**
-     * @return iterable<string, array{string, int, PaymentStatus}>
+     * @return iterable<string, array{string, int, int, PaymentStatus}>
      */
     public static function cancelledInvoiceProvider(): iterable
     {
-        yield 'same currency' => ['USD', 125000, PaymentStatus::Credit];
-        yield 'another currency' => ['EUR', 100000, PaymentStatus::Captured];
+        yield 'same currency' => ['USD', 125000, 100000, PaymentStatus::Credit];
+        yield 'another currency' => ['EUR', 100000, 75000, PaymentStatus::Captured];
     }
 
     #[DataProvider('cancelledInvoiceProvider')]
-    public function testCancellingCreditsPaymentsOnlyInTheCreditsCurrency(string $currency, int $credit, PaymentStatus $status): void
+    public function testCancellingCreditsPaymentsOnlyInTheCreditsCurrency(string $currency, int $credit, int $balance, PaymentStatus $status): void
     {
         $invoice = $this->createInvoice($currency);
         $payment = new Payment();
@@ -202,16 +202,27 @@ final class ClientCreditCurrencyTest extends WebTestCase
         $payment->setCurrencyCode($currency);
         $payment->setClient($this->client($invoice));
 
-        $invoice->addPayment($payment);
-        $this->entityManager()->persist($payment);
+        $failed = clone $payment;
+        $failed->setStatus(PaymentStatus::Failed);
+
+        foreach ([$payment, $failed] as $entity) {
+            $invoice->addPayment($entity);
+            $this->entityManager()->persist($entity);
+        }
+
         $this->entityManager()->flush();
 
-        new InvoiceCancelListener(self::getContainer()->get('doctrine'))->onInvoiceCancelled(new InvoiceEvent($invoice));
+        $stateMachine = self::getContainer()->get('state_machine.invoice');
+        self::assertInstanceOf(WorkflowInterface::class, $stateMachine);
+        $stateMachine->apply($invoice, Graph::TRANSITION_CANCEL);
 
         $invoice = $this->reload($invoice);
-        $payment = $invoice->getPayments()->first();
-        self::assertInstanceOf(Payment::class, $payment);
-        self::assertSame($status, $payment->getStatus());
+        self::assertSame(InvoiceStatus::Cancelled, $invoice->getStatus());
+        self::assertEqualsCanonicalizing(
+            [$status->value, PaymentStatus::Failed->value],
+            $invoice->getPayments()->map(static fn (Payment $payment): ?string => $payment->getStatus()?->value)->toArray(),
+        );
+        self::assertTrue(BigInteger::of($balance)->isEqualTo($invoice->getBalance()), (string) $invoice->getBalance());
         self::assertTrue(BigInteger::of($credit)->isEqualTo($this->client($invoice)->getCredit()->getValue()));
     }
 

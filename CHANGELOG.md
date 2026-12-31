@@ -1,6 +1,13 @@
 Changelog
 =========
 
+3.2.1 / Unreleased
+-------------------
+
+### Fixes
+
+* Cancelling a partly paid invoice adds the payments to the client's credit, as the documentation says. Before, they stayed on the cancelled invoice
+
 3.2.0 / Unreleased
 -------------------
 

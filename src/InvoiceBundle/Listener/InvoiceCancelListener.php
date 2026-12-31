@@ -18,13 +18,11 @@ use Doctrine\Persistence\ManagerRegistry;
 use SolidInvoice\ClientBundle\Entity\Credit;
 use SolidInvoice\ClientBundle\Repository\CreditRepository;
 use SolidInvoice\InvoiceBundle\Entity\Invoice;
-use SolidInvoice\InvoiceBundle\Event\InvoiceEvent;
-use SolidInvoice\InvoiceBundle\Event\InvoiceEvents;
 use SolidInvoice\PaymentBundle\Entity\Payment;
 use SolidInvoice\PaymentBundle\Enum\PaymentStatus;
 use SolidInvoice\PaymentBundle\Repository\PaymentRepository;
 use Symfony\Component\EventDispatcher\Attribute\AsEventListener;
-use function assert;
+use Symfony\Component\Workflow\Event\Event;
 
 class InvoiceCancelListener
 {
@@ -34,34 +32,39 @@ class InvoiceCancelListener
     }
 
     /**
+     * @template TSubject of object
+     *
+     * @param Event<TSubject> $event
+     *
      * @throws MathException
      */
-    #[AsEventListener(event: InvoiceEvents::INVOICE_POST_CANCEL)]
-    public function onInvoiceCancelled(InvoiceEvent $event): void
+    #[AsEventListener(event: 'workflow.invoice.entered.cancelled')]
+    public function onInvoiceCancelled(Event $event): void
     {
-        $invoice = $event->getInvoice();
-
-        assert($invoice instanceof Invoice);
+        /** @var Invoice $invoice */
+        $invoice = $event->getSubject();
 
         /** @var PaymentRepository $paymentRepository */
         $paymentRepository = $this->registry->getRepository(Payment::class);
 
         $em = $this->registry->getManager();
 
-        $invoice->setBalance($invoice->getTotal());
-        $em->persist($invoice);
-
         $totalPaid = $paymentRepository->getTotalPaidForInvoice($invoice);
 
         // Payments in another currency than the client's credit stay captured, so they remain on record.
         if ($totalPaid->isPositive() && $invoice->canUseClientCredit()) {
-            $paymentRepository->updatePaymentStatus($invoice->getPayments(), PaymentStatus::Credit);
+            $captured = $invoice->getPayments()->filter(static fn (Payment $payment): bool => $payment->getStatus() === PaymentStatus::Captured);
+            $paymentRepository->updatePaymentStatus($captured, PaymentStatus::Credit);
 
             /** @var CreditRepository $creditRepository */
             $creditRepository = $this->registry->getRepository(Credit::class);
 
             $creditRepository->addCredit($invoice->getClient(), $totalPaid);
         }
+
+        // After the payments: saving the invoice while they still count as paid would reduce the balance again.
+        $invoice->setBalance($invoice->getTotal());
+        $em->persist($invoice);
 
         $em->flush();
     }
