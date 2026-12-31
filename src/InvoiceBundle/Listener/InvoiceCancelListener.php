@@ -15,6 +15,7 @@ namespace SolidInvoice\InvoiceBundle\Listener;
 
 use Brick\Math\Exception\MathException;
 use Doctrine\Persistence\ManagerRegistry;
+use SolidInvoice\ClientBundle\Entity\Client;
 use SolidInvoice\ClientBundle\Entity\Credit;
 use SolidInvoice\ClientBundle\Repository\CreditRepository;
 use SolidInvoice\InvoiceBundle\Entity\Invoice;
@@ -49,17 +50,24 @@ class InvoiceCancelListener
 
         $em = $this->registry->getManager();
 
-        $totalPaid = $paymentRepository->getTotalPaidForInvoice($invoice);
+        /** @var CreditRepository $creditRepository */
+        $creditRepository = $this->registry->getRepository(Credit::class);
 
-        // Payments in another currency than the client's credit stay captured, so they remain on record.
-        if ($totalPaid->isPositive() && $invoice->canUseClientCredit()) {
-            $captured = $invoice->getPayments()->filter(static fn (Payment $payment): bool => $payment->getStatus() === PaymentStatus::Captured);
-            $paymentRepository->updatePaymentStatus($captured, PaymentStatus::Credit);
+        foreach ($invoice->getPayments() as $payment) {
+            // The client that paid: the invoice may have moved to another one since.
+            $client = $payment->getClient();
 
-            /** @var CreditRepository $creditRepository */
-            $creditRepository = $this->registry->getRepository(Credit::class);
+            if ($payment->getStatus() !== PaymentStatus::Captured || ! $client instanceof Client) {
+                continue;
+            }
 
-            $creditRepository->addCredit($invoice->getClient(), $totalPaid);
+            // Payments in another currency than the client's credit stay captured, so they remain on record.
+            if (! $invoice->getCurrency()->equals($client->getCurrency())) {
+                continue;
+            }
+
+            $paymentRepository->updatePaymentStatus([$payment], PaymentStatus::Credit);
+            $creditRepository->addCredit($client, $payment->getTotalAmount());
         }
 
         // After the payments: saving the invoice while they still count as paid would reduce the balance again.

@@ -196,25 +196,10 @@ final class ClientCreditCurrencyTest extends WebTestCase
     public function testCancellingCreditsPaymentsOnlyInTheCreditsCurrency(string $currency, int $credit, int $balance, PaymentStatus $status): void
     {
         $invoice = $this->createInvoice($currency);
-        $payment = new Payment();
-        $payment->setStatus(PaymentStatus::Captured);
-        $payment->setTotalAmount(25000);
-        $payment->setCurrencyCode($currency);
-        $payment->setClient($this->client($invoice));
+        $this->addPayment($invoice, 25000);
+        $this->addPayment($invoice, 25000, PaymentStatus::Failed);
 
-        $failed = clone $payment;
-        $failed->setStatus(PaymentStatus::Failed);
-
-        foreach ([$payment, $failed] as $entity) {
-            $invoice->addPayment($entity);
-            $this->entityManager()->persist($entity);
-        }
-
-        $this->entityManager()->flush();
-
-        $stateMachine = self::getContainer()->get('state_machine.invoice');
-        self::assertInstanceOf(WorkflowInterface::class, $stateMachine);
-        $stateMachine->apply($invoice, Graph::TRANSITION_CANCEL);
+        $this->cancel($invoice);
 
         $invoice = $this->reload($invoice);
         self::assertSame(InvoiceStatus::Cancelled, $invoice->getStatus());
@@ -224,6 +209,25 @@ final class ClientCreditCurrencyTest extends WebTestCase
         );
         self::assertTrue(BigInteger::of($balance)->isEqualTo($invoice->getBalance()), (string) $invoice->getBalance());
         self::assertTrue(BigInteger::of($credit)->isEqualTo($this->client($invoice)->getCredit()->getValue()));
+    }
+
+    public function testCancellingCreditsTheClientThatPaid(): void
+    {
+        $invoice = $this->createInvoice('USD');
+        $this->addPayment($invoice, 25000);
+        $firstClient = $this->client($invoice);
+
+        $invoice->setClient($this->client($this->createInvoice('USD')));
+        $this->addPayment($invoice, 10000);
+
+        $this->cancel($invoice);
+
+        $invoice = $this->reload($invoice);
+        self::assertSame('110000', (string) $this->client($invoice)->getCredit()->getValue());
+
+        $firstClient = $this->entityManager()->find(Client::class, $firstClient->getId());
+        self::assertInstanceOf(Client::class, $firstClient);
+        self::assertSame('125000', (string) $firstClient->getCredit()->getValue());
     }
 
     /**
@@ -249,6 +253,26 @@ final class ClientCreditCurrencyTest extends WebTestCase
         $this->entityManager()->flush();
 
         return $invoice;
+    }
+
+    private function addPayment(Invoice $invoice, int $amount, PaymentStatus $status = PaymentStatus::Captured): void
+    {
+        $payment = new Payment();
+        $payment->setStatus($status);
+        $payment->setTotalAmount($amount);
+        $payment->setCurrencyCode($invoice->getCurrency()->getCode());
+        $payment->setClient($this->client($invoice));
+
+        $invoice->addPayment($payment);
+        $this->entityManager()->persist($payment);
+        $this->entityManager()->flush();
+    }
+
+    private function cancel(Invoice $invoice): void
+    {
+        $stateMachine = self::getContainer()->get('state_machine.invoice');
+        self::assertInstanceOf(WorkflowInterface::class, $stateMachine);
+        $stateMachine->apply($invoice, Graph::TRANSITION_CANCEL);
     }
 
     private function payCash(Invoice $invoice, string $amount): void
