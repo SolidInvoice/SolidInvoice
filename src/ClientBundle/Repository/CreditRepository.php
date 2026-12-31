@@ -17,6 +17,8 @@ use Brick\Math\BigDecimal;
 use Brick\Math\BigInteger;
 use Brick\Math\BigNumber;
 use Brick\Math\Exception\MathException;
+use Doctrine\DBAL\LockMode;
+use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\Persistence\ManagerRegistry;
 use SolidInvoice\ClientBundle\Entity\Client;
 use SolidInvoice\ClientBundle\Entity\Credit;
@@ -38,16 +40,7 @@ class CreditRepository extends EntityRepository
      */
     public function addCredit(Client $client, BigNumber | float | int | string $amount): Credit
     {
-        $credit = $client->getCredit();
-
-        $value = $credit->getValue();
-        assert($value instanceof BigInteger || $value instanceof BigDecimal);
-
-        $credit->setValue($value->plus($amount));
-
-        $this->save($credit);
-
-        return $credit;
+        return $this->changeCredit($client, static fn (BigInteger | BigDecimal $value): BigNumber => $value->plus($amount));
     }
 
     /**
@@ -55,15 +48,30 @@ class CreditRepository extends EntityRepository
      */
     public function deductCredit(Client $client, BigNumber | float | int | string $amount): Credit
     {
-        $credit = $client->getCredit();
+        return $this->changeCredit($client, static fn (BigInteger | BigDecimal $value): BigNumber => $value->minus($amount));
+    }
 
-        $value = $credit->getValue();
-        assert($value instanceof BigInteger || $value instanceof BigDecimal);
+    /**
+     * @param callable(BigInteger|BigDecimal): BigNumber $change
+     *
+     * @throws MathException
+     */
+    private function changeCredit(Client $client, callable $change): Credit
+    {
+        return $this->getEntityManager()->wrapInTransaction(function (EntityManagerInterface $em) use ($client, $change): Credit {
+            $credit = $client->getCredit();
 
-        $credit->setValue($value->minus($amount));
+            // Re-read, so a change that another request saved since is not overwritten.
+            $em->refresh($credit, LockMode::PESSIMISTIC_WRITE);
 
-        $this->save($credit);
+            $value = $credit->getValue();
+            assert($value instanceof BigInteger || $value instanceof BigDecimal);
 
-        return $credit;
+            $credit->setValue($change($value));
+
+            $this->save($credit);
+
+            return $credit;
+        });
     }
 }
