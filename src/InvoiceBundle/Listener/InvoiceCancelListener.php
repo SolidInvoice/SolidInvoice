@@ -67,6 +67,14 @@ class InvoiceCancelListener
         $connection = $em->getConnection();
         $connection->beginTransaction();
 
+        // A client that paid may be archived since, and still gets the credit.
+        $filters = $em->getFilters();
+        $archivable = $filters->isEnabled('archivable');
+
+        if ($archivable) {
+            $filters->suspend('archivable');
+        }
+
         try {
             $this->lockInvoice($invoice, $em);
             $this->creditPayments($invoice, $em);
@@ -74,7 +82,16 @@ class InvoiceCancelListener
         } catch (Throwable $exception) {
             $connection->rollBack();
 
+            // Otherwise a later flush would still save the cancelled status.
+            if ($em->isOpen() && $em->contains($invoice)) {
+                $em->refresh($invoice);
+            }
+
             throw $exception;
+        } finally {
+            if ($archivable) {
+                $filters->restore('archivable');
+            }
         }
     }
 

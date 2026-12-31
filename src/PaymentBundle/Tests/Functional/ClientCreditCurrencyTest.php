@@ -263,6 +263,26 @@ final class ClientCreditCurrencyTest extends WebTestCase
         self::assertEquals([100000], $this->stored(Credit::class, 'value_amount'));
     }
 
+    public function testCancellingCreditsAnArchivedClient(): void
+    {
+        $invoice = $this->createInvoice('USD');
+        $this->addPayment($invoice, 25000);
+        $this->client($invoice)->archive();
+
+        $em = $this->entityManager();
+        $em->flush();
+        $em->clear();
+
+        $invoice = $em->getRepository(Invoice::class)->findOneBy([]);
+        self::assertInstanceOf(Invoice::class, $invoice);
+        $this->cancel($invoice);
+
+        self::assertSame(['credit'], $this->stored(Payment::class, 'status'));
+        self::assertSame(['cancelled'], $this->stored(Invoice::class, 'status'));
+        self::assertEquals([125000], $this->stored(Credit::class, 'value_amount'));
+        self::assertTrue($em->getFilters()->isEnabled('archivable'));
+    }
+
     public function testCancellingIsRefusedWhenTheInvoiceWasPaidMeanwhile(): void
     {
         $invoice = $this->createInvoice('USD');
@@ -277,6 +297,9 @@ final class ClientCreditCurrencyTest extends WebTestCase
             self::fail('Cancelling should fail');
         } catch (InvalidTransitionException) {
         }
+
+        // A later save in the same request must not cancel it either.
+        $em->flush();
 
         self::assertSame(['captured'], $this->stored(Payment::class, 'status'));
         self::assertSame(['paid'], $this->stored(Invoice::class, 'status'));
