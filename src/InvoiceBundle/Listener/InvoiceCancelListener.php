@@ -160,8 +160,6 @@ class InvoiceCancelListener
         foreach ($payments as $payment) {
             /** @var Client $client */
             $client = $payment->getClient();
-            $em->refresh($client->getCredit(), LockMode::PESSIMISTIC_WRITE);
-
             $paymentRepository->updatePaymentStatus([$payment], PaymentStatus::Credit);
             $creditRepository->addCredit($client, $payment->getTotalAmount());
         }

@@ -306,6 +306,21 @@ final class ClientCreditCurrencyTest extends WebTestCase
         self::assertEquals([100000], $this->stored(Credit::class, 'value_amount'));
     }
 
+    #[TestWith(['deductCredit', 100000])]
+    #[TestWith(['addCredit', 150000])]
+    public function testChangingCreditKeepsWhatWasAddedMeanwhile(string $method, int $credit): void
+    {
+        $client = $this->client($this->createInvoice('USD'));
+
+        // As a cancellation in another request does, after this one has loaded the credit as 1000.00.
+        $em = $this->entityManager();
+        $em->getConnection()->executeStatement('UPDATE ' . $em->getClassMetadata(Credit::class)->getTableName() . ' SET value_amount = 125000');
+
+        $em->getRepository(Credit::class)->{$method}($client, 25000);
+
+        self::assertEquals([$credit], $this->stored(Credit::class, 'value_amount'));
+    }
+
     /**
      * A pending invoice, of 1000.00 by default, for a client that now uses USD and has 1000.00 of credit.
      */
