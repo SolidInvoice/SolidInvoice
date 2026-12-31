@@ -104,6 +104,10 @@ echo "EXTLDFLAGS: ${EXTLDFLAGS}"
 GO_BUILD_LOG="$(pwd)/dist/log/go-build.log"
 mkdir -p "$(dirname "${GO_BUILD_LOG}")"
 
+# Go 1.27.4+ rejects archives holding LTO bitcode, and ICU's macOS build always uses
+# -flto. Every archive in buildroot/lib was built by static-php-cli, so accept them.
+export CGO_LDFLAGS_ALLOW='.*/dist/buildroot/lib/.*\.a'
+
 set +e
 go build \
   -v \
