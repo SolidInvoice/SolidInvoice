@@ -164,6 +164,14 @@ fi
 # Pointing phpincludedir to the PHP source tree fixes the check without modifying spc internals.
 export phpincludedir="${SCRIPT_DIR}/dist/source/php-src"
 
+# Without SDKROOT, Apple's clang shim adds /usr/local/include ahead of our own headers.
+# On Intel that is Homebrew's prefix, so curl compiled against Homebrew's OpenSSL 3
+# headers and failed to link against the OpenSSL 4 we build.
+if [ "${spc_os}" = "darwin" ]; then
+	SDKROOT="$(xcrun --sdk macosx --show-sdk-path)"
+	export SDKROOT
+fi
+
 # Run the upstream build script.
 # We unset RELEASE so build-static.sh does not attempt to upload to dunglas/frankenphp.
 # The upload to our own repository is handled below after the binary is renamed.
