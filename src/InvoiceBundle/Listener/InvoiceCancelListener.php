@@ -21,17 +21,22 @@ use SolidInvoice\ClientBundle\Entity\Client;
 use SolidInvoice\ClientBundle\Entity\Credit;
 use SolidInvoice\ClientBundle\Repository\CreditRepository;
 use SolidInvoice\InvoiceBundle\Entity\Invoice;
+use SolidInvoice\InvoiceBundle\Exception\InvalidTransitionException;
+use SolidInvoice\InvoiceBundle\Model\Graph;
 use SolidInvoice\PaymentBundle\Entity\Payment;
 use SolidInvoice\PaymentBundle\Enum\PaymentStatus;
 use SolidInvoice\PaymentBundle\Repository\PaymentRepository;
+use Symfony\Bridge\Doctrine\Types\UlidType;
 use Symfony\Component\EventDispatcher\Attribute\AsEventListener;
 use Symfony\Component\Workflow\Event\Event;
+use Symfony\Component\Workflow\WorkflowInterface;
 use Throwable;
 
 class InvoiceCancelListener
 {
     public function __construct(
         private readonly ManagerRegistry $registry,
+        private readonly WorkflowInterface $invoiceStateMachine,
     ) {
     }
 
@@ -40,22 +45,30 @@ class InvoiceCancelListener
      *
      * @param Event<TSubject> $event
      *
+     * @throws InvalidTransitionException
      * @throws MathException
      */
-    #[AsEventListener(event: 'workflow.invoice.entered.cancelled')]
+    // Before WorkFlowSubscriber, which saves the new status: it has to be saved together with the credit.
+    #[AsEventListener(event: 'workflow.invoice.entered', priority: 10)]
     public function onInvoiceCancelled(Event $event): void
     {
+        if ($event->getTransition()?->getName() !== Graph::TRANSITION_CANCEL) {
+            return;
+        }
+
         /** @var Invoice $invoice */
         $invoice = $event->getSubject();
 
         /** @var EntityManagerInterface $em */
         $em = $this->registry->getManager();
 
-        // One transaction, so a payment is never marked as credit without the credit being added.
+        // One transaction, so the invoice is never cancelled, and a payment never marked as credit, without
+        // the credit being added.
         $connection = $em->getConnection();
         $connection->beginTransaction();
 
         try {
+            $this->lockInvoice($invoice, $em);
             $this->creditPayments($invoice, $em);
             $connection->commit();
         } catch (Throwable $exception) {
@@ -63,6 +76,32 @@ class InvoiceCancelListener
 
             throw $exception;
         }
+    }
+
+    /**
+     * Locks the invoice and checks the saved status: another request may have paid or cancelled the invoice since
+     * it was loaded.
+     *
+     * @throws InvalidTransitionException
+     */
+    private function lockInvoice(Invoice $invoice, EntityManagerInterface $em): void
+    {
+        $saved = $em->createQueryBuilder()
+            ->select('i.status')
+            ->from(Invoice::class, 'i')
+            ->where('i.id = :id')
+            ->setParameter('id', $invoice->getId(), UlidType::NAME)
+            ->getQuery()
+            ->setLockMode(LockMode::PESSIMISTIC_WRITE)
+            ->getSingleResult()['status'];
+
+        foreach ($this->invoiceStateMachine->getDefinition()->getTransitions() as $transition) {
+            if ($transition->getName() === Graph::TRANSITION_CANCEL && in_array($saved->value, $transition->getFroms(), true)) {
+                return;
+            }
+        }
+
+        throw new InvalidTransitionException(Graph::TRANSITION_CANCEL);
     }
 
     /**
@@ -76,9 +115,8 @@ class InvoiceCancelListener
         /** @var CreditRepository $creditRepository */
         $creditRepository = $this->registry->getRepository(Credit::class);
 
-        // The same order as in ManualPaymentManager: the invoice, the payment, the credit. The invoice is
-        // not re-read, because its new status is not saved yet.
-        $em->lock($invoice, LockMode::PESSIMISTIC_WRITE);
+        // The same order as in ManualPaymentManager: the invoice, the payments, the credit.
+        $payments = [];
 
         foreach ($invoice->getPayments() as $payment) {
             // Re-read, so a payment that was voided or credited meanwhile is not credited again.
@@ -96,6 +134,15 @@ class InvoiceCancelListener
                 continue;
             }
 
+            $payments[] = $payment;
+        }
+
+        // Always in the order of the clients, so two cancellations cannot wait for each other's credit.
+        usort($payments, static fn (Payment $a, Payment $b): int => (string) $a->getClient()?->getId() <=> (string) $b->getClient()?->getId());
+
+        foreach ($payments as $payment) {
+            /** @var Client $client */
+            $client = $payment->getClient();
             $em->refresh($client->getCredit(), LockMode::PESSIMISTIC_WRITE);
 
             $paymentRepository->updatePaymentStatus([$payment], PaymentStatus::Credit);

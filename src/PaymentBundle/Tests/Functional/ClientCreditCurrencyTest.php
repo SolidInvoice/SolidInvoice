@@ -31,6 +31,7 @@ use SolidInvoice\InstallBundle\Test\EnsureApplicationInstalled;
 use SolidInvoice\InvoiceBundle\Entity\Invoice;
 use SolidInvoice\InvoiceBundle\Entity\Line;
 use SolidInvoice\InvoiceBundle\Enum\InvoiceStatus;
+use SolidInvoice\InvoiceBundle\Exception\InvalidTransitionException;
 use SolidInvoice\InvoiceBundle\Model\Graph;
 use SolidInvoice\InvoiceBundle\Test\Factory\InvoiceFactory;
 use SolidInvoice\PaymentBundle\Entity\Payment;
@@ -256,8 +257,30 @@ final class ClientCreditCurrencyTest extends WebTestCase
             self::assertSame('The credit cannot be saved', $exception->getMessage());
         }
 
-        $table = $em->getClassMetadata(Payment::class)->getTableName();
-        self::assertSame(['captured'], $em->getConnection()->fetchFirstColumn('SELECT status FROM ' . $table));
+        // The invoice too, so it can be cancelled again.
+        self::assertSame(['captured'], $this->stored(Payment::class, 'status'));
+        self::assertSame(['pending'], $this->stored(Invoice::class, 'status'));
+        self::assertEquals([100000], $this->stored(Credit::class, 'value_amount'));
+    }
+
+    public function testCancellingIsRefusedWhenTheInvoiceWasPaidMeanwhile(): void
+    {
+        $invoice = $this->createInvoice('USD');
+        $this->addPayment($invoice, 120000);
+
+        // As another request does, after this one has loaded the invoice as pending.
+        $em = $this->entityManager();
+        $em->getConnection()->executeStatement('UPDATE ' . $em->getClassMetadata(Invoice::class)->getTableName() . " SET status = 'paid'");
+
+        try {
+            $this->cancel($invoice);
+            self::fail('Cancelling should fail');
+        } catch (InvalidTransitionException) {
+        }
+
+        self::assertSame(['captured'], $this->stored(Payment::class, 'status'));
+        self::assertSame(['paid'], $this->stored(Invoice::class, 'status'));
+        self::assertEquals([100000], $this->stored(Credit::class, 'value_amount'));
     }
 
     /**
@@ -296,6 +319,18 @@ final class ClientCreditCurrencyTest extends WebTestCase
         $invoice->addPayment($payment);
         $this->entityManager()->persist($payment);
         $this->entityManager()->flush();
+    }
+
+    /**
+     * @param class-string $entity
+     *
+     * @return list<mixed>
+     */
+    private function stored(string $entity, string $column): array
+    {
+        $em = $this->entityManager();
+
+        return $em->getConnection()->fetchFirstColumn('SELECT ' . $column . ' FROM ' . $em->getClassMetadata($entity)->getTableName());
     }
 
     private function cancel(Invoice $invoice): void
