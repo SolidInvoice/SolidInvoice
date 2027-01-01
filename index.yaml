@@ -15,7 +15,7 @@ entries:
           email: open-source@solidworx.co
     apiVersion: v2
     appVersion: 3.2.0
-    created: "2026-12-31T13:56:44.034545036Z"
+    created: "2027-01-01T10:09:49.240645213Z"
     dependencies:
     - condition: mysql.enabled
       name: mysql
@@ -34,7 +34,7 @@ entries:
       repository: https://meilisearch.github.io/meilisearch-kubernetes
       version: 0.x.x
     description: Simple and elegant open-source invoicing application
-    digest: ddba312ee622e05147607539b729cddc55c334525f01136d483584e99e589233
+    digest: daff58c540d75a0895acd8b70f9f8a4632c586962340e0f7f81a81a4cf03984a
     icon: https://solidinvoice.co/logo.png
     name: solidinvoice
     type: application
@@ -55,7 +55,7 @@ entries:
           email: open-source@solidworx.co
     apiVersion: v2
     appVersion: 3.1.4
-    created: "2026-12-31T13:56:44.021952753Z"
+    created: "2027-01-01T10:09:49.228429253Z"
     dependencies:
     - condition: mysql.enabled
       name: mysql
@@ -95,7 +95,7 @@ entries:
           email: open-source@solidworx.co
     apiVersion: v2
     appVersion: 3.1.3
-    created: "2026-12-31T13:56:44.00934768Z"
+    created: "2027-01-01T10:09:49.214507223Z"
     dependencies:
     - condition: mysql.enabled
       name: mysql
@@ -135,7 +135,7 @@ entries:
           email: open-source@solidworx.co
     apiVersion: v2
     appVersion: 3.1.2
-    created: "2026-12-31T13:56:43.996191184Z"
+    created: "2027-01-01T10:09:49.201274656Z"
     dependencies:
     - condition: mysql.enabled
       name: mysql
@@ -175,7 +175,7 @@ entries:
           email: open-source@solidworx.co
     apiVersion: v2
     appVersion: 3.1.1
-    created: "2026-12-31T13:56:43.983280468Z"
+    created: "2027-01-01T10:09:49.188739732Z"
     dependencies:
     - condition: mysql.enabled
       name: mysql
@@ -215,7 +215,7 @@ entries:
           email: open-source@solidworx.co
     apiVersion: v2
     appVersion: 3.1.0
-    created: "2026-12-31T13:56:43.97130922Z"
+    created: "2027-01-01T10:09:49.176138821Z"
     dependencies:
     - condition: mysql.enabled
       name: mysql
@@ -255,7 +255,7 @@ entries:
           email: open-source@solidworx.co
     apiVersion: v2
     appVersion: 3.0.1
-    created: "2026-12-31T13:56:43.955987467Z"
+    created: "2027-01-01T10:09:49.163257754Z"
     dependencies:
     - condition: mysql.enabled
       name: mysql
@@ -283,7 +283,7 @@ entries:
     version: 3.0.1
   - apiVersion: v2
     appVersion: 3.0.0
-    created: "2026-12-31T13:56:43.943004969Z"
+    created: "2027-01-01T10:09:49.150531697Z"
     dependencies:
     - condition: mysql.enabled
       name: mysql
@@ -311,7 +311,7 @@ entries:
     version: 3.0.0
   - apiVersion: v2
     appVersion: 3.0.0-alpha2
-    created: "2026-12-31T13:56:43.930120126Z"
+    created: "2027-01-01T10:09:49.137817367Z"
     dependencies:
     - condition: mysql.enabled
       name: mysql
@@ -337,4 +337,4 @@ entries:
     urls:
     - https://charts.solidinvoice.co/solidinvoice-3.0.0-alpha2.tgz
     version: 3.0.0-alpha2
-generated: "2026-12-31T13:56:43.917205063Z"
+generated: "2027-01-01T10:09:49.124643643Z"
