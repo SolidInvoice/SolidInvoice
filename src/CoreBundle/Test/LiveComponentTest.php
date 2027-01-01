@@ -13,7 +13,7 @@ declare(strict_types=1);
 
 namespace SolidInvoice\CoreBundle\Test;
 
-use const PASSWORD_DEFAULT;
+use const PASSWORD_BCRYPT;
 use PHPUnit\Framework\MockObject\Stub;
 use SolidInvoice\CoreBundle\Entity\Company;
 use SolidInvoice\CoreBundle\Test\Snapshot\MatchesStableHtmlSnapshot;
@@ -92,7 +92,8 @@ abstract class LiveComponentTest extends KernelTestCase
             $user->setEmail('test@example.com')
                 ->setEnabled(true)
                 ->setVerified(true)
-                ->setPassword(password_hash('Password1', PASSWORD_DEFAULT));
+                // password_hash() bypasses the test hasher config; PASSWORD_DEFAULT is bcrypt cost 12 on PHP 8.4.
+                ->setPassword(password_hash('Password1', PASSWORD_BCRYPT, ['cost' => 4]));
 
             foreach ($companies as $company) {
                 $user->addCompany($company);
