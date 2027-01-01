@@ -96,6 +96,10 @@ if [ "${CURRENT_OS}" = "linux" ]; then
 else
 	: "${EXTLDFLAGS:=-pie -Wl,-exported_symbols_list,${DYNSYM}}"
 	BUILD_TAGS="nobadger,nomysql,nopgx,nowatcher"
+
+	# static-php-cli mixes nm's "no symbols" warnings into this list, which can cut symbol
+	# names in half and fail the link. Write it again without the warnings.
+	nm -g --defined-only -P "${DYNSYM%.dynsym}" 2>/dev/null | awk 'NF >= 3 { print $1 }' | sort -u >"${DYNSYM}"
 fi
 echo "EXTLDFLAGS: ${EXTLDFLAGS}"
 
